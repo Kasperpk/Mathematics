@@ -1,0 +1,56 @@
+---
+title: "Utility and descriptive statistics"
+format: html
+---
+
+## Applications of utility
+Utility is the measure we use to guide actions. Let's say "$a$ and $a^*$ *are two available actions and these actions lead to prospect $P$ and $P^*$ which have utilities $u(P)$ and $u(P^*)$, then of these two actions we should take the one which the corresponding utility is larger*" (p.86)
+
+The utility is then often a mixture of certain prospects when there is uncertainty involved. For example if "$P$ is a mixture which presents you with $P_1$ with probability $p_1$, $P_2$ with probability $p_2$, $P_3$ with probability $p_3$ and $P_4$ otherwise with probability $p_4$." Then we have that 
+
+$$u(P) = p_1 u(P_1) + p_2 u(P_2) + P_3 u(P_3) + p_4 u(P_4)$$
+
+I like this follow-up quote which says "This simple computation may save hours of introspection" (p. 87)
+
+Actually it's really simple to make decisions when you are aware of the underlying mechanisms that drive utility and thereby good decision making. 
+
+However as we consider uncertainty we have to face the truth that it is very difficult to consider all the relevant aspects, such as the histories of the whole life including all joys and sorrows. So in practice we have to confine ourselves to what is particularly relevant and some "rough idea of how utility is affectingg certain changes". By doing this we can make very reasonable decisions, much better than what we used to.
+
+An example in presented in the book to emphasize these ideas. We are asked to consider a person Mr. Campbell who has a utility $P_0 = 1$ of his current situation with a monthly income of $90 and a savings of $8000. We compare that with a scenario where he has $0 savings. This would be undesireable for him since he is a person who like to have savings and his behavior depends on it. 
+
+![Mr Campbell with \$0 (utility 0) and with \$8000 (utility 1)](Drawings/mr-campbell.svg){#fig-mr-campbell}
+
+Mr. Campbells utility seems to be closely related to his income and from that he estimates the following utility function.
+
+![Utility function: utility $u$ against money in thousands](Drawings/utility-function.svg){#fig-utility-function}
+
+Now we are asked to consider whether Mr. Campbell would accept a bet which he can make $2000 with probability $\frac 1 2$ and lose $1000 with probability $\frac 1 2$. At his present utility 1. If he takes the bet there is 0.5 chance he will end up with $1000 and utility 0.86. There would also be a 0.5 chance he will end up with $10.000 which yields and utility of 1.18 which can be perhaps read of the graph. 
+
+The utility of the bet can therefore be calculated as $(0.86 + 1.18)/2 = 1.02$ Which when compared with his present utility represents an improvement and therefore the action is better. 
+
+In this case we evaluate the decision on money gained solely. "Indeed only his utility for money over the range $0 to $15.000 has come under consideration. This simplification allows us to analyze this specific decision and we may be fairly confident that a reasonable treatment of his problem has been resulted, even though he may lack a full utility function embracing all possible prospects." 
+
+
+
+For a demonstration of a line plot on a polar axis, see @fig-polar.
+
+```{python}
+
+#| label: fig-polar
+#| fig-cap: "A line plot on a polar axis"
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+r = np.arange(0,2,0.01)
+theta = 2 * np.pi * r
+fig, ax = plt.subplots(
+    subplot_kw = {"projection": "polar"}
+)
+
+ax.plot(theta, r)
+ax.set_rticks([0.5, 1, 1.5, 2])
+ax.grid(True)
+plt.show()
+```
