@@ -1,0 +1,8 @@
+# Notebook dependencies
+sympy
+matplotlib
+ipykernel
+
+# Verification: executes every notebook and fails on any failed assertion
+pytest
+nbmake
