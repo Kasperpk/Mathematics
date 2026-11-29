@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Utility and descriptive statistics</title>
+<title>Utility</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -64,7 +64,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="Utility and descriptive statistics_files/libs/clipboard/clipboard.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="Utility and descriptive statistics_files/libs/clipboard/clipboard.min.js"></script>
 <script src="Utility and descriptive statistics_files/libs/quarto-html/quarto.js" type="module"></script>
 <script src="Utility and descriptive statistics_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="Utility and descriptive statistics_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -76,6 +76,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="Utility and descriptive statistics_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="Utility and descriptive statistics_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="Utility and descriptive statistics_files/libs/bootstrap/bootstrap-943e08653f4bd8ac7ab9292bfc489267.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -117,7 +120,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Utility and descriptive statistics</h1>
+<h1 class="title">Utility</h1>
 </div>
 
 
@@ -134,67 +137,463 @@ window.Quarto = {
 </header>
 
 
-<section id="applications-of-utility" class="level2">
-<h2 class="anchored" data-anchor-id="applications-of-utility">Applications of utility</h2>
-<p>Utility is the measure we use to guide actions. Let’s say “<span class="math inline">\(a\)</span> and <span class="math inline">\(a^*\)</span> <em>are two available actions and these actions lead to prospect <span class="math inline">\(P\)</span> and <span class="math inline">\(P^*\)</span> which have utilities <span class="math inline">\(u(P)\)</span> and <span class="math inline">\(u(P^*)\)</span>, then of these two actions we should take the one which the corresponding utility is larger</em>” (p.86)</p>
-<p>The utility is then often a mixture of certain prospects when there is uncertainty involved. For example if “<span class="math inline">\(P\)</span> is a mixture which presents you with <span class="math inline">\(P_1\)</span> with probability <span class="math inline">\(p_1\)</span>, <span class="math inline">\(P_2\)</span> with probability <span class="math inline">\(p_2\)</span>, <span class="math inline">\(P_3\)</span> with probability <span class="math inline">\(p_3\)</span> and <span class="math inline">\(P_4\)</span> otherwise with probability <span class="math inline">\(p_4\)</span>.” Then we have that</p>
-<p><span class="math display">\[u(P) = p_1 u(P_1) + p_2 u(P_2) + P_3 u(P_3) + p_4 u(P_4)\]</span></p>
-<p>I like this follow-up quote which says “This simple computation may save hours of introspection” (p.&nbsp;87)</p>
-<p>Actually it’s really simple to make decisions when you are aware of the underlying mechanisms that drive utility and thereby good decision making.</p>
-<p>However as we consider uncertainty we have to face the truth that it is very difficult to consider all the relevant aspects, such as the histories of the whole life including all joys and sorrows. So in practice we have to confine ourselves to what is particularly relevant and some “rough idea of how utility is affectingg certain changes”. By doing this we can make very reasonable decisions, much better than what we used to.</p>
-<p>An example in presented in the book to emphasize these ideas. We are asked to consider a person Mr.&nbsp;Campbell who has a utility <span class="math inline">\(P_0 = 1\)</span> of his current situation with a monthly income of $90 and a savings of $8000. We compare that with a scenario where he has $0 savings. This would be undesireable for him since he is a person who like to have savings and his behavior depends on it.</p>
-<div id="fig-mr-campbell" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-mr-campbell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="Drawings/mr-campbell.svg" class="img-fluid figure-img">
+<p><strong>Source:</strong> <em>author, title, edition, chapter — to be filled in</em></p>
+<p><strong>Date:</strong></p>
+<hr>
+<section id="notation-and-conventions" class="level2">
+<h2 class="anchored" data-anchor-id="notation-and-conventions">Notation and conventions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(P, P_0, P_1\)</span></td>
+<td>prospects (consequences of actions)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(u, v, w\)</span></td>
+<td>utility functions on prospects</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\((1-p)\,P_0 \oplus p\,P_1\)</span></td>
+<td>the mixture facing <span class="math inline">\(P_1\)</span> with probability <span class="math inline">\(p\)</span> and <span class="math inline">\(P_0\)</span> with probability <span class="math inline">\(1-p\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(P \sim Q\)</span></td>
+<td>indifference between <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Exact arithmetic.</strong> All probabilities and utilities are <code>sympy.Rational</code>; no floats, no rounding.</li>
+<li><strong>Code verifies, it does not derive.</strong> Each result is derived by hand first; the code cell confirms it, and the <em>Looking back</em> cell asserts it against the data.</li>
+<li><strong>Assumptions are labelled.</strong> Anything not given in the statement appears on an explicit <strong>Assumption</strong> line.</li>
+</ul>
+</section>
+<section id="results-relied-upon" class="level2">
+<h2 class="anchored" data-anchor-id="results-relied-upon">Results relied upon</h2>
+<p><em>State here, once, the representation result that the exercises rest on: what a utility function is required to satisfy with respect to mixtures, and up to which class of transformations it is unique. Mark what is assumed and what is proved.</em></p>
+<blockquote class="blockquote">
+<p><strong>Theorem (to be stated).</strong></p>
+</blockquote>
+<div id="1103a80b" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install pandas</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Defaulting to user installation because normal site-packages is not writeable
+Collecting pandas
+  Downloading pandas-3.1.1-cp315-cp315-win_amd64.whl.metadata (16 kB)
+Requirement already satisfied: numpy&gt;=2.3.3 in C:\Users\45255\AppData\Roaming\Python\Python315\site-packages (from pandas) (2.5.5)
+Requirement already satisfied: python-dateutil&gt;=2.9.0 in C:\Users\45255\AppData\Roaming\Python\Python315\site-packages (from pandas) (4.0.0)
+Requirement already satisfied: tzdata in C:\Users\45255\AppData\Roaming\Python\Python315\site-packages (from pandas) (2026.6)
+Downloading pandas-3.1.1-cp315-cp315-win_amd64.whl (10.9 MB)
+   ---------------------------------------- 0.0/10.9 MB ? eta -:--:--
+   --------------- ------------------------ 4.2/10.9 MB 30.9 MB/s eta 0:00:01
+   ------------------------------- -------- 8.7/10.9 MB 25.2 MB/s eta 0:00:01
+   ---------------------------------------- 10.9/10.9 MB 21.7 MB/s  0:00:00
+Installing collected packages: pandas
+Successfully installed pandas-3.1.1
+Note: you may need to restart the kernel to use updated packages.</code></pre>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mr-campbell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Mr Campbell with $0 (utility 0) and with $8000 (utility 1)
-</figcaption>
-</figure>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+[notice] A new release of pip is available: 26.2.2 -&gt; 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip</code></pre>
 </div>
-<p>Mr.&nbsp;Campbells utility seems to be closely related to his income and from that he estimates the following utility function.</p>
-<div id="fig-utility-function" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-utility-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="Drawings/utility-function.svg" class="img-fluid figure-img">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-utility-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Utility function: utility <span class="math inline">\(u\)</span> against money in thousands
-</figcaption>
-</figure>
+<div id="31c63441" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:21.623660Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:21.623397Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:21.949954Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:21.949130Z&quot;}}" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> Eq, Rational, solve, symbols</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math, pandas <span class="im">as</span> pd, matplotlib.pyplot <span class="im">as</span> plt, numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Now we are asked to consider whether Mr.&nbsp;Campbell would accept a bet which he can make $2000 with probability <span class="math inline">\(\frac 1 2\)</span> and lose $1000 with probability <span class="math inline">\(\frac 1 2\)</span>. At his present utility 1. If he takes the bet there is 0.5 chance he will end up with $1000 and utility 0.86. There would also be a 0.5 chance he will end up with $10.000 which yields and utility of 1.18 which can be perhaps read of the graph.</p>
-<p>The utility of the bet can therefore be calculated as <span class="math inline">\((0.86 + 1.18)/2 = 1.02\)</span> Which when compared with his present utility represents an improvement and therefore the action is better.</p>
-<p>In this case we evaluate the decision on money gained solely. “Indeed only his utility for money over the range $0 to $15.000 has come under consideration. We may be fairly confident that a reasonable treatment of his problem has been resulted, even though he may lack a full utility function embracing all possible prospects.”</p>
-<p>For a demonstration of a line plot on a polar axis, see <a href="#fig-polar" class="quarto-xref">Figure&nbsp;3</a>.</p>
-<div id="cell-fig-polar" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.arange(<span class="dv">0</span>,<span class="dv">2</span>,<span class="fl">0.01</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> r</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    subplot_kw <span class="op">=</span> {<span class="st">"projection"</span>: <span class="st">"polar"</span>}</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>ax.plot(theta, r)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>ax.set_rticks([<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">2</span>])</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="exercise-4.1" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.1">Exercise 4.1</h2>
+<section id="statement" class="level3">
+<h3 class="anchored" data-anchor-id="statement">Statement</h3>
+<p>If <span class="math inline">\(u(P_0) = 7\)</span> and <span class="math inline">\(u(P_1) = 19\)</span>, find <span class="math inline">\(u(P)\)</span> in the following three cases, where you are indifferent between:</p>
+<ul>
+<li><strong>(a)</strong> <span class="math inline">\(P\)</span>, and the mixture of <span class="math inline">\(P_0\)</span> and <span class="math inline">\(P_1\)</span> where you face <span class="math inline">\(P_1\)</span> with probability <span class="math inline">\(\frac16\)</span>;</li>
+<li><strong>(b)</strong> <span class="math inline">\(P_0\)</span>, and the mixture of <span class="math inline">\(P\)</span> and <span class="math inline">\(P_1\)</span> where you face <span class="math inline">\(P_1\)</span> with probability <span class="math inline">\(\frac15\)</span>;</li>
+<li><strong>(c)</strong> <span class="math inline">\(P_1\)</span>, and the mixture of <span class="math inline">\(P\)</span> and <span class="math inline">\(P_0\)</span> where you face <span class="math inline">\(P_0\)</span> with probability <span class="math inline">\(\frac23\)</span>.</li>
+</ul>
+</section>
+<section id="understanding-the-problem" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem">Understanding the problem</h3>
+<ul>
+<li><strong>Unknown:</strong></li>
+<li><strong>Data:</strong></li>
+<li><strong>Condition:</strong></li>
+</ul>
+<p><em>Restated in my own words:</em></p>
+<p><em>Is the condition sufficient, redundant, or contradictory?</em></p>
+</section>
+<section id="plan" class="level3">
+<h3 class="anchored" data-anchor-id="plan">Plan</h3>
+<p><em>Related problem or result I am relying on, and why each step is licensed:</em></p>
+</section>
+<section id="execution-a" class="level3">
+<h3 class="anchored" data-anchor-id="execution-a">Execution — (a)</h3>
+<p><strong>Assumption.</strong> I will assume this means that i face <span class="math inline">\(P_0\)</span> with <span class="math inline">\(\frac 5 6\)</span> probability, also based on the example shown in the text prior to this exercise.</p>
+<div id="212e0258" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:21.952933Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:21.952615Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:21.959879Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:21.958569Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>u_p0 <span class="op">=</span> <span class="dv">7</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>u_p1 <span class="op">=</span> <span class="dv">19</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>p_u_p0 <span class="op">=</span> Rational(<span class="dv">1</span>, <span class="dv">6</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>p_u_p1 <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> p_u_p0</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>expected_value <span class="op">=</span> p_u_p0 <span class="op">*</span> p_u_p0 <span class="op">+</span> p_u_p1 <span class="op">*</span> u_p1</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The expected utility from the mixture of 1/6 and 5/6 is the following </span><span class="sc">{</span><span class="bu">round</span>(expected_value,<span class="dv">2</span>)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The expected utility from the mixture of 1/6 and 5/6 is the following 15.86</code></pre>
+</div>
+</div>
+<p>Since the expected utility with that mixture is 15.86 it also means that, that has to be the <span class="math inline">\(u(P)\)</span> where the decision making is indifferent between taking action which leads to <span class="math inline">\(P\)</span> and the random mixture of the actions that leads to <span class="math inline">\(P_0\)</span> and <span class="math inline">\(P_1\)</span>.</p>
+<p><strong>Looking back.</strong> <em>Can I check the result against the data? Does it lie where it must? Can I obtain it another way?</em></p>
+<div id="399680bd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:21.961834Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:21.961616Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:21.965087Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:21.964231Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looking back (4.1a): assert the result against the given data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="execution-b" class="level3">
+<h3 class="anchored" data-anchor-id="execution-b">Execution — (b)</h3>
+<p>We know that the utility of <span class="math inline">\(P_0 = 7\)</span>. So the mixture of <span class="math inline">\(P\)</span> and <span class="math inline">\(P_1\)</span> must yield 7.</p>
+<p><strong>Assumption.</strong> <span class="math inline">\(P\)</span> has the probability <span class="math inline">\(\frac 4 5\)</span>.</p>
+<p>It means you have the equation <span class="math inline">\(\frac 4 5 \times u(P) + \frac 1 5 \times 19 = 7\)</span></p>
+<p>Solving this equation yields <span class="math inline">\(u(P) = 4\)</span></p>
+<p>We can also solve this equation programmatically with the sympy library as seen here below.</p>
+<div id="3a006e69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:21.966880Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:21.966689Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.241757Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.240140Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>u_p0 <span class="op">=</span> <span class="dv">7</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>u_p1 <span class="op">=</span> <span class="dv">19</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>p_u_p1 <span class="op">=</span> Rational(<span class="dv">1</span>, <span class="dv">5</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>p_up <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> p_u_p1</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> symbols(<span class="st">'x'</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>equation <span class="op">=</span> Eq(p_up <span class="op">*</span> x <span class="op">+</span> p_u_p1 <span class="op">*</span> u_p1, <span class="dv">7</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>solution <span class="op">=</span> solve(equation, x)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[4]</code></pre>
+</div>
+</div>
+<p><strong>Looking back.</strong> <em>Can I check the result against the data? Does it lie where it must? Can I obtain it another way?</em></p>
+<div id="c3d020af" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.243676Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.243475Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.247103Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.246226Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looking back (4.1b): assert the result against the given data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="execution-c" class="level3">
+<h3 class="anchored" data-anchor-id="execution-c">Execution — (c)</h3>
+<p>Just thinking out loud we can imagine that the utility has to be quite high because it has to be 19 for us to be indifferent. Since the probability of <span class="math inline">\(P_0\)</span> is quite high and the utility for that is 7 we can imagine that <span class="math inline">\(u(P)\)</span> has to be even higher than 20, perhaps 30 or more. Say it’s 30 for example then it would be 17 in expected value so it will have to be above 30 atleast.</p>
+<div id="60fa70c1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.248639Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.248439Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.258483Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.257819Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>u_p0 <span class="op">=</span> <span class="dv">7</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>u_p1 <span class="op">=</span> <span class="dv">19</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>p_u_p0 <span class="op">=</span> Rational(<span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>p_up <span class="op">=</span> <span class="dv">1</span><span class="op">-</span>p_u_p0</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> symbols(<span class="st">'x'</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>equation <span class="op">=</span> Eq(p_up <span class="op">*</span> x <span class="op">+</span> p_u_p0 <span class="op">*</span> u_p0, <span class="dv">19</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>solution <span class="op">=</span> solve(equation, x)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[43]</code></pre>
+</div>
+</div>
+<p><strong>Looking back.</strong> <em>Can I check the result against the data? Does it lie where it must? Can I obtain it another way?</em></p>
+<div id="f588e94e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.260229Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.260030Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.263077Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.262718Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looking back (4.1c): assert the result against the given data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+</section>
+<section id="exercise-4.2" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.2">Exercise 4.2</h2>
+<section id="statement-1" class="level3">
+<h3 class="anchored" data-anchor-id="statement-1">Statement</h3>
+<p>Suppose <span class="math inline">\(u(P_0) = -3\)</span> and <span class="math inline">\(u(P_1) = 5\)</span> and we find it convenient to transform to a new utility function <span class="math inline">\(v\)</span> such that <span class="math inline">\(v(P_0) = 0\)</span> and <span class="math inline">\(v(P_1) = 1\)</span>. Derive the relationship between <span class="math inline">\(u(P)\)</span> and <span class="math inline">\(v(P)\)</span> for values of <span class="math inline">\(v(P)\)</span> between 0 and 1.</p>
+</section>
+<section id="understanding-the-problem-1" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-1">Understanding the problem</h3>
+<ul>
+<li><strong>Unknown:</strong></li>
+<li><strong>Data:</strong></li>
+<li><strong>Condition:</strong></li>
+</ul>
+<p><em>Restated in my own words:</em></p>
+<p><em>Is the condition sufficient, redundant, or contradictory?</em></p>
+</section>
+<section id="plan-1" class="level3">
+<h3 class="anchored" data-anchor-id="plan-1">Plan</h3>
+<p><em>Related problem or result I am relying on, and why each step is licensed:</em></p>
+</section>
+<section id="execution" class="level3">
+<h3 class="anchored" data-anchor-id="execution">Execution</h3>
+<p>So if <span class="math inline">\(u(P_0) = -3\)</span> is transformed to <span class="math inline">\(0\)</span> and <span class="math inline">\(u(P_1) = 5\)</span> is transformed to 1 then we must have that the difference of 8 covers the spectrum 0-1. It means the number <span class="math inline">\(-3 + 4 = 1\)</span> is halfway at 0.5 and each 0.1 increment is equal to an increase of 0.8 in utility. This means the function that describes it is <span class="math inline">\(f(x) = 0.8x -3\)</span> where x is the number between 0 and 1.</p>
+<p><strong>Looking back.</strong> <em>Can I check the result against the data? Does it lie where it must? Can I obtain it another way?</em></p>
+<div id="9cbe12b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.265469Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.264713Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.268374Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.267478Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looking back (4.2): assert the result against the given data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+</section>
+<section id="exercise-4.3" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.3">Exercise 4.3</h2>
+<section id="statement-2" class="level3">
+<h3 class="anchored" data-anchor-id="statement-2">Statement</h3>
+<p>Express the relationship between utility functions <span class="math inline">\(w\)</span> and <span class="math inline">\(u\)</span> if <span class="math inline">\(w(P_0) = 4\)</span>, <span class="math inline">\(w(P_1) = 8\)</span>, <span class="math inline">\(u(P_0) = -3\)</span> and <span class="math inline">\(u(P_1) = 5\)</span>.</p>
+</section>
+<section id="understanding-the-problem-2" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-2">Understanding the problem</h3>
+<ul>
+<li><strong>Unknown:</strong></li>
+<li><strong>Data:</strong></li>
+<li><strong>Condition:</strong></li>
+</ul>
+<p><em>Restated in my own words:</em></p>
+<p><em>Is the condition sufficient, redundant, or contradictory?</em></p>
+</section>
+<section id="plan-2" class="level3">
+<h3 class="anchored" data-anchor-id="plan-2">Plan</h3>
+<p><em>Related problem or result I am relying on, and why each step is licensed:</em></p>
+</section>
+<section id="execution-1" class="level3">
+<h3 class="anchored" data-anchor-id="execution-1">Execution</h3>
+<p>The relationship between the utility functions might be related to the change between <span class="math inline">\(P_0\)</span> and <span class="math inline">\(P_1\)</span>. For <span class="math inline">\(w\)</span> it grows with 4 and for <span class="math inline">\(u\)</span> it grows with 8, so we can say that <span class="math inline">\(u = 2w\)</span></p>
+<p><strong>Looking back.</strong> <em>Can I check the result against the data? Does it lie where it must? Can I obtain it another way?</em></p>
+<div id="1848b246" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.270206Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.269999Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.272892Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.272558Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looking back (4.3): assert the result against the given data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<hr>
+</section>
+</section>
+<section id="reflections" class="level2">
+<h2 class="anchored" data-anchor-id="reflections">Reflections</h2>
+<p><em>What method here is reusable? Which step did I pass without verifying, and how was it caught?</em></p>
+</section>
+<section id="exercise-4.4" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.4">Exercise 4.4</h2>
+<p>At 2-1 odds on the flip of an ideal coin, how big of a bet should Mr.&nbsp;Campbell be willing to take? That is, at what size of bet should he decide that he is indifferent between betting and not betting? Try various sizes of bets and use Figure 4.2</p>
+<div id="f4604198" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>probability <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>p_0 <span class="op">=</span> <span class="dv">7000</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>p_1 <span class="op">=</span> <span class="dv">10000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="exercise-4.5" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.5">Exercise 4.5</h2>
+<p>Suppose Mr.&nbsp;Campbell has only 1000 and therefore utility 0.03. Should he invest 1000 in an enterprise which will take his money with probability <span class="math inline">\(\frac 5 6\)</span> and yield him 5000 with probability <span class="math inline">\(\frac 1 6\)</span>.</p>
+<p>By looking at the graph it would mean that he would have an expected utility of <span class="math inline">\(0 \times 0 + \frac 1 6 \times 0.4 = 0.066\)</span> which means that bet is actually a positive E(V) or positive utility bet, so he should take it.</p>
+</section>
+<section id="exercise-4.6" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.6">Exercise 4.6</h2>
+<p>Note that in figure 4.2 a chord is drawn connecting the points on the graph corresponding to the two possible outcomes of the bet in Example 4.1. The ordinates (heights) represent the utilities and, since either outcome is equally likely, the resulting utility is halfway between the two ordinates. This utility is the ordinate corresponding to the point of the chord haflway between the two points. Present a similar geometric interpretation of your resulf from exercise 4.5</p>
+</section>
+<section id="exercise-4.7" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.7">Exercise 4.7</h2>
+<p>Mr.&nbsp;Campbell has 4000 dollars and utility 0.25. He is offered a bet which yields him 6000 with probability <span class="math inline">\(p\)</span> and 2000 with probability 1-<span class="math inline">\(p\)</span>. For what value of <span class="math inline">\(p\)</span> is he indifferent about accepting the bet?</p>
+<p>To solve this we simply love the equation <span class="math inline">\(u(6000) \times p + u(2000) \times (1-p) = 0.25\)</span></p>
+<div id="621bfe46" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>u_4000 <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>u_6000 <span class="op">=</span> <span class="fl">0.65</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>u_2000 <span class="op">=</span> <span class="fl">0.066</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> symbols(<span class="st">'p'</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>equation <span class="op">=</span> Eq(u_6000 <span class="op">*</span> p <span class="op">+</span> u_2000 <span class="op">*</span> (<span class="dv">1</span><span class="op">-</span>p), <span class="fl">0.25</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>solution <span class="op">=</span> solve(equation, p)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0.315068493150685]</code></pre>
+</div>
+</div>
+</section>
+<section id="exercise-4.8" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.8">Exercise 4.8</h2>
+<p>The prospect <span class="math inline">\(P\)</span> is a mixture of <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> and <span class="math inline">\(P_3\)</span> with probabilities <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.5\)</span> and <span class="math inline">\(0.3\)</span>. If <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> and <span class="math inline">\(P_3\)</span> have utilities 4,8 and 16. Find <span class="math inline">\(u(P)\)</span></p>
+<div id="3ed926b7" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>]</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> [<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>u_p <span class="op">=</span> math.sumprod(probabilities, utilities)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The utility of the prospect P is </span><span class="sc">{</span>u_p<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The utility of the prospect P is 9.6</code></pre>
+</div>
+</div>
+</section>
+<section id="exercise-4.9" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.9">Exercise 4.9</h2>
+<p>Draw reasonable utility functions for Albert, Bertram and Charles for money gifts up to $10. Albert and Bertram have no cash. Albert would spend all he recieved on beer to drink tonight. Bertram would love to go to the big game (entrance free $5). Charles owns a bank and could always use more money.</p>
+<div id="84d590ea" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gift"</span>: [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>],</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Albert"</span>: [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">6.5</span>, <span class="fl">7.5</span>, <span class="fl">8.3</span>, <span class="fl">8.9</span>, <span class="fl">9.3</span>, <span class="fl">9.6</span>, <span class="fl">9.8</span>, <span class="dv">10</span>],</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Bertram"</span>: [<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="dv">9</span>, <span class="fl">9.2</span>, <span class="fl">9.4</span>, <span class="fl">9.6</span>, <span class="fl">9.8</span>, <span class="dv">10</span>],</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Charles"</span>: [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>]</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>dataframe <span class="op">=</span> pd.DataFrame(data)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>dataframe.plot(x<span class="op">=</span><span class="st">"Gift"</span>, subplots<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span>(<span class="dv">1</span>,<span class="dv">3</span>), marker<span class="op">=</span><span class="st">"o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="30">
+<pre><code>array([[&lt;Axes: xlabel='Gift'&gt;, &lt;Axes: xlabel='Gift'&gt;,
+        &lt;Axes: xlabel='Gift'&gt;]], dtype=object)</code></pre>
+</div>
 <div class="cell-output cell-output-display">
-<div id="fig-polar" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-polar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="Utility%20and%20descriptive%20statistics_files/figure-html/fig-polar-output-1.png" width="450" height="439" class="figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-polar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: A line plot on a polar axis
-</figcaption>
+<div>
+<figure class="figure">
+<p><img src="Utility%20and%20descriptive%20statistics_files/figure-html/cell-15-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>Based on these three different decision makers situation they have different utility functions from the money gift. Albert would get a lot of utility to begin with because he could go an drink beers and a beer is giving him alot of utility although at some point the utility from one extra beer diminishes which is why the curve rounds. Bertram wants to go the big game which costs 5 dollars and so the first 4 dollars brings in less utility than for Albert. However after 5 dollars the utility jumps since he can then go to the game. Finally there is Charles who have a bank and just always could use extra money so whether it’s 1,2,3 or whatever amount it will bring that in, in utility as well so the utility function is linear.</p>
+<p>Alternatively one could have used a mathematical function to describe the utility function for each decision maker. For example Alberts diminishing returns could be modeled by a quadratic function. Bertrams function is increasing at 5 and in all other increments it’s not increasing alot. Finally Charles is just a linear function</p>
+<div id="b3b95528" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>gift <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">201</span>)  <span class="co"># fine grid so Bertram's jump is drawn sharply</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Albert"</span>:  np.sqrt(gift <span class="op">/</span> <span class="dv">10</span>),                <span class="co"># concave: diminishing value of beer</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Bertram"</span>: np.where(gift <span class="op">&gt;=</span> <span class="dv">5</span>, <span class="fl">0.9</span>, <span class="fl">0.0</span>)      <span class="co"># jump when he can afford the ticket</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>               <span class="op">+</span> <span class="fl">0.01</span> <span class="op">*</span> gift,                     <span class="co"># leftover money is worth a little</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Charles"</span>: gift <span class="op">/</span> <span class="dv">10</span>,                         <span class="co"># linear: every dollar worth the same</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>pd.Index(gift, name<span class="op">=</span><span class="st">"Money gift ($)"</span>))</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The "Excel" view: utility at whole-dollar amounts</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>display(df.loc[<span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">11</span>)].<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, name <span class="kw">in</span> <span class="bu">zip</span>(axes, df.columns):</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>    ax.plot(df.index, df[name])</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    ax.set_title(name)</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Money gift ($)"</span>)</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Utility"</span>)</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Albert</th>
+<th data-quarto-table-cell-role="th">Bertram</th>
+<th data-quarto-table-cell-role="th">Charles</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Money gift ($)</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0.0</th>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1.0</th>
+<td>0.32</td>
+<td>0.01</td>
+<td>0.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2.0</th>
+<td>0.45</td>
+<td>0.02</td>
+<td>0.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3.0</th>
+<td>0.55</td>
+<td>0.03</td>
+<td>0.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4.0</th>
+<td>0.63</td>
+<td>0.04</td>
+<td>0.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5.0</th>
+<td>0.71</td>
+<td>0.95</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6.0</th>
+<td>0.77</td>
+<td>0.96</td>
+<td>0.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7.0</th>
+<td>0.84</td>
+<td>0.97</td>
+<td>0.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8.0</th>
+<td>0.89</td>
+<td>0.98</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9.0</th>
+<td>0.95</td>
+<td>0.99</td>
+<td>0.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10.0</th>
+<td>1.00</td>
+<td>1.00</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Utility%20and%20descriptive%20statistics_files/figure-html/cell-16-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-4.10" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.10">Exercise 4.10</h2>
+<p>For the sake of concreteness and to develop practice in set language, it is good exercise to label the various sets.</p>
+<p><span class="math inline">\(A_1 = \{(H,H)\}\)</span> corresponds to both heads, that is <span class="math inline">\(P\{A\}\)</span> is the probability that both coins fall heads.</p>
+<p><span class="math inline">\(A_2 = \{(H,H), (H,T)\}\)</span> corresponds to probability that “the nickel falls heads”.</p>
+<p><span class="math inline">\(A_3 = \{(H,T), (T,H)\}\)</span> corresponds to “exactly one of the coin falls heads” or “the two coins do not match”.</p>
+<p>List two other sets and label them.</p>
 </section>
 
 </main>

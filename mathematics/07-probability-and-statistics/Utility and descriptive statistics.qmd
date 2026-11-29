@@ -30,27 +30,14 @@ The utility of the bet can therefore be calculated as $(0.86 + 1.18)/2 = 1.02$ W
 
 In this case we evaluate the decision on money gained solely. "Indeed only his utility for money over the range $0 to $15.000 has come under consideration. This simplification allows us to analyze this specific decision and we may be fairly confident that a reasonable treatment of his problem has been resulted, even though he may lack a full utility function embracing all possible prospects." 
 
+## Probability and expectations
+We will now look more into aspects of probability theory. In the frequentist and classical statistical view, probability refer to "*the long-run frequency in many repetitions of an experiment under similar circumstances*" (p. 89)
 
+We can be more precise and formulate it using mathematics. A set $k$ is the set of all possible outcomes of the experiment. To each set $A$ of possible outcomes is associated a probability $P\{A\}$. This is the proportion of times, in many trials, that the outcome of the experiment will be an element of $A$. *"The rule or function $P$ which associates to each set $A$ of possible outcomes, the number $P\{A\} is called the probability distribution for the experiment. The probability distribution satisfies certain basic properties in terms of which the theory of probability is developed"*
 
-For a demonstration of a line plot on a polar axis, see @fig-polar.
+To illustrate with an example we can have the possible outcomes of tossing a nickel and a penny given by
 
-```{python}
+$$k = \{(H,H), (H,T), (T,H), (T,T)\}$$
 
-#| label: fig-polar
-#| fig-cap: "A line plot on a polar axis"
+Earlier i introduced set theory and why is foundational for mathematics. Here we see it in action, helping us precisely describe what probability is conceptually. We can also further elaborate on what a subset is. "*Set A is a subset of B if B contains all the elements of A. For example the set $\{(H,H)\}$ is a subset of $\{(H,H), (T, H)\}$ 
 
-
-import numpy as np
-import matplotlib.pyplot as plt
-
-r = np.arange(0,2,0.01)
-theta = 2 * np.pi * r
-fig, ax = plt.subplots(
-    subplot_kw = {"projection": "polar"}
-)
-
-ax.plot(theta, r)
-ax.set_rticks([0.5, 1, 1.5, 2])
-ax.grid(True)
-plt.show()
-```
