@@ -41,3 +41,6 @@ $$k = \{(H,H), (H,T), (T,H), (T,T)\}$$
 
 Earlier i introduced set theory and why is foundational for mathematics. Here we see it in action, helping us precisely describe what probability is conceptually. We can also further elaborate on what a subset is. "*Set A is a subset of B if B contains all the elements of A. For example the set $\{(H,H)\}$ is a subset of $\{(H,H), (T, H)\}$ 
 
+There is also the complement of a set which i mentioned which is all the elements not in the set which is being referenced. "The complement of "both heads" is "not both heads" Similarly $\{(H,T),(T,H)\}^\complement = \{(H,H), (T,T)\}$. 
+
+(p. 90).
