@@ -466,7 +466,7 @@ Note: you may need to restart the kernel to use updated packages.</code></pre>
 </div>
 <p>Based on these three different decision makers situation they have different utility functions from the money gift. Albert would get a lot of utility to begin with because he could go an drink beers and a beer is giving him alot of utility although at some point the utility from one extra beer diminishes which is why the curve rounds. Bertram wants to go the big game which costs 5 dollars and so the first 4 dollars brings in less utility than for Albert. However after 5 dollars the utility jumps since he can then go to the game. Finally there is Charles who have a bank and just always could use extra money so whether it’s 1,2,3 or whatever amount it will bring that in, in utility as well so the utility function is linear.</p>
 <p>Alternatively one could have used a mathematical function to describe the utility function for each decision maker. For example Alberts diminishing returns could be modeled by a quadratic function. Bertrams function is increasing at 5 and in all other increments it’s not increasing alot. Finally Charles is just a linear function</p>
-<div id="b3b95528" class="cell" data-execution_count="32">
+<div id="b3b95528" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>gift <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">201</span>)  <span class="co"># fine grid so Bertram's jump is drawn sharply</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
@@ -585,15 +585,36 @@ Note: you may need to restart the kernel to use updated packages.</code></pre>
 </figure>
 </div>
 </div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg ansi-bold">The Kernel crashed while executing code in the current cell or a previous cell. 
+
+</span><span class="ansi-red-fg ansi-bold">Please review the code in the cell(s) to identify a possible cause of the failure. 
+
+</span><span class="ansi-red-fg ansi-bold">Click &lt;a href='https://aka.ms/vscodeJupyterKernelCrash'&gt;here&lt;/a&gt; for more info. 
+
+</span><span class="ansi-red-fg ansi-bold">View Jupyter &lt;a href='command:jupyter.viewOutput'&gt;log&lt;/a&gt; for further details.</span></pre>
+</div>
+</div>
 </div>
 </section>
 <section id="exercise-4.10" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-4.10">Exercise 4.10</h2>
 <p>For the sake of concreteness and to develop practice in set language, it is good exercise to label the various sets.</p>
 <p><span class="math inline">\(A_1 = \{(H,H)\}\)</span> corresponds to both heads, that is <span class="math inline">\(P\{A\}\)</span> is the probability that both coins fall heads.</p>
-<p><span class="math inline">\(A_2 = \{(H,H), (H,T)\}\)</span> corresponds to probability that “the nickel falls heads”.</p>
+<p><span class="math inline">\(A_2 = \{(H,H), (H,T)\}\)</span> corresponds to probability of the outcome that “the nickel falls heads”.</p>
 <p><span class="math inline">\(A_3 = \{(H,T), (T,H)\}\)</span> corresponds to “exactly one of the coin falls heads” or “the two coins do not match”.</p>
 <p>List two other sets and label them.</p>
+</section>
+<section id="exercise-4.11" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.11">Exercise 4.11</h2>
+<p>Take the union of two or more sets and interpret this union in terms of “or”.</p>
+<p>“or” is one of those operations that George Boole came up with in his boolean logic and mathematics. It’s a basic operation that can be implemented as a logic gate in electronics. It’s also a basic syllogistic symbol in formal logic. In this exercise we will use it in connection to sets and how it resembles the union operator in set theory.</p>
+<p>In this exercise i am asked to take the union of two or more sets and interpret them in terms of or. So let’s say we have the union of all footballs and basketballs in the world <span class="math inline">\(F \cup B\)</span>, we can also say all footballs or basketballs.</p>
+<p>Similarly we could say the union of the set of footballers under 13 years and the set of juices are disjoint. They have no elements that are overlapping.</p>
+</section>
+<section id="exercise-4.12" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.12">Exercise 4.12</h2>
 </section>
 
 </main>

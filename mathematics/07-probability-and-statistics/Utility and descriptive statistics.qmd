@@ -33,11 +33,21 @@ In this case we evaluate the decision on money gained solely. "Indeed only his u
 ## Probability and expectations
 We will now look more into aspects of probability theory. In the frequentist and classical statistical view, probability refer to "*the long-run frequency in many repetitions of an experiment under similar circumstances*" (p. 89)
 
-We can be more precise and formulate it using mathematics. A set $k$ is the set of all possible outcomes of the experiment. To each set $A$ of possible outcomes is associated a probability $P\{A\}$. This is the proportion of times, in many trials, that the outcome of the experiment will be an element of $A$. *"The rule or function $P$ which associates to each set $A$ of possible outcomes, the number $P\{A\} is called the probability distribution for the experiment. The probability distribution satisfies certain basic properties in terms of which the theory of probability is developed"*
+We can be more precise and formulate it using mathematics. A set $k$ is the set of all possible outcomes of the experiment. To each set $A$ of possible outcomes is associated a probability $P\{A\}$. This is the proportion of times, in many trials, that the outcome of the experiment will be an element of $A$. *"The rule or function $P$ which associates to each set $A$ of possible outcomes, the number $P\{A\}$ is called the probability distribution for the experiment. The probability distribution satisfies certain basic properties in terms of which the theory of probability is developed"*
 
 To illustrate with an example we can have the possible outcomes of tossing a nickel and a penny given by
 
 $$k = \{(H,H), (H,T), (T,H), (T,T)\}$$
 
 Earlier i introduced set theory and why is foundational for mathematics. Here we see it in action, helping us precisely describe what probability is conceptually. We can also further elaborate on what a subset is. "*Set A is a subset of B if B contains all the elements of A. For example the set $\{(H,H)\}$ is a subset of $\{(H,H), (T, H)\}$ 
+
+In addition to subsets and complements of set wwe also have unions of sets. *"The union of several sets $A_1$, $A_2$,...,$A_n$ is the set of $A$ of elements which are in at least one of the sets $A_1$, $A_2$"*. It is denoted 
+
+$$
+A = A_1 \cup A_2 ... \cup A_n
+$$
+
+In our coin toss example we can write the following $$\{(H,H)\} \cup \{(H,H),(H,T)\} \cup \{(H,T), (T,H)\} = \{(H,H),(H,T),(T,H)\}$$.
+
+So in other words the set of (heads, heads), (heads, tails) together with (heads, tails), (tails, heads) gives the entire set of possible outcomes of tossing two coins. 
 
