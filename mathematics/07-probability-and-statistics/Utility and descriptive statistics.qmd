@@ -51,3 +51,4 @@ In our coin toss example we can write the following $$\{(H,H)\} \cup \{(H,H),(H,
 
 So in other words the set of (heads, heads), (heads, tails) together with (heads, tails), (tails, heads) gives the entire set of possible outcomes of tossing two coins. 
 
+g
