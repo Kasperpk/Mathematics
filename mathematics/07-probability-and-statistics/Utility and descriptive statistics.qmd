@@ -51,4 +51,57 @@ In our coin toss example we can write the following $$\{(H,H)\} \cup \{(H,H),(H,
 
 So in other words the set of (heads, heads), (heads, tails) together with (heads, tails), (tails, heads) gives the entire set of possible outcomes of tossing two coins. 
 
-g
+See more in the exercises here [exercises](Exercises.html)
+
+
+Two sets are called non-overlapping if they have no elements in common. Thus $\{(H,H)\}$ and $\{(H,T), (T,H)\}$ are nonoverlapping. Also $\{(x,y): x^2 + y^2 \leq 4\}$ and $\{(x,y): (x-4)^2 + (y-4)^2 \leq 1\}$ are nonoverlapping. The two sets $\{(x,y): x^2 + y^2 < 1\}$ and $\{(x,y): x^2 + y^2 < 1\}$ are quite close to one another but they are nonoverlapping too. "Three or more sets will be called nonoverlapping if every pair is nonoverlapping, that is, if no two of these sets have any element in common" (p. 92). The basic properties of probability distributions are the following.
+
+Probability property 1. $0 \leq P\{A\} \leq 1$ for every set $A$ of possible outcomes.
+
+Probability property 2. $P\{k\} = 1, P\{\emptyset\} = 0$.
+
+Probability property 3. $P\{A\} + P\{\overline A\} = 1$.
+
+Probability property 4. $P\{A_1 \text {or} A_2 \text {or...} \} = P\{A_1\} + P\{A_2\} + P\{A_1\} + ....$. If $A_1$, $A_2$ are nonoverlapping sets. 
+
+Probability property 5. $P\{A\} \leq P\{B\}$ if $A$ is a subset of $B$. 
+
+"These properties are easily explained and form the core from which the theory of probability is developed. The first property merely states that a probability is always between 0 and 1. The second property merely states that the outcome of every trial of the experiment is in $k$."
+
+Property 3 is just stating that the probability of the complementary sets adds up to one. This makes sense because the probability that something happens and the probability that something does not happen adds up to 1. This is clearly correct. The probability that a girl is the right one for me and the probability she is not the right for me is equal to 1. 
+
+The 4th property is related. It states that if sets are non overlapping say the percentage of the population that like beer and the percentage of people that don't like beer then the sum of people in those two categories is the just adding the percentage. 
+
+Finally property 5 say that if the probability of A is less than the probability of B if A is a subset of B. For example the probability that a person is a bank teller and socialist is less than the probability that the person is a bank teller only. 
+
+ ### Example 4.2 
+
+ In this example we follow Mr. Sharp who takes up gambling as a business. He has investigated an interesting game which yields the customer a gain of 8 dollars if a certain bent coin falls heads and a loss of 2 dollars otherwise. Let $X = \text {Mr. Sharp's gain in dollars}$. Then $X$ has -8 and 2 as possible values. After many possible observations Mr. Sharp has decided that the probability of heads with this coin is about 0.3. He is interested in whether it would pay for him to attempt to entice customers to play this game. He estimates that if customers play this game 1.000.000 times he will lose 8 dollars about 300.000 times and gain 2 dollars about 700.000 times. Thus in all he will be ahead about
+ 
+ $$
+300.000(-8) + 700.000(2) = -1.000.000
+ $$
+
+So in this game he will expect to loose 1.000.000 dollars. If Mr. Sharp's customers had played the game and successive values of $X$ were labeled 
+
+$$
+X_1, X_2, ..., X_{1.000.000}
+$$
+
+Then $\bar X$ the average value of these observations is what we have just estimated to be close to -1 dollars."
+
+This game is not interesting to Mr. Sharp so he develops a variation where Mr. Sharp will either win 2 dollars with probability 0.4, 1 dollar with probability 0.3 and 0 dollars with probability 0.2 or -5 with probabilit 0.1. 
+
+Here he estimates that, if he has customers play a million times, giving him $X_1, X_2, ... X_{1.000.000}$he will win 2 dollars about 400.000 times 1 dollar about 300.000 times, 0 dollars about 200.000 times and lose 5 dollars about 100.000 times. That is in all he will win 
+
+$$(400.000)2 + (300.000)1 + (200.000)0 - (100.000)5 = 600.000$$. This is an average value of 0.6 dollars per game. 
+
+This is the long run expected average of $X$ and "is called the expectation $E(X)$". This is a better game to enter and a better gamble to make by Mr. Sharp. Even if he can't be sure to win over say 100 games it will still in the long run be a good bet to take and he can feel quite certain that if enough customers play, then his average winnings will tend to be close to 60 cents per game and if enough play he will get richer. 
+
+We can generalize this calculation of expected value for a discrete random variable where we know the probability $p$ for each possible value $x$ can take we have then 
+
+$$
+E(X) = p_1x_1 + p_2x_2 + ... 
+$$
+
+The reader should compare this equation with the above examples to check that the same reasoning will yield this result. 
