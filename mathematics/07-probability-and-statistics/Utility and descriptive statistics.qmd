@@ -136,3 +136,11 @@ Clearly it's not a favorable gamelf for Mr. Campbell. The monetary expected valu
 
 This could be visualized geometrically as a point again at 8000 on the X axis but slighly below 1 on the Y-axis. This point lies on a chord that connects 10.000 and 7.000. Now Mr. Campbell is an enterprising man. He wants to know whether there is any fair bets for which he can actually improve his utility. 
 
+### Descriptive parameters
+
+We have been considering a range of examples of decision problems. These were where the uncertainty was due to randomness and we look at whether these decisions or *bets* would be favorable gambles. We assumed that probability distributions were known and the utility for each action/outcome. The goal was as in all decision problem was to find the action the leads to the highest utility. When we have a great deal of data we can perhaps begin to assume some probability distribution or we atleast have more information that might help us provide some statistical interest on the problem. 
+
+Imagine this scenario. Mr. Sheppard has a large collection of rifles, among them one he generally prefers. Even though this rifle tends to point in a direction slighly different from the one in which it is aimed, Mr. Sheppard compensates for this "bias" and does very well at target shooting.  
+
+
+
