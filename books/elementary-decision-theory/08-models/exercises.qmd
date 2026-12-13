@@ -1,0 +1,92 @@
+---
+title: "Exercises: Models"
+subtitle: "Worked exercises for chapter 8 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Exercise 8.1 {#sec-exercise-8-1}
+
+Does the outcome X of an ideal dial have a symmetric distribution? Is the exponential distribution symmetric? 
+
+Give reasons. 
+
+### Understanding the problem
+
+Recall that a probability distribution shows the probability of the different states of the random variable being studied. We can plot the distribution on a graph where the area under the curve will sum to 1. If a probability distribution is symmetric then when cutting the distribution in half the left and right side will be mirror images. The normal distribution can be symmetric if it does not have skewness. Examples include proportion of heads/tails in many tosses of coins and or the outcome of many two dice toss. These will tend to center around the mean of 1/2 for the coin toss and 7 for the dices. This is simpli because these are the events that are most likely to show up given the state of nature. 
+
+But for a single dice toss and many single dice tosses the distribution is uniform with each outcome equal 1/6. This is also symmetric. 
+
+So is the outcome of an ideal dial symmetric?
+
+To refresh our mind the ideal dial is a dial marked from 0 to 1 around its edge and you can then flick a pointer. Ideal means the pointer has no place it prefers and so the outcome of a flick $X$ is uniform between {0,1}. This also means it is symmetric with a probability equal to 1%. 
+
+Is the exponential distribution symmetric?
+
+No it's not. The nature of the exponential distribution is that the it is described as "the probability of the distance between events in a Poission point process" (Wikipedia).
+
+It could for example be the time between production errors (Wikipedia). Looking at the distribution it is not symmetric. As we can see here it has a growth factor which increases/decreases exponentially. 
+
+![](images/sketch-exercise-8-1.svg){fig-alt="Exercise 8.1"}
+
+
+## Exercise 8.2 {#sec-exercise-8-2}
+
+Is the normal distribution unimodal? Is hte exponential distribution unimodal?
+
+### Understanding the problem
+
+A unimodal distribution is a statsitical probability distribution or frequency graph that has only one clear peak mode. This means the data values rise to a single highest point (the mode) and then decrease on either side. 
+
+The normal distribution is defined by a mean and standard deviation. It will always be centered around the mean and thus it will always be unimodal with one single highest point. If it's a standard normal distribution it will be symmetric as well.  If there were multiple peaks it would be another type of distribution which could for example be bimodal or multimodal. It is also possible to mix together multiple normal distributions called a mixture model, but the individual normal distributions would always remain strictly unimodal. 
+
+
+## Exercise 8.3 {#sec-exercise-8-3}
+
+Would you guess that the heights of American males over 21 years of age have a unimodal distribution? What would you say about the heights of american daults (combining men and women over 21).
+
+ I would guess based on that i have heard heights are typically normal distrbuted with some mean and standard deviation that they by definition would have a unimodal distribution. It does not matter if it's only the males over 21 years or the combination of males and females. It would only just shift the mean downwards as females tend to be lower than males. 
+
+
+## Exercise 8.4 {#sec-exercise-8-4}
+
+For each of the three models above, write the conditions on A, B and C so that $E(Y | t)$ does not depend on $t$. 
+
+### Understanding the problem
+
+To reiterate this is about models of experiments. We have three possible models (out of many) where $Y$ is the yield of penicillin in a certain production setup where the only unspecified variable is the temperature $t$ of the mix. Notice that if $B > 0$ then it follows in Models 1  that $E(Y | t)$ increases as $t$ increases. 
+
+$E(Y |  t) = A + Bt$ 
+
+$E(Y |t) = A + Bt + Ct^2$ 
+
+$E(Y | t) = A + B \space log \space t$ 
+
+If $E(Y | t )$ should not depend on $t$ then the $t$ should not be part of the right hand-side. So we could write 
+
+$E(Y |  t) = A + Bt$ for $B = 0$  
+
+$E(Y |t) = A + Bt + Ct^2$ for $B = C = 0$ 
+
+$E(Y | t) = A + B \space log \space t$ for $B = 0$ 
+
+
+## Exercise 8.5 {#sec-exercise-8-5}
+
+For which of the following cross classifications would you expect independence?
+
+* People classified by: sex; over 150 lb in weight or not.
+* People classified by: sex; blue eyes or not.
+
+|              | F   | Not F |     |
+| ------------ | --- | ----- | --- |
+| Over 150     | p11 | p12   | p1. |
+| Not over 150 | p21 | p22   | p2. |
+|              | p.1 | p.2   |     |
+
+|              | F   | Not F |     |
+| ------------ | --- | ----- | --- |
+| Blue eyes    | p11 | p12   | p1. |
+| Not blue yes | p21 | p22   | p2. |
+|              | p.1 | p.2   |     |
+
+So i would expect there to be some relationship between gender and weight. On the other hand i would expect no relationship between gender and eye color, thus it would be the second cross classificiation i would be think has independence.

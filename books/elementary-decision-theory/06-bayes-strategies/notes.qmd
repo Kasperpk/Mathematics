@@ -1,0 +1,451 @@
+---
+title: "The computation of Bayes strategies"
+subtitle: "Notes on chapter 6 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## A posteri probability and the no-data problem {#sec-a-posteri-probability-and-the-no-data-problem}
+
+We have seen use of a priori probabilities in decision making. But consider if we turned the rain problem like this. Imagine you have the a priori probability that it rains 40% of the time however you might observe that 70% of rainy days are followed by rainy days, whereas only 20% of sunny days are followed by rainy days. So one might suggest that "if yesterday was a rainy day, we should apply the Bayes strategy corresponding to the *a priori* probabilities of 0.3 for sunnay and 0.7 for rainy" and "if yesterday was sunny, we should use the probabilities 0.8 and 0.2 and in neither case use the 0.6 and 0.4". 
+
+Initially they came to the conclusion of $s_6$ based on Mr. Solomon's Rain 40% of days *a priori*, so p = 0.6 sunny / 0.4 rainy. That's the "after a little computing, they all agreed that s₆ was appropriate." Which is based on $0.6·L(θ₁) + 0.4·L(θ₂)$ for the sensible columns:
+
+- s₅: 0.6·0.40 + 0.4·3.40 = 1.60
+- s₆: 0.6·0.70 + 0.4·2.90 = **1.58** ← smallest
+- s₉: 0.6·1.20 + 0.4·2.60 = 1.76
+- s₁₈: 0.6·1.80 + 0.4·2.20 = 1.96
+
+With the new information and prior Mr. Nelson and the others choose $s_{18}$ since they observed rain yesterday and that is the strategy which has the lowest expected loss of utility with $L(\theta_1, s_{18}) = 0.3 \times 1.80 + 0.7 \times 2.20 = 2.08$. Since the meter reading was "dubious" strategy 18 rule says: take the full rain outfit. So they all walked out with raincoats.
+
+They handled yesterday's weather by _changing the prior_ (0.6/0.4 → 0.3/0.7), and handled the indicator reading by _choosing a strategy_. But both are just observations. The chapter's point is that these two ways are the same thing: an observation updates your probabilities (that's an _a posteriori_ probability), and once you have updated probabilities, picking the best action is a "no-data problem": just minimise the blend.
+
+The interesting thing is that there might be a better way to get to the answer like this. The new way of this chapter 6 is. 
+
+1. Look at the indicator. It says "dubious."
+2. Ask: given it says dubious, how likely is rain? Start from 0.3/0.7, fold in "dubious," get an updated pair, say 0.15/0.85. (The reading is used right here.)
+3. Blend the three action losses with 0.15/0.85, pick the smallest. Done.
+
+If we used the old method we would have to create strategies for the six pairs of data and three possible actions creating 3x3x3x3x3x3 or 729 possible strategies. But this was never done. By using yesterday's weather to computer a modified *a piori* or rather an *a posterior probability*, "his guests had apparently been satisfied that they had used that information to the fullest extent possible and could now treat the problem as one having the new probabilities for $\theta_1$ and $\theta_2$ and with the rain indicator reading as the only datum (and thus with only 27 strategies as before)".
+
+Solomon's thought is: why the double standard? If folding yesterday's weather into the probabilities was legitimate, then folding the indicator reading into the probabilities is legitimate too. If we digest the indicator reading into a *a priori probability* then the problem is reduced to ne with "no data". 
+
+So if Mr. Nelson had no weather meter but knew the prior probabilities of sunny and rainy day where 0.6 and 0.4 all he has to do was to evaluate the pure strategies of taking action $a_1$, $a_2$ or $a_3$. We can look at the regret table to see his risk. 
+
+For $a_1$ it is $0.6 \times 0 + 0.4 \times 3$ since this action will yield 0 loss of utility if it is sunny and 3 otherwise. For action $a_2$ it is $0.6 \times 1 + 0.4 \times 1 = 1$ and for action $a_3$ it is $0.6 \times 3 + 0.4 \times 0 = 1.8$. 
+
+So his *Bayes action* is $a_2$ and his risk is 1. 
+
+The bayes action is the one that minimizes the value also called the bayes risk.  
+
+$B(\bar w) = min(B(\bar w, a_1), B(\bar w, a_2), ...)$ 
+
+If we look at it graphically we can have different weights $w$ and the solution changes accordingly and indicates the best action given the current beliefs. We see that as long as the probability of rain is sufficiently low then $a_1$ is the best since it is the lowest intercept with bayes risk, then it goes up until it meets probability of 1/3 from where $a_2$ is best. Finally above 2/3 $a_3$ is best. 
+
+![](images/bayes-risk-under-different-weights.png)
+
+
+## Conditional probability {#sec-conditional-probability}
+
+In this section we study *a posteriori probabilities* and see that they are a special case of **conditional probability**. It revolves around how one thing might influence the probability of another.
+
+Section 1 promised that finding a Bayes strategy can be reduced to a no-data problem by *using the data to convert a priori probabilities into a posteriori probabilities*. That conversion is exactly what conditional probability does, so the book pauses to build the tool before using it.
+
+The question conditional probability answers: an experiment is performed, $A$ and $B$ are two sets of possible outcomes. Someone who saw the outcome reports that $A$ occurred. **How should that report change my probability for $B$?**
+
+### Example 6.1 — Mr. Sharp the cook
+
+Customers are classified two ways:
+
+- **Affluent** ($A$, well dressed) or not affluent ($\tilde A$)
+- **Big eater** ($B$, double orders) or not big eater ($\tilde B$)
+
+Long-run proportions (Table 6.2):
+
+|               | $B$ Big eater | $\tilde B$ Not big eater |       |
+| ------------- | ------------: | -----------------------: | ----: |
+| $A$ Affluent   |           0.2 |                      0.1 | **0.3** |
+| $\tilde A$ Not affluent |    0.2 |                      0.5 | **0.7** |
+|               |       **0.4** |                  **0.6** |   1.0 |
+
+Read: 20% of customers are affluent *and* big eaters, 50% are neither, 40% are big eaters overall, etc. The cells are the joint probabilities; the margins are what you get by adding a row or column.
+
+**The bet.** Sharp bets the other cook that the next customer will *not* be a big eater. The other cook loses for weeks and demands odds of 3 to 2, which Sharp accepts as fair (60/40 split, matching the 0.6/0.4 margin) — but insists on choosing *which side* he takes. He then bribes the waiter to wink if the customer is affluent.
+
+**Sharp's reasoning** (this *is* conditional probability, done informally):
+
+- Confine attention to affluent customers only. Among them 0.2 are big eaters and 0.1 are not, so $\frac{0.2}{0.2 + 0.1} = \frac{2}{3}$ are big eaters. Waiter winks → bet *big eater*.
+- Among non-affluent customers $\frac{0.2}{0.2 + 0.5} = \frac{2}{7}$ are big eaters. No wink → bet *not big eater*.
+
+The wink is the "someone reports that $A$ occurred". It doesn't change who the customer is; it changes *which row of the table Sharp is allowed to look at*. Once he knows he's in the affluent row, he renormalises that row so it sums to one, and the 0.4 he started with becomes 2/3.
+
+### Formalising it
+
+- The experiment: a customer walks in. The outcome: the customer.
+- $A$ = the set of all possible customers who are affluent. $B$ = the set of all possible customers who are big eaters.
+- $\{A \text{ and } B\}$ = the set of elements in *both* $A$ and $B$ (affluent big eaters). $\{A \text{ and } \tilde B\}$ = affluent, not big eaters.
+- $P\{A \text{ and } B\} = 0.2$ is Sharp's estimate of the joint probability.
+
+Table 6.2 is an instance of the general two-way table (Table 6.3):
+
+|            | $B$                          | $\tilde B$                          |               |
+| ---------- | ---------------------------- | ----------------------------------- | ------------- |
+| $A$        | $P\{A \text{ and } B\}$        | $P\{A \text{ and } \tilde B\}$        | $P\{A\}$       |
+| $\tilde A$ | $P\{\tilde A \text{ and } B\}$ | $P\{\tilde A \text{ and } \tilde B\}$ | $P\{\tilde A\}$ |
+|            | $P\{B\}$                      | $P\{\tilde B\}$                      | 1             |
+
+Two facts the table encodes:
+
+1. **Margins are sums**: $P\{A\} = P\{A \text{ and } B\} + P\{A \text{ and } \tilde B\}$, because $A$ splits cleanly into the part with $B$ and the part without.
+2. **Everything sums to 1**: the four cells partition all possible customers.
+3. 
+
+### The definition Sharp was using
+
+We call an experiment relevant if its outcome is an element of $A$. It seems reasonable to define $P\{B|A\}$, the conditional of B given A, as the long-run probability of relevant experiments where the outcome is B. Thus, in Mr. Sharp's example, out of 1.000.000 experiments about 300.000 would be affluent customers and therefore relevant. Of these relevant experiments 200.000 would be big eaters. Hence the proportion of relevanat experiments where we obtain a big eater is. 
+
+$$\frac 2 3 = \frac {1000000P\{A \text{ and } B\}} {1000000P\{A\}} = \frac {P\{A \text { and } B\}} {P\{A\}}$$
+
+What Sharp computed was the fraction of the $A$ row that also lies in $B$:
+$$P\{B \mid A\} = \frac{P\{A \text{ and } B\}}{P\{A\}}$$
+
+read "the probability of $B$ given $A$". In Mr. Sharp's problem 
+
+$$P\{B \mid A\} = \frac{P\{A \text{ and } B\}}{P\{A\}} = \frac {0.2} {0.3} = 0.667$$
+
+$$P\{B \mid \bar A\} = \frac{P\{\bar A \text{ and } B\}}{P\{\bar A\}} = \frac {0.2} {0.7} = 0.286$$
+
+Check: $P\{B \mid A\} = 0.2/0.3 = 2/3$ and $P\{B \mid \tilde A\} = 0.2/0.7 = 2/7$. Compare with the unconditional $P\{B\} = 0.4$: knowing the customer is affluent pushes the probability of a big eater *up*, knowing he isn't pushes it *down*.
+
+::: {.callout-important}
+
+## The picture to keep
+
+Conditioning on $A$ = throw away every outcome outside $A$, then rescale what's left so it totals 1. The joint probability $P\{A \text{ and } B\}$ is the *numerator*; $P\{A\}$ is the new *denominator*. Nothing about $B$ changed — only the set of cases you're counting over.
+:::
+
+The formula for joint probability can be derived from the conditional as 
+$$P\{A \text{ and } B\} = {P\{A\}} \times P\{B \mid A\}$$
+ To see this formula in work we can imagine an example of having 5 socks which are white and 7 socks which are green. What is the probability that 2 socks will be white if they are taking from the group? 
+
+Assuming every pair are equally likely to be selected, we can let the set W be the set of pairs of which the first sock is white. Let B be the set where the second sock is white. It is easy to see that $P\{A\} = \frac 5 {12}$. Similarly $P\{B|A\} = \frac {4} {11}$ since, after drawing the first white sock there are 4 remaining out of 11. Thus we can now calculate the joint probability of drawing two white socks as $P\{A \text{ and } B\} = \frac 5 {12} \times  \frac {4} {11} = \frac 5 {33}$. 
+
+### Link back to decision theory
+
+Replace "affluent" with "the rain indicator read $x_2$" and "big eater" with "it will rain" and this is exactly the step from Section 1:
+
+$$w(\theta_2 \mid x_2) = \frac{P\{x_2 \text{ and } \theta_2\}}{P\{x_2\}}$$
+
+The *a posteriori* probability of a state of nature is just the conditional probability of that state given the observation. That's the sense in which "a posteriori probabilities are a special case of conditional probabilities."
+
+Note the direction of information: the table gives us $P\{x \mid \theta\}$ (how the indicator behaves in each weather), the prior gives $P\{\theta\}$, and what we *want* is the reverse, $P\{\theta \mid x\}$. Turning one into the other is the job of the rest of this section.
+
+### Self-test
+
+- Q: In Sharp's table, what is $P\{A \mid B\}$ — the probability a big eater is affluent? *(A: 0.2/0.4 = 1/2. Note it is not the same as $P\{B \mid A\} = 2/3$; conditioning is not symmetric.)*
+- Q: Why was 3-to-2 fair for the other cook but a sure win for Sharp? *(A: 3:2 matches the margin 0.6/0.4, which is correct if you know nothing. Sharp's wink moves him to a row where the true odds are 2:1 or 5:2, so whichever side he picks is now favourable.)*
+- Q: What operation does "given $A$" perform on the table? *(A: keep only row $A$, divide each cell by the row total.)*
+- Q: How does this connect to the no-data problem? *(A: the observation conditions the prior; the resulting a posteriori $w(\theta \mid x)$ is the $w$ you plug into $B(\bar w, a)$.)*
+
+
+## A posteriori probability {#sec-a-posteriori-probability}
+
+When we give states of nature *a priori probabilities* we act as though the states of nature were random. Just as the observation "affluent" led to a revised (conditional) probability of big eater, the result of an experiment will similarly lead to revised probabilities of the states of nature. These new probabilities, conditional probabilities of the state of nature given the result of the experiment, we call ***a posteriori* probabilities**.
+
+### Example 6.5 — the contractor (Example 1.1) with a prior
+
+The contractor is told that among his customers 20% have peak load 15 amp, 50% have 20 amp, 30% have 30 amp. So the states of nature get a priori probabilities
+$$w_1 = P\{\theta = \theta_1\} = 0.2, \qquad w_2 = P\{\theta = \theta_2\} = 0.5, \qquad w_3 = P\{\theta = \theta_3\} = 0.3$$
+When interviewed the customer replies $z_3$. **Given this reply, what are the a posteriori probabilities of $\theta_1, \theta_2, \theta_3$?**
+
+#### Setting it up as one experiment
+
+To evaluate a posteriori probabilities the state of nature must be treated as random, so it is written in bold, $\boldsymbol{\theta}$. The contractor regards the experiment as: pick a random customer in state $\boldsymbol{\theta}$, then get a random reply $\mathbf{Z}$ from him. The outcomes are the pairs $(\theta_1, z_1), (\theta_1, z_2), \ldots, (\theta_3, z_4)$ — 12 in all. **He observes $\mathbf{Z}$ but not $\boldsymbol{\theta}$.**
+
+Two ingredients, both already known from earlier chapters, just re-labelled:
+
+1. **The prior** $w_i = P\{\boldsymbol\theta = \theta_i\}$.
+2. **The data distribution** $f(z \mid \theta)$, which we now read as the *conditional* distribution of $\mathbf{Z}$ given the state of nature:
+$$f(z_3 \mid \theta_1) = P\{\mathbf Z = z_3 \mid \boldsymbol\theta = \theta_1\} = 0, \quad f(z_3 \mid \theta_2) = 1/2, \quad f(z_3 \mid \theta_3) = 1/3$$
+We are interested in the *a posteriori* probabilities which we designate by $\mathbf{w_i}$, these are conditional probabilities of the states of nature given the data say $Z = z_3$.  $\mathbf{w}_i = P\{\boldsymbol\theta = \theta_i \mid \mathbf Z = z_3\}$. We are interested in wait the weights are given the data so we can use this to take the Bayes action based on this information and make it a no-data problem which needs less calculations. 
+
+Definition (6.3) of conditional probability gives
+$$\mathbf{w}_i = P\{\boldsymbol\theta = \theta_i \mid \mathbf Z = z_3\} = \frac{P\{\boldsymbol\theta = \theta_i \text{ and } \mathbf Z = z_3\}}{P\{\mathbf Z = z_3\}}$$
+
+**Numerator** — the multiplication rule (6.4), "first the state, then the reply given the state":
+
+$$P\{\boldsymbol\theta = \theta_i \text{ and } \mathbf Z = z_3\} = P\{\boldsymbol\theta = \theta_i\}\, P\{\mathbf Z = z_3 \mid \boldsymbol\theta = \theta_i\} = w_i\, f(z_3 \mid \theta_i)$$
+So to resolve the equation starting with the numerator, we start from the a priori probability of given state and the conditional probability of being in that state and observing the data corresponding to $z_3$. 
+
+- $\theta_1$: $0.2 \times 0 = 0$.
+- $\theta_2$: $0.5 \times 1/2 = 0.25$
+- $\theta_3$: $0.3 \times 1/3 = 0.10$
+
+So these are the joint probabilities for states of nature and observation $z_3$. We can think of this as a way we update our beliefs in light of new information and thereby sort of get more precise perhaps on what the state of nature really is. 
+
+To evaulate the denominator is to sum the probabilities of observing the data across the states of nature and the only outcomes that produce $z_3$ are $(\theta_1, z_3), (\theta_2, z_3), (\theta_3, z_3)$, so add the three numerators:
+$$f(z_3) = P\{\mathbf Z = z_3\} = w_1 f(z_3 \mid \theta_1) + w_2 f(z_3 \mid \theta_2) + w_3 f(z_3 \mid \theta_3) = 0 + 0.25 + 0.10 = 0.35$$
+
+$f(z_3)$ is a *weighted average* of the probabilities of observing $z_3$ under the various states, weighted by the prior. It is the overall chance of hearing $z_3$ before you know the state.
+
+**Result (6.5)**:
+$$\mathbf w_1 = \frac{0}{0.35} = 0, \qquad \mathbf w_2 = \frac{0.25}{0.35} = \frac{5}{7}, \qquad \mathbf w_3 = \frac{0.10}{0.35} = \frac{2}{7}$$
+
+The data $\mathbf Z = z_3$ converted the prior $(0.2, 0.5, 0.3)$ into the posterior $(0, 5/7, 2/7)$.
+
+::: {.callout-note}
+
+## Reading the result
+
+- $\theta_1$ is *eliminated* — not because it was unlikely a priori, but because $f(z_3 \mid \theta_1) = 0$: a 15-amp customer never gives reply $z_3$. A zero likelihood kills a state no matter how large its prior.
+- $\theta_2$ and $\theta_3$ both survive. Their posterior *ratio* is $0.25 : 0.10 = 5 : 2$, which is prior ratio $(0.5 : 0.3)$ times likelihood ratio $(1/2 : 1/3)$. Dividing by $f(z_3)$ only rescales so the survivors sum to 1.
+:::
+
+### The general formula (6.6), (6.7)
+
+We can generalize this so that any observation or data $\mathbf Z$ and three states of nature:
+$$\mathbf w_1 = \frac{w_1 f(\mathbf Z \mid \theta_1)}{f(\mathbf Z)}, \qquad \mathbf w_2 = \frac{w_2 f(\mathbf Z \mid \theta_2)}{f(\mathbf Z)}, \qquad \mathbf w_3 = \frac{w_3 f(\mathbf Z \mid \theta_3)}{f(\mathbf Z)} \tag{6.6}$$
+
+where
+$$f(\mathbf Z) = w_1 f(\mathbf Z \mid \theta_1) + w_2 f(\mathbf Z \mid \theta_2) + w_3 f(\mathbf Z \mid \theta_3) \tag{6.7}$$
+
+In words: **posterior ∝ prior × likelihood**, then normalise. (This is Bayes' theorem, though the book doesn't name it here.)
+
+::: {.callout-important}
+
+## What the posterior depends on
+
+The a posteriori probabilities involve **only**
+
+1. the a priori probabilities $w_i$, and
+2. the density of *the observed data only*, $f(\mathbf Z \mid \theta_1), f(\mathbf Z \mid \theta_2), f(\mathbf Z \mid \theta_3)$.
+
+Nothing about the observations that *didn't* happen enters. That is precisely why Section 1 could throw away the 27-strategy table: a strategy plans for every $z$, but once $z$ is seen, only the column for that $z$ matters.
+:::
+
+So generally we can say that the posterior probability we have after seeing some new data depends on the prior beliefs we had and the effect we believe the data has on what the state of nature is. With very good data, experiments and observations, like in science we can get a lot closer to the states of nature. For example if we observe $z_3$ in the contractor problem we now estimate the weight of $\theta_2$ to be $\frac 5 7$ and we can completely exclude $\theta_1$ so our data improves the decision making in that we can now choose the action that minimzes regret or risk in with this new posterior probability.
+
+### Tabular form (Tables 6.4 and 6.5)
+
+The recipe, one column per possible observation $z$:
+
+| Step                                                                 | Column for $z$                                                         |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| $P\{\mathbf Z = z \text{ and } \boldsymbol\theta = \theta_i\}$       | $w_i f(z \mid \theta_i)$ for each $i$ (prior × likelihood, row by row) |
+| $P\{\mathbf Z = z\} = f(z)$                                          | sum of the column                                                      |
+| $\mathbf w_i = P\{\boldsymbol\theta = \theta_i \mid \mathbf Z = z\}$ | each entry ÷ the column sum                                            |
+
+Applied to the contractor, with $f(z \mid \theta)$ from chapter 1 and $\bar w = (0.2, 0.5, 0.3)$: 
+
+So here we for example see that there is 1/2 chance of being in state $\theta_1$ given we observe $z_1$. This is the conditional probability. Multiplying this with the prior 0.2 for being in this state we get 0.1. Since the other observations never is expected to occur in this state we get a posterior of 1 for $\theta_1$ if we observe $z_1$. This means we should choose the action in that case which minimizes risk or loss of utility in that state. The solution to the no-data problem. 
+
+| $f(z \mid \theta)$ | $z_1$ | $z_2$ | $z_3$ | $z_4$ | $w$ |
+| ------------------ | ----: | ----: | ----: | ----: | --: |
+| $\theta_1$         | 1/2   | 1/2   | 0     | 0     | 0.2 |
+| $\theta_2$         | 0     | 1/2   | 1/2   | 0     | 0.5 |
+| $\theta_3$         | 0     | 0     | 1/3   | 2/3   | 0.3 |
+
+|                              | $z_1$            | $z_2$             | $z_3$             | $z_4$            |
+| ---------------------------- | ---------------: | ----------------: | ----------------: | ---------------: |
+| $w_1 f(z \mid \theta_1)$     | 0.10             | 0.10              | 0.00              | 0.00             |
+| $w_2 f(z \mid \theta_2)$     | 0.00             | 0.25              | 0.25              | 0.00             |
+| $w_3 f(z \mid \theta_3)$     | 0.00             | 0.00              | 0.10              | 0.20             |
+| $f(z)$                       | **0.10**         | **0.35**          | **0.35**          | **0.20**         |
+| $\mathbf w_1$                | 1                | 2/7               | 0                 | 0                |
+| $\mathbf w_2$                | 0                | 5/7               | 5/7               | 0                |
+| $\mathbf w_3$                | 0                | 0                 | 2/7               | 1                |
+
+Sanity checks: the four $f(z)$ values sum to 1 (some $z$ must occur); every posterior column sums to 1; $z_1$ and $z_4$ pin the state down completely because only one row can produce them.
+
+::: {.callout-tip}
+
+## Why do the whole table when only one $z$ was observed?
+
+Because the *next* section will build the Bayes strategy by taking the Bayes action in each column separately. The table is the full strategy in disguise: one no-data problem per column.
+:::
+
+### Self-test
+
+- Q: What are the two ingredients of a posteriori probability, and where in the book did each first appear? *(A: the prior $w_i$ (chapter 5, Bayes strategies) and the data distribution $f(z \mid \theta)$ (chapter 1, now read as a conditional distribution).)*
+- Q: Write (6.6) in one line of words. *(A: posterior = prior × likelihood ÷ (sum of prior × likelihood over all states).)*
+- Q: What is $f(z)$ and why is it a "weighted average"? *(A: the unconditional probability of observing $z$; it is $\sum_i w_i f(z \mid \theta_i)$, the likelihoods weighted by the prior.)*
+- Q: Why did $\theta_1$ get posterior 0 despite prior 0.2? *(A: $f(z_3 \mid \theta_1) = 0$; a state that cannot produce the data is ruled out whatever its prior.)*
+- Q: The contractor's customer says $z_2$ instead. Posterior? *(A: $(2/7, 5/7, 0)$ — read the $z_2$ column.)*
+- Q: Which observations in Table 6.5 make the contractor certain of the state? *(A: $z_1 \Rightarrow \theta_1$, $z_4 \Rightarrow \theta_3$.)*
+- Q: What does the posterior *not* depend on? *(A: the probabilities of observations that didn't occur — only the observed $z$'s column matters.)*
+
+
+## Computation of Bayes strategies {#sec-computation-of-bayes-strategies}
+
+So we are now in a position to solve the no-data problem corresponding to the a posteriori probabilities we have found. This is Mr. Solomon's scheme from section 1, now with all the tools in hand:
+
+1. Use the data to convert a priori probabilities to a posteriori probabilities (section 3).
+2. Solve the no-data problem for those a posteriori probabilities (section 1).
+
+**The most important property of this scheme is that it does yield the Bayes strategy** (Appendix E₈). It isn't an approximation or a shortcut that happens to work here; it is the same answer as the chapter-5 search over all strategies.
+
+### Table 6.6 — the rain problem, worked end to end
+
+Inputs: Example 5.1 with a priori probability 0.4 for rain, one observation (the weather meter).
+
+$f(z \mid \theta)$ from chapter 1 and the regret table:
+
+| $f(z \mid \theta)$ | $z_1$ fair | $z_2$ dubious | $z_3$ foul | $w$ |
+| ------------------ | ---------: | ------------: | ---------: | --: |
+| $\theta_1$ sunny    | 0.60       | 0.25          | 0.15       | 0.6 |
+| $\theta_2$ rainy    | 0.20       | 0.30          | 0.50       | 0.4 |
+
+| $r(\theta, a)$ | $a_1$ | $a_2$ | $a_3$ |
+| -------------- | ----: | ----: | ----: |
+| $\theta_1$     | 0     | 1     | 3     |
+| $\theta_2$     | 3     | 1     | 0     |
+
+**Top half — a posteriori probabilities** (the Table 6.4 recipe, one column per reading):
+
+|                          | $z_1$ fair       | $z_2$ dubious    | $z_3$ foul       |
+| ------------------------ | ---------------: | ---------------: | ---------------: |
+| $w_1 f(z \mid \theta_1)$ | 0.36             | 0.15             | 0.09             |
+| $w_2 f(z \mid \theta_2)$ | 0.08             | 0.12             | 0.20             |
+| $f(z)$                   | **0.44**         | **0.27**         | **0.29**         |
+| $\mathbf w_1$            | 0.36/0.44 ≈ 0.82 | 0.15/0.27 ≈ 0.56 | 0.09/0.29 ≈ 0.31 |
+| $\mathbf w_2$            | 0.08/0.44 ≈ 0.18 | 0.12/0.27 ≈ 0.44 | 0.20/0.29 ≈ 0.69 |
+
+Here we see the calculations of the weighed conditional probabilities. For example there is 0.36 chance of being in state 1 and observing $z_1$. This makes sense that this is the highest because the prior is highest for this state and we expect also to observe $z_1$ the most in this state out of all observations. The posterior probability of being in state 1 given we observe $z_1$ is 0.82 versus 0.18 of being in state 2. With the posterior probabilities in place we can solve the no-data problem. 
+
+**Bottom half — the no-data problem, solved three times**, once per column with that column's posterior as the prior:
+
+$B(\bar{\mathbf w}, a) = \mathbf w_1 r(\theta_1, a) + \mathbf w_2 r(\theta_2, a)$
+
+|               |                                  $a_1$ |                               $a_2$ |                                  $a_3$ | Bayes action | $\mathcal B(\bar{\mathbf w})$ |
+| ------------- | -------------------------------------: | ----------------------------------: | -------------------------------------: | :----------: | ----------------------------: |
+| $z_1$ fair    | $0.82 \times 0 + 0.18 \times 3$ = 0.55 | $0.82 \times 1 + 0.18 \times 1 = 1$ | $0.82 \times 3 + 0.18 \times 0 = 2.45$ |    $a_1$     |                          0.55 |
+| $z_2$ dubious | $0.56 \times 0 + 0.44 \times 3 = 1.32$ | $0.56 \times 1 + 0.44 \times 1 = 1$ | $0.56 \times 3 + 0.44 \times 0 = 1.68$ |    $a_2$     |                             1 |
+| $z_3$ foul    | $0.31 \times 0 + 0.69 \times 3 = 2.07$ | $0.31 \times 1 + 0.69 \times 1 = 1$ | $0.31 \times 3 + 0.69 \times 0 = 0.93$ |    $a_3$     |                          0.93 |
+
+We can either use the posteriors as i have done here to calculate the bayes action for all states of nature. 
+
+**Last row — the overall Bayes risk** is the weighted average of the three column risks, weighted by how likely each reading is:
+
+$$(0.44)\frac{0.24}{0.44} + (0.27)\frac{0.27}{0.27} + (0.29)\frac{0.27}{0.29} = 0.24 + 0.27 + 0.27 = 0.78$$
+
+::: {.callout-tip}
+
+## The $f(z)$ cancel
+
+Multiplying each column's Bayes risk by $f(z)$ undoes the division you did to normalise. So the total Bayes risk is just the **sum of the smallest un-normalised entry in each column**. In practice: you never need to divide by $f(z)$ at all to find the Bayes strategy or its risk; normalising only matters if you want the posterior itself.
+:::
+
+::: {.callout-tip}
+
+## Cross-checks against chapter 5
+
+- The strategy "$a_1$ if fair, $a_2$ if dubious, $a_3$ if foul" is exactly $s_6$, which chapter 5 found to be Bayes for 0.6/0.4 by evaluating all 27 strategies.
+- Its Bayes risk there was 1.58 in *loss* units. Regret = loss minus 2 under $\theta_2$, so in regret units it is $1.58 - 0.4 \times 2 = 0.78$. Same number. See [04 Regret](../05-ignorance-of-the-state-of-nature/notes.qmd#sec-regret).
+- $\mathcal R(s_6) = w_1 R(\theta_1, s_6) + w_2 R(\theta_2, s_6)$ would give the same 0.78 directly; the table's last row is just a by-product way of getting it.
+:::
+
+### 4.1 Crossing the bridge as i come to it
+
+With many possible observations there are many possible strategies ($3^6 = 729$ for two data in section 1). The advantage of this method is that **you do not need to consider all strategies, only how to react to the data actually observed.** If $z_2$ was observed, compute the $z_2$ column alone and you know the Bayes strategy says $a_2$. You cross the bridge you come to instead of planning in advance for every bridge you might conceivably reach.
+
+If you want the *whole* Bayes strategy before experimenting, compute every column. Either way, *there is no need to evaluate the other strategies.*
+
+Mr. Solomon's question: does it matter whether he
+
+- (i) lumps all his data (yesterday's weather **and** today's reading) together and computes one posterior $(1-\mathbf w, \mathbf w)$, or
+- (ii) digests them one at a time — yesterday's weather takes $w \to \mathbf w^*$, then the reading takes $\mathbf w^* \to \mathbf w^{**}$?
+
+**Answer: no, $\mathbf w^{**} = \mathbf w$** (Appendix E₉). Today's posterior is tomorrow's prior. Each piece of information can be digested as it arrives.*Graphically* (Figure 6.1): start at $w$ on the horizontal axis. Each datum makes $w$ jump to a new position that depends on what was observed. After all the data, you land at some final $\mathbf w$; read off the action from which region $S_1, S_2, S_3$ it falls in, and the Bayes risk $\mathcal B(\bar{\mathbf w})$ from the heavy line above it.
+
+> *As more data are compiled*, the posterior tends toward the true state of nature: if $\theta_1$ holds, $\mathbf w \to 0$; if $\theta_2$ holds, $\mathbf w \to 1$. Either way the Bayes risk gets small, since the heavy line is 0 at both ends. It is possible, but unlikely, to end up far from the truth after many observations. (Proof beyond the book's scope.)
+
+Important key here: As more data is compiled the posterior tends toward the true state of nature. This is exactly what data professionals do. They help businesses and individuals both in one-off decisions but also reoccuring ones where feedback becomes relevant. 
+
+### What experiments to make or what data to collect?
+
+"Given a choice between two experiments, which to run? Ideally one that sends $\mathbf w$ to 0 if $\theta_1$ holds and to 1 if $\theta_2$ holds — a crystal ball. Short of that, the closer an experiment gets to it, the better." This is another very important passage. We ideally want to collect data or make observations/experiments which sends the posterior to 0 if the true state of nature is $\theta_1$ or to 1 if the true state of nature is $\theta_2$. So we want collect data that enables us to learn what the true state of the world is. We can do experiments, make observations and collect data to do this. This is what Matthew Benham realized with football matches where the states of nature where win,loss,draw so he collected raw stats about the players instead of summary statistics. Those raw stats and data where observations and experiments that gave a much better posterior than otherwise. 
+
+Bayes evaluation: before the experiment you are at $w$. Afterwards $\mathbf w$ is a *random variable* (you don't yet know which $z$ you'll see), and so is $\mathcal B = \mathcal B(\bar{\mathbf w})$. **A good experiment is one that makes $E(\mathcal B)$ as small as possible.** The last row of Table 6.6 is exactly this $E(\mathcal B)$ for the weather meter: 0.78.
+
+### How much should we invest in data?
+
+Compare the Bayes risk with and without the experiment:
+
+- No meter, $w = 0.4$: Bayes risk from Figure 6.1 is $\mathcal B(0.4) = 1.0$ (action $a_2$).
+- With meter: $E(\mathcal B) = 0.78$.
+- **The meter is worth 0.22.** Use it if it costs less than that.
+
+General rule: *experiment if the cost is less than the resulting decrease in Bayes risk.*
+
+**Sequential version.** After the $i$-th experiment you sit at $\bar{\mathbf w}^*$. Compare
+
+- $\mathcal B(\bar{\mathbf w}^*)$ — the Bayes risk of acting *now*, with no more experiments, and
+- $\mathcal C(\bar{\mathbf w}^*)$ — the cost of taking one more observation and then proceeding optimally.
+
+If $\mathcal B(\bar{\mathbf w}^*) \le \mathcal C(\bar{\mathbf w}^*)$, **stop and act**. Otherwise keep experimenting. Computing $\mathcal C$ is generally infeasible, but in some important simple cases it classifies the optimal rules for when to sample.
+
+This shows what a strategy really is in the general decision problem — a rule that decides, after each observation:
+
+- (a) whether to continue experimenting;
+- (b) which experiment to run next, if continuing;
+- (c) which action to take, if stopping.
+
+### What the chapter adds up to
+
+| Chapter 5 way                           | Chapter 6 way                                     |
+| --------------------------------------- | ------------------------------------------------- |
+| List every strategy (27, or 729, …)     | Wait for data and make more experiments           |
+| Compute $L(\theta, s)$ for each         | Convert prior → posterior with (6.6)              |
+| Blend with the prior, pick the smallest | Solve the tiny no-data problem for that posterior |
+| Get the Bayes strategy and its risk     | Get the same action and the same risk             |
+
+Same answer, computed one column at a time, with the bonus that the posterior tells you how much you'd gain from more data.
+
+### Self-test
+
+- Q: In Table 6.6, why is the Bayes strategy $s_6$ and not $s_{18}$? *(A: prior is 0.6/0.4 here. Section 1's $s_{18}$ came from the 0.3/0.7 prior after a rainy yesterday.)*
+- Q: How do you get 0.78 without ever dividing by $f(z)$? *(A: sum the smallest un-normalised entry in each column: $0.24 + 0.27 + 0.27$.)*
+- Q: Why does the last row equal $\mathcal R(s_6)$? *(A: both are the expected regret of the same strategy under the same prior; one sums over states, the other over observations.)*
+- Q: State remark 2 in one sentence. *(A: digesting data one piece at a time gives the same posterior as digesting it all at once — today's posterior is tomorrow's prior.)*
+- Q: What quantity ranks experiments? *(A: $E(\mathcal B)$, the expected Bayes risk after the experiment; smaller is better.)*
+- Q: Meter costs 0.30 in regret units. Use it? *(A: no; it's worth only $1.0 - 0.78 = 0.22$.)*
+- Q: What is the stopping rule for sequential experiments? *(A: stop when $\mathcal B(\bar{\mathbf w}^*) \le \mathcal C(\bar{\mathbf w}^*)$.)*
+- Q: Three things a general strategy must decide after each observation? *(A: continue or stop; which experiment next; which action if stopping.)*
+
+
+## Review and summary {#sec-review-and-summary}
+
+Now we have finished the basic idea underlying statistical theory. 
+
+Chapter 1. This chapter consist essentially of the statement of the problem of decision making in the face of uncertainty. This statement is made via the contractor example.
+
+Chapter 2. This chapter is a digression in the presentation of the basic statistical ideas. However in introducing some standard methods of treating data, it prepares the question of what are important properties of probability distributions
+
+Chapter 3. Here the basic notion of probability as a long-run proportion is introduced. The idea of probability was implicitly used in the contractor example.
+
+Chapter 4. In the contractor example we introduced expected losses. Here we see that under certain mild conditions there is a utility, so that one should measure random outcomes by expected losses or gains in utility. Using this fact, we gain insights into when a statistician is interested in the mean, variance, median, or other parameters of a probability distribution.
+
+Chapter 5. There are six basic factors that enter into a typical statistical decision problem. There are
+
+1. The possible actions
+2. The possible states of nature
+3. The losses or consequences of actions
+4. The experiment resulting in data Z with probability distribution
+5. The strategies s of how to react to information
+6. The expected losses or the risk (consequences of strategies $L(\theta, s), R(\theta, s)$)
+
+We have also seen various criteria for selecting one of the available strategies
+
+1. Admissiable strategies are those which are not dominated by other strategies
+2. Bayes strategies are those which minimize weighted averages of expected losses or the risks
+3. Minimax expected loss is a conservative approach
+4. Minimax risk is a modification to the conservative approach
+
+We have seen from a graphical point of view that 
+
+1. The set of all randomozied strategies is represented by a convex set. 
+2. All admissible strategies are Bayes strategies for some a priori probability
+3. The bayes strategies corresponding to positive a priori probabilities are admissible 
+4. For any set of a there is a least one pure Bayes strategy
+5. It should not be surprising if the minimax expected loss strategy has equal expected losses for all states of nature. 
+
+Chapter 6. That fact that all admissible strategies are Bayes strategies for some a priori probabilities could be used to charactize the class of all admissible strategies if it were easy to compute Bayes strategies. In chapter 5 we in principle listed all possible pure strategies, evaluating the expected losses, and selected the pure strategies which minimized the weighted average of these losses. This can be impractical when there is a large possible number of outcomes. Instead we can use the pieces of data to replace the a priori probabilities for the states of nature by the easily computed a posteriori probabilities. After each new piece of data is observed, replace the preciding with a new and updated belief. Finally when we think we have enough information or it's not worth to keep experimenting, make a decision based on this following the no-data problem.

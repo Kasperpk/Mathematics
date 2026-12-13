@@ -1,0 +1,75 @@
+---
+title: "Exercises: Testing hypotheses"
+subtitle: "Worked exercises for chapter 9 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Exercise 9.1 {#sec-exercise-9-1}
+
+Derive and graph the error curve for the strategies in the problem described by $f(z | \theta)$ in table 9.4. 
+
+|              | $z_1$ | $z_2$ | $z_3$ | $z_4$       | $z_5$ | $z_6$ |
+| ------------ | ----- | ----- | ----- | ----------- | ----- | ----- |
+| $\theta_1$   | 0.04  | 0.10  | 0.16  | 0.20        | 0.30  | 0.20  |
+| $\theta_2$   | 0.32  | 0.20  | 0.16  | 0.15        | 0.12  | 0.05  |
+| $\lambda(z)$ | 0.125 | 0.5   | 1     | 1.333333333 | 2.5   | 4     |
+
+### Understanding the problem
+
+The error curve is one that graphs how the risk of making incorrect decisions changes. In the two-state testing problem, the class of admissible strategies corresponds to the error curve (admissible part of the set of error points). With the six possible observations here there are $2^6 = 64$ pure tests, so 64 points, plus all the mixtures between them.  The **error curve** is the lower-left boundary of that cloud: the tests nobody can beat on both errors at once. 
+
+In order to progress on the problem i calculated some action probabilities based on the different values of $k$. Then i found the error probabilities which are the probability of chosen action $a_1$ if the true state of nature is $\theta_2$ and chosing action $a_2$ when the true state of nature is $\theta_1$. 
+
+We see it here. For example there is probability of 100% of chosing $a_2$ if the cutoff $k = 4$. That also means there is a 100% error probability of choosing $a_2$ when the true state of nature is $\theta_1$. The risk is 3. 
+
+For $k = 2.5$ the picture changes slightly. In this case we have some chance of taking action $a_1$ which is 20% when the state of nature is $\theta_1$ and 5% when the state of nature is $\theta_2$. This produces error probabilities 80% and 5%. 
+
+![](images/action-and-error-probabilities-exercise-9-2.png){fig-alt="Exercise 9.1"}
+
+When we go all the way down the line of k's we get the error curve which are the points (1,0)(8,0,05)(0,5,0,17) and so on which is seen here below.
+
+![](images/error-curve-exercise-9-1.png){fig-alt="Exercise 9.1b"}
+
+
+## Exercise 9.2 {#sec-exercise-9-2}
+
+Use the fact that, when $n$ is large, $\hat p$ is approximately normally distributed with mean $p$ and standard deviation $\sqrt {p(1-p)/n}$ to verify some points on the error curve for $n = 100$ in figure 9.2 
+
+### Understanding the problem
+
+Here we have an exercise in continuation of example 9.2 which is a binomial distribution. Here the example 9.1 of tossing two coins is generalized and the probability $p_1$ and $p_2$ with $p_1 > p_2$ for any $r(\theta_1)$ and $r(\theta_2)$ and for the experiment consisting of $n$ tosses of the coin for any $n$. 
+
+In appendix $E_{12}$ we show that the likelihood-ratio tests of $H_1$ : $p = p_1$ versus $H_2 : p = p_2$ can bed reduced to the following form: 
+
+Accept $H_1$ if $\hat p > k´$\
+Accept $H_2$ if $\hat p < k´$\
+Take either action if $\hat p = k´$ 
+
+Where $\hat p$ is the proportion of heads observed. 
+
+This result applies to example 9.1 since $\hat p$ takes on the values 1, 2/3, 2/3, 2/3, 1/3, 1/3, 0 for $Z = z_1, z_2, ..., z_8$. 
+
+Notice that the class of likelihood-ratio tests does not involve the particular values of $p_1$ and $p_2$. The error curves are presented in figure 9.2. for $p_1 = 3/5$ and $p_2 = 1/3$.  We see that for $n = 100$ the curve centered close to 0 which means the error is reduced substantially compared to $n = 50$ for example. 
+
+![](images/exercise-9-2.jpg)
+
+So for $n = 100$ we have that the standard deviation is $\sqrt {p(1-p)/n}$. For $p = 0.6$ we have $\sqrt {0.6(1-0.6)/100} = 0.0489$. For $p = 0.33$ we have $\sqrt {0.33(1-0.33)/100} = 0.0470$. 
+
+To test for different points on the curve i know that the error curve is made of the likelihood-ratio tests, each plotted as $(\epsilon_1, \epsilon_2)$. For n = 3 which was the case for the example 9.1 we could list all 8 outcomes. 
+
+- $\varepsilon_1$ is the error *when $H_1$ is true*: $p = 0.6$, and we wrongly reject, i.e. $\hat p$ fell below $k'$. So $\varepsilon_1 = P\{\hat p < k' \mid p = 0.6\}$, using sd $\sqrt{0.6 \times 0.4/100} = 0.049$.
+
+- $\varepsilon_2$ is the error *when $H_2$ is true*: $p = 1/3$, and we wrongly accept $H_1$, i.e. $\hat p$ came out above $k'$. So $\varepsilon_2 = P\{\hat p > k' \mid p = 1/3\}$, using sd $\sqrt{\tfrac13 \cdot \tfrac23/100} = 0.047$.
+
+Two different states, so two different means _and_ two different sds. The sd you computed, 0.049, is only for the $\varepsilon_1$ column.
+
+**Do it for $k' = 0.47$:**
+$$\varepsilon_1 = P\left\{Z < \frac{0.47 - 0.60}{0.049}\right\} = P\{Z < -2.65\} = 0.004$$ $$\varepsilon_2 = P\left\{Z > \frac{0.47 - 0.333}{0.047}\right\} = P\{Z > 2.91\} = 0.002$$
+
+|$k'$|$z_1 = (k'-0.6)/0.049$|$\varepsilon_1$|$z_2 = (k'-0.333)/0.047$|$\varepsilon_2$|
+|---|---|---|---|---|
+|0.40|−4.08|0.00002|1.41|0.079|
+|0.45|−3.06|0.0011|2.48|0.0066|
+|0.47|−2.65|0.004|2.91|0.002|
+|0.50|−2.04|0.021|3.54|0.0002|
+|0.55|−1.02|0.154|4.60|0.000|

@@ -1,0 +1,633 @@
+---
+title: "Estimation and confidence intervals"
+subtitle: "Notes on chapter 10 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Introduction {#sec-introduction}
+
+Estimation problems are concerned with identifying the state of nature or certain aspects of it. The action we take is one which would be best if the estimate were the true value of the parameter. Often, the action is to assert a value for the parameter. The loss involved in taking the wrong action depends, among other things, on how "far" the action is taken from the best action. In Example 7.3 the action was a price to offer, and if too much or too little were offered, utility would be lost. 
+
+In many examples the state of nature can be represented by a number which is some parameter of a relevant probability distribution. For example in the chord problem the state of nature was the mean fiber strength of the batch of fibers. The statistician will estimate $\theta$ by some number $T$ derived from the data, i.e., he will act as though the state of nature were $T$. For convenience, this action can be labeled $T$. 
+
+In many real problems it is highly desireable to supplement an estimate with some information concerning how reliable the estimate tends to be. The standard deviation of the estimate can be useful for this purpose. If this is unknown then this also must be estimated, it may be convenient to use the method of confidence intervals. 
+
+
+## Formal structure of the estimation problem - one parameter case {#sec-formal-structure-of-the-estimation-problem-one-parameter-case}
+
+We assume that the state of nature is specified by a number $\theta$. The set of available actions (called estimates) is the same as the set of all possible $\theta$. The regret due to the use of the estimate $T$ when $\theta$ is the state of nature is $r(\theta, T)$. The strategy, denoted by $t$ is called an estimator. For each possible outcome $Z$ of the experiment, the estimator yields an estimate 
+
+$T = t(Z)$
+
+We assume that the regret increases as $T$ moves further away from $\theta$ and $r(\theta, T) =0$ when $T = 0$. In particular, one possible regret function is 
+
+$r(\theta, T) = c(\theta)(T - \theta)^2$ 
+
+Then the risk function for an estimator $t$ which yields estimates $T$ is given by 
+
+$R(\theta, t) = c(\theta)E_\theta [T - \theta])^2$
+
+Other regret functions such as $c(\theta)[T- \theta]$ are sometimes appropiate and considered, but the "squared error" regret function of Equation 10.2 is one with which most statistical theory of estimation is concerned. 
+
+$R(\theta, t) = E_\theta[r(\theta, T)] = E_\theta[r(\theta, t(Z)$ 
+
+But we shall devote most of our attention to the squared-error regret function of Equation 10.2. Since $c(\theta) E_\theta[(T - \theta)^2]$ is small when $E_\theta[(T - \theta)^2]$ is small, we shall be interested in 
+
+$E_\theta [(T - \theta)^2] = \sigma^2_T + E_\theta[(T - \theta)^2]$. 
+
+Equation 10.5 is proved in deriving consequences 11 of appendix $E_4$.
+
+
+## Methods of estimation {#sec-methods-of-estimation}
+
+Three ways to *produce* an estimator. Their properties (unbiasedness, consistency, efficiency…) come in §4; this section is just the recipes.
+
+### 3.1 The analogue method, or method of moments
+
+**Idea.** Estimate a parameter or property of the population distribution by the *same property of the sample*. Want $\theta = E(X^3)$, the long-run average of $X^3$? Use the sample average of the $X_i^3$.
+
+The general objects:
+
+| Population | Sample |
+|---|---|
+| $k$th moment $\mu_k = E(X^k)$ | $m_k = \frac1n \sum X_i^k$ |
+| mean $\mu = E(X)$ | $\bar X$ |
+| variance $\sigma_X^2 = E[(X - \mu_X)^2]$ | $d_X^2 = \frac1n \sum (X_i - \bar X)^2$ |
+| median $\nu_X$ | sample median $\breve X$ |
+| proportion $p$ | $\hat p$ |
+
+(Footnote: $E[(X - \mu_X)^k]$ is the $k$th moment *about the mean*; $\frac1n\sum(X_i - \bar X)^k$ its sample version. The variance is the second one.)
+
+**Where it is ambiguous.** For an exponential distribution the mean equals the standard deviation. So should you estimate the mean by $\bar X$, by $d_X$, or by $\frac12(\bar X + d_X)$? The analogue method doesn't say. The convention that earns it the name *method of moments*: use moments, and the **lowest-order** moments that work. So $\bar X$.
+
+::: {.callout-note}
+
+## Exercises 10.1–10.2 in a line
+
+10.1: nothing assumed → $\bar X + 3 d_X$; exponential assumed → mean = sd, so $\bar X + 3\bar X = 4\bar X$ (lowest moment). 10.2: (a) the sample 25th percentile of the 60 tyre observations; (b) under normality, $\bar X - 0.674\, d_X$, since the 25th percentile of a normal sits 0.674 sd below the mean.
+:::
+
+### 3.2 The maximum-likelihood method
+
+If the sample $\mathbf Z$ has density $f(z \mid \theta)$, then once $\mathbf Z$ is observed, $f(\mathbf Z \mid \theta)$ read as a function of $\theta$ is the **likelihood** of $\theta$. **The maximum-likelihood estimate $\hat\theta$ is the value of $\theta$ that makes the observed data most probable.** This is connected to what i have learned about bayesian statistics. It is that which probability is about. We are trying to estimate $\theta$ by that which is most likely to be true based on what state of nature would make the data observed most probably.
+
+The example below shows the maximum likelihood estimation in the rain example. If we observe $z_1$ then the most likely given the assumed frequency distribution is that it's not going to rain. 
+
+**Example 10.1 — the rain problem as estimation.** Two states, three readings:
+
+| | $z_1$ fair | $z_2$ dubious | $z_3$ foul |
+|---|---:|---:|---:|
+| $\theta_1$ | 0.60 | 0.25 | 0.15 |
+| $\theta_2$ | 0.20 | 0.30 | 0.50 |
+| $\hat\theta$ | $\theta_1$ | $\theta_2$ | $\theta_2$ |
+
+Read down each column and pick the larger entry. Fair → $\theta_1$ (0.60 > 0.20); dubious → $\theta_2$ (0.30 > 0.25); foul → $\theta_2$ (0.50 > 0.15). No prior, no regrets; just "*which state explains the reading best?*"
+
+**Example 10.2 — normal distribution mean, known variance.** With $n$ independent observations the likelihood is the product of $n$ normal densities,
+$$f(\mathbf Z \mid \mu) = \frac{1}{(2\pi\sigma^2)^{n/2}} \exp\!\left(-\frac{1}{2\sigma^2}\sum_{i=1}^n (X_i - \mu)^2\right)$$
+which is largest when $\sum (X_i - \mu)^2$ is smallest. Exercise 2.18 gave
+
+$$\sum (X_i - \mu)^2 = \sum (X_i - \bar X)^2 + n(\bar X - \mu)^2$$
+The first term doesn't involve $\mu$; the second is zero at $\mu = \bar X$. So $\hat\mu = \bar X$. Here ML and method of moments agree.
+
+**Example 10.3 — binomial.** $m$ heads in $n$ tosses: $\hat p = m/n$. Needs a line of calculus (maximise $p^m(1-p)^{n-m}$).
+
+**Example 10.4 — rectangular on $[0, 2\mu]$.** Density $1/2\mu$ on $[0, 2\mu]$, so $\mu$ is the mean. Method of moments gives $\bar X$. ML gives $\frac12 \max X_i$: the likelihood is $(1/2\mu)^n$ for any $\mu$ with $2\mu \ge$ every observation and zero otherwise, so it's largest at the *smallest* legal $\mu$, which is half the largest observation. **The two methods can disagree.** Any $\mu$ below $\frac12\max X_i$ is impossible given the data, and ML respects that; $\bar X$ can be below it.
+
+::: {.callout-note}
+
+## Exercises 10.3–10.4
+
+10.3: likelihood $\propto (p^*)^{m_1} [p^*(1-p^*)]^{m_2} (1-p^*)^{2m_3} = (p^*)^{m_1 + m_2}(1-p^*)^{m_2 + 2m_3}$; same shape as the binomial with "heads" $m_1 + m_2$ out of $m_1 + 2m_2 + 2m_3$, so $\hat p^* = (m_1 + m_2)/(m_1 + 2m_2 + 2m_3)$. 10.4: double exponential $f = \frac14 e^{-|x - \mu|/2}$; the likelihood is $4^{-n}\exp(-\frac12\sum|X_i - \mu|)$, maximised where $\sum |X_i - \mu|$ is smallest, i.e. at the sample median. Data 4.4, 7.3, 9.1, 6.5, 3.6 → sorted 3.6, 4.4, 6.5, 7.3, 9.1 → $\hat\mu = 6.5$.
+:::
+
+### 3.3 Bayes strategies
+
+Given a prior $\bar w$ on $\theta$, the data $\mathbf Z$ produce a posterior $\bar{\mathbf w}$ (chapter 6). With $\theta$ now a random variable, $r(\theta, T)$ is random too, and for each candidate estimate $T$ we can compute
+$$B(\bar{\mathbf w}, T) = E^*[r(\theta, T)]$$
+where $E^*$ is expectation under the posterior. The **Bayes estimate** is the $T$ minimising this. It depends on $\bar{\mathbf w}$, hence on $\mathbf Z$, so $\mathbf T = t(\mathbf Z)$ and $t$ is the **Bayes estimator**. This is exactly the chapter 6 recipe with "action" renamed "estimate."
+
+**Table 10.1 — Example 10.1 with prior 0.6 / 0.4 and regrets $r(\theta_1, \theta_2) = 4$, $r(\theta_2, \theta_1) = 3$** (the book bumps 3 to 4 so the arithmetic is traceable):
+
+| | $z_1$ | $z_2$ | $z_3$ |
+|---|---:|---:|---:|
+| $w_1 f(z \mid \theta_1)$ | 0.36 | 0.15 | 0.09 |
+| $w_2 f(z \mid \theta_2)$ | 0.08 | 0.12 | 0.20 |
+| $f(z)$ | 0.44 | 0.27 | 0.29 |
+| $B(\bar{\mathbf w}, \theta_1)$ | $3(0.08)/0.44 = 0.24/0.44$ | $0.36/0.27$ | $0.60/0.29$ |
+| $B(\bar{\mathbf w}, \theta_2)$ | $4(0.36)/0.44 = 1.44/0.44$ | $0.60/0.27$ | $0.36/0.29$ |
+| Bayes $\mathbf T$ | $\theta_1$ | $\theta_1$ | $\theta_2$ |
+
+Compare the ML row above: on "dubious" ML says $\theta_2$ but Bayes says $\theta_1$, because the prior leans toward $\theta_1$ and guessing $\theta_2$ wrongly costs more (4 vs 3). Different prior or regrets, different Bayes estimator.
+
+#### The posterior concentrates (Example 10.5)
+
+Start with any prior that doesn't exclude any $\theta$; update after each observation; as data accumulate the posterior piles up near the true value. In figure 10.1 the prior probability is arbitrarely chosen to be 1 here. After we observe data we compute the *a posterior* probability distribution and as more data is collected the *a posterior* distribution tends to concentrate around the true value of $\theta$ if the data we collect is high quality and meaningful this is an advantage. This is why science have developed different data collections methods such as the randomized control trial and specific instruments for all kinds of physics. 
+
+Let's look at a specific example. Here we focus on a random variable with a binomial distribution. A coin with $p = 0.4$, 20 simulated tosses, flat prior $\bar w(p) = 1$ on $[0,1]$. Posterior after $m$ heads in $n$ tosses:
+
+$$\bar{\mathbf w}(p) = \frac{1 \cdot p^m (1-p)^{n-m}}{f(\mathbf Z)}, \qquad f(\mathbf Z) = \frac{m!\,(n-m)!}{(n+1)!}$$
+
+so $\bar{\mathbf w}(p) = \frac{(n+1)!}{m!\,(n-m)!}\, p^m (1-p)^{n-m}$. Figure 10.1: flat at $n = 0$, a tilted line at $n = 1$, a hump by $n = 3$, and by $n = 20$ a narrow peak near 0.35 (the ML estimate $\hat p = 7/20$) close to the true 0.4. 
+
+![](images/figure-10-1-a-priori-distribution-based-on-data.jpg)
+
+### 3.4 Convenience of the three methods
+
+The analogue method is the easiest to implement and apply. No knowledge of the prior $f(z \mid \theta)$ is needed to apply it. To apply the maximum likelihood or Bayes we need $f(z \mid \theta)$. For Bayes some *a prior* distribution $\bar w$ and the regret function has to be given. This is often the clumisest because of the data and information needed. 
+
+| Method             | Needs                                                         | Effort           | Used for                  |
+| ------------------ | ------------------------------------------------------------- | ---------------- | ------------------------- |
+| Analogue / moments | nothing, not even $f(z \mid \theta)$                          | easiest          | quick estimates           |
+| Maximum likelihood | $f(z \mid \theta)$                                            | usually calculus | the workhorse in practice |
+| Bayes              | $f(z \mid \theta)$, a prior $\bar w$, a regret $r(\theta, T)$ | clumsiest        | mainly a theoretical tool |
+
+The maximum-likehood method is often used in pratice. 
+
+### Links
+
+- Chapter 7's estimation note ([Estimation](../07-classical-statistics/notes.qmd#sec-estimation)) compared $\bar X$, the median and the constant 30 by risk; this section is about where such candidates come from in the first place.
+- Likelihood was the engine of chapter 9's tests ([Simple versus simple hypothesis](../09-testing-hypotheses/notes.qmd)); here it's maximised instead of compared.
+- The Bayes estimator is chapter 6's [04 Computation of Bayes strategies](../06-bayes-strategies/notes.qmd#sec-computation-of-bayes-strategies) with $T$ for $a$.
+
+### Self-test
+
+- Q: State the analogue principle in one sentence. *(A: estimate a population property by the same property of the sample.)*
+- Q: Why "method of moments" and not just "analogue"? *(A: convention to use the lowest-order moments that work, resolving cases like the exponential.)*
+- Q: Define the likelihood. *(A: $f(\mathbf Z \mid \theta)$ as a function of $\theta$, data fixed.)*
+- Q: Why is $\hat\mu = \bar X$ for the normal? *(A: $\sum(X_i - \mu)^2 = \sum(X_i - \bar X)^2 + n(\bar X - \mu)^2$, minimised at $\mu = \bar X$.)*
+- Q: Give a case where ML and moments differ. *(A: uniform on $[0, 2\mu]$: $\frac12\max X_i$ vs $\bar X$.)*
+- Q: What three things does a Bayes estimator need that ML doesn't? *(A: a prior; a regret function; and you get a different answer if either changes.)*
+- Q: In Table 10.1, why does "dubious" give $\theta_1$ under Bayes but $\theta_2$ under ML? *(A: prior 0.6 on $\theta_1$ and regret 4 for wrongly saying $\theta_2$ outweigh the 0.30 vs 0.25 likelihood edge.)*
+- Q: What happens to the posterior as $n \to \infty$? *(A: it concentrates at the true $\theta$, whatever the non-degenerate prior.)*
+
+
+## Large-sample properties of estimatiors {#sec-large-sample-properties-of-estimatiors}
+
+Section 3 gave three ways to *make* estimators. This section asks what makes one *good*, and answers with two properties that only make sense when the sample size grows: **consistency** and **efficiency**.
+
+### The yardstick
+
+With the quadratic regret of chapter 7 and §2,
+
+$$r(\theta, T) = c(\theta)(T-\theta)^2, \qquad R(\theta, t) = c(\theta)\, E_\theta[(\mathbf T - \theta)^2] \tag{10.2, 10.3}$$
+
+so a good estimator is one for which the mean squared error
+
+$$E_\theta[(\mathbf T - \theta)^2] = \sigma_{\mathbf T}^2 + [E(\mathbf T) - \theta]^2 \tag{10.5}$$
+
+is small. (Variance + bias², as in [Estimation](../07-classical-statistics/notes.qmd#sec-estimation).) The subscript $\theta$ on $E$ is new: it reminds you the expectation is taken *assuming $\theta$ is the true state*.
+
+### The cord problem again, now with $n$ free
+
+Example 7.3, $X \sim N(\mu, 8^2)$, three estimators: $t_1 = \bar X$, $t_2 = \breve X$ (median), $t_3 = 30$. For $n = 64$:
+
+$$E_\mu[(\bar X - \mu)^2] = 1, \quad E_\mu[(\breve X - \mu)^2] = 1.57, \quad E_\mu[(30 - \mu)^2] = (30 - \mu)^2$$
+
+$t_1$ dominates $t_2$; neither dominates $t_3$, which wins near $\mu = 30$. Chapter 7 said discard $t_3$ anyway. The book now sharpens *why*: $t_3$ is a guess, disastrous if wrong. Unless there is strong prior evidence about $\mu$, a reasonable estimator should land close to $\mu$ **whatever $\mu$ is**. $t_1$ and $t_2$ do; $t_3$ doesn't. So even the dominated $t_2$ beats $t_3$.
+
+Let $n$ grow:
+
+$$E_\mu[(\bar X - \mu)^2] = \sigma^2/n, \qquad E_\mu[(\breve X - \mu)^2] = 1.57\,\sigma^2/n, \qquad E_\mu[(30-\mu)^2] = (30-\mu)^2$$
+
+The first two shrink to nothing for every $\mu$; the third never moves. That is the property to formalise, and it needs limits.
+
+### Limits of sequences (the interlude)
+
+A sequence is a function on the positive integers, $\{a_n\} = \{a_1, a_2, \ldots\}$.
+
+- $\{a_n\} = \{1, 1/2, 3/4, 7/8, \ldots, 1 - 1/2^n, \ldots\}$ **has limit 1**: for large $n$, $a_n$ is very close to 1. Any small interval around 1 contains infinitely many terms. Write $\lim_{n\to\infty} a_n = 1$ or $a_n \to 1$.
+- $\{b_n\} = \{1/2, 3/4, 1/4, 7/8, 1/8, 15/16, 1/16, \ldots\}$ clusters at **two** points, 0 and 1. $\lim b_n$ does not exist. But the **upper limit** $\overline{\lim}\, b_n = 1$ (greatest cluster point) and **lower limit** $\underline{\lim}\, b_n = 0$ (least) do.
+- The limit exists exactly when upper and lower limits coincide.
+- $\{c_n\} = \{1, 1/2, 1, 1/4, 1, 1/8, \ldots\}$: lower 0, upper 1.
+
+::: {.callout-note}
+
+## Exercises 10.5–10.7
+
+10.5: $\{1, 0, -1, 1, 0, -1, \ldots\}$ → lower $-1$, upper $1$.\
+10.6: $\{1, 1/2, 1/4, 1, 1/4, 1/8, 1, 1/8, 1/16, \ldots\}$ → lower $0$, upper $1$.\
+10.7: (a) $1/n$ → both 0; (b) $1/3^n$ → both 0; (c) $(-1)^n$ → $-1$, $1$; (d) $(-1)^n/n$ → both 0; (e) $(-1)^n + 3/n$ → $-1$, $1$.
+:::
+
+### An estimator is a sequence
+
+From here on an **estimator $t$ is a sequence of estimators, one for each $n$**: $t_1$ is $(X_1 + X_2)/2$ at $n = 2$, $(X_1 + X_2 + X_3)/3$ at $n = 3$, and so on. Two deliberately odd examples:
+
+- $t_4$: $\bar X$ when $n$ is even, $\breve X$ when $n$ is odd. MSE alternates $\sigma^2/n$, $1.57\sigma^2/n$.
+- $t_5$: $X_1$ for $n = 1$, $(X_1 + X_2)/2$ for $n \ge 2$. Ignores everything after the second observation. MSE $\sigma^2$, then $\sigma^2/2$ forever.
+
+### Consistency
+
+::: {.callout-important}
+
+## Definition 10.1
+
+$t$ is a **consistent** estimator of $\theta$ if
+$$\lim_{n\to\infty} E_\theta[(\mathbf T - \theta)^2] = 0 \quad \text{for all } \theta. \tag{10.6}$$
+:::
+
+$t_1, t_2, t_4$ are consistent (MSE $\to 0$, even though $t_4$'s path wobbles). $t_3$ (MSE stuck at $(30-\mu)^2$) and $t_5$ (stuck at $\sigma^2/2$) are not.
+
+Consistent estimators are easy to find in practice, so the book takes consistency as the entry ticket and considers only consistent estimators for large $n$. The cost: **by insisting on consistency we give up ideal behaviour at some $\theta$ (the guess $t_3$ at $\mu = 30$) to avoid disaster elsewhere.**
+
+The footnote gives the weaker definition used in advanced work: $\lim P\{\theta - a < \mathbf T < \theta + a \mid \theta\} = 1$ for every $a > 0$. Either way: $\mathbf T$ is almost sure to be close to $\theta$ when $n$ is large.
+
+### Efficiency
+
+Can a consistent estimator be much better than $\bar X$ for some $\mu$, at the price of being worse elsewhere? Essentially no.
+
+::: {.callout-important}
+
+## Definition 10.2
+
+$t$ is **(asymptotically) efficient** if there is no other consistent $t^*$ with
+$$\overline{\lim_{n\to\infty}}\ \frac{E_\theta[(\mathbf T - \theta)^2]}{E_\theta[(\mathbf T^* - \theta)^2]} > 1 \quad \text{for } \theta \text{ in some interval.} \tag{10.7}$$
+:::
+
+Read it: no consistent competitor beats $t$ by a fixed factor over any stretch of $\theta$-values once $n$ is large. The upper limit is used because the ratio may oscillate (think $t_4$); what matters is whether it stays above 1 in the end. Efficiency is strong, but efficient estimators exist for most practical problems; $\bar X$ is efficient for the normal mean.
+
+### Scoring the three methods
+
+| Method | Consistent? | Efficient? |
+|---|---|---|
+| Analogue / moments | yes | not always |
+| Maximum likelihood | yes | yes |
+| Bayes (any prior with positive density everywhere) | yes | yes |
+
+For large $n$ the Bayes and ML estimators are extremely close to each other whatever the prior; ML is preferred in practice because it's easier to compute.
+
+### The large-sample shape
+
+In most (not all) applications all three methods give estimates that are **approximately normal with mean $\theta$ and standard deviation of order $1/\sqrt n$** (footnote: $\{a_n\}$ is of order $1/\sqrt n$ if $a_n \sqrt n$ stays bounded). For normal-with-mean-$\theta$ estimators the variance is the right measure *whatever the regret function*, so efficiency is the property that matters for large samples and any reasonable regret.
+
+The exceptions are good news: for the rectangular distribution (Example 10.4) the ML estimate $\frac12 \max X_i$ is not approximately normal, and its sd is of order $1/n$, much smaller than $1/\sqrt n$. The estimate improves *faster* than usual.
+
+### Exercises (pointers)
+
+- **10.8** — ratios of MSEs: (a) $t_1 / t_2$: $\frac{\sigma^2/n}{1.57\sigma^2/n} = 0.64$; (b) $t_2 / t_4$: ratio is $1.57$ for even $n$, $1$ for odd, so $\overline{\lim} = 1.57$; (c) $t_1 / t_4$: $1$ for even, $0.64$ for odd, so $\overline{\lim} = 1$. Hence $t_2$ is not efficient (beaten by $t_4$), while $t_1$ is not beaten by $t_4$.
+- **10.9** — $c = 1$, $\sigma = 8$: minimise $64/n + 0.4 + 0.01n$. Derivative zero at $n^2 = 6400$, so $n = 80$.
+- **10.10** — risk $p(1-p)/n \le 1/(4n)$; need $1/(4n) \le 0.01$, so $n \ge 25$.
+
+### Links
+
+- [03 Methods of estimation](#sec-methods-of-estimation) — the three recipes this section grades.
+- [Estimation](../07-classical-statistics/notes.qmd#sec-estimation) — the same three cord estimators at fixed $n = 64$; this section lets $n \to \infty$.
+- The $1/\sqrt n$ sd is what made the confidence-interval widths of [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals) shrink with $n$.
+
+### Self-test
+
+- Q: Define consistency. *(A: $E_\theta[(\mathbf T - \theta)^2] \to 0$ as $n \to \infty$ for every $\theta$.)*
+- Q: Why is the constant estimator $t_3 = 30$ not consistent though admissible? *(A: MSE $= (30-\mu)^2$, which doesn't shrink; admissibility only needs one $\mu$ where it's unbeatable.)*
+- Q: Is $t_4$ (mean for even $n$, median for odd) consistent? *(A: yes; both branches have MSE $\to 0$.)*
+- Q: Why does Definition 10.2 use $\overline{\lim}$ rather than $\lim$? *(A: the MSE ratio need not converge; the upper limit captures the worst persistent behaviour.)*
+- Q: Which of the three methods always give efficient estimators? *(A: ML and Bayes; moments need not.)*
+- Q: What's the typical sd of a large-sample estimate, and name an exception. *(A: order $1/\sqrt n$; rectangular ML, order $1/n$.)*
+- Q: What is traded away by insisting on consistency? *(A: ideal behaviour at particular $\theta$ values, e.g. the guess at $\mu = 30$.)*
+
+
+## Small-sample propertiers of estimators {#sec-small-sample-propertiers-of-estimators}
+
+Consistency and efficiency only say something as $n \to \infty$. For the sample sizes you actually have, the book offers three further ideas: **invariance**, **unbiasedness**, and **sufficiency**. None is a complete criterion; each is a sanity check that rules out silly estimators or tells you where to look for good ones.
+
+### 5.1 Invariance under transformation of parameter
+
+**Mr. Heath's shoes.** Mr. Heath wants the average foot length $L$ (in inches) of his customers, but his data are shoe sizes $S$, and the two are related by
+
+$$L = \tfrac13 S + 8.$$
+
+If he estimates the mean shoe size by $T$, the only sensible estimate of the mean length is $\tfrac13 T + 8$. It would be absurd to get a different answer by first converting every observation to inches and estimating directly. The parameter is the same thing measured on two scales; the procedure should not care which scale you use.
+
+::: {.callout-important}
+
+## Definition 10.3 — invariance
+
+An estimation procedure is **invariant under transformation of the parameter** if, whenever it estimates $\theta$ by $T$, it estimates $g(\theta)$ by $g(T)$ for every (one-to-one) function $g$.
+
+In words: *the estimate of a function of the parameter is the same function of the estimate.*
+:::
+
+How the three methods of [03 Methods of estimation](#sec-methods-of-estimation) fare:
+
+| Method | Invariant? | Why |
+|---|---|---|
+| Maximum likelihood | **yes** | The likelihood is a function of $\theta$; relabelling $\theta$ as $g(\theta)$ moves the maximum to $g(\hat\theta)$ but doesn't change which data-explanation is "most probable." |
+| Method of moments | not always | The exponential case: mean $=$ sd, so $\bar X$ and $d_X$ are both "analogue" estimates of the same thing and they differ. Which moment you pick is a convention, not a property of the parameter. |
+| Bayes | not in general | With squared-error regret the Bayes estimate is the posterior mean, and $E^*[g(\theta)] \ne g(E^*[\theta])$ unless $g$ is linear. (Transform the regret function along with the parameter and you can restore invariance, but then you are using a different regret.) |
+
+Invariance is the property the book treats as most fundamental among the three in this section.
+
+### 5.2 Unbiased estimators
+
+::: {.callout-important}
+
+## Definition 10.4 — unbiasedness
+
+$t$ is an **unbiased** estimator of $\theta$ if
+$$E_\theta(\mathbf T) = \theta \quad \text{for all } \theta.$$
+The **bias** is $E_\theta(\mathbf T) - \theta$.
+:::
+
+Recall (10.5): MSE $=$ variance $+$ bias$^2$. An unbiased estimator has only the first term. That sounds like a virtue, and it is the reason the property is popular: if you make many estimates in many problems, the errors of unbiased estimates tend to cancel in the long run rather than pile up on one side.
+
+**Examples.**
+
+- $\bar X$ is unbiased for $\mu$: $E(\bar X) = \mu$.
+- $d_X^2 = \frac1n \sum (X_i - \bar X)^2$ is **biased** for $\sigma^2$: $E(d_X^2) = \frac{n-1}{n}\sigma^2$, a little too small, because the deviations are measured from $\bar X$ rather than from $\mu$ and $\bar X$ sits closer to the data than $\mu$ does.
+- $s_X^2 = \frac{1}{n-1}\sum (X_i - \bar X)^2$ is **unbiased** for $\sigma^2$. That is the whole reason for the $n - 1$.
+- $\bar X^2$ is **biased** for $\mu^2$: $E(\bar X^2) = \sigma_{\bar X}^2 + [E(\bar X)]^2 = \mu^2 + \sigma^2/n$. Too big, on average, by $\sigma^2/n$.
+
+::: {.callout-warning}
+
+## Unbiasedness and invariance conflict
+
+The last two examples make the point: $\bar X$ is unbiased for $\mu$ but $\bar X^2$ is *not* unbiased for $\mu^2$; $s_X^2$ is unbiased for $\sigma^2$ but $s_X$ is *not* unbiased for $\sigma$ (it is slightly too small on average). Unbiasedness is **not preserved under transformation**, so an estimation procedure cannot be both invariant and always unbiased. You have to choose, and the book chooses invariance: unbiasedness is a desirable property when it comes free, not a requirement. A slightly biased estimator with much smaller variance has smaller MSE and is the better estimator.
+:::
+
+A further reason not to insist on it: unbiasedness is tied to the symmetric squared-error regret. If overestimating costs more than underestimating (or vice versa), the best estimator *should* be biased in the cheap direction. That is Exercise 10.11.
+
+::: {.callout-note}
+
+## Exercises 10.11–10.13
+
+10.11: with a regret that punishes underestimates more than overestimates, the optimal estimator is biased *upward*; it pays to lean toward the side where mistakes are cheap. 10.12: $E(\hat p^2) = p^2 + p(1-p)/n$, so $\hat p^2$ overestimates $p^2$; the correction $\hat p^2 - \hat p(1-\hat p)/(n-1)$ is unbiased. 10.13: for $n = 2$, $\bar X = (X_1 + X_2)/2$ and $s_X^2 = (X_1 - X_2)^2/2$; since $X_1 - X_2$ has mean $0$ and variance $2\sigma^2$, $E(s_X^2) = 2\sigma^2/2 = \sigma^2$.
+:::
+
+### 5.3 Sufficiency
+
+**Example 10.6.** Mr. Jones tosses a coin with unknown $p$ three times. He tells Mr. Martin only the *number of heads* $T$; he tells Mr. Kurt the *whole sequence*. Who knows more about $p$?
+
+Nobody. Given $T = 1$, say, the sequence is one of $HTT$, $THT$, $TTH$, and each of these has conditional probability $\tfrac13$ **whatever $p$ is**. So Martin, knowing only $T = 1$, could pick one of the three orderings at random and hand Kurt a sequence with exactly the same probability distribution as the one Jones observed. Kurt's extra detail carries no information about $p$ that $T$ did not already carry; it is pure noise about *order*, and order does not depend on $p$.
+
+::: {.callout-important}
+
+## Sufficient statistic
+
+Split the data into a statistic $\mathbf T$ and "the rest" $\mathbf Z'$, and write the joint density as marginal times conditional:
+$$f(z, z' \mid \theta) = g(z \mid \theta)\, h(z' \mid z, \theta). \tag{10.9}$$
+$\mathbf T$ is **sufficient** for $\theta$ if the conditional part $h$ **does not depend on $\theta$**: once $\mathbf T$ is known, the rest of the data is a random draw from a distribution that is the same for every $\theta$, and could have been simulated without knowing $\theta$ at all.
+
+Equivalent, and easier to check (the **factorisation criterion**): $\mathbf T$ is sufficient iff
+$$f(\mathbf Z \mid \theta) = g(\mathbf T, \theta)\, h(\mathbf Z) \tag{10.10}$$
+i.e. the likelihood splits into a factor involving the data only through $\mathbf T$ and a factor not involving $\theta$ at all.
+:::
+
+Check it on the coin: $f(\mathbf Z \mid p) = p^{T}(1-p)^{n-T}$, which is already of the form $g(T, p)\cdot 1$. So the number of heads is sufficient; the order is irrelevant.
+
+Other standard cases: $\bar X$ is sufficient for $\mu$ when $X \sim N(\mu, \sigma^2)$ with $\sigma$ known (the factorisation in Example 10.2, $\sum (X_i - \mu)^2 = \sum (X_i - \bar X)^2 + n(\bar X - \mu)^2$, does it: the first term is $h(\mathbf Z)$, the second involves the data only through $\bar X$). $\max X_i$ is sufficient for $\mu$ in the rectangular Example 10.4.
+
+**Consequences.**
+
+- The **ML estimate is always a function of the sufficient statistic**: maximising $g(\mathbf T, \theta)h(\mathbf Z)$ over $\theta$ means maximising $g(\mathbf T, \theta)$, and $\mathbf Z$ enters only through $\mathbf T$.
+- The same holds for **Bayes** estimates: the posterior is $\propto \bar w(\theta)\, g(\mathbf T, \theta)$, since $h(\mathbf Z)$ cancels in the normalisation (the $f(z)$-cancelling trick of chapter 6).
+- A reasonable estimator should depend on the data only through a sufficient statistic; anything else is reacting to noise. If you have an unbiased estimator that uses more than $\mathbf T$, averaging it over the irrelevant part gives an unbiased estimator depending only on $\mathbf T$ with no larger variance. That is the route to **minimum-variance unbiased estimators**, a topic the book names and leaves for more advanced texts.
+
+So the three ideas fit together: look for estimators that are functions of a sufficient statistic (sufficiency), that transform sensibly (invariance), and that are unbiased when this costs nothing (unbiasedness). ML satisfies the first two automatically.
+
+### Links
+
+- [03 Methods of estimation](#sec-methods-of-estimation) — ML is invariant and sufficient-statistic-based; moments and Bayes need not be.
+- [04 Large-sample properties of estimatiors](#sec-large-sample-properties-of-estimatiors) — consistency and efficiency are the $n \to \infty$ properties; this section is about fixed $n$.
+- [Estimation](../07-classical-statistics/notes.qmd#sec-estimation) — MSE $=$ variance $+$ bias$^2$ is what makes a biased estimator acceptable.
+- [Simple versus simple hypothesis](../09-testing-hypotheses/notes.qmd) — the likelihood ratio also depends on the data only through a sufficient statistic.
+- Chapter 6's $f(z)$-cancelling trick ([04 Computation of Bayes strategies](../06-bayes-strategies/notes.qmd#sec-computation-of-bayes-strategies)) is why Bayes estimates only need $g(\mathbf T, \theta)$.
+
+### Self-test
+
+- Q: State the invariance property in one sentence. *(A: the estimate of $g(\theta)$ is $g$ of the estimate of $\theta$.)*
+- Q: Which of the three methods is invariant? *(A: maximum likelihood; moments and Bayes not in general.)*
+- Q: Define unbiased and bias. *(A: $E_\theta(\mathbf T) = \theta$ for all $\theta$; bias $= E_\theta(\mathbf T) - \theta$.)*
+- Q: Why $n - 1$ in $s_X^2$? *(A: $E(d_X^2) = \frac{n-1}{n}\sigma^2$; dividing by $n - 1$ instead of $n$ makes it unbiased.)*
+- Q: Is $s_X$ unbiased for $\sigma$? *(A: no; unbiasedness doesn't survive the square root.)*
+- Q: $E(\bar X^2) = ?$ *(A: $\mu^2 + \sigma^2/n$.)*
+- Q: Why does the book rank invariance above unbiasedness? *(A: the two conflict, unbiasedness is tied to symmetric regret, and a little bias can buy a lot of variance.)*
+- Q: In Example 10.6, why does Kurt know no more than Martin? *(A: given the number of heads, each ordering is equally likely whatever $p$; Martin could simulate Kurt's data.)*
+- Q: State the factorisation criterion. *(A: $f(\mathbf Z \mid \theta) = g(\mathbf T, \theta)h(\mathbf Z)$.)*
+- Q: Why is the ML estimate always a function of a sufficient statistic? *(A: $h(\mathbf Z)$ doesn't involve $\theta$, so maximising the likelihood is maximising $g(\mathbf T, \theta)$.)*
+
+
+## Several parameters {#sec-several-parameters}
+
+Everything so far assumed one unknown number $\theta$. Most real models have several, and this short section says: nothing essential changes, only the bookkeeping.
+
+### Two examples
+
+**Example 10.7 — normal with both $\mu$ and $\sigma$ unknown.** The state of nature is the pair $\theta = (\mu, \sigma)$. The natural estimate is the pair $(\bar X, s_X)$ (or $(\bar X, d_X)$; method of moments gives $d_X$, the unbiased choice for $\sigma^2$ gives $s_X^2$). Both components come from the same sample.
+
+**Example 10.8 — a loaded die.** Six faces with probabilities $p_1, \ldots, p_6$. Since they sum to $1$, there are **five** free parameters, not six. Toss the die $n$ times and estimate each $p_i$ by the relative frequency $\hat p_i = m_i/n$ of face $i$. This is the method of moments, and also the ML estimate.
+
+### What carries over
+
+- **Estimate** is now a vector $\mathbf T = (\mathbf T_1, \ldots, \mathbf T_k)$, one component per parameter.
+- **Regret** must say how errors in different components combine. The quadratic model for two parameters is
+  $$r(\theta, T) = c_1(T_1 - \mu)^2 + c_2(T_2 - \sigma)^2 + c_3(T_1 - \mu)(T_2 - \sigma),$$
+  the general second-degree expression in the two errors. The cross term $c_3$ allows an error in $\mu$ to matter more or less depending on the sign of the error in $\sigma$. With $c_3 = 0$ the risk is just a weighted sum of the two MSEs.
+
+- **The three methods** apply unchanged. Moments: match as many sample moments as there are parameters. ML: maximise $f(\mathbf Z \mid \theta_1, \ldots, \theta_k)$ over all parameters at once. Bayes: a joint prior over the parameters, a joint posterior, minimise expected regret.
+- **Consistency, efficiency, invariance, unbiasedness, sufficiency** all extend. A sufficient statistic may itself be a vector: for the normal with both parameters unknown, $(\bar X, s_X)$ is sufficient for $(\mu, \sigma)$; for the die, the six counts $(m_1, \ldots, m_6)$ are sufficient for the $p_i$.
+- The **large-sample picture** is the same too: ML and Bayes estimates of each component are approximately normal with sd of order $1/\sqrt n$, and efficient.
+
+::: {.callout-note}
+
+## Nuisance parameters
+
+Often only one parameter is wanted ($\mu$, say) and the other ($\sigma$) is there because the model needs it. $\sigma$ is then a *nuisance parameter*. You still have to estimate it, if only to know how precise your estimate of $\mu$ is; the $t$ interval of [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals) is exactly this situation.
+:::
+
+### Links
+
+- [03 Methods of estimation](#sec-methods-of-estimation) — the recipes, now applied jointly.
+- [05 Small-sample propertiers of estimators](#sec-small-sample-propertiers-of-estimators) — invariance, unbiasedness and sufficiency for vector parameters.
+- [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals) — the $\sigma$-unknown case is the two-parameter normal with $\sigma$ as nuisance.
+
+### Self-test
+
+- Q: How many free parameters does a six-sided die have? *(A: five; the probabilities sum to one.)*
+- Q: What is the natural estimate of $(\mu, \sigma)$ for a normal sample? *(A: $(\bar X, s_X)$ or $(\bar X, d_X)$.)*
+- Q: Write the general quadratic regret for two parameters and say what the cross term does. *(A: $c_1(T_1-\mu)^2 + c_2(T_2-\sigma)^2 + c_3(T_1-\mu)(T_2-\sigma)$; the cross term lets the two errors interact.)*
+- Q: Is $(\bar X, s_X)$ sufficient for $(\mu, \sigma)$? *(A: yes.)*
+
+
+## Confidence intervals - large samples {#sec-confidence-intervals-large-samples}
+
+A point estimate $T$ alone says nothing about how far from $\theta$ it may be. Chapter 7 attached a margin of error in two special cases ($\sigma$ known; $\sigma$ unknown, $t$). This section gives the general large-sample recipe, and it works for *any* good estimator because of the fact from §4: for large $n$, $\mathbf T$ is approximately normal with mean $\theta$ and some standard deviation $\sigma_{\mathbf T}$.
+
+### The recipe
+
+If $\mathbf T \approx N(\theta, \sigma_{\mathbf T}^2)$ then
+
+$$P\{\theta - 1.96\,\sigma_{\mathbf T} < \mathbf T < \theta + 1.96\,\sigma_{\mathbf T}\} \approx 0.95,$$
+and the inequality can be turned inside out:
+$$P\{\mathbf T - 1.96\,\sigma_{\mathbf T} < \theta < \mathbf T + 1.96\,\sigma_{\mathbf T}\} \approx 0.95.$$
+**Catch:** $\sigma_{\mathbf T}$ usually depends on the unknown $\theta$ (for $\hat p$, $\sigma_{\hat p} = \sqrt{p(1-p)/n}$). The fix is the analogue method again: plug $\mathbf T$ into the formula for $\sigma_{\mathbf T}$ to get an **estimated standard deviation** $\hat\sigma_{\mathbf T}$. For large $n$ the plug-in changes nothing that matters, and
+$$\boxed{\;\mathbf T \pm 1.96\,\hat\sigma_{\mathbf T}\;}$$
+is an approximate 95 % confidence interval for $\theta$. For 99 % replace $1.96$ by $2.58$; for 90 %, by $1.645$.
+
+::: {.callout-important}
+
+## Definition 10.5 — confidence interval
+
+An interval $(\mathbf T_1, \mathbf T_2)$ computed from the data is a **confidence interval for $\theta$ with confidence coefficient $1 - \alpha$** if
+$$P\{\mathbf T_1 < \theta < \mathbf T_2 \mid \theta\} = 1 - \alpha \quad \text{for every } \theta.$$
+The *interval* is random; $\theta$ is fixed. "95 %" is a property of the procedure: in the long run, 95 % of the intervals it produces cover the truth. It is not a probability that $\theta$ lies in the particular interval you computed (see the warning in [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals)).
+:::
+
+**Example 10.9 — binomial.** $160$ heads in $n = 400$ tosses: $\hat p = 0.40$, $\hat\sigma_{\hat p} = \sqrt{0.4 \times 0.6/400} = 0.0245$, so the 95 % interval is $0.40 \pm 1.96(0.0245)$, about $(0.351, 0.449)$.
+
+**Example 10.10 — normal mean, $\sigma$ unknown, large $n$.** $\mathbf T = \bar X$, $\sigma_{\bar X} = \sigma/\sqrt n$, estimated by $\hat\sigma_{\bar X} = s_X/\sqrt n$, giving
+
+$$\bar X \pm 1.96\, s_X/\sqrt n.$$
+
+Same as chapter 7's large-$n$ interval; here it falls out of the general recipe. The $t$ distribution is only needed when $n$ is small enough that replacing $\sigma$ by $s_X$ adds noticeable extra uncertainty.
+
+### Why this works for any method
+
+Moments, ML and Bayes all produce estimates that are approximately normal with sd of order $1/\sqrt n$ in regular problems (§4). So whichever you used, "estimate $\pm$ 1.96 estimated sd" is a legitimate large-sample confidence interval. The only work is finding $\sigma_{\mathbf T}$, i.e. the variance of your estimator, and estimating it.
+
+::: {.callout-note}
+
+## Exercises 10.14–10.15
+
+10.14 (95 % and 98 %, using $1.96$ and $2.33$): (a) $\hat p = 0.40$, $n = 400$ → $(0.352, 0.448)$ and $(0.343, 0.457)$; (b) $\hat p = 0.10$, $n = 400$ → $(0.071, 0.129)$ and $(0.065, 0.135)$; (c) $\hat p = 0.50$, $n = 100$ → $(0.402, 0.598)$ and $(0.384, 0.616)$. Note how the width depends on $\hat p(1 - \hat p)$: it is largest at $\hat p = 0.5$. 10.15 (90 %, using $1.645$): $\bar X = 20$ with $s_X/\sqrt n = 0.5, 0.25, 0.167$ gives $20 \pm 0.82$, $20 \pm 0.41$, $20 \pm 0.27$; quadrupling $n$ halves the width.
+:::
+
+### Links
+
+- [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals) — the chapter 7 version with $\sigma$ known and the $t$ interval; this section generalises both.
+- [04 Large-sample properties of estimatiors](#sec-large-sample-properties-of-estimatiors) — the approximate normality with sd of order $1/\sqrt n$ is what the recipe rests on.
+- [08 Confidence intervals - small samples](#sec-confidence-intervals-small-samples) — what to do when $n$ is not large.
+
+### Self-test
+
+- Q: Write the general large-sample 95 % confidence interval. *(A: $\mathbf T \pm 1.96\,\hat\sigma_{\mathbf T}$.)*
+- Q: What is $\hat\sigma_{\mathbf T}$ and why is it needed? *(A: the sd of $\mathbf T$ with $\mathbf T$ plugged in for $\theta$; $\sigma_{\mathbf T}$ itself usually depends on the unknown $\theta$.)*
+- Q: State Definition 10.5. *(A: $P\{\mathbf T_1 < \theta < \mathbf T_2 \mid \theta\} = 1 - \alpha$ for every $\theta$.)*
+- Q: $\hat\sigma_{\hat p} = ?$ *(A: $\sqrt{\hat p(1 - \hat p)/n}$.)*
+- Q: Which multiplier for 99 %? 90 %? *(A: $2.58$; $1.645$.)*
+- Q: Why does the recipe work for ML, moments and Bayes alike? *(A: all are approximately normal with mean $\theta$ for large $n$.)*
+
+
+## Confidence intervals - small samples {#sec-confidence-intervals-small-samples}
+
+When $n$ is small the normal approximation of §7 can't be trusted. The book's general method: **build a confidence set by inverting a family of hypothesis tests.** This is the deepest idea in the chapter and it connects estimation back to chapter 9.
+
+### The construction
+
+For **each** possible value $\theta_0$, suppose we have a test of the hypothesis $H: \theta = \theta_0$ at significance level $\alpha$. Call its **acceptance region** $A_{\theta_0}$: the set of data values $\mathbf Z$ for which we accept $\theta_0$. Being a level-$\alpha$ test means
+
+$$P\{\mathbf Z \in A_{\theta_0} \mid \theta_0\} = 1 - \alpha \quad \text{for every } \theta_0. \tag{10.11}$$
+
+Now observe the data $\mathbf Z$ and collect **all the values $\theta_0$ that the data would accept**:
+
+$$\Gamma = \{\theta_0 : \mathbf Z \in A_{\theta_0}\}. \tag{10.12}$$
+
+$\Gamma$ depends on $\mathbf Z$, so it is a random set. Does it cover the true $\theta$? "$\theta \in \Gamma$" means exactly "$\mathbf Z \in A_\theta$", so
+
+$$P\{\theta \in \Gamma \mid \theta\} = P\{\mathbf Z \in A_\theta \mid \theta\} = 1 - \alpha. \tag{10.13}$$
+
+::: {.callout-important}
+
+## The punchline
+
+$\Gamma$, the set of parameter values *not rejected* by the data, is a confidence set with confidence coefficient $1 - \alpha$, for any sample size. No approximation was used anywhere: (10.13) is exact whenever (10.11) is.
+
+A confidence interval is the set of hypotheses the data are compatible with; a test asks whether one particular hypothesis is in that set. The two are the same object looked at from different ends.
+:::
+
+### Figure 10.2 — the schematic
+
+Draw $\theta$ on the vertical axis and the data (or a statistic $\mathbf T$) on the horizontal axis. For each $\theta_0$ mark the acceptance region $A_{\theta_0}$ as a horizontal segment at height $\theta_0$. As $\theta_0$ varies these segments sweep out a **band** running diagonally across the picture.
+
+- A **horizontal** cut at height $\theta_0$ gives $A_{\theta_0}$: the data values that accept $\theta_0$. Its probability under $\theta_0$ is $1 - \alpha$.
+- A **vertical** cut at the observed $\mathbf T$ gives $\Gamma$: all the $\theta_0$ whose segment the vertical line passes through.
+
+When the acceptance regions are intervals that move up as $\theta_0$ moves up (the usual case), the vertical cut is also an interval, and $\Gamma$ is a genuine confidence *interval*. In odd cases it can be a union of pieces, which is why the definition says "set."
+
+### Figure 10.3 — the binomial (Clopper–Pearson) belts
+
+For the binomial with small $n$, the acceptance region for $p_0$ is a range of values of $\hat p$ (or of the count $m$) chosen so that it has probability $\ge 1 - \alpha$ under $p_0$. Plotting these for all $p_0$ gives two curves (one for each $n$, in the figure several values of $n$ are overlaid). Read the chart by going up from the observed $\hat p$ on the horizontal axis to the two curves for your $n$, then across to the $p$ axis: the two heights are the 95 % confidence limits. For large $n$ the belt narrows to $\hat p \pm 1.96\sqrt{p(1-p)/n}$ and the chart agrees with §7; for small $n$ it is noticeably asymmetric, especially near $\hat p = 0$ or $1$, where the normal interval would even run outside $[0, 1]$.
+
+### The $t$ interval, re-derived
+
+Chapter 7's small-sample interval for a normal mean is this construction in disguise. For each $\mu_0$ the test "accept $\mu_0$ iff $|\bar X - \mu_0| \le t_{\alpha/2}\, s_X/\sqrt n$" has level $\alpha$ because $(\bar X - \mu_0)/(s_X/\sqrt n)$ has the $t$ distribution under $\mu_0$. Collecting the accepted $\mu_0$ gives $\Gamma = (\bar X - t_{\alpha/2} s_X/\sqrt n,\ \bar X + t_{\alpha/2} s_X/\sqrt n)$. Exactly the interval of [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals).
+
+### What the method needs, and what it costs
+
+You need a level-$\alpha$ test for every $\theta_0$, which means you need the distribution of your statistic under each $\theta_0$ exactly, not approximately. That is the price of dropping the large-sample assumption. Good tests give short intervals: an acceptance region that is small for every $\theta_0$ gives a $\Gamma$ that is small for every $\mathbf Z$, so the quality of the interval inherits the quality of the tests (chapter 9's "most powerful" tests give, roughly, the shortest intervals).
+
+### Links
+
+- [07 Confidence intervals - large samples](#sec-confidence-intervals-large-samples) — the $\pm 1.96\hat\sigma_{\mathbf T}$ interval is what this reduces to when $n$ is large.
+- [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals) — the $t$ interval is an inverted $t$ test.
+- [Simple versus simple hypothesis](../09-testing-hypotheses/notes.qmd) — the tests being inverted; acceptance region $=$ complement of the rejection region.
+- [1. Hypothesis example 1](../07-classical-statistics/notes.qmd#sec-hypothesis-example-1) — significance level $\alpha$ as the probability of rejecting a true hypothesis, which is what (10.11) fixes.
+
+### Self-test
+
+- Q: What is $A_{\theta_0}$? *(A: the acceptance region of a level-$\alpha$ test of $\theta = \theta_0$.)*
+- Q: Define $\Gamma$. *(A: $\{\theta_0 : \mathbf Z \in A_{\theta_0}\}$, the set of parameter values the data accept.)*
+- Q: Prove (10.13) in one line. *(A: $\theta \in \Gamma \iff \mathbf Z \in A_\theta$, so the probabilities are equal, and the latter is $1 - \alpha$ by (10.11).)*
+- Q: In Figure 10.2, what do a horizontal and a vertical cut give? *(A: horizontal, an acceptance region; vertical, the confidence set.)*
+- Q: Why "confidence set" rather than "interval" in general? *(A: the inverted tests need not give an interval; usually they do.)*
+- Q: What does the small-sample method require that the large-sample one doesn't? *(A: the exact distribution of the statistic under every $\theta_0$.)*
+- Q: How is the $t$ interval an instance of this? *(A: invert the $t$ test of $\mu = \mu_0$ over all $\mu_0$.)*
+
+
+## Summary {#sec-summary}
+
+
+::: {.callout-note}
+
+## Chapter 10 in one paragraph
+
+Estimation is a decision problem whose actions are numbers $T$ and whose regret is typically $c(\theta)(T - \theta)^2$, so the risk is $c(\theta)$ times the mean squared error $\sigma_{\mathbf T}^2 + \text{bias}^2$. Three methods produce estimators: the **analogue (moments)** method, **maximum likelihood**, and **Bayes**. For large samples the properties that matter are **consistency** (MSE $\to 0$) and **efficiency** (no consistent rival does persistently better); ML and Bayes have both, moments need not, and all three are usually approximately normal with sd of order $1/\sqrt n$. For small samples the guides are **invariance** (ML has it), **unbiasedness** (nice but not fundamental, and in conflict with invariance) and **sufficiency** (use only the part of the data that carries information about $\theta$; ML and Bayes do automatically). Everything extends to **several parameters**. **Confidence intervals** come from $\mathbf T \pm 1.96\hat\sigma_{\mathbf T}$ when $n$ is large, and from **inverting a family of tests**, $\Gamma = \{\theta_0 : \mathbf Z \in A_{\theta_0}\}$, when it is not.
+:::
+
+### The chapter's skeleton
+
+| Section | Question | Answer |
+|---|---|---|
+| §2 | What is an estimation problem? | A decision problem with $T \in$ reals, regret $c(\theta)(T-\theta)^2$, risk $= c(\theta)\,\text{MSE}$. |
+| §3 | Where do estimators come from? | Moments (sample property for population property); ML (maximise $f(\mathbf Z \mid \theta)$); Bayes (minimise posterior expected regret). |
+| §4 | Which are good for large $n$? | Consistent ones (Def 10.1), and among those the efficient ones (Def 10.2). ML and Bayes are both; moments is consistent but not always efficient. |
+| §5 | Which are good for small $n$? | Invariant (Def 10.3), unbiased when free (Def 10.4), functions of a sufficient statistic ((10.9), (10.10)). |
+| §6 | More than one parameter? | Same ideas, vector $\mathbf T$, regret with cross terms, vector sufficient statistics. |
+| §7 | How precise, large $n$? | $\mathbf T \pm 1.96\,\hat\sigma_{\mathbf T}$ (Def 10.5). |
+| §8 | How precise, small $n$? | Invert tests: $\Gamma = \{\theta_0 : \mathbf Z \in A_{\theta_0}\}$, exact coverage $1 - \alpha$ by (10.13). |
+
+### The definitions, collected
+
+- **10.1 Consistent**: $E_\theta[(\mathbf T - \theta)^2] \to 0$ for all $\theta$.
+- **10.2 Efficient**: no consistent $t^*$ with $\overline{\lim}\ \text{MSE}(\mathbf T)/\text{MSE}(\mathbf T^*) > 1$ over an interval of $\theta$.
+- **10.3 Invariant**: estimate of $g(\theta)$ is $g(\text{estimate of }\theta)$.
+- **10.4 Unbiased**: $E_\theta(\mathbf T) = \theta$ for all $\theta$.
+- **Sufficient**: $f(\mathbf Z \mid \theta) = g(\mathbf T, \theta)\,h(\mathbf Z)$.
+- **10.5 Confidence interval**: $P\{\mathbf T_1 < \theta < \mathbf T_2 \mid \theta\} = 1 - \alpha$ for all $\theta$.
+
+### The three methods, scored
+
+| | Moments | ML | Bayes |
+|---|---|---|---|
+| Needs $f(z \mid \theta)$? | no | yes | yes, plus prior and regret |
+| Consistent | yes | yes | yes |
+| Efficient | not always | yes | yes |
+| Invariant | not always | **yes** | no |
+| Uses only a sufficient statistic | not necessarily | **yes** | **yes** |
+| Ease | easiest | moderate | hardest |
+
+Which is why ML is the working statistician's default: it has every property on the list, needs no prior, and for large $n$ gives practically the same answer as Bayes anyway.
+
+### Links
+
+- [01 Introduction](#sec-introduction), [02 Formal structure of the estimation problem - one parameter case](#sec-formal-structure-of-the-estimation-problem-one-parameter-case), [03 Methods of estimation](#sec-methods-of-estimation), [04 Large-sample properties of estimatiors](#sec-large-sample-properties-of-estimatiors), [05 Small-sample propertiers of estimators](#sec-small-sample-propertiers-of-estimators), [06 Several parameters](#sec-several-parameters), [07 Confidence intervals - large samples](#sec-confidence-intervals-large-samples), [08 Confidence intervals - small samples](#sec-confidence-intervals-small-samples).
+- [Estimation](../07-classical-statistics/notes.qmd#sec-estimation) and [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals) — chapter 7's first pass at the same material.
+- [7 Summary](../07-classical-statistics/notes.qmd#sec-summary) — chapter 7's summary, for comparison.
+
+### Self-test
+
+- Q: Name the three methods of estimation. *(A: moments/analogue, maximum likelihood, Bayes.)*
+- Q: Two large-sample properties, two or three small-sample ones? *(A: consistency, efficiency; invariance, unbiasedness, sufficiency.)*
+- Q: Which method has every property on the list? *(A: ML.)*
+- Q: Large-sample CI formula? *(A: $\mathbf T \pm 1.96\hat\sigma_{\mathbf T}$.)*
+- Q: Small-sample CI idea? *(A: the set of $\theta_0$ not rejected by level-$\alpha$ tests.)*
+- Q: What's the relationship between a confidence interval and a test? *(A: a CI is the set of hypotheses the data accept; a test checks whether one hypothesis lies in it.)*

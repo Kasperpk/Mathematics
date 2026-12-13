@@ -20,6 +20,15 @@ This is the page to open first when coming back to the subject: the main results
 
 EDT is [*Elementary Decision Theory*](../books/elementary-decision-theory/index.qmd).
 
+## Chapters to draw on
+
+Notes that belong to this subject but are not yet summarised in the table above.
+
+- [EDT 1 Introduction](../books/elementary-decision-theory/01-introduction/notes.qmd)
+- [EDT 5 Uncertainty due to ignorance of the state of nature](../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.qmd): Bayes and minimax strategies, regret
+- [EDT 6 The computation of Bayes strategies](../books/elementary-decision-theory/06-bayes-strategies/notes.qmd)
+- [EDT 8 Models](../books/elementary-decision-theory/08-models/notes.qmd)
+
 ## To restudy
 
 Do the [recall questions](../books/elementary-decision-theory/04-utility/notes.qmd#recall-questions) first, then redo one [exercise](../books/elementary-decision-theory/04-utility/exercises.ipynb) without looking at the old solution. Afterwards, update `reviewed` at the top of this file.

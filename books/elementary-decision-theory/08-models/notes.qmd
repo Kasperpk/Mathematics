@@ -1,0 +1,291 @@
+---
+title: "Models"
+subtitle: "Notes on chapter 8 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Introduction {#sec-introduction}
+
+Decision theory uses models for real decision problems like an architect would use a model before building a house. The architect's scale model is cheap to build and resembles the house in the respects that matter, so faults can be seen and fixed before the real thing goes up. But it is not the house: it's smaller and leaves out details the architect judges unimportant *for the design problem*.
+
+The same house has other models for other purposes:
+
+| Model | For whom | What it keeps |
+|---|---|---|
+| Scale model | architect | proportions, look, layout faults |
+| Floor plan | buyer | enough to decide "would I like it" |
+| List of specifications | builder | everything needed to construct it; looks like a pile of paper to a layman |
+
+None is a perfect description. Each is adequate for its special purpose.
+
+::: {.callout-important}
+
+## Definition
+
+A **model** is a useful, convenient, simplified representation of the essentially important aspects of a real object or situation.
+:::
+
+Everyday example: a parent dividing four apples between two children assumes "all apples are equal." Never precisely true, but close enough to be a useful model.
+
+### The decision-theory model
+
+Applying statistics to a real problem means three steps:
+
+1. **Build** a simplified model of the problem.
+2. **Solve** the model by computation.
+3. **Translate** the solution back into a real action.
+
+The model used throughout the book is made of parts, each of which is itself a model of some aspect of the problem:
+
+- a set of possible **actions**
+- a set of possible **states of nature**
+- a **loss or regret function**
+- a set of possible **observations** from the experiment
+- a **probability distribution** on the observations for each state
+- a set of possible **strategies**
+- a **risk function**
+- a **criterion** for choosing among strategies (Bayes, minimax, …)
+
+Sections 2–6 of the chapter take these parts one at a time.
+
+### When is a model adequate?
+
+There is no good theory of this. Two clear signs of an *inadequate* model: **ridiculous answers** and **failure of the solution** when applied. Sometimes neither sign shows up before you act. Building workable models is a large part of the "art" of each science.
+
+The earlier chapters used deliberately artificial examples so the machinery could be studied without worrying about realism. This chapter is where realism comes back in.
+
+### Links
+
+- Each section below is one part of the model: [02 Models of probability and utility](#sec-models-of-probability-and-utility), [03 Models of the set of available actions](#sec-models-of-the-set-of-available-actions), [04 Models of sets of possible states of nature](#sec-models-of-sets-of-possible-states-of-nature), [05 Models of regret functions](#sec-models-of-regret-functions), [06 Models of experiments](#sec-models-of-experiments).
+- The "ridiculous answer" sign is exactly what the $\bar X = 65$ example in [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals) was about.
+
+
+## Models of probability and utility {#sec-models-of-probability-and-utility}
+
+The book illustrates model building on a deliberately trivial case, the nickel and the penny, so the *structure* of the step from reality to mathematics is visible.
+
+When we apply statistics to the practical decision problems we often try to work with probability and probability distributions. These are models that approximate how the world is. For example it assumes that only four outcomes exist when tossing two coins: both heads, nickel heads/penny tails, etc. It means that it ignores the possibility that coins land on edge, or the direction a face points. Long-run relative frequencies exist: repeat the toss many times under "similar circumstances" and the four frequencies settle to fixed numbers.
+
+The long-run relative frequences model of the coin toss is described by the set $\mathcal Z = \{(H,H), (H,T), (T,H), (T,T)\}$ and a function $P$ on the subsets of $\mathcal Z$ satisfying the five probability properties of chapter 4 §3.
+
+::: {.callout-important}
+
+## The model refers to nothing in reality
+
+The properties of $P$ involve only $\mathcal Z$ and $P$. "Probability" inside the model is a function obeying axioms, not a frequency. The connection to coins is made *separately*, when you apply the model.
+:::
+
+- Map the elements of $\mathcal Z$ to the concrete outcomes.
+- Map $P$ to long-run relative frequency.
+- Feed in what you know: two heads 20% of the time, two tails 40% → $P\{(H,H)\} = 0.2$, $P\{(T,T)\} = 0.4$.
+- Compute inside the model: $P\{(H,T),(T,H)\} = 1 - 0.2 - 0.4 = 0.4$.
+- Translate back: exactly one head happens 40% of the time in the long run.
+
+Reality → model → computation → reality. The same three-step loop as §1, in miniature.
+
+*Independent* is a word defined inside the model: $A$ and $B$ are independent if $P\{A \text{ and } B\} = P\{A\}\,P\{B\}$. What assumption about reality corresponds to it? In the two-coin case: no common causal factor links the two coins. If you believe that, you translate it into the model as "nickel heads $= \{(H,H),(H,T)\}$ and penny heads $= \{(H,H),(T,H)\}$ are independent." Nontrivial results such as the approximate normality of $\hat p$ rest on this notion.
+
+::: {.callout-warning}
+
+## Double usage of words
+
+"Probability" names both the function $P$ (model) and long-run frequency (reality). Same for "independent." The double use is convenient and usually harmless, but when something goes wrong it is worth asking which of the two you meant.
+:::
+
+A careful model of utility would translate the assumptions of chapter 4 §2.1 into mathematics and derive the utility-function properties formally. That derivation is in von Neumann and Morgenstern, *Theory of Games and Economic Behavior*, and is beyond this book. So the book uses utility without building its model.
+
+- Q: Name the two assumptions about reality behind the two-coin probability model. *(A: only four outcomes; long-run frequencies exist.)*
+- Q: Does the definition of a probability function mention coins or frequencies? *(A: no; only $\mathcal Z$ and $P$.)*
+- Q: What real-world assumption does "independent" translate? *(A: no common cause linking the two outcomes.)*
+- Q: Why doesn't the book model utility? *(A: the formal derivation is long and done elsewhere; von Neumann–Morgenstern.)*
+
+
+## Models of the set of available actions {#sec-models-of-the-set-of-available-actions}
+
+Example 7.1 had two actions. The book now shows that this two-action set was itself a model, arrived at by throwing things away. When the batch arrives Mr. Good can actually think of four actions:
+
+1. Accept at the usual price, make cord as usual.
+2. Reject and rent out the factory for the week it takes to get a new batch.
+3. Offer Mr. Lacey a lower price.
+4. Accept at the usual price and readjust the machines to use more or fewer strands per length of cord.
+
+He discards 3 (Lacey would be offended, the relationship is worth more than one batch) and 4 (readjusting is delicate and expensive, only worth it if $\theta > 50$ or so, which past experience says never happens). What's left is the two-action model of Example 7.1.
+
+::: {.callout-note}
+
+## Models inside models
+
+The four-action problem was never formulated precisely either. It was a *rough preliminary model* of a situation with even more conceivable actions. A rough analysis of the rough model said the two-action model would do. Precise formulation of the four-action version would have been very hard, and the point is that it wasn't needed.
+:::
+
+In general the model of available actions is the model which tries to encapsulates the possible choices given what we are aware of. For example we saw in one of the first examples of the book that one could choose between $a_1$ : wear raincoat, $a_2$: wear fair outfit or $a_3$ : wear total rainfit. These were the states available actions while there might also be something like go out without clothes on. 
+
+Similarly there was the problem for the electrician of whether to install $15, 20$ or $30$ amp in the house. These are the actions we consider to be relevant to the decision problem at hand. We find these by our own consideration of the problem. 
+
+### The estimation case
+
+Example 7.3's actions were prices. Each $\theta$ had an optimal price and each price was optimal for some $\theta$, so the set of prices was relabelled as the set of $\theta$-values: action $T$ = "*offer the price that would be optimal if $\theta$ were $T$.*" That makes the action set identical to the state set. The technical payoff is that $r(\theta, T)$ then has a simple approximate form, $c(\theta)(T-\theta)^2$ ([Estimation](../07-classical-statistics/notes.qmd#sec-estimation)).
+
+Recall $\bar X = 65$ from [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals): a 95% interval of $(63.04, 66.96)$ says the fibres are far stronger than anything in past experience. A *flexible* Mr. Good would reopen action 4, because the reason for dropping it ($\theta > 50$ never happens) has just been contradicted.
+
+::: {.callout-warning}
+
+## Statisticians are rightly suspicious of this
+
+Re-evaluating the model in light of the data is dangerous as a habit. Done carelessly it turns objective decision making into wishful thinking and makes the risk calculations meaningless: the strategy was evaluated on the assumption that the model was fixed before the data arrived.
+
+The footnote gives the reason: any large data set has peculiarities you didn't expect. In the first 11 pairs of random digits in Appendix C₁, the second digit is 3 or 6 eight times out of 11. Strange, but it should be ignored unless there was a *prior* reason to suspect the table, or a reason emerges on investigation. Noticing a pattern after the fact is not evidence of the pattern.
+:::
+
+So the rule is: reconsider the model only for a reason that would have been a reason *before* seeing the data, like a confidence interval landing in a region the model explicitly assumed away.
+
+### Self-test
+
+- Q: Why were actions 3 and 4 dropped? *(A: 3 damages the Lacey relationship; 4 only pays for $\theta > 50$, never seen.)*
+- Q: What would justify bringing action 4 back? *(A: data contradicting the specific assumption used to drop it, e.g. a confidence interval at 65.)*
+- Q: Why is re-modelling after seeing data dangerous? *(A: large data sets always contain unexpected patterns; chasing them destroys the risk evaluation.)*
+- Q: What is gained by labelling prices by $\theta$? *(A: action set = state set, regret becomes $c(\theta)(T-\theta)^2$.)*
+
+
+## Models of sets of possible states of nature {#sec-models-of-sets-of-possible-states-of-nature}
+
+The statse of nature are the ways which we consider the world to possibly be. We have seen various models of this. The rain problem was quite simple with rain or no rain. The electrician problem was a bit more complex as there were three possible states of nature for the real amp use of the household. I've also modeled this on some of my own practical decision problems such as whether i should text a girl or not, or whether i should go out to eat or not. 
+
+We have also seen models of the state of nature where we assume we can describe it using some probability distribution. For example the problem with individual fibre strengths we assumed they were independent and normally distributed with mean $\theta$ and standard deviation 8. Obviously we have to be sort of careful when we make such strong assumptions. For example
+
+- A normal variable is negative with some probability. Breaking strengths are always positive, so they cannot be exactly normal. The normality assumption is "relatively serious," and the book admits it can't discuss what deviations from it do to the results.
+- $\sigma = 8$ known would be preposterous without a lot of previous experience. Using the sample $s$ in place of $\sigma$ is the easy fix (the $t$ interval in [Confidence intervals](../07-classical-statistics/notes.qmd#sec-confidence-intervals)). "$\sigma$ known" was adopted only to keep Example 7.1 elementary.
+
+For practical problems like those i am solving in my personal and business life i typically won't be able to use the classical statistics notion exactly when it comes to modeling the different building blocks of the decision problem inlcuding the states of nature. That does not mean i cannot use the ideas and think about whether it would actually follow a known distribution approximately and in general to look at the events happening through the lens of statistics in the classical sense.
+
+However i am most likely going to be using the Bayesian ideas. This is where we don't make the same strong assumptions and require many data points in stable environments to begin analyzing the problem using classical statistical methods of hypothesis tesing, estimation and significance testing. Instead we can more dynamically approach the problem we are interested in. Using the most likelihood ideas of bayesian thinking where we use *a prior* probabilities which can be based on our own experience, knowledge from experts or observations. It's where we then in light of new information update the beliefs continiously and assign probabilities of different states of nature according to what makes the observed data most probable. So for example if a rain indicator indicates rain, we update our belief of whether it's going to rain to some *a posterior* probability based on the most likelihood method. The data we observe does not typically make it a clear cut however it might make it more likely that we assign the right probabilities and thereby able to make a better choice which is appropiate under the new updated information. This is also why information holds value even if we are not able to create a picture perfect view of the problem - any data we can introduce that helps indicate the state of the world and thereby increasing utility is useful. 
+
+### Model 2 — the election poll
+
+A polling company wants to know whether the Whigs or the Populists will win. The model is built from four assumptions about voters:
+
+1. Each prospective voter has already decided how to vote.
+2. Asked by the pollster, he answers honestly.
+3. The party favoured by the majority of prospective voters wins (so differential turnout is ignored).
+4. The population is very large.
+
+Assumptions 1–3 give: a random prospective voter says "Whig" with probability $p$, where $p$ is the proportion of all prospective voters favouring the Whigs; Whigs win iff $p > 0.5$. Assumption 4 adds: with $X_i = 1$ for a Whig answer and $0$ otherwise, $X_1, \ldots, X_n$ are **independent**, each $1$ with probability $p$ and $0$ with probability $1 - p$.
+
+::: {.callout-note}
+
+## What assumption 4 is for
+
+Without it, sampling without replacement from a finite population makes the $X_i$ slightly dependent (each Whig drawn makes the next draw slightly less likely to be a Whig). "Very large" makes that dependence negligible and turns the poll into the binomial model used in chapters 7 and 9.
+:::
+
+Each of the four is a place where reality could bite: undecided voters, dishonest answers, turnout, a small electorate.
+
+### Self-test
+
+- Q: Two unrealistic features of the fibre model? *(A: normal strengths can be negative; $\sigma$ known.)*
+- Q: Which assumption makes the poll responses independent? *(A: very large population.)*
+- Q: Which assumption makes "$p > 0.5$ wins" correct? *(A: majority of prospective voters wins, i.e. turnout doesn't differ by party.)*
+
+
+## Models of regret functions {#sec-models-of-regret-functions}
+
+The regret function is that which we use to describe the outcomes or consequences of taking certain actions under the different states of nature defined. 
+
+Ask a client for a regret function and you get a blank stare, because (1) regret functions are hard to specify and (2) clients don't think in those terms. Does the whole apparatus then serve any purpose?
+
+::: {.callout-important}
+
+## The book's repeated answer
+
+*In most statistical problems with a reasonable amount of data available, small variations in the regret function have negligible effects on the strategies selected.*
+
+Gross variations do matter, so a rough idea of the regret function is still needed. But precision isn't. Compare chapter 7: the minimax cut-off moved only from 31 to 31.25 under a quite asymmetric regret, and shrank toward 31 with more data; and in estimation $c(\theta)$ cancelled out of every comparison.
+:::
+
+Modeling the regret is for the most part subjective. However in the case we can model and estimate the states of nature with a probability distribution like the normal distribution the squared error or aboslute error between our estimate and the true value is often a good model for it. 
+
+**Squared error.** $r(\theta, T) = c(\theta)(T - \theta)^2$. An obvious approximation, good when $T$ is close to $\theta$, appropriate in many cases. Examples: Mr. Good's prices ([Estimation](../07-classical-statistics/notes.qmd#sec-estimation)), Mr. Sheppard's rifle (Example 4.3).
+
+**Absolute error.** $r(\theta, T) = c(\theta)\,|T - \theta|$. Closer to reality in other problems; the warehouse problem (Example 4.5) is one. Being off by twice as much costs twice as much, not four times.
+
+The choice between them is a modelling decision, and the book's point in this chapter is that it's a decision you should be *aware* of making.
+
+### Cost of experimentation
+
+Later chapters let the statistician choose the experiment before it's run. Then the cost of data must be weighed against its value. For an experiment that tests $n$ fibres, how does the cost $C(n)$ depend on $n$?
+
+| Model | Meaning |
+|---|---|
+| $C(n) = cn$ | fixed cost $c$ per observation |
+| $C(n) = a + cn$ | set-up cost $a$, then $c$ per observation |
+
+Both are used often and give reasonable results; in most real situations something more complicated would be more realistic. Exercise 7.13 used the first: risk $168/N$ plus cost $N$, minimised at $N \approx 13$.
+
+### Self-test
+
+- Q: Two common regret models for estimation, and an example of each? *(A: squared error, Mr. Good / the rifle; absolute error, the warehouse.)*
+- Q: Why can the statistician get away without a precise regret function? *(A: with reasonable data, small changes in regret barely move the chosen strategy.)*
+- Q: What does $a$ represent in $C(n) = a + cn$? *(A: a one-off set-up cost independent of $n$.)*
+
+
+## Models of experiments {#sec-models-of-experiments}
+
+One of the most interesting things as i see it in a decision problem is the experiments. These are where one can become creative and capture interesting data for the problem. For example the electrician asked the households about their energy usage and Nelson looked at the rain indicator to get information about the true state of nature. These are in effect *experiments* and data collections which can be analyzed and used make informed decisions. In the practical examples of my own i also have thought about this. For example what could i ask of a girl to understand if she is the right/wrong one? what could i observe and make experiments about to figure it out? This is the most interesting part perhaps of the decision problem. 
+
+We have throughout the book seen different examples of models of experiments. One where to use non-numerical data such as the rain indicator, an angry stare, a smile and these where coded such that the observation was assigned some density $f(z \mid \theta)$.
+
+Chapter 1 described an experiment by (1) the set $\mathcal Z$ of possible outcomes and (2) the response frequencies of each outcome under each $\theta$. After chapters 3, 4 and 6 that becomes: for each $\theta$, a probability distribution on $\mathcal Z$, summarised by a density $f(z \mid \theta)$. **$f(z \mid \theta)$ completely specifies the model of the experiment.**
+
+So the model of experiments could also become related to the state-of-nature model already determines $f$: in the cord problem, "fibres are $N(\theta, 8)$" *is* the distribution of the observations. The two models aren't always separate.
+
+### 6.1 Specifications of distributions
+
+Normal with mean, variance or both depending on $\theta$ is the common default. Sometimes another distribution suggests itself.
+
+**Exponential.** Lifetime of a radio tube; time between Geiger-counter clicks. With mean $a$:
+
+$$f(x) = \frac{1}{a} e^{-x/a} \quad (x \ge 0), \qquad f(x) = 0 \quad (x < 0)$$
+
+Figure 8.1: the density starts at $1/a$ and decays; the cdf $F(x) = 1 - e^{-x/a}$ rises from 0 toward 1, reaching $0.63$ at $x = a$. Related fact: radioactivity decays as $R = ce^{-bt}$.
+
+**Symmetric.** $f(\theta + x) = f(\theta - x)$ with $\theta$ the centre. The normal; the sum of two ideal dice.
+
+**Unimodal.** A single peak at the mode $\theta$: $f$ non-decreasing up to $\theta$, non-increasing after it. Exam-grade histograms often look bimodal.
+
+::: {.callout-note}
+
+## Exercises 8.1–8.3, quick answers
+
+8.1: an ideal dial (uniform on $0$ to $1$) is symmetric about $1/2$; the exponential is not, it has no left tail at all. 8.2: the normal is unimodal; the exponential is too, with mode at $0$ (the first inequality is vacuous, the second holds since $f$ decreases). 8.3: adult male heights, unimodal; men and women pooled, two overlapping humps, likely bimodal or at least flattened.
+:::
+
+### 6.2 Models concerned with relations between variables
+
+Physics has exact relations (Boyle's law, Newton's laws): one variable is a function of the others. When data carry random error too large to ignore, a model relating the *random variables themselves* fails; height doesn't determine weight. What can be modelled is a *parameter* of the distribution: the average weight of people of height $x$,
+
+$$E(\mathbf Y \mid x)$$
+
+called the **regression of $Y$ on $X$**. The weakest model is "$E(\mathbf Y \mid x)$ increases with $x$." Dull for height and weight; interesting for honesty and intelligence, or income and sleep.
+
+Sharper models prescribe the form. Penicillin yield $Y$ against temperature $t$:
+
+1. $E(\mathbf Y \mid t) = A + Bt$
+2. $E(\mathbf Y \mid t) = A + Bt + Ct^2$
+3. $E(\mathbf Y \mid t) = A + B\log t$
+
+Model 2 contains model 1 ($C = 0$). With $B > 0$, models 1 and 3 say yield increases with $t$. None of them should be trusted over a wide range: the organism dies at high $t$, and below some $t$ the yield is exactly zero. A model is local.
+
+::: {.callout-warning}
+
+## The fallacy that relations-between-variables models invite
+
+Among elementary-school children, faster runners are better spellers, beyond any doubt. Both increase with age. A model that leaves out an important variable produces nonsense, and the nonsense can be statistically rock-solid.
+:::
+
+### Self-test
+
+- Q: What single object specifies the model of an experiment? *(A: the density $f(z \mid \theta)$.)*
+- Q: Write the exponential density with mean $a$ and name two things it models. *(A: $(1/a)e^{-x/a}$; tube lifetimes, Geiger inter-arrival times.)*
+- Q: Define symmetric and unimodal. *(A: $f(\theta+x) = f(\theta-x)$; single peak, monotone on each side of the mode.)*
+- Q: Why model $E(\mathbf Y \mid x)$ rather than $\mathbf Y$ as a function of $x$? *(A: with large random error no function of $x$ gives $Y$; the conditional mean is what's stable.)*
+- Q: What's wrong with "runners spell better"? *(A: age is missing from the model.)*

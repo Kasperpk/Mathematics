@@ -1,0 +1,1497 @@
+---
+title: "Exercises: The computation of Bayes strategies"
+subtitle: "Worked exercises for chapter 6 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Chapter 6 exercises — index
+
+
+## 1. Bayes action and risk (no-data problems, equal prior unless stated)
+
+- [6.1 Contractor with no data](#sec-6-1-contractor-with-no-data) — Contractor (Example 1.1) → $a_3$ 30-amp, Bayes risk 1
+- [6.2 My own decision problem with no data](#sec-6-2-my-own-decision-problem-with-no-data) — Ex. 1.3 → $a_2$ for any prior below 73% on $\theta_1$
+- [6.3 Air conditioners with no data](#sec-6-3-air-conditioners-with-no-data) — Ex. 1.5 → $a_1$ take, risk 2/3; preview of the posterior method
+- [6.4 Rain problem with no data](#sec-6-4-rain-problem-with-no-data) — Example 5.1 → $a_2$ raincoat, risk 1; raincoat is Bayes for $1/3 \le p \le 2/3$
+- [6.5 Cookie jar with no data](#sec-6-5-cookie-jar-with-no-data) — Ex. 5.18 → don't punish, risk 0.5; punish only above 80% confidence
+- [6.6 Exercise 5.45 with no data, an inadmissible action](#sec-6-6-exercise-5-45-with-no-data-an-inadmissible-action) — → $a_1$, risk 1.5; $a_2$ is never Bayes
+- [6.7 What is a crystal ball worth](#sec-6-7-what-is-a-crystal-ball-worth) — $P(\text{rain}) = 0.4$ → worth 1 = Bayes risk in regret units (not 1.8)
+
+## 1. Graphical presentation of Bayes action and risk
+
+- [6.8 Bayes risk lines for 5.45](#sec-6-8-bayes-risk-lines-for-5-45) — three lines in $w$; $a_2$ never lowest
+- [6.9 Bayes risk lines for the cookie jar](#sec-6-9-bayes-risk-lines-for-the-cookie-jar) — two lines, crossover at the 80% breakeven
+
+## 2. Conditional probability
+
+- [6.10 Line-up, when are 1 and 2 together](#sec-6-10-line-up-when-are-1-and-2-together) — $4/15$ for "1 not at end"; $1/3$ overall (add the two cases)
+- [6.11 Heart, spade, heart in succession](#sec-6-11-heart-spade-heart-in-succession) — $\frac{13}{52}\cdot\frac{13}{51}\cdot\frac{12}{50} = 13/850$
+- [6.12 Drawing a pair](#sec-6-12-drawing-a-pair) — first card anything, then $3/51 = 1/17$
+- [6.13 Sharp's expected winnings with the wink](#sec-6-13-sharp-s-expected-winnings-with-the-wink) — 16 cents; two conditional cases weighted by 0.3 / 0.7, or cell by cell
+- [6.14 How many parameters in a two-way table](#sec-6-14-how-many-parameters-in-a-two-way-table) — 3 (four cells minus "sum to 1"); margins alone don't fix the overlap
+- [6.15 Two-way table for the socks](#sec-6-15-two-way-table-for-the-socks) — cells $20, 35, 35, 42$ /132; $P\{A \mid B\} = 4/11 = P\{B \mid A\}$
+- [6.16 Two-way table for North Phiggins weather](#sec-6-16-two-way-table-for-north-phiggins-weather) — cells $0.48, 0.12, 0.12, 0.28$; margins 0.6/0.4 both ways (consistency check)
+- [6.17 Poker draw for two spades](#sec-6-17-poker-draw-for-two-spades) — 10 spades left of 47: $\frac{10}{47}\cdot\frac{9}{46} \approx 0.042$
+- *6.18 Dice sum 6, the first die* — five equally likely outcomes; $1/5$ and $1/5$
+- *6.19 Dice sum 6, either die* — $2/5$ for a 1, still $1/5$ for a 3
+
+::: {.callout-note}
+
+## Chapter takeaways so far
+
+1. **No-data Bayes action** = the action minimising $\sum_\theta w_\theta\, r(\theta, a)$. No prior, no Bayes action.
+2. **Loss vs regret never changes the Bayes action** — only the reported Bayes risk.
+3. **Bayes risk in regret units = value of perfect information** (6.7). Ceiling on what any experiment is worth.
+4. **The loss table's asymmetry, not the prior, usually decides** — check the breakeven prior (6.2: 73%, 6.5: 80%, 6.4: the middle third).
+5. **An action that is Bayes for no prior is inadmissible** (6.6) — the chapter-5 link.
+6. **Adding data** = replace the prior with the posterior $w(\theta\mid z)$ and repeat per observation (6.3 preview).
+7. **Conditioning = restrict to the given set, then renormalise** (6.15, 6.18, 6.19). Write down what has left the pool before each factor (6.11, 6.17).
+8. **A conditional expectation is not yet an expectation** — weight the cases by how often they occur (6.13). Cell-by-cell on the joint table skips the divide-then-multiply.
+9. **A two-way table has 3 free numbers** (6.14); margins alone can't tell you the overlap. Check the margins for consistency when the table is built from stated rates (6.16).
+:::
+
+
+## Exercise 6.1 — The contractor with no data {#sec-6-1-contractor-with-no-data}
+
+
+::: {.callout-note}
+
+## The task
+
+In Example 1.1, the contractor has gathered **no data**, but is told each state of nature has a priori probability $1/3$. Which action should he take, and what is the Bayes risk?
+:::
+
+### The tool: Bayes action for a no-data problem
+
+::: {.callout-tip}
+
+## Definitions
+
+Given a priori probabilities $\bar w = (w_1, \dots, w_k)$ and an action $a$, the **Bayes risk of $a$** is the prior-weighted average loss (or regret):
+$$B(\bar w, a) = w_1\, r(\theta_1, a) + w_2\, r(\theta_2, a) + \dots + w_k\, r(\theta_k, a)$$
+
+- **Bayes action** = the $a$ that makes $B(\bar w, a)$ smallest
+- **Bayes risk** $B(\bar w) = \min_a B(\bar w, a)$ — the risk of the Bayes action
+
+With no data there are no observations to condition on, so the only "strategies" are the actions themselves.
+:::
+
+### Step 1 — Loss table (Table 1.1) and regret table
+
+| $\theta$ ↓ / $a$ →             | $a_1$: 15 amp | $a_2$: 20 amp | $a_3$: 30 amp |
+| ------------------------------ | ------------- | ------------- | ------------- |
+| $\theta_1$: family uses 15 amp | **1**         | 2             | 3             |
+| $\theta_2$: family uses 20 amp | 5             | **2**         | 3             |
+| $\theta_3$: family uses 30 amp | 7             | 6             | **3**         |
+
+Regret = loss − row minimum (bold):
+
+| $\theta$   | $a_1$ | $a_2$ | $a_3$ |
+| ---------- | ----- | ----- | ----- |
+| $\theta_1$ | 0     | 1     | 2     |
+| $\theta_2$ | 3     | 0     | 1     |
+| $\theta_3$ | 4     | 3     | 0     |
+
+### Step 2 — Bayes risk of each action, $\bar w = (\tfrac13, \tfrac13, \tfrac13)$
+
+$$B(\bar w, a_1) = \tfrac13(0 + 3 + 4) = \tfrac73 \approx 2.33$$
+$$B(\bar w, a_2) = \tfrac13(1 + 0 + 3) = \tfrac43 \approx 1.33$$
+$$B(\bar w, a_3) = \tfrac13(2 + 1 + 0) = 1$$
+
+::: {.callout-tip}
+
+## Answer
+
+**Bayes action: $a_3$ — install the 30-amp wire.** Bayes risk $B(\bar w) = 1$.
+:::
+
+Cross-check in raw loss units: $\tfrac{13}{3},\ \tfrac{10}{3},\ \tfrac{9}{3}$ → same winner, $a_3$, with Bayes risk 3. Every action shifted by the same $\tfrac13(1+2+3) = 2$.
+
+::: {.callout-note}
+
+## Why loss and regret always agree on the Bayes action
+
+Regret subtracts a constant $m_\theta$ from each **row**. Averaged over the prior, that subtracts $\sum_\theta w_\theta m_\theta$ from **every** action's Bayes risk — the same number for all of them. Ranking unchanged; only the units of the reported Bayes risk change.
+:::
+
+### Interpretation
+
+- With a flat prior, the expensive wire wins because **under-installing is punished harder** (regrets 3 and 4) than over-installing (regrets 1 and 2). The asymmetry of the loss table decides it.
+- **Bayes risk in regret units = expected value of perfect information.** The contractor should never pay more than 1 (in these units) for any survey or test that reveals the family's usage. That's the ceiling on what the data-gathering of Example 1.1 can be worth.
+
+***
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** What is the Bayes action in a no-data problem?\
+*The action minimising the prior-weighted average loss $B(\bar w, a) = \sum_\theta w_\theta\, r(\theta, a)$.*
+
+**Q2.** Does it matter whether you compute $B(\bar w, a)$ from losses or from regrets?\
+*Not for the choice — regret shifts every action's Bayes risk by the same constant. It only changes the reported risk.*
+
+**Q3.** What does the Bayes risk (in regret units) tell you about the value of an experiment?\
+*It's the expected value of perfect information — an upper bound on what any experiment can be worth.*
+
+**Q4.** Why does $a_3$ win here even though it's never the cheapest in any single state?\
+*Because its worst regret (2) is small, while $a_1$ and $a_2$ carry large regrets (4 and 3) in the states they're wrong for. Averaging rewards the action that's "never far off".*
+:::
+
+
+## Exercise 6.2 — My own decision problem with no data {#sec-6-2-my-own-decision-problem-with-no-data}
+
+
+::: {.callout-note}
+
+## The task
+
+Find the Bayes action and Bayes risk for the no-data version of the problem set up in Exercise 1.3, when the states of nature have **equal probability**.
+:::
+
+### Setup (reduced from 1.3 to two states, two actions)
+
+**States of nature**
+
+- $\theta_1$: With the inner work practice and work this relationship could become a long-term beneficial one
+- $\theta_2$: Even with the inner work practice and work it would still not be a long-term win-win relationship because we are 1) either us specifically are not meant to be or 2) romantic/monogamious relationships are actually never a healthy construct
+
+**Actions**
+
+- $a_1$: Reach out and tell the person that i have feelings for them
+- $a_2$: Focus on my inner work only and move on
+
+**Loss table**
+
+| $\theta$   | $a_1$ reach out | $a_2$ move on |
+| ---------- | --------------- | ------------- |
+| $\theta_1$ | 0               | 3             |
+| $\theta_2$ | 8               | 0             |
+
+The row minimum is 0 in both rows, so **regret = loss** here. Nothing to convert.
+
+### Part A — Equal prior, as the exercise asks: $\bar w = (\tfrac12, \tfrac12)$
+
+$$B(\bar w, a_1) = \tfrac12(0) + \tfrac12(8) = 4$$
+$$B(\bar w, a_2) = \tfrac12(3) + \tfrac12(0) = 1.5$$
+
+::: {.callout-tip}
+
+## Answer (equal prior)
+
+**Bayes action: $a_2$ — focus on inner work and move on.** Bayes risk $1.5$.
+:::
+
+### Part B — My own prior
+
+Looking at some research and statistics it turns out that over the full lifecycle of _all_ relationships—including those that fail, separate, or stay together miserably—the final percentage of couples that achieve a **lifelong, healthy, "win-win" relationship is roughly 30% to 35%**.
+
+So the prior is probably around 35-40 percent. Since i have already perhaps mocked up by saying or doing things that stresses her out the prior might be even lower. For example i have not been able to hold integrity and *differentiation* in the beginning of the relationship which caused me to cross my own boundaries, creating resentment in both of us. (It's ever really only a win-win or lose-lose) so if i lose the other person does as well. I didn't knew that.
+
+::: {.callout-warning}
+
+## Consistency check
+
+The original note said "70% chance of $\theta_1$" but the table and arithmetic used $w(\theta_1) = 0.3$. The research paragraph above supports **$w(\theta_1) \approx 0.3$**, so that is the prior used here. (It doesn't change the answer either way — see the breakeven below.)
+:::
+
+| $\theta$   | $a_1$ | $a_2$ | $w$ |
+| ---------- | ----- | ----- | --- |
+| $\theta_1$ | 0     | 3     | 0.3 |
+| $\theta_2$ | 8     | 0     | 0.7 |
+
+$$B(\bar w, a_1) = 0.3(0) + 0.7(8) = 5.6$$
+$$B(\bar w, a_2) = 0.3(3) + 0.7(0) = 0.9$$
+
+::: {.callout-tip}
+
+## Answer (my prior)
+
+**Bayes action: $a_2$.** Bayes risk $0.9$.
+:::
+
+### How robust is this? The breakeven prior
+
+Let $p = w(\theta_1)$. Reaching out is the Bayes action only when
+$$8(1-p) < 3p \iff p > \tfrac{8}{11} \approx 0.73$$
+
+::: {.callout-important}
+
+## Takeaway
+
+$a_2$ is the Bayes action for **every** prior below 73% confidence in $\theta_1$ — including the equal prior, my 30% estimate, and even the mistaken "70%". The conclusion doesn't hinge on getting the prior exactly right; it hinges on the loss table's asymmetry (8 vs 3).
+:::
+
+Bayes risk in regret units, $0.9$, is the expected value of perfect information: the most it would be worth to *know* which state holds.
+
+### Reflection (my notes)
+
+So clearly the best action is to focus on inner work and move on. Now i can also see what i have done wrong. I have really done something stupid for myself with the choices i have made lately towards her.
+
+**Looking back**\
+I think it's time to also look abit back on this and think what i could have done differently? Well first of all there were miniature signs because i do such high performant work that i feel instantly if something is impacting my focus and there was. I tried to highlight it and she responded nicely, but what else could i have done there?
+
+Not sure. I think the best action would have been to focus 100% on deep work and just said now this is what i do.
+
+What is the best i can do now? Well it's action 2 to focus on my inner work and participate in all the work by PBM and try to regain some abilities and otherwise focus on my own work.
+
+It has been sort of a mess unfortunately i haven't been able to know her before i met here. I think what i need to do is practice full integrity. Think about the way i approached her in the summerhouse and continue with that. Stay with that. It is okay to be somewhat concerned about that health thing. But also voice it more concretely and say that i don't want things to end but i want to highlight it right now.
+
+***
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** Why is the regret table identical to the loss table in this problem?\
+*Each row's minimum loss is already 0, so subtracting it changes nothing.*
+
+**Q2.** With an equal prior, what are the Bayes risks of $a_1$ and $a_2$?\
+*4 and 1.5 — $a_2$ wins.*
+
+**Q3.** How confident in $\theta_1$ would I have to be before $a_1$ becomes the Bayes action?\
+*More than $8/11 \approx 73\%$.*
+
+**Q4.** What decides the answer here — the prior or the loss table?\
+*Mostly the loss table: the 8-vs-3 asymmetry makes $a_2$ win across almost the whole range of priors.*
+:::
+
+
+## Exercise 6.3 — The air-conditioner problem with no data {#sec-6-3-air-conditioners-with-no-data}
+
+
+::: {.callout-note}
+
+## The task
+
+"Do the same for the example of Exercise 1.5" — i.e. as in 6.1 and 6.2: the **no-data** version with **equal a priori probabilities**, $\bar w = (\tfrac13, \tfrac13, \tfrac13)$.
+:::
+
+::: {.callout-note}
+
+## "But 1.5 never gave a prior?"
+
+Correct — and that's the point. Without *some* prior there is no Bayes action at all; the prior is the ingredient that turns three separate loss numbers into one number you can minimise. The exercise inherits the equal prior from 6.1/6.2, and 1.5(c) already hinted at it ("if $\theta_1, \theta_2, \theta_3$ were equally likely").
+:::
+
+### Setup
+
+Settlers must decide whether to bring air conditioners to East Phiggins. In this version there is **no report from Mr. Clark** — just the prior.
+
+- **Actions**: $a_1$ take air conditioners, $a_2$ leave them behind
+- **States**: $\theta_1$ 80% very hot / 20% hot · $\theta_2$ 50 / 30 / 20 · $\theta_3$ 20 / 30 / 50 (very hot / hot / mild)
+
+**Loss table** (Table 1.9) and **regret table** (row minima 3, 3, 1):
+
+| $\theta$   | $a_1$ take | $a_2$ leave |     | regret $a_1$ | regret $a_2$ |
+| ---------- | ---------- | ----------- | --- | ------------ | ------------ |
+| $\theta_1$ | 3          | 10          |     | 0            | 7            |
+| $\theta_2$ | 3          | 4           |     | 0            | 1            |
+| $\theta_3$ | 3          | 1           |     | 2            | 0            |
+
+### Part A — Bayes action with the equal prior
+
+Using regrets:
+$$B(\bar w, a_1) = \tfrac13(0 + 0 + 2) = \tfrac23 \approx 0.67$$
+$$B(\bar w, a_2) = \tfrac13(7 + 1 + 0) = \tfrac83 \approx 2.67$$
+
+::: {.callout-tip}
+
+## Answer
+
+**Bayes action: $a_1$ — take the air conditioners.** Bayes risk $\tfrac23 \approx 0.67$ (regret units).
+:::
+
+Cross-check with raw losses: $B(a_1) = 3$, $B(a_2) = \tfrac13(10+4+1) = 5$. Same action, same gap of 2, Bayes risk 3 in loss units.
+
+### Part B — When would you leave them behind?
+
+$a_2$ is the Bayes action only if
+$$10 w_1 + 4 w_2 + w_3 < 3$$
+With $w_1 = w_2$ this needs $w_3 > \tfrac23$: you'd have to be **more than two-thirds sure** the summer is the mild type. Leaving is a gamble that only pays under a very lopsided prior — because being wrong under $\theta_1$ costs 10.
+
+### Part C — Preview: what the data adds (where chapter 6 is heading)
+
+The "with data" version simply replaces the prior with the **posterior** $w(\theta \mid z) \propto w(\theta)\, P(z \mid \theta)$, then picks the Bayes action for that posterior — one observation at a time.
+
+| Clark saw      | posterior $(\theta_1, \theta_2, \theta_3)$ | $B(a_1)$ | $B(a_2)$ | Bayes action |
+| -------------- | ------------------------------------------ | -------- | -------- | ------------ |
+| $z_1$ very hot | $(0.53, 0.33, 0.13)$                       | 3        | 6.8      | $a_1$ take   |
+| $z_2$ hot      | $(0.25, 0.375, 0.375)$                     | 3        | 4.375    | $a_1$ take   |
+| $z_3$ mild     | $(0, 0.29, 0.71)$                          | 3        | 1.86     | $a_2$ leave  |
+
+Worked row: $z_2$ → $\tfrac13(0.2, 0.3, 0.3)$ normalised $= (0.25, 0.375, 0.375)$; $B(a_2) = 0.25(10) + 0.375(4) + 0.375(1) = 4.375$.
+
+Read the last column top to bottom: **(take, take, leave) = $s_3$** — exactly the equal-prior winner from Exercise 1.5(c). The chapter-1 method (average the whole strategy table, then pick) and the chapter-6 method (update the prior, then pick per observation) give the same strategy, computed in a different order.
+
+::: {.callout-important}
+
+## Regret vs Bayes — the one thing to keep straight
+
+- **Have a prior?** Bayes: minimise expected loss. Regret is *redundant* — it shifts every action by the same constant.
+- **No prior?** Minimax. There regret *matters*: minimax-loss is hijacked by states where every action is bad; minimax-regret strips those out (see Exercises 1.4–1.5).
+- Regret's one gift inside the Bayes world: **Bayes risk in regret units = expected value of perfect information.** Here $0.67$ — the most a perfect forecast of the East Phiggins summer could be worth, and so a ceiling on the value of Mr. Clark's one-day report.
+:::
+
+***
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** Where does the prior in 6.3 come from?\
+*Inherited from 6.1/6.2 — equal a priori probabilities, $1/3$ each.*
+
+**Q2.** Bayes action and risk with the equal prior?\
+*$a_1$ take; risk $2/3$ in regret units (3 in loss units).*
+
+**Q3.** How sure of a mild summer must you be before leaving the air conditioners is the Bayes action?\
+*More than $2/3$ (with the other two states equally likely).*
+
+**Q4.** How does the "with data" Bayes strategy relate to Exercise 1.5(c)?\
+*Updating the prior to the posterior for each $z$ and choosing the Bayes action gives (take, take, leave) — the same strategy $s_3$ that minimised mean average loss in 1.5(c).*
+:::
+
+
+## 6.4 Rain problem with no data {#sec-6-4-rain-problem-with-no-data}
+
+
+::: {.callout-note}
+
+## The task
+
+"Do the same for Example 5.1" — the no-data version of the rain problem, with **equal a priori probabilities** $\bar w = (\tfrac12, \tfrac12)$.
+:::
+
+### Setup
+
+**States of nature** — $\theta_1$: today is a sunny day · $\theta_2$: today is a rainy day
+
+**Actions**
+
+- $a_1$: wear fair-weather outfit
+- $a_2$: wear outfit with raincoat
+- $a_3$: wear outfit with raincoat, boots, rain hat, and umbrella
+
+**Loss table** and **regret table** (row minima 0 and 2):
+
+| $\theta$             | $a_1$ | $a_2$ | $a_3$ | | regret $a_1$ | regret $a_2$ | regret $a_3$ |
+| -------------------- | ----- | ----- | ----- |-| ------------ | ------------ | ------------ |
+| $\theta_1$ (no rain) | 0     | 1     | 3     | | 0            | 1            | 3            |
+| $\theta_2$ (rain)    | 5     | 3     | 2     | | 3            | 1            | 0            |
+
+Reading a cell: the regret of wearing fair-weather clothes when it rains is 3 — that's how much worse $a_1$ is than the best possible choice ($a_3$) in that state.
+
+### Bayes action, equal prior
+
+$$B(\bar w, a_1) = 0.5(0) + 0.5(3) = 1.5$$
+$$B(\bar w, a_2) = 0.5(1) + 0.5(1) = 1$$
+$$B(\bar w, a_3) = 0.5(3) + 0.5(0) = 1.5$$
+
+::: {.callout-tip}
+
+## Answer
+
+**Bayes action: $a_2$ — the raincoat.** Bayes risk 1 (regret units).
+:::
+
+Cross-check in loss units: $2.5,\ 2,\ 2.5$ → same winner, shifted by $0.5(0) + 0.5(2) = 1$.
+
+::: {.callout-note}
+
+## Why the middle option wins
+
+$a_1$ and $a_3$ are each perfect in one state and bad in the other (regret 3). $a_2$ is never perfect but never far off (regret 1 in both). With a 50/50 prior, "never far off" beats "sometimes perfect" — the same pattern as the 30-amp wire in 6.1.
+:::
+
+### Sensitivity: when does the prior flip the answer?
+
+Let $p = P(\text{rain})$. Then $B(a_1) = 3p$, $B(a_2) = 1$, $B(a_3) = 3(1-p)$.
+
+- $a_1$ wins when $3p < 1 \iff p < \tfrac13$
+- $a_3$ wins when $3(1-p) < 1 \iff p > \tfrac23$
+- $a_2$ wins in between: $\tfrac13 \le p \le \tfrac23$
+
+So the raincoat is the Bayes action across the whole middle third of priors — a wide, robust region. (Exercise 6.7 uses $p = 0.4$, which lands inside it.)
+
+***
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** Regret of $a_1$ when it rains, and what it means?\
+*3 — $a_1$ costs 5 when it rains, the best action ($a_3$) costs 2.*
+
+**Q2.** Bayes action and risk with a 50/50 prior?\
+*$a_2$, risk 1.*
+
+**Q3.** For which range of $P(\text{rain})$ is the raincoat the Bayes action?\
+*$1/3 \le p \le 2/3$.*
+
+**Q4.** Why does the "compromise" action beat the two extremes at 50/50?\
+*Its worst regret (1) is far smaller than theirs (3); averaging punishes large regrets.*
+:::
+
+
+## Exercise 6.5 — The cookie jar with no data {#sec-6-5-cookie-jar-with-no-data}
+
+
+::: {.callout-note}
+
+## The task
+
+"Do the same for the problem of Exercise 5.18" — the no-data version with **equal a priori probabilities**.
+:::
+
+### Setup
+
+When Mr. Smith arrives home, Mrs. Smith tells him that a dozen cookies disappeared from the cookie jar. Mr. Smith feels that, if his son John has been naughty and has eaten the cookies without permission, he should be punished.
+
+**States** — $\theta_1$: John is naughty · $\theta_2$: John is innocent\
+**Actions** — $a_1$: punish · $a_2$: do not punish
+
+**Loss table** and **regret table** (row minima 1 and 0):
+
+| $\theta$              | $a_1$ punish | $a_2$ don't | | regret $a_1$ | regret $a_2$ |
+| --------------------- | ------------ | ----------- |-| ------------ | ------------ |
+| $\theta_1$ (naughty)  | 1            | 2           | | 0            | 1            |
+| $\theta_2$ (innocent) | 4            | 0           | | 4            | 0            |
+
+The table is asymmetric on purpose: punishing an innocent child (regret 4) is judged four times worse than letting a naughty one off (regret 1).
+
+### Bayes action, equal prior
+
+$$B(\bar w, a_1) = 0.5(0) + 0.5(4) = 2$$
+$$B(\bar w, a_2) = 0.5(1) + 0.5(0) = 0.5$$
+
+::: {.callout-tip}
+
+## Answer
+
+**Bayes action: $a_2$ — do not punish.** Bayes risk 0.5 (regret units).
+:::
+
+Cross-check in loss units: $2.5$ vs $1$ → same winner, shifted by $0.5(1) + 0.5(0) = 0.5$.
+
+### How sure would Mr. Smith need to be?
+
+Let $p = P(\text{naughty})$. Punishing is the Bayes action only when
+$$4(1-p) < p \iff p > \tfrac45$$
+
+::: {.callout-important}
+
+## Takeaway
+
+With this loss table, punishment needs **more than 80% confidence** of guilt. A 50/50 prior isn't close. The number 4 in the loss table is doing all the work — it encodes "better to let a guilty child go than to punish an innocent one", and the Bayes machinery turns that value judgement into a threshold.
+:::
+
+Bayes risk 0.5 in regret units = the most it would be worth to Mr. Smith to *know* the truth (the value of a perfect investigation).
+
+***
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** Regret of punishing an innocent child, and of not punishing a naughty one?\
+*4 and 1.*
+
+**Q2.** Bayes action and risk at a 50/50 prior?\
+*Do not punish; risk 0.5.*
+
+**Q3.** Above what probability of guilt does punishing become the Bayes action?\
+*$p > 4/5$.*
+
+**Q4.** What in the problem determines that threshold?\
+*The ratio of the two regrets, $4 : 1$. Threshold $= 4/(4+1)$.*
+:::
+
+
+## Exercise 6.6 — Exercise 5.45 with no data {#sec-6-6-exercise-5-45-with-no-data-an-inadmissible-action}
+
+
+::: {.callout-note}
+
+## The task
+
+"Do the same for the problem of Exercise 5.45" — no-data version, **equal a priori probabilities**.
+:::
+
+### Setup
+
+**Loss table** and **regret table** (row minima 1 and 2):
+
+| $\theta$   | $a_1$ | $a_2$ | $a_3$ |     | regret $a_1$ | regret $a_2$ | regret $a_3$ |
+| ---------- | ----- | ----- | ----- | --- | ------------ | ------------ | ------------ |
+| $\theta_1$ | 4     | 3     | 1     |     | 3            | 2            | 0            |
+| $\theta_2$ | 2     | 4     | 6     |     | 0            | 2            | 4            |
+
+### Bayes action, equal prior
+
+$$B(\bar w, a_1) = 0.5(3) + 0.5(0) = 1.5$$
+$$B(\bar w, a_2) = 0.5(2) + 0.5(2) = 2$$
+$$B(\bar w, a_3) = 0.5(0) + 0.5(4) = 2$$
+
+::: {.callout-tip}
+
+## Answer
+
+**Bayes action: $a_1$.** Bayes risk 1.5 (regret units).
+:::
+
+Cross-check in loss units: $3,\ 3.5,\ 3.5$ → same winner, shifted by $0.5(1) + 0.5(2) = 1.5$.
+
+::: {.callout-note}
+
+## Contrast with 6.4
+
+In the rain problem the compromise action won. Here the compromise $a_2$ *loses*: its regret is 2 in **both** states, while $a_1$ is perfect in $\theta_2$ and only 3 off in $\theta_1$. Whether "middle" beats "extreme" depends entirely on the numbers — there's no rule that hedging wins.
+:::
+
+### Sensitivity
+
+Let $p = P(\theta_1)$. Then $B(a_1) = 3p$, $B(a_2) = 2$, $B(a_3) = 4(1-p)$.
+
+- $a_1$ is Bayes for $p < \tfrac23$ (beats $a_2$) and $3p < 4(1-p) \iff p < \tfrac47$ (beats $a_3$) → **$p < 4/7 \approx 0.57$**
+- $a_3$ is Bayes for $p > \tfrac47$ and $4(1-p) < 2 \iff p > \tfrac12$ → **$p > 4/7$**
+- $a_2$ is **never** the Bayes action for any prior: at $p = 4/7$, $a_1$ and $a_3$ both give $12/7 \approx 1.71 < 2$.
+
+::: {.callout-important}
+
+## Takeaway
+
+$a_2$ is never Bayes for any prior — which, by the chapter-5 result (admissible ⟺ Bayes for some prior), means it is **inadmissible**: a mixture of $a_1$ and $a_3$ dominates it. Check: the 50/50 mixture of $a_1$ and $a_3$ has regrets $(1.5, 2)$, which beats $a_2$'s $(2, 2)$ in $\theta_1$ and ties in $\theta_2$.
+:::
+
+***
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** Bayes action and risk at a 50/50 prior?\
+*$a_1$, risk 1.5.*
+
+**Q2.** Is there any prior for which $a_2$ is the Bayes action?\
+*No — $a_1$ or $a_3$ always beats it. So $a_2$ is inadmissible.*
+
+**Q3.** At what prior do $a_1$ and $a_3$ swap?\
+*$P(\theta_1) = 4/7$.*
+
+**Q4.** How does this problem differ from 6.4, where the middle action won?\
+*Only in the numbers: here the compromise's regret (2, 2) is beaten by mixing the extremes; in 6.4 the compromise's (1, 1) was not.*
+:::
+
+
+## Exercise 6.7 — What is a crystal ball worth? {#sec-6-7-what-is-a-crystal-ball-worth}
+
+
+::: {.callout-note}
+
+## The task
+
+If Mr. Nelson had a crystal ball which told him the state of nature, he could take the proper action. How much should he be willing to pay for it if he had **no rain meter** but knew the a priori probability of rain was **0.4**?
+:::
+
+### Setup (from 6.4)
+
+| $\theta$             | $a_1$ | $a_2$ | $a_3$ | | regret $a_1$ | regret $a_2$ | regret $a_3$ | $w$ |
+| -------------------- | ----- | ----- | ----- |-| ------------ | ------------ | ------------ | --- |
+| $\theta_1$ (no rain) | 0     | 1     | 3     | | 0            | 1            | 3            | 0.6 |
+| $\theta_2$ (rain)    | 5     | 3     | 2     | | 3            | 1            | 0            | 0.4 |
+
+### Step 1 — What Nelson does without the crystal ball
+
+Bayes action for $\bar w = (0.6, 0.4)$, in regret units:
+
+$$B(a_1) = 0.6(0) + 0.4(3) = 1.2 \qquad B(a_2) = 0.6(1) + 0.4(1) = 1 \qquad B(a_3) = 0.6(3) + 0.4(0) = 1.8$$
+
+Bayes action $a_2$ (raincoat), **Bayes risk 1**.
+
+### Step 2 — What Nelson does with the crystal ball
+
+The ball tells him $\theta$, so he takes the row-best action every time: $a_1$ on sunny days, $a_3$ on rainy days. His **regret is 0 in every state**, so his expected regret is 0.
+
+### Step 3 — The value of the ball
+
+$$\text{value} = (\text{expected regret without}) - (\text{expected regret with}) = 1 - 0 = 1$$
+
+::: {.callout-tip}
+
+## Answer
+
+**Mr. Nelson should pay up to 1 unit of utility for the crystal ball.** That is exactly the Bayes risk in regret units.
+:::
+
+### Same calculation in raw loss units — and the trap
+
+| | expected loss |
+| --- | --- |
+| Without the ball (take $a_2$) | $0.6(1) + 0.4(3) = 1.8$ |
+| With the ball ($a_1$ if sunny, $a_3$ if rainy) | $0.6(0) + 0.4(2) = 0.8$ |
+| **Value of the ball** | $1.8 - 0.8 = \mathbf{1.0}$ |
+
+::: {.callout-warning}
+
+## The trap: "he'd pay 1.8"
+
+It's tempting to say the ball is worth the whole 1.8, but the ball **doesn't eliminate loss — it eliminates regret**. Even knowing for certain it will rain, Nelson still pays 2 for the full rain gear. The 0.8 of unavoidable loss stays whether or not he owns the ball, so it can't be part of what the ball is worth.
+:::
+
+::: {.callout-important}
+
+## The general result
+
+$$\text{Value of perfect information} = \sum_\theta w_\theta\, L(\theta, a_{\text{Bayes}}) - \sum_\theta w_\theta \min_a L(\theta, a) = \sum_\theta w_\theta\, R(\theta, a_{\text{Bayes}}) = \text{Bayes risk in regret units}$$
+This is *why* regret is worth defining even in the Bayes world: the Bayes risk of the regret table is directly the price of perfect information — and therefore an upper bound on what any real experiment (a rain meter, Mr. Clark's report, the contractor's survey) can be worth.
+:::
+
+### Where this leads
+
+A real rain meter gives *imperfect* information. Its value is
+$$\text{(Bayes risk, no data)} - \text{(Bayes risk, with the meter)}$$
+both in regret units — always between 0 and the crystal-ball value of 1. Computing the second term is what the rest of chapter 6 is about: update the prior to the posterior for each meter reading, take the Bayes action per reading, average.
+
+***
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** What does a crystal ball reduce to zero — loss or regret?\
+*Regret. Some loss is unavoidable even with perfect knowledge.*
+
+**Q2.** Value of the crystal ball at $P(\text{rain}) = 0.4$?\
+*1 — the Bayes risk of the regret table.*
+
+**Q3.** Why is the answer not 1.8?\
+*1.8 is the expected loss without the ball; 0.8 of it remains even with the ball (the cost of rain gear on rainy days). Only the difference, 1.0, is attributable to the ball.*
+
+**Q4.** How does the crystal ball value bound the value of a rain meter?\
+*Perfect information is the best any information can do, so the meter is worth at most 1.*
+:::
+
+
+## 6.8 Bayes risk lines for 5.45 {#sec-6-8-bayes-risk-lines-for-5-45}
+
+Draw figures showing $B(\bar w, a_1), B(\bar w, a_2), B(\bar w, a_3)$ and $B(\bar w)$ for the problem of exercise 5.45.
+
+We had the following setup.
+
+**Loss table** and **regret table** (row minima 1 and 2):
+
+| $\theta$   | $a_1$ | $a_2$ | $a_3$ | | regret $a_1$ | regret $a_2$ | regret $a_3$ |
+| ---------- | ----- | ----- | ----- |-| ------------ | ------------ | ------------ |
+| $\theta_1$ | 4     | 3     | 1     | | 3            | 2            | 0            |
+| $\theta_2$ | 2     | 4     | 6     | | 0            | 2            | 4            |
+
+And we could calculate the bayes action based on the equal likelihood prior as follows. 
+
+### Bayes action, equal prior
+
+$$B(\bar w, a_1) = 0.5(3) + 0.5(0) = 1.5$$
+$$B(\bar w, a_2) = 0.5(2) + 0.5(2) = 2$$
+$$B(\bar w, a_3) = 0.5(0) + 0.5(4) = 2$$
+The graphical figure shows the bayes action and risk for different weights in fact all weights between 0 and 1 which is possible to show in a two-dimensional graph since there are only two states of nature. 
+
+Let's calcluate for the extremes where $w = 0$ and $w = 1$. If $w = 0$ then the state of nature is always $\theta_1$. In that case we have the following results. 
+
+$$B(\bar w, a_1) = 1(3) + 0(0) = 3$$
+$$B(\bar w, a_2) = 1(2) + 0(2) = 2$$
+$$B(\bar w, a_3) = 1(0) + 0(4) = 0$$
+Then action $a_3$ is the best choice. This is easy to read as well from the regret table. Similarly if $w =1$ then it's easy to read that $a_1$ is the bayes action with 0 risk. 
+
+What about at $w = 0.25$ and consequently $1 - w = 0.75$. Here we have that 
+
+$$B(\bar w, a_1) = 0.75(3) + 0.25(0) = 2.25$$
+$$B(\bar w, a_2) = 0.75(2) + 0.25(2) = 2$$
+$$B(\bar w, a_3) = 0.75(0) + 0.25(4) = 1$$
+So if the probability of $\theta_2$ < 0.25 as *a priori* then action $a_3$ is best. Graphically we can see it here that $a_3$ is preferable for small values of $w$ and $a_2$ is never preferable because it never lies lowest on bayes risk. 
+
+![](images/graphical-representation-5-45.svg){fig-alt="Sketch"}
+
+
+## 6.9 Bayes risk lines for the cookie jar {#sec-6-9-bayes-risk-lines-for-the-cookie-jar}
+
+Draw figures showing $B(\bar w, a_1), B(\bar w, a_2), B(\bar w, a_3)$ and $B(\bar w)$ for the problem of cookie jar exercise.
+
+**States** — $\theta_1$: John is naughty · $\theta_2$: John is innocent\
+**Actions** — $a_1$: punish · $a_2$: do not punish
+
+**Loss table** and **regret table** (row minima 1 and 0):
+
+| $\theta$              | $a_1$ punish | $a_2$ don't | | regret $a_1$ | regret $a_2$ |
+| --------------------- | ------------ | ----------- |-| ------------ | ------------ |
+| $\theta_1$ (naughty)  | 1            | 2           | | 0            | 1            |
+| $\theta_2$ (innocent) | 4            | 0           | | 4            | 0            |
+
+The table is asymmetric on purpose: punishing an innocent child (regret 4) is judged four times worse than letting a naughty one off (regret 1). For the equal prior we found that.
+$$B(\bar w, a_1) = 0.5(0) + 0.5(4) = 2$$
+$$B(\bar w, a_2) = 0.5(1) + 0.5(0) = 0.5$$
+If let the $w$ equal 1 it means that John is innocent we have the following. 
+
+$$B(\bar w, a_1) = 0(0) + 1(4) = 4$$
+$$B(\bar w, a_2) = 0(1) + 1(0) = 0$$
+In the other scenario which is not true is that 
+$$B(\bar w, a_1) = 1(0) + 0(4) = 0$$
+$$B(\bar w, a_2) = 1(1) + 0(0) = 1$$
+So we have the extremes here. We can plot it in the graph. We see that $a_1$ is perhaps preferable in the very, very small prior that he is innocent. We see that $a_2$ is always the preferable choice as the bayes risk is lower at virtually any $w$. 
+
+![](images/graphical-representation-5-18.svg){fig-alt="Sketch"}
+
+
+## Exercise 6.10 — Line-up: when are men 1 and 2 together? {#sec-6-10-line-up-when-are-1-and-2-together}
+
+
+::: {.callout-note}
+
+## The task
+
+In Example 6.3 (six men labelled 1–6 lined up at random) find the probability that man 1 is **not** at an end and man 2 is next to him. Then find the probability that 1 and 2 are together, irrespective of where 1 is.
+:::
+
+### Part 1 — 1 not at an end, 2 next to him
+
+In a line of six men, 4 positions are not at an end, so $P\{1 \text{ not at an end}\} = \frac{4}{6}$. Given that, 1 has two neighbouring slots and any of the remaining 5 men could fill a given slot, so $P\{2 \text{ next to } 1 \mid 1 \text{ not at an end}\} = \frac{2}{5}$. Multiply (6.4):
+
+$$\frac{4}{6} \times \frac{2}{5} = \frac{8}{30} = \frac{4}{15}$$
+
+### Part 2 — 1 and 2 together, wherever 1 is
+
+"1 is at an end" and "1 is not at an end" are the only two possibilities and they can't both happen, so add the two cases:
+
+$$P\{\text{together}\} = \underbrace{\tfrac{1}{15}}_{\text{Example 6.3: 1 at an end}} + \underbrace{\tfrac{4}{15}}_{\text{Part 1}} = \frac{5}{15} = \frac{1}{3}$$
+
+::: {.callout-tip}
+
+## Answer
+
+$P\{1 \text{ not at end and 2 next to him}\} = 4/15$; $P\{1 \text{ and } 2 \text{ together}\} = 1/3$.
+:::
+
+::: {.callout-tip}
+
+## Cross-check by counting
+
+Six positions have 5 adjacent pairs. 1 and 2 can occupy a pair in 2 orders, and the other four men fill the rest in $4!$ ways: $5 \cdot 2 \cdot 24 = 240$ arrangements out of $6! = 720$. $240/720 = 1/3$. ✓
+:::
+
+::: {.callout-note}
+
+## What to take away
+
+Splitting on a condition ($1$ at an end / not at an end), computing each branch with the multiplication rule, then **adding the branches** is the same structure as computing $f(z)$ in (6.7): condition on the state, multiply, sum over states.
+:::
+
+
+## Exercise 6.11 — Heart, spade, heart in succession {#sec-6-11-heart-spade-heart-in-succession}
+
+
+::: {.callout-note}
+
+## The task
+
+What is the probability that 3 cards drawn in succession from a pack of 52 playing cards will be a heart, a spade, and a heart respectively?
+:::
+
+In a balanced pack there are 13 of each suit. Chain rule (6.4a): each factor conditions on everything drawn so far.
+
+- First card a heart: $P\{H_1\} = \frac{13}{52}$
+- Second a spade, given one heart is gone: $P\{S_2 \mid H_1\} = \frac{13}{51}$ (all 13 spades still in, 51 cards left)
+- Third a heart, given one heart and one spade are gone: $P\{H_3 \mid H_1 \text{ and } S_2\} = \frac{12}{50}$
+
+$$P\{H_1 \text{ and } S_2 \text{ and } H_3\} = \frac{13}{52} \cdot \frac{13}{51} \cdot \frac{12}{50} = \frac{2028}{132600} = \frac{13}{850} \approx 0.015$$
+
+::: {.callout-tip}
+
+## Answer
+
+$13/850 \approx 1.5\%$.
+:::
+
+::: {.callout-note}
+
+## Which factor changes and which doesn't
+
+The spade factor is $13/51$, not $12/51$: drawing a heart doesn't touch the spades, only the pack size. The second heart factor is $12/50$ because the first heart *is* gone. Keeping track of "what has left the pack" is the whole exercise.
+:::
+
+
+## Exercise 6.12 — Drawing a pair {#sec-6-12-drawing-a-pair}
+
+
+::: {.callout-note}
+
+## The task
+
+What is the probability that 2 cards drawn from a pack of cards will form a pair (have the same number)?
+:::
+
+The first card can be anything — probability 1 that it has *some* number. There are then 3 more cards of that number among the 51 remaining:
+
+$$P\{\text{pair}\} = 1 \cdot \frac{3}{51} = \frac{1}{17} \approx 5.9\%$$
+
+::: {.callout-tip}
+
+## Answer
+
+$1/17$.
+:::
+
+::: {.callout-note}
+
+## Why "the first card is anything" is the right first factor
+
+You are not asked for a *specific* pair (two kings, say), just *a* pair. Conditioning on whatever the first card turned out to be is the trick that avoids summing over all 13 ranks — the same as Example 6.4's birthday problem, where the first person's birthday is "any day".
+:::
+
+
+## Exercise 6.13 — Mr. Sharp's expected winnings with the wink {#sec-6-13-sharp-s-expected-winnings-with-the-wink}
+
+
+::: {.callout-note}
+
+## The task
+
+In Mr. Sharp's betting on big eaters (Example 6.1), suppose that he had to bet one way or the other on each customer. If he bets on big eater, he wins 60 cents or loses 40 cents. If he bets against big eater, he wins 40 cents or loses 60 cents. What is his expected winning on the next customer to come into the restaurant, assuming that Mr. Sharp will connive with the waiter?
+:::
+
+### Setup
+
+|            | $B$ big eater | $\tilde B$ not big eater |     |
+| ---------- | ------------: | -----------------------: | --: |
+| $A$ affluent |         0.2 |                      0.1 | 0.3 |
+| $\tilde A$ not affluent | 0.2 |                     0.5 | 0.7 |
+|            |           0.4 |                      0.6 | 1   |
+
+**Without the waiter** the odds are fair. Betting against big eaters (Sharp's old bet) pays $0.6 \times 40 - 0.4 \times 60 = 24 - 24 = 0$; betting on them pays $0.4 \times 60 - 0.6 \times 40 = 0$ too. The 3-to-2 odds were chosen to make it so.
+
+### With the waiter — two cases, then weight them
+
+The wink tells Sharp which **row** he is in. In each row he bets on the more likely outcome and the posterior from that row gives his expected win. This is why if we can get information that indicate to us which state of nature we are in, we are able to make better guesses or bets. 
+
+**Wink (affluent), probability 0.3.** $P\{B \mid A\} = 0.2/0.3 = 2/3$. Bet *on* big eater:
+
+$$\tfrac{2}{3} \times 60 - \tfrac{1}{3} \times 40 = 40 - 13.33 = 26.67 \text{ cents}$$
+
+**No wink (not affluent), probability 0.7.** $P\{\tilde B \mid \tilde A\} = 0.5/0.7 = 5/7$. Bet *against* big eater:
+
+$$\tfrac{5}{7} \times 40 - \tfrac{2}{7} \times 60 = 28.57 - 17.14 = 11.43 \text{ cents}$$
+
+**The next customer is affluent 30% of the time and not 70% of the time**, so the expected winning is the weighted average of the two cases:
+
+$$0.3 \times 26.67 + 0.7 \times 11.43 = 8 + 8 = 16 \text{ cents}$$
+
+(Exactly: $0.3 \cdot \tfrac{80}{3} = 8$ and $0.7 \cdot \tfrac{80}{7} = 8$.)
+
+::: {.callout-tip}
+
+## Answer
+
+**16 cents per customer.** The waiter's wink is worth 16 cents a bet to Sharp; before it, the game was worth 0.
+:::
+
+::: {.callout-tip}
+
+## Shortcut through the joint table
+
+Multiplying each posterior by its row probability just gives back the joint cell, so you can skip the posteriors entirely and work cell by cell: what does Sharp win in each of the four cells, times how often that cell occurs?
+
+| cell | probability | Sharp's bet | result | contribution |
+|---|---:|---|---:|---:|
+| $A, B$ | 0.2 | on | +60 | +12 |
+| $A, \tilde B$ | 0.1 | on | −40 | −4 |
+| $\tilde A, B$ | 0.2 | against | −60 | −12 |
+| $\tilde A, \tilde B$ | 0.5 | against | +40 | +20 |
+
+Sum $= 16$. Same answer; this is the "don't divide by $P\{A\}$, you'll only multiply it back" trick from Table 6.6.
+:::
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+1. The two case values were computed but never **weighted by 0.3 and 0.7 and added**. Two conditional expectations are not yet an expectation; the question asks for one number about "the next customer", who could be either type.
+2. Arithmetic slip in the affluent case: $39.6 - 13.2 = 26.4$, not $34.4$ (and with exact fractions, $26.67$).
+3. Rounding $2/3 \to 0.66$ and $5/7 \to 0.71$ leaks error; keep fractions until the end.
+:::
+
+::: {.callout-note}
+
+## Decision-theory reading
+
+This is a Bayes-strategy problem in disguise. States: $B / \tilde B$. Observation: wink / no wink. Actions: bet on / bet against. Sharp's rule "on if wink, against if not" is the Bayes strategy, and 16 cents is the negative of its Bayes risk in cents. The 0 without the wink is the no-data Bayes value; the difference, 16 cents, is what the "experiment" (bribing the waiter) is worth — remark 4 of section 4.
+:::
+
+
+## 6.14 How many parameters in a two-way table {#sec-6-14-how-many-parameters-in-a-two-way-table}
+
+
+::: {.callout-note}
+
+## The task
+
+In Table 6.3, eight parameters are listed. However, some of these are related to others. How many parameters are required to enable one to know all the others? (For example, if $P\{A\}$ is used, one would not need $P\{\tilde A\} = 1 - P\{A\}$.)
+:::
+
+### The eight parameters
+
+|            | $B$                          | $\tilde B$                          |               |
+| ---------- | ---------------------------- | ----------------------------------- | ------------- |
+| $A$        | $P\{A \text{ and } B\}$        | $P\{A \text{ and } \tilde B\}$        | $P\{A\}$       |
+| $\tilde A$ | $P\{\tilde A \text{ and } B\}$ | $P\{\tilde A \text{ and } \tilde B\}$ | $P\{\tilde A\}$ |
+|            | $P\{B\}$                      | $P\{\tilde B\}$                      | 1             |
+
+Four cells and four margins.
+
+### Counting the constraints
+
+- The four margins are **sums of cells**: $P\{A\} = P\{A \text{ and } B\} + P\{A \text{ and } \tilde B\}$, and likewise for the other three. So once the cells are known, the margins are free.
+- The four cells **sum to 1** (they partition all outcomes). So knowing any three cells gives the fourth.
+
+$$4 \text{ cells} - 1 \text{ constraint} = \mathbf{3} \text{ free parameters}$$
+
+::: {.callout-tip}
+
+## Answer
+
+**Three.** Any three of the cells determine the whole table.
+:::
+
+### Other valid sets of three
+
+The three don't have to be cells. $P\{A\},\ P\{B\},\ P\{A \text{ and } B\}$ works too:
+
+- $P\{A \text{ and } \tilde B\} = P\{A\} - P\{A \text{ and } B\}$
+- $P\{\tilde A \text{ and } B\} = P\{B\} - P\{A \text{ and } B\}$
+- $P\{\tilde A \text{ and } \tilde B\} = 1 -$ (the other three cells)
+
+Sharp's example: $P\{A\} = 0.3$, $P\{B\} = 0.4$, $P\{A \text{ and } B\} = 0.2$ rebuild $0.1, 0.2, 0.5$ immediately. What does **not** work: the two margins alone ($P\{A\}, P\{B\}$). They can't tell you how $A$ and $B$ overlap — with 0.3 and 0.4 the joint cell could be anything from 0 to 0.3.
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+The instinct that you need $P\{A\}$, $P\{B\}$ **and** $P\{A \text{ and } B\}$ was right — a joint probability can't be recovered from margins. The doubt afterwards ("maybe also $P\{A \text{ and } \tilde B\}$ and $P\{\tilde A \text{ and } B\}$") is where it slipped: those two are subtractions from what you already have, so adding them is redundant.
+:::
+
+::: {.callout-note}
+
+## Why this matters later
+
+Three numbers is also what the Bayes machinery needs for a two-state, two-outcome problem: a prior $w$ and two likelihoods $f(z \mid \theta_1), f(z \mid \theta_2)$. Same count, different parametrisation.
+:::
+
+
+## Exercise 6.15 — Two-way table for the socks {#sec-6-15-two-way-table-for-the-socks}
+
+
+::: {.callout-note}
+
+## The task
+
+Construct the two-way classification probability table for the sets $A$ and $B$ of Example 6.2. Compute $P\{A \mid B\}$.
+:::
+
+### Setup
+
+Drawer: 5 black, 7 green; two socks drawn in the dark. $A = \{\text{first sock black}\}$, $B = \{\text{second sock black}\}$.
+
+### Fill the cells with the multiplication rule
+
+Each cell is $P\{\text{first}\} \times P\{\text{second} \mid \text{first}\}$; after one sock is gone, 11 remain.
+
+| cell                                   | computation                                | value             |
+| -------------------------------------- | ------------------------------------------ | ----------------- |
+| $P\{A \text{ and } B\}$ black, black   | $\frac{5}{12} \cdot \frac{4}{11}$           | $\frac{20}{132}$  |
+| $P\{A \text{ and } \tilde B\}$ black, green | $\frac{5}{12} \cdot \frac{7}{11}$      | $\frac{35}{132}$  |
+| $P\{\tilde A \text{ and } B\}$ green, black | $\frac{7}{12} \cdot \frac{5}{11}$      | $\frac{35}{132}$  |
+| $P\{\tilde A \text{ and } \tilde B\}$ green, green | $\frac{7}{12} \cdot \frac{6}{11}$ | $\frac{42}{132}$  |
+
+Check: $20 + 35 + 35 + 42 = 132$. ✓
+
+### The table (in 132nds)
+
+|                  | $B$ second black | $\tilde B$ second green |        |
+| ---------------- | ---------------: | ----------------------: | -----: |
+| $A$ first black  | 20               | 35                      | **55** |
+| $\tilde A$ first green | 35         | 42                      | **77** |
+|                  | **55**           | **77**                  | 132    |
+
+Margins: $P\{A\} = 55/132 = 5/12$ (as it should be), and $P\{B\} = 55/132 = 5/12$ as well.
+
+### $P\{A \mid B\}$
+
+$$P\{A \mid B\} = \frac{P\{A \text{ and } B\}}{P\{B\}} = \frac{20/132}{55/132} = \frac{20}{55} = \frac{4}{11}$$
+
+::: {.callout-tip}
+
+## Answer
+
+$P\{A \mid B\} = 4/11 \approx 0.36$.
+:::
+
+::: {.callout-note}
+
+## Two things worth noticing
+
+1. **$P\{B\} = 5/12$, the same as $P\{A\}$.** Before you look at either sock, the second is black with the same probability as the first. Drawing order doesn't matter for the unconditional probability, only for the conditional one.
+2. **$P\{A \mid B\} = P\{B \mid A\} = 4/11$.** Learning the second sock is black tells you exactly as much about the first as the reverse. That's a symmetry of *this* table (it's symmetric across the diagonal), not a general rule — compare Sharp's table, where $P\{A \mid B\} = 1/2 \ne P\{B \mid A\} = 2/3$.
+:::
+
+
+## 6.16 Two-way table for North Phiggins weather {#sec-6-16-two-way-table-for-north-phiggins-weather}
+
+
+::: {.callout-note}
+
+## The task
+
+Using the information in Section 1 about probability of rain in North Phiggins, construct the two-way classification probability table for $A = \{\text{sunny yesterday}\}$ and $B = \{\text{sunny today}\}$.
+:::
+
+### What Section 1 gave us
+
+- It rains 40% of days, so on a typical day $P\{\text{rain}\} = 0.4$, $P\{\text{sunny}\} = 0.6$.
+- 70% of rainy days are followed by rainy days: $P\{\text{rain today} \mid \text{rain yesterday}\} = 0.7$.
+- 20% of sunny days are followed by rainy days: $P\{\text{rain today} \mid \text{sunny yesterday}\} = 0.2$.
+
+Translate into $A$ and $B$. Yesterday was a typical day, so $P\{A\} = 0.6$, $P\{\tilde A\} = 0.4$. And
+
+- $P\{B \mid A\} = 1 - 0.2 = 0.8$ (sunny after sunny)
+- $P\{B \mid \tilde A\} = 1 - 0.7 = 0.3$ (sunny after rain)
+
+### Fill the cells with (6.4)
+
+| cell | computation | value |
+| --- | --- | ---: |
+| $P\{A \text{ and } B\}$ sunny, sunny | $0.6 \times 0.8$ | 0.48 |
+| $P\{A \text{ and } \tilde B\}$ sunny, rain | $0.6 \times 0.2$ | 0.12 |
+| $P\{\tilde A \text{ and } B\}$ rain, sunny | $0.4 \times 0.3$ | 0.12 |
+| $P\{\tilde A \text{ and } \tilde B\}$ rain, rain | $0.4 \times 0.7$ | 0.28 |
+
+### The table
+
+|                     | $B$ sunny today | $\tilde B$ rain today |         |
+| ------------------- | --------------: | --------------------: | ------: |
+| $A$ sunny yesterday |            0.48 |                  0.12 | **0.6** |
+| $\tilde A$ rain yesterday |      0.12 |                  0.28 | **0.4** |
+|                     |         **0.6** |               **0.4** | 1       |
+
+::: {.callout-tip}
+
+## Answer
+
+Cells $0.48,\ 0.12,\ 0.12,\ 0.28$; margins $0.6 / 0.4$ both ways.
+:::
+
+::: {.callout-tip}
+
+## A consistency check the book is quietly relying on
+
+The column margin came out as $P\{B\} = 0.48 + 0.12 = 0.60$ — the same 60% sunny as yesterday. That is not automatic: it says the 40% long-run rain rate and the 70%/20% carry-over rates agree with each other ($0.6 \times 0.2 + 0.4 \times 0.7 = 0.40$ rain today). Had Mr. Solomon quoted, say, 80%/20%, the table would give $P\{\text{rain today}\} = 0.44 \ne 0.40$ and his three numbers would contradict each other.
+:::
+
+::: {.callout-note}
+
+## Link back to Section 1
+
+Lancaster's "use 0.3/0.7 after a rainy day" is just the $\tilde A$ row of this table renormalised: $0.12/0.4 = 0.3$ sunny, $0.28/0.4 = 0.7$ rain. And "0.8/0.2 after a sunny day" is the $A$ row: $0.48/0.6$, $0.12/0.6$. The table is the source both of his priors *and* of the check that they're consistent.
+:::
+
+
+## Exercise 6.17 — Poker draw for two spades {#sec-6-17-poker-draw-for-two-spades}
+
+
+::: {.callout-note}
+
+## The task
+
+If a poker hand has 3 spades and 2 hearts, and the 2 hearts are discarded, what is the probability that 2 spades will be drawn?
+:::
+
+### Setup
+
+The 5 cards in the hand are out of the pack, and the two discarded hearts don't go back. So the draw is from the $52 - 5 = 47$ unseen cards. Of the 13 spades, **3 are in the hand**, so **10 spades remain** among those 47.
+
+### Two draws, chained
+
+- First draw a spade: $P\{S_1\} = \frac{10}{47}$
+- Second a spade, given the first was: $P\{S_2 \mid S_1\} = \frac{9}{46}$
+
+$$P\{S_1 \text{ and } S_2\} = \frac{10}{47} \cdot \frac{9}{46} = \frac{90}{2162} = \frac{45}{1081} \approx 0.042$$
+
+::: {.callout-tip}
+
+## Answer
+
+$45/1081 \approx 4.2\%$. (The odds of completing the flush this way are about 24 to 1 against.)
+:::
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+It started from **9** spades in the pool. The hand holds 3 spades, and $13 - 3 = 10$, so the first factor is $10/47$ and the second $9/46$. The method was right; the count was off by one, which is the usual failure mode in these — always write down explicitly what has left the pack and why.
+:::
+
+::: {.callout-note}
+
+## Same shape as 6.11 and 6.15
+
+"What's left after the first event" is the entire content of the conditional factor. Here the first spade drawn removes one spade *and* one card; the hand had already removed three spades and five cards.
+:::
+
+
+## 6.20 Computing posterior probabilities from example 1.1 {#sec-6-20-computing-posterior-probabilities-from-example-1-1}
+
+In example 1.1 we had 3 possible **states of nature** (θ = the house's true draw) × 3 possible **actions** (a = the wire he installs). In this exercise we have to assume that each are equally likely that is $\frac 1 3$ for each of them. 
+
+| State of nature ↓ / Action →   | $a_1$: install 15 amp | $a_2$: install 20 amp | $a_3$: install 30 amp |
+| ------------------------------ | --------------------- | --------------------- | --------------------- |
+| $\theta_1$: family uses 15 amp | **1**                 | 2                     | 3                     |
+| $\theta_2$: family uses 20 amp | 5                     | **2**                 | 3                     |
+| $\theta_3$: family uses 30 amp | 7                     | 6                     | **3**                 |
+
+We have begun transforming that into the regret table where we have the following. 
+
+| State of nature ↓ / Action →   | $a_1$: install 15 amp | $a_2$: install 20 amp | $a_3$: install 30 amp |
+| ------------------------------ | --------------------- | --------------------- | --------------------- |
+| $\theta_1$: family uses 15 amp | 0                     | 1                     | 2                     |
+| $\theta_2$: family uses 20 amp | 3                     | 0                     | 1                     |
+| $\theta_3$: family uses 30 amp | 4                     | 3                     | 0                     |
+
+We had the experiments which is used to learn and the priors are put to the right here. These are conditional probabilities of making observations given different states of nature. 
+
+| State of nature ↓ / Response → | $z_1$: 10 amp | $z_2$: 12 amp | $z_3$: 15 amp | $z_4$: 20 amp | $\bar w$    |
+| ------------------------------ | ------------- | ------------- | ------------- | ------------- | ----------- |
+| $\theta_1$: 15 amp             | 1/2           | 1/2           | 0             | 0             | $\frac 1 3$ |
+| $\theta_2$: 20 amp             | 0             | 1/2           | 1/2           | 0             | $\frac 1 3$ |
+| $\theta_3$: 30 amp             | 0             | 0             | 1/3           | 2/3           | $\frac 1 3$ |
+
+From here we want to find the a posteriori probabilities, the conditional probabilities of the states of nature given the different data we observe. We currently have the conditional probabilities of observing different things given states of nature, but we need the updates posterior. 
+
+We use the definition of conditional probability as 
+
+$$w_i = P\{\theta = \theta_i | Z = z_i\} = \frac {P\{\theta = \theta_i \text{ and } Z = z_i\}} {P\{Z = z_i\}}$$
+Evaluating the numerator is the joint probability for which we have the formula. 
+$$P\{A \text{ and } B\} = {P\{A\}} \times P\{B \mid A\}$$
+So we can find it from the data we have already. The denominator is the sum of the probability of observing$z$ which is the sum of the conditional probabilities we have now found in the numerator.  
+
+|                          | $z_1 (10 amp)$                            | $z_2 (12 amp)$                            | $z_3 (15 amp)$                            | $z_4 (20 amp)$                            |
+| ------------------------ | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| $w_1 f(z \mid \theta_1)$ | $\frac 1 3\times \frac 1 2$ = $\frac 1 5$ | $\frac 1 3\times \frac 1 2$ = $\frac 1 5$ | $\frac 1 3\times 0$ = $0$                 | $\frac 1 3\times 0$ = $0$                 |
+| $w_2 f(z \mid \theta_2)$ | $\frac 1 3\times 0$ = $0$                 | $\frac 1 3\times \frac 1 2$ = $\frac 1 5$ | $\frac 1 3\times \frac 1 2$ = $\frac 1 5$ | $\frac 1 3\times 0$ = $0$                 |
+| $w_3 f(z \mid \theta_3)$ | $\frac 1 3\times 0$ = $0$                 | $\frac 1 3\times 0$ = $0$                 | $\frac 1 3\times \frac 1 3$ = $\frac 1 6$ | $\frac 1 3\times \frac 2 3$ = $\frac 1 3$ |
+| $f(z)$                   | 0.2                                       | 0.4                                       | 0.366                                     | 0.33                                      |
+
+Now we can calculate the posterior probabilities, which we see here. So what we see is that if we observe $z_1$ then given our priors we now have a posterior of 1, that is the whole weight is on the state of nature $\theta_1$ that the family uses 15 amp. 
+
+| $w_1$ | 1   | $\frac {0.2} {0.4} = 0.5$ | 0                               | 0   |
+| ----- | --- | ------------------------- | ------------------------------- | --- |
+| $w_2$ | 0   | $\frac {0.2} {0.4} = 0.5$ | $\frac {0.2} {0.366} = 0.546$   | 0   |
+| $w_3$ | 0   | 0                         | $\frac {0.166} {0.366} = 0.455$ | 1   |
+|       |     |                           |                                 |     |
+
+We can now solve the no-data problem an choose the $a_1$ with the minimum regret of 0. 
+
+
+## 6.21 Computer posterior probabilities of own example {#sec-6-21-computer-posterior-probabilities-of-own-example}
+
+We have states of nature 
+
+$\theta_1$ : The partner is the right\
+$\theta_2$ : The partner is not right, but a short term solution to a long term problem.
+
+Actions 
+
+$a_1$ : Talk to her over phone\
+$a_2$ : Talk to her face to face\
+$a_3$ : Don't talk to her and work on getting over it 
+
+Loss table
+
+| $L(\theta, s)$ | $a_1$ | $a_2$ | $a_3$ |
+| -------------- | ----- | ----- | ----- |
+| $\theta_1$     | 1     | 0     | 3     |
+| $\theta_2$     | 5     | 4     | 0     |
+
+I found from some research that it's perhaps 0.3 or 0.4 of relationships that are healthy long-term. I think though that it could be good so perhaps it's 50/50 as a prior but i would say that it's been climbing up for me lately. So let's work with that prior.
+
+We will turn it into a regret table although it looks exactly the same because the minimum loss in both states of nature is 0.
+
+| $R(\theta, s)$ | $a_1$ | $a_2$ | $a_3$ |
+| -------------- | ----- | ----- | ----- |
+| $\theta_1$     | 1     | 0     | 3     |
+| $\theta_2$     | 5     | 4     | 0     |
+
+We have some observations i can make 
+
+$z_1$ : She is a strong communicator\
+$z_2$ : She has a loving pressence\
+$z_3$ : She brings peace and calm to my life and there is no drama\
+$z_4$ : She brings drama to my life and does not respect boundaries
+
+| $f(z, \theta)$ | $z_1$       | $z_2$       | $z_3$       | $z_4$       |
+| -------------- | ----------- | ----------- | ----------- | ----------- |
+| $\theta_1$     | $\frac 2 3$ | $\frac 2 3$ | $\frac 2 3$ | 0           |
+| $\theta_2$     | 0           | 0           | 0           | $\frac 2 3$ |
+
+It's a difficult problem to define but let's try to work with these pieces of information. 
+
+No we have priors and conditional probabilities of observations given states of nature. Now we need to find the conditional probability of the states of nature $\bar w$, the posterior for the states of nature given the data we are recieving. 
+
+|                          | $z_1$                              | $z_2$                              | $z_3$                              | $z_4$                              | $w$ |
+| ------------------------ | ---------------------------------- | ---------------------------------- | ---------------------------------- | ---------------------------------- | --- |
+| $w_1 f(z \mid \theta_1)$ | $0.5 \times \frac 2 3 = \frac 1 3$ | $0.5 \times \frac 2 3 = \frac 1 3$ | $0.5 \times \frac 2 3 = \frac 1 3$ | 0                                  | 0.5 |
+| $w_1 f(z \mid \theta_2)$ | 0                                  | 0                                  | 0                                  | $0.5 \times \frac 2 3 = \frac 1 3$ | 0.5 |
+| $f(z)$                   | $\frac 1 3$                        | $\frac 1 3$                        | $\frac 1 3$                        | $\frac 1 3$                        |     |
+
+The posterior probabilities are therefore as follows. 
+
+| $w_1$ | $z_1$ | $z_2$ | $z_3$ | $z_4$ |
+| ----- | ----- | ----- | ----- | ----- |
+| $w_1$ | 1     | 1     | 1     | 0     |
+| $w_2$ | 0     | 0     | 0     | 1     |
+
+Now we can look at the bayes risk and bayes action and solve the no data problem. So if we observe $z_1$ the Bayes action is the one that minimzes the weighted expected regret given the posterior probability computed above from our data and observations. 
+
+When recieving the data of $z_1$, $z_2$ and $z_3$  we actually have the exact same bayes risk and action since the conditional or posterior is exactly the same for each state of nature in those cases. We have the following. 
+
+$B(\bar w, a_1) = 1 \times 1 + 0 \times 5 = 1$
+
+$B(\bar w, a_2) = 1 \times 0 + 0 \times 4 = 0$
+
+$B(\bar w, a_3) = 1 \times 3 + 0 \times 0 = 3$
+
+When recieving the data of $z_4$ we have the following. 
+
+$B(\bar w, a_1) = 0 + 1 \times 5 = 5$
+
+$B(\bar w, a_2) = 0 + 1 \times 4 = 4$
+
+$B(\bar w, a_3) = 0 + 1 \times 0 = 0$
+
+So if we observe that the person is good at communication, have a loving pressence amd brings peace to my life then the best action is to meet face to face. Otherwise it is to not see eachother. 
+
+The weighted average of risk corresponding to Bayes strategy is $\frac 1 3 \times 0 + \frac 1 3 \times 0$ which is 0. So the regret or loss of utility should be 0 if the conditional probabilities, regret and data assumptions for this problem holds.  
+
+
+## 6.22 Computer posterior probabilities of exercise 1.5 {#sec-6-22-computer-posterior-probabilities-of-exercise-1-5}
+
+**Actions**: $a_1$ take air conditioners, $a_2$ leave them behind\
+**States**: 
+
+- $\theta_1$ 80% are very hot and  20% hot 
+- $\theta_2$ 50% are very hot, 30% hot and 20% mild 
+- $\theta_3$ 20% very hot, 30% hot and 50% mild
+
+| $L(\theta, a)$ | $a_1$ take | $a_2$ leave | $R(\theta, a)$ | regret $a_1$ | regret $a_2$ |
+| -------------- | ---------- | ----------- | -------------- | ------------ | ------------ |
+| $\theta_1$     | 3          | 10          |                | 0            | 7            |
+| $\theta_2$     | 3          | 4           |                | 0            | 1            |
+| $\theta_3$     | 3          | 1           |                | 2            | 0            |
+
+Crossing over the bridge one piece of data at the time we can replace the prior with the **posterior** $w(\theta \mid z) \propto w(\theta)\, P(z \mid \theta)$, and pick the Bayes action for that posterior — one observation at a time, with the best of our ability at that time. 
+
+In this example we assume again that the states of nature are $\frac 1 3$ for each. 
+
+The observation $z$ is the weather on the one day we get to see. The states of nature *are* frequency distributions over that weather, so the conditional table $f(z \mid \theta)$ is just the state descriptions copied across (this is what Exercise 1.5 meant by "fill in the frequency table"):
+
+| $f(z \mid \theta)$ | $z_1$ (very hot) | $z_2$ (hot) | $z_3$ (mild) |
+| --------------- | ---------------- | ----------- | ------------ |
+| $\theta_1$      | 0.8              | 0.2         | 0            |
+| $\theta_2$      | 0.5              | 0.3         | 0.2          |
+| $\theta_3$      | 0.2              | 0.3         | 0.5          |
+
+Every row sums to 1: given the state, *some* weather happens.
+
+So now we can calculate the posterior of being in state $\theta$ given some data $z$ as the joint probability of that observation and state combination over the probability of observing that information in general. 
+
+So we use the formulas we have learned 
+$$w_i = P\{\theta = \theta_i | Z = z\} = \frac {P\{\theta = \theta_i \text{ and } Z = z\}} {P\{Z = z\}}$$
+
+$$P\{A \text{ and } B\} = {P\{A\}} \times P\{B \mid A\}$$
+Showing the first 3 calculations and filling out the rest we get the following joint probabilities. 
+
+| $P(z \text{ and } \theta_i)$ | $z_1$ (very hot)               | $z_2$ (hot) | $z_3$ (mild) |
+| ------------------------ | ------------------------------ | ----------- | ------------ |
+| $w_1 f(z \mid \theta_1)$ | $\frac 1 3 \times 0.8 = 0.267$ | 0.067       | 0            |
+| $w_2 f(z \mid \theta_2)$ | $\frac 1 3 \times 0.5 = 0.167$ | 0.100       | 0.067        |
+| $w_3 f(z \mid \theta_3)$ | $\frac 1 3 \times 0.2 = 0.067$ | 0.100       | 0.167        |
+| $f(z)$                   | **0.500**                      | **0.267**   | **0.233**    |
+
+(Check: $0.5 + 0.267 + 0.233 = 1$ — some weather must be observed.)
+
+So finally we have the posterior probabilities here
+
+|       | $z_1$ (very hot)                | $z_2$ (hot)                    | $z_3$ (mild)                   |
+| ----- | ------------------------------- | ------------------------------ | ------------------------------ |
+| $w_1$ | $\frac {0.267} {0.5} = 0.533$   | $\frac {0.067}{0.267} = 0.25$  | 0                              |
+| $w_2$ | $\frac {0.167} {0.5} = 0.333$   | $\frac {0.100}{0.267} = 0.375$ | $\frac{0.067}{0.233} = 0.286$  |
+| $w_3$ | $\frac {0.067} {0.5} = 0.133$   | $\frac {0.100}{0.267} = 0.375$ | $\frac{0.167}{0.233} = 0.714$  |
+
+In fractions: $z_1 \to (8/15, 5/15, 2/15)$, $z_2 \to (1/4, 3/8, 3/8)$, $z_3 \to (0, 2/7, 5/7)$. Every column sums to 1.
+
+Reading: a very hot day points toward $\theta_1$; a mild day rules $\theta_1$ out completely (likelihood 0) and points strongly to $\theta_3$; a hot day says nothing between $\theta_2$ and $\theta_3$ (both 0.3).
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+$f(z_2)$ was added up as 0.226 instead of $0.067 + 0.100 + 0.100 = 0.267$, and the $z_3$ column was divided by something other than $f(z_3)$, giving posteriors $(0, 0.132, 0.33)$ that sum to less than half. **Check every posterior column sums to 1** — that catches both mistakes immediately. Also the first table is the *conditional* $f(z \mid \theta)$, not the joint; the joint is the second table.
+:::
+
+### Bayes action for each observation
+
+Using the regrets on the un-normalised columns (skip the divide, it doesn't change the winner):
+
+- $z_1$: $a_1$ costs $2 \times 0.067 = 0.13$, $a_2$ costs $7 \times 0.267 + 1 \times 0.167 = 2.03$ → **take**
+- $z_2$: $a_1 = 2 \times 0.100 = 0.20$, $a_2 = 7 \times 0.067 + 0.100 = 0.57$ → **take**
+- $z_3$: $a_1 = 2 \times 0.167 = 0.33$, $a_2 = 1 \times 0.067 = 0.07$ → **leave**
+
+Bayes strategy: take the air conditioners unless the observed day is mild. Bayes risk $= 0.13 + 0.20 + 0.07 = 0.40$, against $2/3$ with no data ([6.3 Air conditioners with no data](#sec-6-3-air-conditioners-with-no-data)), so one day's weather is worth about 0.27.
+
+
+## 6.24 Find the a posterior {#sec-6-24-find-the-a-posterior}
+
+We are given that the prior probabilities for the rain problem is 0.6 for sun and 0.4 for rain. Since we have the conditional probabilities from the exercise as 
+
+|         | $z_1$ | $z_2$ | $z_3$ |
+| ------- | ----- | ----- | ----- |
+| no rain | 0.60  | 0.25  | 0.15  |
+| rain    | 0.20  | 0.30  | 0.50  |
+
+We can calculate the posterior by the process we have followed so far. Namely by first finding the joint probability of each state with the data we observe, then dividing by the total probability of that data. We have the following equations. 
+$$P\{B \mid A\} = \frac{P\{A \text{ and } B\}}{P\{A\}}$$
+$$P\{A \text{ and } B\} = {P\{A\}} \times P\{B \mid A\}$$
+
+**Prior 0.6 / 0.4, observe $z_2$ (dubious).** Joint probabilities: $0.6 \times 0.25 = 0.15$ (sun and $z_2$) and $0.4 \times 0.30 = 0.12$ (rain and $z_2$). Their sum is $f(z_2) = 0.27$.
+
+To find the posterior we divide the joint probabilities by $f(z_2)$: $0.15/0.27 = 0.556$ and $0.12/0.27 = 0.444$. So given we observe "dubious" and the prior probability of rain is 0.4, there is a 56% chance of no rain and a 44% chance of rain.
+
+**Prior 0.2 / 0.8.** We can imagine how that would lead the posterior to tilt towards rain. Joint probabilities are now $0.2 \times 0.25 = 0.05$ and $0.8 \times 0.30 = 0.24$, and — **this changes too** — $f(z_2) = 0.05 + 0.24 = 0.29$. Posterior: $0.05/0.29 = 0.172$ no rain, $0.24/0.29 = 0.828$ rain. So there is an 83% chance of rain given $z_2$. It makes sense that it's a little higher than the prior, since $z_2$ is slightly more likely when it's going to rain ($0.30$ vs $0.25$).
+
+**Prior 1 for rain.** Then the joint for sun is $0 \times 0.25 = 0$ whatever is observed, so the posterior is 1 for rain no matter what the data say. A prior of 0 or 1 can never be moved by data — the multiplication rule keeps the zero. (The only exception would be an observation with $f(z \mid \text{rain}) = 0$, which would make $f(z) = 0$ and the posterior undefined; nothing in this table does that.)
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+For the 0.8 prior the denominator 0.27 was reused from the 0.4 case. $f(z_2) = \sum_\theta w_\theta f(z_2 \mid \theta)$ depends on the prior, so it must be recomputed every time the prior changes. The tell-tale sign was $0.185 + 0.88 = 1.07$: **posteriors must sum to 1**. Two wording slips also fixed: the 0.15 and 0.12 are *joint* probabilities, not "new conditional probabilities", and the result is the *posterior*, not "the prior".
+:::
+
+::: {.callout-note}
+
+## General shape
+
+$$P\{\text{rain} \mid z_2\} = \frac{w \cdot 0.30}{(1-w)\cdot 0.25 + w \cdot 0.30}$$
+Plug in $w = 0.4$ → 0.444; $w = 0.8$ → 0.828; $w = 1$ → 1. The likelihood ratio $0.30/0.25 = 1.2$ is fixed; the prior decides where you start from.
+:::
+
+
+## 6.25 Conditional or posterior probabilities drawing samples {#sec-6-25-conditional-or-posterior-probabilities-drawing-samples}
+
+Three bags labeled 1, 2 and 3. They contain respectively 3 white and 3 black balls, 4 white and 2 black balls, and 1 white and 2 black. 
+
+Our experiment consists of selecting a bag at random (each bag is equally likely to be selected) and drawing a ball at random from this bag. 
+
+* Find the probability of selecting bag 2 and drawing a black ball. 
+* Find the probability of drawing a black ball. 
+* Given that a black ball has been drawn, what is the conditional probability that bag 2 had been selected?
+
+You can label possible outcomes $(1,B), (1,W), (2,B), (2,W), (3,B), (3,W)$ and note that the set corresponding to drawing bag 2 is $\{(2,B), (2,W)\}$.
+
+This is the posterior machine of Table 6.4 with **bags as states of nature** and **colour as the observation**:
+
+| $f(\text{colour} \mid \text{bag})$ | black | white | prior |
+| --- | ---: | ---: | ---: |
+| bag 1 (3W 3B) | 3/6 = 1/2 | 1/2 | 1/3 |
+| bag 2 (4W 2B) | 2/6 = 1/3 | 2/3 | 1/3 |
+| bag 3 (1W 2B) | 2/3 | 1/3 | 1/3 |
+
+**(a) Joint.** $P\{2 \text{ and } B\} = P\{2\} \times P\{B \mid 2\} = \frac 1 3 \times \frac 1 3 = \frac 1 9 \approx 0.111$.
+
+**(b) Marginal.** Sum the joints over the bags — equation (6.7):
+$$P\{B\} = \tfrac13 \cdot \tfrac12 + \tfrac13 \cdot \tfrac13 + \tfrac13 \cdot \tfrac23 = \tfrac16 + \tfrac19 + \tfrac29 = \tfrac{3 + 2 + 4}{18} = \tfrac12$$
+
+**(c) Posterior.** $P\{2 \mid B\} = \dfrac{P\{2 \text{ and } B\}}{P\{B\}} = \dfrac{1/9}{1/2} = \dfrac 2 9 \approx 0.222$.
+
+For completeness: $P\{1 \mid B\} = (1/6)/(1/2) = 1/3$ and $P\{3 \mid B\} = (2/9)/(1/2) = 4/9$. They sum to $3/9 + 2/9 + 4/9 = 1$. A black ball makes bag 3 the most likely, since black is its majority colour.
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+(b) and (c) were answered by counting balls across all bags (7 black … → 7/8, then "2 of 7" → 2/7). That treats every ball as equally likely to be drawn, but the *bag* is chosen first with probability 1/3 each. Bag 3 has only 3 balls, so each of its balls has a 1/9 chance of being drawn; each ball in bag 1 or 2 has only 1/18. Pooling the balls is wrong whenever the bags have different sizes. The fix is always the same: prior × likelihood, sum, divide.
+:::
+
+
+## 6.26 Drawing from a drawer {#sec-6-26-drawing-from-a-drawer}
+
+A drawer contains 7 red, 9 black and 12 green socks. What is the probability that 2 socks drawn at random will match?
+
+The first sock can be anything, but the probability of a match depends on what you draw first, since the proportions differ. So find each colour separately and add. There are $7 + 9 + 12 = 28$ socks. First-draw probabilities: $P\{\text{Red}\} = \frac 7 {28} = 0.250$, $P\{\text{Black}\} = \frac 9 {28} = 0.321$, $P\{\text{Green}\} = \frac {12} {28} = 0.429$.
+
+* **Red, red.** Given the first is red, 6 red remain of 27: $\frac 6 {27} = 0.222$. Joint: $\frac 7{28} \times \frac 6{27} = \frac{42}{756} = 0.056$.
+
+* **Black, black.** Given the first is black, $\frac 8 {27} = 0.296$. Joint: $\frac 9{28} \times \frac 8{27} = \frac{72}{756} = 0.095$.
+
+* **Green, green.** Given the first is green, $\frac {11} {27} = 0.407$. Joint: $\frac{12}{28} \times \frac{11}{27} = \frac{132}{756} = 0.175$.
+
+The three cases can't overlap, so the probability of a matching pair is their sum:
+
+$$P\{\text{match}\} = \frac{42 + 72 + 132}{756} = \frac{246}{756} = \frac{41}{126} \approx 0.325$$
+
+About a 1-in-3 chance.
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+The green joint was written as "17.4" (a percentage) and then added to the other two as decimals, giving 27.4%. Keep everything in one unit: $0.056 + 0.095 + 0.175 = 0.325$. (The black row was also labelled "socks" — a slip.)
+:::
+
+***
+
+**Exercise 6.27.** Given that the pair matches, what is the probability that it is red, black, or green?
+
+"Given they match" means condition on the match: divide each joint by $P\{\text{match}\}$.
+
+- Red: $\frac{42}{246} = \frac{7}{41} \approx 0.171$
+- Black: $\frac{72}{246} = \frac{12}{41} \approx 0.293$
+- Green: $\frac{132}{246} = \frac{22}{41} \approx 0.537$
+
+Sum $= 41/41 = 1$. ✓
+
+::: {.callout-warning}
+
+## Where the first attempt went off
+
+The joint probabilities (0.056, 0.095, 0.175) were listed as the answer, but they sum to 0.325, not 1. A conditional probability always needs the denominator — same step as $P\{B \mid A\} = P\{A \text{ and } B\}/P\{A\}$ in every other exercise here.
+:::
+
+
+## 6.28 coin toss example {#sec-6-28-coin-toss-example}
+
+Six men each toss a coin once. If all but one have the same result, that one is called the odd man out. What is the probability that a specified man will be called? What is the probability that there is a man called?
+
+**(a) A specified man is the odd one.** His own toss can be anything. The other five must all come up the *opposite* of his, each with probability $\frac 1 2$, independently:
+
+$$P\{\text{specified man is odd}\} = \left(\tfrac12\right)^5 = \tfrac{1}{32} = 0.03125$$
+
+(Equivalently: of the $2^6 = 64$ equally likely outcomes, exactly 2 make him the odd one — he's the lone head or the lone tail — so $2/64 = 1/32$.)
+
+**(b) Somebody is the odd one.** "Man 1 is odd", "man 2 is odd", …, "man 6 is odd" can't happen together — there is at most one odd man — so the events are mutually exclusive and the probabilities add:
+
+$$P\{\text{someone is odd}\} = 6 \times \tfrac{1}{32} = \tfrac{6}{32} = \tfrac{3}{16} = 0.1875$$
+
+(Check by counting: outcomes with exactly one head, 6 of them, plus exactly one tail, 6 more: $12/64 = 3/16$.)
+
+::: {.callout-note}
+
+## Why the ×6 is allowed
+
+Adding probabilities is only valid for events that can't overlap. Here they can't, so no double counting. If the question had been "at least one head", the six "man $i$ got a head" events *do* overlap and you couldn't just multiply by 6.
+:::

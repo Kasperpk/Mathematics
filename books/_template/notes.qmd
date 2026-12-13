@@ -1,0 +1,71 @@
+---
+title: "Chapter title"
+subtitle: "Notes on chapter N of Author, *Book title*"
+---
+
+<!--
+To start a new chapter:
+  1. Copy this file to books/<book>/<NN-chapter>/notes.qmd
+  2. Add the page to the sidebar in _quarto.yml
+  3. Add a row to the book's index.qmd
+
+Nothing is written down as known until it is checked.
+A step that is not yet justified is marked **Gap.** rather than glossed over.
+-->
+
+Source: @citekey, chapter N.
+
+## Section
+
+Ordinary text. Inline maths $u(P)$, and displayed maths with a label:
+
+$$
+u(P) = p_1 u(P_1) + p_2 u(P_2)
+$$ {#eq-name}
+
+::: {#def-name}
+## Name of the concept
+
+Precise statement.
+:::
+
+::: {#exm-name}
+## An example
+
+An object that satisfies @def-name, and why. Refers back to @eq-name.
+:::
+
+::: {#prp-name}
+## Name of the result
+
+Statement, with every hypothesis explicit.
+:::
+
+::: {.proof}
+Each step with its justification.
+
+**Gap.** Any step not yet justified is recorded here.
+:::
+
+A picture: `![Caption](images/file.png){#fig-name}`. A link to another page: `[text](../other-chapter/notes.qmd#def-name)`.
+
+Code that runs when the page is built:
+
+```{python}
+#| label: fig-example
+#| fig-cap: "What the figure shows"
+import matplotlib.pyplot as plt
+plt.plot([0, 1, 2], [0, 1, 4])
+```
+
+## Open questions
+
+What I do not yet understand.
+
+## Recall questions {.unnumbered}
+
+Answer each one out loud or on paper before opening it.
+
+::: {.callout-note collapse="true" icon=false title="1. Question?"}
+Short answer, pointing at the block that holds it: @def-name.
+:::

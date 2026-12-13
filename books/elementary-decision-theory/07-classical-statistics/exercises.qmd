@@ -1,0 +1,644 @@
+---
+title: "Exercises: Introduction to classical statistics"
+subtitle: "Worked exercises for chapter 7 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Exercise 7.6 Action probabilities and risk functions {#sec-exercise-7-6-action-probabilities-and-risk-functions}
+
+Compute the action probabilities and risk function for strategy $s_{0.61}$ in example 7.2. (For convinience, approximate by 1/2 for p between 0.25 and 0.75).
+
+To establish the scene we have a problem here where a Baker is trying to choose between introducing or not introducing a new recipe for a cake mix. The state of nature that determines whether this choice is good is according to him based on how well the customers will prefer it to the old mix. 
+
+His assumption or hypothesis is that it will be profitable if atleast 60% of customers will prefer the new cake mix. So in order to generate useful information he makes experiments and observations by taking a random sample of 100 customers and based on that he estimate some proportion $\hat p$ of customers who prefer the new mix. 
+
+Then we can establish a strategy $s_c$ where $c$ is some constant for which the baker will take action $a_1$ if $\hat p \geq c$ and otherwise $a_2$. So again we have a two-action problem which means we have a problem equivalent of hypothesis testing.
+
+The action probabilities in such a decision problem is based on how likely it is to draw a sample where the proportion of customers $\hat p$ exceeds the chosen value of $c$ based on different possible states of nature. Again this is a continious range of possibles states of nature we are working with, thus relaxing the assumption of a few selected.
+
+In the example we saw the regret functions developed by the baker's own estimate of what it will cost to choose under certain states of nature. For example we can see that it would be quite costly choosing to introduce the new cake mix if the proportion of customers that prefer it really is only 0.450, or even worse reject it if the true proportion of customers who prefer it actually is 0.75. 
+
+![](images/action-probabilities-and-risk-example-7-2.jpg)
+
+The action probabilities in this specific example 7.2 is calculated by figuring out the probability of drawing the sample proportion of $c \geq 0.6$ given the considered range of true state of nature. The way this is done is that it has been assumed that the proportion comes from a normal distribution with mean $p$ and standard deviation of $\sqrt {p(1-p)/100}$. 
+
+An example row from the table above is for the row corresponding to the true state of nature is $p = 0.66$. Then for the strategy chosen above we are interested in the probability $a_{0.6}(p, a_1) = P\{\hat p \geq 0.6 | p = 0.66\}$.
+
+The distance between 0.6 and the mean of p is 0.06 which is 1.267 standard deviations. This yields $a_{0.6}(p, a_1) = 0.8974$. 
+
+So in this exercise we look at what it would be if the strategy was a bit more strict and required the proportion to be $c \geq 0.61$. So i made this in Excel because it is just much easier to see the things in there. 
+
+![](images/exericse-7-6.png){fig-alt="Exercise 7.6"}
+
+
+## Exercise 7.7 Hypothesis testing {#sec-exercise-7-7-hypothesis-testing}
+
+An election is being held for Governor of Phiggings. Mr. Smith, whose money is invested in stocks would $a_1$ convert to bonds if he know that he incumbent would be defeated. He would $a_2$ stick to stocks if he knew that the incumbent would be re-elected. Indicate what would seem a reasonable regret function for Mr. Smith. Indicate a reasonable strategy if he had available the results of a poll of 400 voters selected at random, and evaluate the risk function. (The regret functions for this problem are somewhat unusual in that it is not very important by how many votes the incumbent wins or loses the election. Assume that the population of Phiggindian voters is very large and approximate $\sqrt {p(1-p)}$ by 0.5 for $p$ between 0.2 and 0.8. 
+
+### Decision problem
+
+**Actions - equivalent to a problem of hypothesis testing.**\
+Thus we have a problem of hypothesis testing which is similar to the ones of Mr. Good and Mr. Baker in the previous examples.
+
+$a_1$ : Convert to bonds\
+$a_2$ : Stick with stocks
+
+**State of nature**\
+$p$ : proportion of voters for the incumbent Governor
+
+**Regret function**\
+Since we are working with hypothesis testing we can talk about type 1 and type 2 errors. A type 1 error is when one incorrectly reject a true null hypothesis. We might say that the null hypothesis is to convert to bonds. So a type 1 error here is to stick with stocks $a_2$ when the governor is not re-elected. A type 2 error is to failing to reject a false null hypothesis. That means in this case converting to bonds $a_1$ even though the governor is re-elected. 
+
+So let's think about what is worst here. It's probably a tad worse to stick with stocks if the governor is not re-elected given that stocks are historically more volatile and it could be a substantial shock to the market. That is just an assumption. Historically bonds are more stable so i here assume the loss of converting to bonds if the governor wins is not as bad since bonds typically are offering a stable return no matter the political and economic landscape.. usually. 
+
+ If $p \leq 0.5$ then i assume the governor is not re-elected. If that is the case then then loss of utility is quite low and i assume only the hassle and cost of converting. On the other hand if the proportion of voters is $p > 0.5$ then i assume the governor is re-elected and then converting to bonds produces a higher loss of utility. This is a type 2 error if you will.  On the other hand if the governor does not recieve enough votes to be re-elected then staying with stocks is producing a loss of utility of 0.6. This is the type 1 error of inccorectly rejecting a true null hypothesis that the governor would be re-elected. 
+
+![](images/exercise-7-7-regret-functions.png){fig-alt="Exercise 7.7"}
+**Reasonable strategy**\
+Since it's more costly to make a type 1 error and rejecting the null hypothesis that the Governor will not be re-elected or that $p < 0.5$ it might be reasonable to require quite strong proof against it. However with a large sample size of 400 then it makes it quite reasonable that the estimate of the proportion $\hat p$ of voters is close to the true state of nature. 
+
+We can see with $c = 0.51$ that risk is very low and only at $p = 0.55$ is the risk substantially different from 0 because there is 0.05 chance of converting to bonds while the rovernor is re-elected that is drawing a sample proportion less than 0.51 when the true state of nature is 0.55, which is a type 2 error. We also see a small risk at $p = 0.45$ where there is 0.0079 chance of staying in stocks even if the propotion of votes is not enough to re-elect the governor. So with these quite high intervals of proportions of observations and with the amount of data there is not much risk. 
+
+![](images/exercise-7-7-b-risk-functions.png){fig-alt="Exercise 7.7b"}
+
+With n = 400 the standard error of p̂ is 0.5/√400 = 0.025, so a cutoff of 0.51 is only 0.4 SE above 0.5. What the large sample buys you is that the risk collapses to ~0 as soon as p is 0.05 or more from 0.5 (i.e. 2 SE), which your grid shows clearly.
+
+
+## Exercise 7.9 Inspecting and understanding {#sec-exercise-7-9-inspecting-and-understanding}
+
+This exercise shows how one could compute the regret function for Mr. Good's problem if it were very important to do so. We suppose that Mr. Good has a supplier of fibers whose material and price are very stable and such that Mr. Good can be assured of $250 profit by using this supplier's fibers. The batch brought by Mr. Lacey might yield a greater profit. On the other hand, if he overpays, he might not do so well. Let us suppose if Mr. Good uses Mr. Lacey's batch, his profit will be $f(\theta) - a$ where $a$ is the price he pays for the batch.
+
+So what we see here is that his revenue is a function of the state of nature of the fibers. Then the profit is that subtracting the price $a$ from that. 
+
+![](images/exercise-7-9-figure-7-9.jpg)
+
+This is sort of a interactive game because Mr. Lacey don't accept any price, it also depends on the state of nature (strength of fibers). We can describe this as a probability distribution of how likely Mr. Lacy is to accept the offer of $a$ dollars, the probability that Mr. Lacey will agree to accept is $p(\theta, a$) as given in figure 7.10. Obviously this is another assumption we have to make and which is based on our knowledge. 
+
+![](images/exercise-7-9-figure-7-10.jpg)
+
+Thus Mr. Good either (1) profits by $f(\theta) - a$ with probability $p(\theta, a)$. (If Mr. Lacy accepts) or (2) profits by $250 with probability $1- p(\theta, a)$ (if Mr. Lacy refuses, and Mr. Good has to revert to his other supplier). 
+
+Since $1000 is a relavitely small amount in this big business, we shall assume that utility is proportional to dollars. In figure 7.11, we graph the expected profit against the offered price for given values of $\theta$. Check a few points on the curves of figure 7.11. 
+
+![](images/exercise-7-9-figure-7-11.jpg)
+
+We see in this figure the expected profit in different states of nature and for different prices offered. We can see that it's these curved lines where if we for example offer 0.8 or 800 and the state of nature is 30 then it's around 300 of expected profit. The highest expected profit is when the state of nature is 32 and the offer is around 1000.
+
+Check a few points on the curves of Figure 7.6 which yield the price that should be offered if $\theta$ is known. If $T$ is an estimate of $\theta$, we act as though $T$ were $\theta$ and offer the price that would then be appropiate. Now check a few points on the curves representing $r(\theta, T)$. Here we see exactly that the optimal price when $\theta = 32$ is 1000. 
+
+![](images/figure-7-6-optimal-action.jpg)
+
+We $T$ as out estimate of $\theta$ we act is if $T$ is $\theta$ and offer a price then that would be appropiate. 
+
+
+## Exericse 7.10 Risk functions {#sec-exericse-7-10-risk-functions}
+
+If, in example 7.4 $r(p, T) = (T - p)^2$, evaluate and graph the risk function for using $\hat p$ based on a sample of 400. 
+
+**Understanding the problem**\
+To reiterate the example 7.4 is a market research firm which is asked to determine what proportion $p$ of New York families owning television sets heard a certain commercial. The firm has a random sample of 100 families owning television sets (the population of New York families owing television sets is very large). 
+
+The sample proportion is $\hat p$ and the market research firm uses this to estimate $p$ for the population. In this example the action isn’t accept/reject, it’s a _number_: the proportion $T$ you report. So the action here is to report an estimate of $p$ where the state of nature is the true proportion $p$. The firm has the strategy is to use this estimate. The action probabilities are the probabilities with which $\hat p$ takes on possible values of 0.00, 0.01, 0.02, ..., 0.99, 1.00 and so on. 
+
+The regret function in this example has to say how bad it is to report $T$ when the truth is $p$. In this example the following regret function is used. 
+$$r(p, T) = \frac{(T - p)^2}{p(1-p)}.$$
+We can see that what matters is the squared difference between the estimate and the true proportion. The nominator makes sense because being off by twice as much is four times as bad and the squared error captues this. The denominator is the new part, and it answers the question: is an error of 0.02 equally bad whatever $p$ is? 
+
+**What dividing does.** Look at how big $p(1-p)$ is for different $p$:
+
+| $p$                          | 0.50 | 0.10 | 0.03  | 0.01   |
+| ---------------------------- | ---- | ---- | ----- | ------ |
+| $p(1-p)$                     | 0.25 | 0.09 | 0.029 | 0.0099 |
+| dividing by it multiplies by | 4    | 11   | 34    | 101    |
+
+Take the same mistake, reporting a number 0.02 too high, so $(T-p)^2 = 0.0004$:
+
+- truth $p = 0.50$: regret $= 0.0004 / 0.25 = 0.0016$
+- truth $p = 0.03$: regret $= 0.0004 / 0.029 = 0.0137$
+
+Same-sized error, about 8.5 times the regret. That’s all the denominator does mechanically: it shrinks toward 0 at the ends, so dividing by it inflates the regret there.
+
+**Why that’s a sensible thing to want.** Think about how much the survey answer naturally wobbles. If $p = 0.5$, households are a coin flip, and a sample of 100 gives anything from about 40 to 60 yeses; $\hat p$ wobbles by about ±0.05. If $p = 0.03$, almost everyone says no, and a sample of 100 gives 1 to 5 yeses; $\hat p$ wobbles by only about ±0.017. Near 0 or 1 the data are very predictable.
+
+So an error of 0.02 means different things:
+
+- at $p = 0.5$ it’s 0.4 of a typical wobble, entirely ordinary
+- at $p = 0.03$ it’s 1.2 typical wobbles, a noticeably bad estimate
+-\
+The regret is built to judge an error **relative to how big errors normally are at that $p$**, not in raw percentage points. What happens is that we create a risk function which can be thought of as the expected regret, averaged over what the sample might give. 
+
+In the original example the risk function became constant. Because the expected regret took the form of $R(p) =\frac {p(1-p)/100} {p(1-p)}$ and the denominator is always the same. 
+
+Let's look at an example of n=2 and p=0.3. In this case there is only three possible values of $\hat p$. 
+
+| yeses | $\hat p$ | probability                      | error $\hat p - p$ | squared error |
+| ----- | -------- | -------------------------------- | ------------------ | ------------- |
+| 0     | 0        | $0.7 \times 0.7 = 0.49$          | $-0.3$             | 0.09          |
+| 1     | 0.5      | $2 \times 0.3 \times 0.7 = 0.42$ | $+0.2$             | 0.04          |
+| 2     | 1        | $0.3 \times 0.3 = 0.09$          | $+0.7$             | 0.49          |
+
+We see the squared error to the right. The expected squared error then becomes $0.49(0.09) + 0.42(0.04) + 0.09(0.49) = 0.0441 + 0.0168 + 0.0441 = 0.105$.
+
+And we can use the general formula $p(1-p)/n$ for that since $p(1-p)/n = 0.3 \times 0.7 / 2 = 0.105$ So instead of summing up all the probabiltiies and squared errors of every possible outcome we can use the general formula. 
+
+Let's now understand how the regret function is. Every row is divided for $n = 2$, $p = 0.3$, so $p(1-p) = 0.21$ So we can take an example where both said yes, so you report $\hat p = 1$, “100% heard the ad”. You’re off by 0.7. The regret is
+$$r(0.3,\ 1) = \frac{(1 - 0.3)^2}{0.3 \times 0.7} = \frac{0.49}{0.21} = 2.333.$$
+In general for all possible observations we can make with n = 2 we have. 
+
+| $\hat p$ | probability | squared error | regret $=$ squared error $/\, 0.21$ |
+| -------- | ----------- | ------------- | ----------------------------------- |
+| 0        | 0.49        | 0.09          | 0.429                               |
+| 0.5      | 0.42        | 0.04          | 0.190                               |
+| 1        | 0.09        | 0.49          | 2.333                               |
+
+Risk = probability × regret, added:
+
+$$0.49(0.429) + 0.42(0.190) + 0.09(2.333) = 0.210 + 0.080 + 0.210 = 0.50.$$
+Each row was divided by the same 0.21, so you could equally have added up the squared errors first (getting 0.105) and divided once at the end: $0.105 / 0.21 = 0.50$. That “add first, divide once” is the step of pulling $p(1-p)$ out of the $E$. And $0.50 = 1/n$ for $n = 2$, just as $1/100$ for $n = 100$
+
+So what we have to do is evaluate the risk function using $\hat p$ based on a sample of 400 and what has changed is that the regret function is $(T - p)^2$. This means risk the expected regret is 
+
+$R(p) = E[(\hat p - p)^2]$ which means the risk is just the expected squared error, on its own. We found that $p(1-p)/n$ is a general formula for the expected squared error. So in this case with $n = 400$ we have $R(p) = p(1-p)/400$. Now risk is a function of $p$ and not constant. 
+
+So here we have for different proportions of people. We can see that the risk is 0 at 0 and 1 because if noone or everyone have heard the ad then the sample proportion $\hat p$ will always also follow that and there is no noise in the sample of 400. We also see that the risk is largest at $p = 0.5$ because this is where the uncertainty is highest around the true proportion of people who have seen the ad based on the formula for the squared error. 
+
+![](images/exercise-7-10.png){fig-alt="Exercise 7.10"}
+The worst case is $0.000625$, so the standard deviation at worst is $\sqrt{0.000625} = 0.025$: with 400 households $\hat p$ is typically within about 2.5 percentage points of the truth, and that’s the worst it gets. 
+
+The two problems share states, actions and experiment, and differ only in the regret; the strategy $\hat p$ can be used in both, but how good it is, and whether something else is better, depends on which regret you have
+
+Here we see the two examples. In general a regret function isn’t right or wrong on its own; it’s right or wrong _for a particular decision maker_, depending on whether it describes what their mistakes actually cost them. That’s the standard to judge it by. **Plain squared error fits** someone whose loss depends on the absolute size of the error. Say the advertiser pays the TV station per household reached, among a million households. Reporting 32% when the truth is 30% misstates reach by 20,000 households, and that costs the same whether the true figure is 3% or 50%. An error of 0.02 is equally bad everywhere, which is exactly what $(T-p)^2$ says
+
+![](images/exercise-7-10-risk-function.png)
+
+**The scaled regret fits** someone who cares about relative error. If you’re judging whether a niche ad worked, telling the client “4% heard it” when the truth is 2% doubles the apparent effect and could change their whole campaign, while 52% vs 50% changes nothing. Errors near 0 and 1 should count for more, which is what dividing by $p(1-p)$ does. 
+
+So learnings
+
+1. **Don’t pick the regret because of the risk curve it gives.** The scaled regret makes $\hat p$ look uniformly good, but that’s not evidence the scaled regret is better; you’d be choosing your yardstick to flatter your estimator. The regret comes first, from the economics of the problem, and the risk curve follows.
+2. **Mathematical convenience is a real but secondary reason.** The book uses the scaled version in Example 7.4 partly because the cancellation is clean and the constant risk is easy to work with. That’s legitimate for a textbook, and quadratic regrets in general are popular because they’re easy to compute with. But convenience should only break ties between regrets that are roughly equally realistic.
+
+**Looking back**\
+So this was another decision problem analysis, a problem with continious action under the [Estimation](notes.qmd#sec-estimation) part. In these types of problems the action is the estimate based on a random sample from the population. We can call the strategy in such case an *estimator* because it's how we estimate the parameter that determines what actions are taken. Estimation forms a core pillar of inferential statistics, helping analysts move beyond simple yes-or-no hypothesis tests to measure _how large_ an effect is or _what value_ a parameter holds. So instead collecting data or sampling data to reject or accept some hypothesis (action) as we did before we now try to measure what value the state of nature is and form a strategy which holds the best action for each estimate. In this problem the estimate was the guess we would make for proportion of watchers that has seen an ad. So that might be the first action. Namely to decide on the proportion of people who has watched the ad. Based on this information the firm might pick other strategies, such as whether to continue with tv ads or otherwise change their marketing efforts. This is also kind of what the problem 7.9 where it was a voting problem. 
+
+In such a problem here it makes kind of sense to use squared error as a measure of regret if your action is to estimate some parameter from a normal distribution for example. This is what we have tried to do here. Another important thing is that regret might not be exactly the squared error but depends on the economics of the problem. This is really important to understand what is actually costly. 
+
+
+## Exercise 7.11 Action probabilities and risk estimation {#sec-exercise-7-11-action-probabilities-and-risk-estimation}
+
+For example 7.4, we define the estimators $t_1$ and $t_2$ by $t_1(Z) = T_1 = 0.5 \hat p + 0.25$ and $t_2(Z) = T_2$ equal the proportion of the first 50 people sampled who heard the commercial. Indicate the action probabilities and compute and graph the risk funtions for $t_1$ and $t_2$. Is there any value of $p$ for which $t_1$ is better than $t$ which consist of using $\hat p$. 
+
+### Understanding the problem
+
+We revisit example 7.4 The problem where the available actions no longer are two but continious. In that problem the regrets depends on $\theta$ and the estimate $T$ and how far they are from eachother. Here the marketing research firms strategy is one that assigns an action for the possible estimates. So we write that $T = t(Z)$ 
+
+In Mr. Goods chord example from 7.1 three estimators were originally proposed here $t_1(Z) = T_1 = \bar X$, $t_2(Z) = T_2 = X (Median)$ and $t_3(Z) = T_3 = 30$. These are three possible ways of making an estimate of $\theta$ and thereby the action. Notice that $t_3$ ignores the data and just guesses 30. The risk for such strategy (estimator) is defined as $R(\theta, t) = c(\theta)E[(30- \theta)^2]$ We found that the mean was likely the most appropiate estimator. 
+
+Now this problem introduces two new estimators. 
+
+$t_1(Z) = T_1 = 0.5 \hat p + 0.25$ 
+
+$t_2(Z) = T_2$ equal the proportion of the first 50 people sampled who heard the commercial
+
+First we have to make the action probabilities. It was noted in the original example that we could summarize the action probabilities by the fact that $\hat p$ was assumed to be approximately normally distributed with mean $p$ and variance $p(1-p)/1$. The generalized formula for variance came from the fact that the expected squared deviation from the mean $E[(\hat p - p)^2]$ could be summarex as the single number using $p(1-p)/n$ for n samples. 
+
+So we have to make the same summarization of the action probabilities instead of the probability with which $\hat p$ take on the possible values 0.0, 0.01, 0.02...0.99, 1.00 and what the estimator is. This is what can be done because a random variable that is assumed to be normal distributed is described fully by its mean and variance. That should be straight forward to do.
+
+Secondly we have to find out the risk function and decsribe that. Remember that the risk function is the expected regret. Nothing is said about the regret particularly here so i asumme that it is the same function as the original problem which is $r(p,T) = (T - p)^2/p(1-p)$. 
+
+The risk for the second estimator is just similar to the original problem but with another sample size. 
+
+### Making the plan
+
+1. Expressing the action probabilities of the two estimators by the mean and variance
+2. Calculate the risk function 
+
+### Carrying out the plan
+
+**Estimator $t_1$**\
+The estimator $t_1$ also assumed normal distribution but scale and shifts the mean and when that happens it also impacts the variance. In general we have that when the estimation is expressed as $E(a\mathbf X + b) = a\,E(\mathbf X) + b$ (the centre is transformed the same way). Then the standard deviation  becomes $\sigma_{a\mathbf X + b} = |a|\,\sigma_{\mathbf X}$ (shifting doesn’t change spread; scaling scales it) and the variance becomes $\sigma^2_{a\mathbf X + b} = a^2\,\sigma^2_{\mathbf X}$ (variance is sd squared).
+
+This means that the standard deviation of the first estimator is $0.5 \cdot p(1-p)/100$. 
+
+We can summarize the action probabiltities by the definition of the probability distribution with mean $0.5p + 0.25$, **sd** $0.5\sqrt{p(1-p)/100}$.
+
+**Estimator $t_2$**\
+For the second estimator we have more straightforwardly the mean and the known variance $p(1-p)/50$ formula which we have seen before how to estimate in the original decision problem. So we have the probability distribution with mean p and sd $\sqrt {p(1-p)/50}$. 
+
+Now with the action probabilities in place we could answer the question of the probability of guessing some proportion $\hat p$ given a certain state of nature $p$. For example if say the true proportion that heard the commercial is 0.45. Then the probability of different guesses can be summarized as follows for the different estimators.
+
+**Risk**\
+The risk is the expected regret. For the original problem it was expressed by the equation where the top of the equation is equivalent to the expected squared difference from the mean. 
+$$R(p) = \frac {p(1-p)/100} {p(1-p)} = 0.01$$ For the second estimator it is also constant where we can cancel out and get 
+$$R(p) = \frac {p(1-p)/50} {p(1-p)}$$
+$$
+R(p) = \frac 1 {50} = 0.02
+$$
+The first estimator is different as it depends on the p as we can't cancel out. 
+$$R(p, t_1) = 0.0025 + \frac{(0.25 - 0.5p)^2}{p(1-p)}$$
+It's interesting that that for some values of $p$ then the estimator $t_1$ is actually superior to the other estimators, while $t_2$ is always dominated by $t_1$ since it just has more data which makes sense. 
+
+![](images/action-probabilities-and-risk-for-exercise-7-11.png)
+
+**Looking back**\
+Again a difficult problem. One of the keys is that when we are working with estimation we can summarize the action probabilities by the distribution and here a normal distribution is assumed so it's completely described by the mean and standard deviation what the probability is of each action given a true state of nature. 
+
+Another key idea is **you don’t need to know the true state to compute a risk function, and you shouldn’t estimate it first.** The risk function is a list of “what if” answers, one for every possible state: _if_ the truth were 0.40, $t_1$’s risk would be 0.0129; _if_ it were 0.45, 0.0050; _if_ it were 0.50, 0.0025; and so on across all $p$. You never pick one $p$ as the real one. You compute the whole curve and look at it. 
+
+You already did exactly this in Exercise 7.1. Mr. Good doesn’t know θ either, and Table 7.1 has a row for every θ from 28 to 34. Your own note for 7.1 ends with: _“the data themselves never enter a risk function.”_ Same here. The risk function describes how a _rule_ behaves across all possible worlds, before any survey is run. That’s why the exercise gives you no data and no true $p$: it doesn’t need them.
+
+Which estimator should the firm actually _use_ is a separate question, and that’s where your instinct about “we don’t know the true state” comes in properly. Neither curve is lower everywhere, so you can’t settle it from the curves alone. You need one of the tools from chapters 5–6:
+
+- **Minimax:** compare worst cases. $\hat p$’s worst is 0.01; $t_1$’s worst is enormous (near the ends). $\hat p$ wins.
+- **Bayes:** if the firm has a prior belief that $p$ is very likely near 0.5 (say, from past campaigns), weight the curves by that belief, and $t_1$ might come out ahead.
+
+In other words, choosing $t_1$ is a bet that $p$ is near 0.5. That bet only makes sense if you have reason to believe it _before_ looking at the data, which is exactly what a prior is.
+
+
+## Exercise 7.12 {#sec-exercise-7-12}
+
+The pulling strength of a randomly selected South Phiggindian is approximately normally distributed with mean $\theta$ and standard deviation 100 lb. A team of 100 randomly selected South Phiggindians barely manage to pull a weight W. Estimate $\theta$. What is the probability distribution of the estimate?
+
+### Understanding the problem
+
+The unknown: We are asked to estimate some $\theta$ here the pulling strength of a randomly selected South Phiggidian.  
+
+The data: We are told that this random variable is approximately normal distributed with mean $\theta$ and standard deviation 100 lb. We are also told that the team of 100 randomly selected Phiggindians barely manage to pull a weight W. 
+
+We can use this information to make an estimate $T$ of a single individual. Since we are told that the team of 100 randomly selected Phiggindians barely manage to pull the weight $W$ we might assume that a single individual on average is $T = W/100$. Which is the sample mean $\bar X$.
+
+The standard deviation for the whole group is 100 lb, which means the variance is $100^2 = 10.000$. In order to scale that down to a single observation we can divide by $n$ to obtain $10.000/100 = 100$ and the standard deviation of that is $\sqrt {100} = 10$.  
+
+Thereby estimate it with the estimator that can summarize it as $$T = \frac{W}{100} \sim N(\theta,\ 10^2)$$ Notice that we always write the estimator outside the definition of the distribution and keep the unknown value inside. 
+
+### Looking back
+
+I still struggle quite a bit with understanding these problems. For example didn't catch that it was for a single individual and that to get the standard deviation you first had to scale the variance and then divide it down and find the square root. 
+
+
+## 7.13 {#sec-7-13}
+
+It is desired to estimate the systematic error $\theta$ (at 10.000 yards) of an optical range finder. The regret is given by $14(T - \theta)^2$. Let $\bar X$ be the average of $N$ independent observations, each of which has mean 10.000 + $\theta$ and variance 12. 
+
+1. What is the risk based on the use of $T = \bar X - 10.000$ 
+2. Graph the risk as a function of the sample size $N$
+3. If each observation costs one unit, determine an optimal sample size by graphing risk plus cost of sampling as a function of $N$. 
+
+### Understanding the problem
+
+The unknown is 
+
+1. The risk based on the use of the estimator $T = \bar X - 10.000$. 
+2. The graph that shows the risk as a function of sample size $N$. 
+3. The optimal sample size
+
+The data we is that there is some optical range finder which behave like a random variable at 10.000 yards such that we can say $\bar X$ is the average of $N$ independent observations, each of which has mean 10.000 + $\theta$ and variance 12. 
+
+We are also told that the regret function in terms of the true state of the systematic error is given by $14(T - \theta)^2$.  Here $T$ is the estimator (action) you choose based on your data. 
+
+It seems intuitive to make an estimator $T = \bar X - 10.000$ since it isolates the variable of focus the systematic error. 
+
+### The plan
+
+1. Research more on what risk functions are
+2. Find the risk function
+3. Graph it
+4. Find optimal sample
+
+### Carrying out
+
+We can evaluate the estimator $T = \bar X - 10.000$ by evaluating the risk function which is the expected regret so we can write 
+$$
+R(\theta, T_1) = E_\theta [L(\theta, T_1)] = E_\theta[14(T_1 - \theta)^2]
+$$
+The expected value of the estimator we can obtain as follows. We write in the estimator and we known that $\bar X$ is equal to $10.000 + \theta$ and hence we can substitute to get the following. 
+$$E[T] = E[\bar X - 10.000] = (10.000 + \theta) - 10.000 = \theta$$
+since $E[T] = \theta$ then $T$ is an unbiased estimator of $\theta$. 
+
+The variance we also plug in $T$ for the formula of variance. So we have $Var(T) = Var(\bar X - 10.000)$. The constant can drop out completely since if we shift say an entire set of data points 10.000 units they spread or distance between them remain the same. So we can write $Var(\bar X - 10.000)$. Now we can look at the variance of a sample average. 
+
+Since $\bar X = \frac 1 N (X_1 + X_2 + ... + X_N)$ and all observations are indepedent, pulling the constant $\frac 1 N$ out squares it. 
+$$
+Var(\bar X) = \frac 1 {N^2} \sum_{i = 1}^N Var(X_i) 
+$$
+The problem states that the variance of each individual observation is 12. Adding 12 together $N$ times yields 12N. So we have 
+$$
+Var(\bar X) = \frac 1 {N^2}(12N) = \frac {12} {N} 
+$$
+We can divide the risk into variance and bias. The variance is what we have above and measures the dispersion between observations. Bias on the other hand measures how far we are from the true target value. 
+
+We can for example imagine another estimator say a terrible one that guesses $E[T_2] = 10.000$. The variance here is $Var(T_2) = 0$ because we always guess the same so there is no spread. If we think that regret is only variance this estimator would be perfect. 
+
+But let's plug it into the regret function: $r(\theta, T_2) = E_\theta[14(T_2 - \theta)^2]$ which we can pull the constant out and replace the expected value of $E_\theta(T_2)$ with 10.000 so we get 
+
+$r(\theta, T_2) = 14 (10.000 - \theta)^2]$. If the true systematic error $\theta$ is actually 50 then the expected regret is $14 \times (10.000 -  50)^2 = 1.386.035$. So the whole regret comes from bias here. 
+
+Since our estimator has no bias we can find the regret and risk from the variance alone and so we have 
+
+$R(\theta, T_1) =  E[(T_1 - \theta)^2] = Var(T_1) + Bias^2$ 
+
+Since bias was 0 we get that 
+
+$R(\theta, T_1) =  E[(T_1 - \theta)^2] = Var(T_1) + Bias^2 = 14 \times Var(T_1)$ 
+
+$R(\theta, T_1) =  14 \times \frac {12} {N} = \frac {168} {N}$ 
+
+We see that the expected regret is constant and does not depend on the size of the error and drops as the denoniator grows that is as the sample size grows. This is sensible given the fact that more data makes it possible to better estimate and reduce variance of our estimates. 
+
+Graphing risk as a function of the sample size produces. 
+
+![](images/exercise-7-13-risk-as-a-function-of-n.png)
+
+Now for the third question if a sample cost 1 unit. What we realize from this graph is that we also have to consider cost. While it seems the obvious choice of sampling as much data as possible the cost of doing so increases so the total risk + cost is lowest at around 11-15 with a cost of 26. 
+
+![](images/exercise-7-13-risk-and-cost-as-a-function-of-n.png)
+
+### Looking back
+
+I still really struggle with this material. A few things to note
+
+1. **Variance** is a measure of _precision_ (how close are your guesses to each other?).
+2. **Bias** is a measure of _accuracy_ (how close is the center of your guesses to the actual target?).
+3. **Expected Loss / Regret** is the _total error_ (how far did you miss the target by overall?
+
+It's also important to consider cost of sampling data. This is important for data engineers as well as we try to solve problems and sell data and information. Our work and compensation has to atleast be covered by the increased utility or decreaes in risk that our products deliver. It's simple as that. 
+
+
+## Exercise 7.14 {#sec-exercise-7-14}
+
+What is 99% confidence interval for $\theta$ in Example 7.1 when $\sigma_x = 8$ and $n = 64$?
+
+### Understanding the problem
+
+A confidence interval is a statistical measurement that is defines a set of possible values for a parameter. The statistical method of confidence intervals provide 
+
+1. A recipe for constructing the range of possible values
+2. A value for the probability that the method leads to an interval which actually succeeds in bracketing (or convering, or containing) the unknown parameter
+
+It's related to hypothesis testing and the formula
+
+$\sigma_{\bar X} = \sigma_X / \sqrt n$, and $\bar X$ is normal with mean $\theta$, so
+
+$$P\left\{-1.96\,\frac{\sigma_X}{\sqrt n} < \bar X - \theta < 1.96\,\frac{\sigma_X}{\sqrt n}\right\} = 0.95$$
+Which can be read as *$\bar X$ is within $1.96\,\sigma_X/\sqrt n$ of $\theta$ with probability 0.95*; equally, *$\theta$ is within $1.96\,\sigma_X/\sqrt n$ of $\bar X$*, i.e. the random interval
+
+Since we in this problem want the 99% confidence interval we instead use the formula. We can look the value of t up in a Student's t distribution with 0.005 degrees of freedom for n = 64 which is 2.576. 
+
+So we can write which is the 99% confidence interval. 
+$$P\left\{-2.576\,\frac{8}{8} < \bar X - \theta < 2.576\,\frac{8}{8}\right\} = 0.99$$
+
+
+## Exercise 7.15 {#sec-exercise-7-15}
+
+What is 99% confidence interval for $\theta$ in Example 7.1 when $\sigma_x$ is unknown and $s_x = 7$ and $n = 9$? Since $n$ here is small (< 30) we have to use 
+
+ Swapping $\sigma_X$ for $s_X$ changes the distribution of the ratio. The quantity
+$$t_{n-1} = \frac{\bar X - \theta}{s_X/\sqrt n}$$
+
+follows the **$t$ distribution with $n-1$ degrees of freedom** (Appendix D₄; this depends on the $X_i$ being normal). Its tails are fatter than the normal's because $s_X$ adds noise of its own. For $n = 9$:
+
+$$P\left\{-3.355 < \frac{\bar X - \theta}{s_X/\sqrt{9}} < 3.355\right\} = 0.99 \quad\Rightarrow\quad \Gamma^{**} = \left(\bar X - 3.355\,\frac{s_X}{\sqrt{9}},\ \bar X + 3.355\,\frac{s_X}{\sqrt{9}}\right)$$
+So we can see that when we want a 99% confidence the interval is becoming greater which makes sense. 
+
+
+## Exercise 7.16 {#sec-exercise-7-16}
+
+The proportion of the population of prospective voters favoring candidate $A$ is $p$. A polling company has taken a random sample of 10.000 of the large population of prospective voters and finds the proportion $\hat p$ of the sample favoring $A$. We know that $\hat p$ is approximately normally distributed with mean $p$ and standard deviation $\sigma_{\hat p} = \sqrt{[p(1-p)]/n}$. What is an approximate 95% confidence interval for $p$? Evaluate the interval for $\hat p = 0.3, 0.4, 0.5$. Assume n is large and approximate $\sigma_{\hat p} = \sqrt{[\hat p(1- \hat p)]/n}$
+
+### Understanding the problem
+
+In this problem we have a random sample of 10.000 of a large population of prospective voters and that sample finds and estimates the proportion $\hat p$ of the sample favoring $A$. It's assumed that the proportion is normally distributed (approximately) with mean $p$ and standard deviation the square root of $p(1-p)/n$. 
+
+We are then asked for the 95% confidence interval for $p$ and to evaluate it for $\hat p = 0.3, 0.4, 0.5$ assuming $n$ is large and approximating the population standard deviation with the sample $\sigma_{\hat p} = \sqrt{[\hat p(1- \hat p)]/n}$. 
+
+So what we have to do is to evaluate the 95% confidence interval of the parameter $p$. This is found by using the statistical formulas for confidence intervals. First i approximate the standard deviation as per the formula above. Then i create the interval and since it's 95% i multiply 1.96 with the standard deviation. Then i find the confidence interval by subtracting and adding to the sample mean the interval just found. 
+
+![](images/exercise-7-16-confidence-intervals.png)
+
+
+## Exercise 7.17 {#sec-exercise-7-17}
+
+A psychologist is interested in two problems. First he wants to know if Mr. Brown has E S P and, consequently, has probability $p > 1/2$ of guessing the color of a card selected at random from a deck of cards. Second, he wants to know if the proportion of women who prefer a white dress, when given a choice between white and black, exceeds 1/2. For each problem he has accumulated 1000 observations. In which case should he use a lower significance level? Why?
+
+### Understanding the problem
+
+#### The process of significance testing
+
+::: {.callout-note}
+
+## General example of the procedure (not from the book)
+
+A website tests whether a green "buy" button converts better than a red one.
+
+1. **Formulate the hypotheses**
+   - **Null hypothesis ($H_0$):** The button colour has **no effect**. The actual conversion rates are identical, and any observed difference is just random noise.
+   - **Alternative hypothesis ($H_1$):** The green button is **genuinely better** than the red button.
+2. **Choose the significance level ($\alpha$)**
+   We set the standard threshold at **$\alpha = 0.05$ (5%)**. This means that if the green button is in fact no better, we accept a 5% chance of wrongly claiming it is.
+
+3. **Calculate the test statistic**
+   Because we are comparing proportions between two independent groups, we use a **two-proportion $z$-test**. Suppose the data give $z = 1.99$: the observed difference is 1.99 standard deviations from what we would expect under the null hypothesis.
+
+4. **Determine the p-value**
+   $z = 1.99$ gives a **one-sided p-value of about 0.023 (2.3%)**.
+
+   - _What this means:_ If the green button is actually no better than the red one, there is only a **2.3% chance** of seeing a difference this large (or larger) by pure luck.
+5. **Make a conclusion**
+   Compare the p-value with the significance level: **$0.023 < 0.05$ ($p \le \alpha$)**, so we reject $H_0$. The logic is: data this extreme would be very unlikely *if the null hypothesis were true*, so we take the data as evidence against it.
+:::
+
+::: {.callout-warning}
+
+## What a p-value is not
+
+The p-value is the probability of data this extreme **given** $H_0$. It is *not* the probability that $H_0$ is true given the data. Turning one into the other requires a prior, as in chapter 6's posterior calculations. This distinction is exactly what drives the answer to this exercise.
+:::
+
+#### Choice of significance level
+
+The level of significance might change according to the problem at hand. It's a balance between how much it would cost to reject the null hypothesis and accept the alternative versus reject the alternative and accept the null. This depends on the problem.
+
+It's also a matter of the sample size. If there is a large sample then a small significance level is called for. If there is not a great sample size the significance level might need to be larger just to have some chance of accepting the alternative hypothesis. (Here both problems have 1000 observations, so sample size does not separate them.)
+
+In science we are generally very concerned about not accepting facts which are not true, so we generally have to gather a lot of data and set a strict level of significance as protection against this, which then gives the trade-off of making it very difficult to demonstrate new "facts".
+
+So for the two scenarios in this problem we have the first one where $H_0$ and $H_1$ are
+
+$H_0$: $p = 1/2$, Mr. Brown does not predict the colour better than random guessing\
+$H_1$: $p > 1/2$, Mr. Brown predicts better than chance (ESP)
+
+(One-sided: guessing *worse* than chance is not what the psychologist is testing for.)
+
+For the second one the hypothesis is whether the proportion of women picking a white over a black dress is larger than 0.5
+
+$H_0$: $p = 1/2$, the choice between black and white is equally likely\
+$H_1$: $p > 1/2$, women prefer a white dress over a black one
+
+So we can think what error would be most costly in this scenario?
+
+- **Type I error (false positive):** You claim there is an effect/difference when there actually isn't. (Controlled by $\alpha$.)
+- **Type II error (false negative):** You miss a real effect/difference because you were too strict.
+
+### Answer
+
+The psychologist should use a **lower significance level for the ESP problem**. Two reasons point the same way:
+
+1. **Cost of a false positive.** Wrongly concluding that Mr. Brown has ESP would be far more consequential than wrongly concluding that women slightly prefer white dresses. ESP would overturn a great deal of established physics and psychology; a mistaken claim about dress preference costs almost nothing.
+2. **Prior plausibility.** Before any data, ESP is extremely implausible, while a mild preference for white (or black) is entirely ordinary. With a very small prior probability on $H_1$, a result that is "significant at 5%" is still far more likely to be one of the 5% flukes (or a flaw in the experiment) than real ESP, because the p-value is not the probability that $H_0$ is true. To be convinced, the psychologist should demand much stronger evidence, i.e. a much smaller $\alpha$. ("Extraordinary claims require extraordinary evidence.")
+
+For the dress problem neither error is particularly costly and neither answer is implausible beforehand, so a conventional level such as 5% is reasonable.
+
+This is the point of [Significance testing](notes.qmd#sec-significance-testing): a rational choice of significance level requires contemplating the underlying decision problem, both what each error costs and how believable each state of nature is.
+
+
+## Exercise 7.18 {#sec-exercise-7-18}
+
+A biologist is involved in two experiments concerning the lengths of mouse tails. In one he compares males and females. In the second he compares ordinary mice with mice whose parents' tails had been cut off. Specify the null hypothesis for the two problems in terms of mean tail lengths.
+
+**Experiment 1: males vs females**
+
+$H_0$: $\mu_{\text{male}} = \mu_{\text{female}}$, the mean tail length of male and female mice is the same\
+$H_1$: $\mu_{\text{male}} \ne \mu_{\text{female}}$, the mean tail lengths differ
+
+**Experiment 2: ordinary mice vs mice whose parents' tails were cut off**
+
+$H_0$: $\mu_{\text{ordinary}} = \mu_{\text{cut-parents}}$, the mean tail length of ordinary mice and of mice whose parents' tails were cut off is the same\
+$H_1$: $\mu_{\text{cut-parents}} < \mu_{\text{ordinary}}$, mice whose parents' tails were cut off are born with shorter tails
+
+Note that it is the *parents'* tails that were cut, not the tails of the mice being measured. The experiment asks whether a characteristic the parents acquired during their lives (a missing tail) is passed on to their offspring. $H_1$ is one-sided because that theory predicts *shorter* tails; a two-sided alternative is also defensible.
+
+Given the same number of observations in each experiment, which calls for a lower significance level? Why?
+
+Well I think we would suspect perhaps that male tails are different from female tails and therefore the level of significance might not need to be that strict because we have a prior belief that it's likely different.
+
+Whereas in the second one we would not suspect a difference and thus we would want more evidence that there actually is a difference.
+
+### Answer
+
+The **second experiment** calls for the lower significance level. Two reasons point the same way, as in [Exercise 7.17](#sec-exercise-7-17):
+
+1. **Prior plausibility.** Males and females differ in body size and many other traits, so a difference in mean tail length is quite plausible before any data. Inheritance of acquired characteristics (Lamarckism) contradicts established genetics: cutting off a tail does not change the genes the parents pass on. A "significant" result in experiment 2 is therefore much more likely to be a fluke, or a flaw in the experiment, than a real effect, so we should demand much stronger evidence.
+2. **Cost of a false positive.** Wrongly concluding that male and female tails differ costs little. Wrongly concluding that mutilation is inherited would be a headline claim against a central principle of biology and would send other researchers chasing a false lead.
+
+::: {.callout-note}
+
+## This experiment was actually done
+
+August Weismann cut off the tails of mice over several generations in the 1880s and found no shortening of the tails in their offspring. It became one of the classic pieces of evidence against the inheritance of acquired characteristics.
+:::
+
+The general lesson, as in [Significance testing](notes.qmd#sec-significance-testing): the significance level should reflect the underlying decision problem, both what a wrong rejection would cost and how believable the alternative is beforehand.
+
+
+## Exercise 7.19 {#sec-exercise-7-19}
+
+Derive 0.01 significance level tests for Examples 7.5 and 7.6. Present a 20% significance level test for the teacher who suspects his students of falsifying the data. 
+
+### Understanding the problem
+
+Example 7.5 is about the psychologist who studies Mr. Brown who claims to have ESP and consequently the ability to predict the color of a card selected at random from a deck with probability > 0.5. The experiment consist of 10.000 trials. 
+
+$H_0$ : $p$ is equal to 0.5\
+$H_1$ : $p > 0.5$ 
+
+We expect the proportion $p$ to be 0.50. The standard error is $SE = \sqrt \frac {P_0 \times (1 - P_0)} {n}$. Pluggin in the numbers we get $SE = 0.005$ or 0.5%. Since we want a 0.01 significance level we use 2.326 standard deviations above the mean, since we only test if p > 0.5. 
+
+So the cutoff is $0.5 + (2.326 \times 0.005) = 0.5116$. So we can say we woud only accept the alternative hypothesis if the person can guess more than 5116 cards correctly. 
+
+Example 7.6 is whether a coin is well balanced. 
+
+$H_0$ : $p$ is equal to 0.5\
+$H_1$ : $p \neq 0.5$ 
+
+So in this case we have a two-sided test. In this case that means the Z-score is 2.576. 
+
+The upper cutoff is $0.5 + (2.576 \times  0.005) = 0.5129$\
+The lower cutoff is $0.5 - (2.576 \times 0.005) = 0.4871$ 
+
+So if the number of heads either lies above 5129 or below 4871 after 10.000 trials we would accept the alternative hypothesis. 
+
+In this third example we are trying to test if the data is faked which is when the data looks to perfect. For example a student might write down 5.001 heads would look real. We can therefore setup the null and alternative hypothesis as
+
+- **The Null Hypothesis $H_0$:** The data is **genuine** $p = 0.5$ with normal random variation.
+- **The Rejection Region:** Instead of rejecting because a score is too high or too low, the instructor rejects $H_0$ if the data is **too close to exactly 0.5**.
+
+In this problem a 20% significance level is chosen. This means that the probability or risk of making a Type I error—which means accidentally rejecting the null hypothesis when it is actually true. In other words, a 20% significance level means there is a **20% chance that the instructor will falsely accuse an innocent student of cheating**. Usually, scientists use a strict 5% (α = 0.05) or 1% (α = 0.01) significance level because they want to be absolutely sure before claiming a discovery.
+
+However, in fraud detection, a high significance level like 20% is deliberately chosen for two reasons:
+
+- **To Cast a Wide Net:** It makes the test highly sensitive. Humans are incredibly bad at faking randomness and almost always cluster in the exact center. A 20% significance level creates a wider "trap" to catch them.
+- **Screening Tool vs. Final Verdict:** In the real world, a test like this is used as an initial screen. If a student falls into that 20% zone, the instructor doesn't immediately fail them; instead, they might ask the student to perform the flips again under supervision.
+
+In this case we are testing whether the data lies within 10% of the exact center 0.5 and this produces the z-score of 0.253. The z-score indicates how much a given value differes from the standard deviation. For a normal distribution with mean and standard deviation of any data value $x$ is given by 
+
+$$Z = \frac {x - \mu} {\sigma}$$
+The above formula recenters the data around a mean of 0 and a standard deviation of 1, so that we can compare all normal distributions.
+
+We have\
+The upper cutoff: $0.5 + (0.253 \times 0.005) = 0.501265$\
+The lower cutoff: $0.5 - (0.253 \times 0.005) = 0.498735$
+
+If the students have the number of heads between 4987.35 and 5012.65 then we suspect that the data has been faked. Which means we reject the null hypothesis. If it's outside of that we suspect that the data is proper and not faked. 
+
+
+## Exercise 7.20 {#sec-exercise-7-20}
+
+For example 7.1 present a 0.05 significance level test of the hypothesis that the cord is satisfactory, i.e, state the null hypothesis $H: \theta = 32$ and reject if the evidence indicates that the cord is unsatisfactory. 
+
+### Understanding the problem
+
+In example 7.1 we had Mr. Good who was manufacturing using cord he bought. The null hypothesis assumes that the cord is satisfactory with $\theta = 32$. The alternative hypothesis is that the cord is not satisfactory i.e.
+
+$H_0: \theta = 32$\
+$H_1 : \theta < 32$ 
+
+In this case we are testing the left side of the center and if the data can reject the null hypothesis with a 5% significance level. This means we are satisfied with a 5% probability of rejecting the null hypothesis while it's actually true. That is to say that the mean strength of the fiber in the cord is not satisfactory where it actually is. This is a one-tailed test as we only are interested in the rejection region on the left side of the mean. 
+
+The next thing is to find the Z-score tells how much  *how many Standard Errors away from the expected baseline the sample result will be allowed*. 
+
+Now for the one-tailed z-test we look up the 0.05 significance level and it's 1.645. Since we are working only with the left side of the center the z-score will be negative standard deviatons away from the mean therefore -1.645.
+
+In order to translate this into grams we need the standard error. 
+
+The standard error in this case is $$SE = \frac {\sigma} {\sqrt n}$$
+Using the values we have this is 
+$$
+SE = \frac 8 {\sqrt 64} = \frac 8 8 = 1
+$$
+The standard error of **1.0** tells you that if the true population mean is exactly 32, a random group of 64 subjects will yield a sample mean that typically bounces only between **31 and 33** due to pure chance. Now that we have the standard error.
+
+We get the result as $32 -1.645 \times 1 = 30.375$. That is if the sample mean is below 30.375 we reject the null hypothesis with 95% probability. 
+
+
+## Exercise 7.21 {#sec-exercise-7-21}
+
+Mr. Brown does very poorly in a preliminary ESP experiment. He claims that on some days he has negative ESP and $p < 0.5$. How should the next day's experiment be analyzed? 
+
+### Understanding the problem
+
+Well then you can have the null hypothesis that $p = 0.5$ and the alternative that $p \neq 0.5$ so it could be in either directions. 
+
+
+## Exercise 7.22 {#sec-exercise-7-22}
+
+State a 0.01 significance level test of $H : p = 0.2$ based on 400 observations where rejection is desired if $p$ is far from 0.2 in either direction. 
+
+### Understand the problem
+
+Again here we are just asked to set up a test. Writing up the hypothesis and the rules for when i'd reject. 
+
+So first we have the hypothesis 
+
+$H_0 : p = 0.2$\
+$H_1 : p \neq 0.2$ 
+
+In order to write the rules for rejection we need the z-score and in this case it's a 0.01 significance level two-tailed. We are basically looking for data that indicates that the null hypothesis that p = 0.2 would have 1% probability.  
+
+We can find the z-score by using the  $NORM.S.INV$ function in excel which basically finds the number of standard deviatons away from the mean we would need to reject the null hypothesis with this significance level. Alternatively we can look it up in t table as 2.5758
+
+Now to convert it to the proportion we need the standard error.\
+ $SE = \sqrt \frac {0.2 \times (1 - 0.2)} {400} = 0.02$
+
+This means that a standard deviation corresponds to 0.02 proportion. 
+
+![](images/exercise-7-20.png){fig-alt="Exercise 7.22"}

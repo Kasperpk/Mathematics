@@ -1,0 +1,174 @@
+---
+title: "Uncertainty due to ignorance of the state of nature"
+subtitle: "Notes on chapter 5 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Uncertainty due to ignorance of states of nature {#sec-uncertainty-due-to-ignorance-of-states-of-nature}
+
+>  In general a good strategy is to "*use the data available to guess the state of nature and then take the action which would be good if the guess is correct*" (p.164)
+
+This chapter relaxes the assumption that the only form of uncertainty is randomnness. That is that we know the true and exact rules of how random variables behave. 
+
+In this first example we will look at a simplified decision problem. There will be one observation with three possible values and only three possible actions. This will yield 27 possible strategies. 
+
+Mr. Nelson has to decide whether he wears  a fair wheater outfit, one with a raincoat and one with a raincoat and one with raincoat, boots, umbrella and rain hat. The data he has is a rain indicator which can indicate 1) fair, 2) dubious and 3) foul. It states how often rainy days are preceded by indications of fair, dubious and foul and how often clear days are preceded by these indications. 
+
+Let's describe this decision problem formally
+
+$\theta_1$: Today is a sunny day\
+$\theta_2$: Today is a rainy day
+
+There are three available actions
+
+$a_1$: Wear fair-wheater outfit\
+$a_2$: Wear outfit with raincoaat\
+$a_3$: Wear outfit with raincoat, boots, rain hat, and umbrella
+
+Mr. Nelson, having been informed of how heavily it rains and considering the burden of carrying heavy coats and boots and the embarrassment of being improperly clothed, has constructed the following table of losses of utility.
+
+| $\theta$             | $a_1$ | $a_2$ | $a_3$ |
+| -------------------- | ----- | ----- | ----- |
+| $\theta_1$ (no rain) | 0     | 1     | 3     |
+| $\theta_2$ (rain)    | 5     | 3     | 2     |
+
+Being a reasonable person Mr. Nelson plans to base his decision on the wheather indicator. So his experiment is rather trivial "observe the indicator before dressing". The random variable $X$ is observed and can assume one of three values
+
+$x_1$: Fair wheater indicated\
+$x_2$: Dubious\
+$x_3$: Foul wheather indicated
+
+The probability distribution of $X$ depends on the state of nature. The probabilities are given here
+
+|            | $x_1$ | $x_2$ | $x_3$ |
+| ---------- | ----- | ----- | ----- |
+| $\theta_1$ | 0.60  | 0.25  | 0.15  |
+| $\theta_2$ | 0.20  | 0.30  | 0.50  |
+
+In an ideal world the indicator would be one that would indicate $x_1$ with 1 if it was sunny and $x_3$ with 1 if it was rainy day. However unfortunately Mr. Nelson does not have access to that good observations and information. Instead the weather indicator has the following probability distribution. If it's a rainy day, then with 60% probability it will also indicate that. With 25% it indicates dubious weather and with 15% probability it indicates fould weather. 
+
+Because of this uncertainty he sometimes find himself improperly dressed. 
+
+But Mr. Nelson can't just stay indoors all day. He has a job to do and errands to run so he must create a plan of reaction and decide what he will do. He can create several strategies. Some that react to the weather indicator. This plan of action is a strategy. Here we see the list of all possible strategies. A strategy function from the observation space to action space is the number of functions from a set of size $n$ to a set of size $m$ and it is $m^n$ here $3^3 = 27$. 
+
+![](images/strategies-1.jpg)
+
+For example always leaving with fair-wheater outfit no matter what the indicator says is $s_1$. This strategy completely ignores the data and corresponds to the absent minded who forgets to look at the indicator. Also $s_{22}$ is really the contrarian which actually goes directly against what the wheater indicator indicates.  
+
+How we evaluate these strategies is to compute the expected loss of utility $L(\theta, s)$ corresponding to each state of nature and each strategy $s$. 
+
+![](images/expected-loss-of-utility-given-strategies-1.jpg)
+
+We can see for example $s_1$ which always takes $a_1$ will yield an expected loss of utility of $0$ and $5$ given the states of nature. These are easy to compute and just follows directly from the expected loss of utility given action $a_1$ and the states of nature provided by Mr. Nelson subjective assessment. 
+
+Let's look at another strategy $s_5$. In this strategy we take $a_2$ if $X = x_1$ which has a probability of 0.60. We take action $a_2$ if $X = x_2$ or $x_3$ which has a probability of $0.25 + 0.15 = 0.40$. Thus we take actions $a_1$ and $a_2$ which yields losses of 0 and 1 with probability $0.60$ and $0.40$ while $a_3$ is taken with probability 0. This yield an expected loss of $(0.60)\times 0 + (0.40)\times 1 = 0.4$. In the same way we can compute all the other expected losses. 
+
+For example to find out the expected loss of utility when $\theta_2$ occurs we see that through the wheater indicator there is $0.80$ chance that the indicator will then be either $x_2$ or $x_3$ which he will take $a_2$ which has an expected loss of 3. With $0.20$ chance he takes $a_1$ where the expected loss is 5. In total the expected loss is $0.20 \times 5 + 0.80 \times 3 = 3.40$ 
+
+So to find the expected loss of utility for states of nature given strategies means figuring out the probability of different losses based on the actions taken under certain observations. 
+
+A desireable strategy is one where both expected losses are low. Particularly if we don't know the frequency with which $\theta_1$ or $\theta_2$ occurs. We can plot the expected losses and see that $s_1$, $s_2$, $s_5$, $s_6$, $s_9$, $s_{15}$, $s_{18}$ and $s_{27}$ are really the only ones to be seriosly considered. All the others are *inadmisslbe* beacuse they are dominated by the others. 
+
+![](images/expected-loss-points-for-strategies-1.jpg)
+
+For example at $s_2$ it will always be better to take that than $s_{13}$ it's on the same point on one axis and more to the left of the other so no matter what state of nature unfolds $s_2$ is just better. However it is not clear yet which strategy of the eight is most reasonable. 
+
+So Nelson might toss a coin to choose between two strategies and make a *randomized* strategy. If he chooses between $s_6$ and $s_{15}$ by tossing a coin he will with $\frac 1 2$ select $s_6$ with expected loss of utility 0.70 at $\theta_1$ and $\frac 1 2$ expected loss of utility at 1.30. Hence the expected loss of utility with this mixed strategy is $0.70 \times 0.5 + 1.3 \times 0.5 = 1$ if it instead rains, that is $\theta_2$ then the expected loss would be $0.5 \times 2.9 + 0.5 \times 2.5 = 2.7$. Graphically this strategy is in the midpoint between $s_6$ and $s_{15}$. 
+
+
+## Convex set and supporting lines {#sec-convex-set-and-supporting-lines}
+
+In general if $s$ and $s^´$ are any two strategies mixed or otherwise, and $s´$ is selected with probability $p$ and $s$ with probability $1-p$ then the mixture can be represented by a point which is $p$ part of the way from $s$ to $s´$. Thus every point on the line segment connecting the points representing $s$ and $s´$ represents some strategy. The set of points representing strategies is *convex*. In fact the set of points representing strategies is the smallest convex set containing original *unmixed* or pure strategies. This is show here below. 
+
+![](images/pure-and-mixed-strategies-convex-set-1.jpg)
+
+"A strategy is said to be *pure* or non-randomized if it assigns an action to each of the possible observations. In other words a pure strategy is a function on the set of possible observations to the set of possible actions."  
+
+When we make decisions and strategies for what to do we are concerned about the consequences. These are measured by the expected losses. Thus a strategy $s$ is to be evaluated in terms of the values of $L(\theta_1, s)$ and $L(\theta_2, s)$. As shown above we can plot that in a coordinate system which showsn the average loss if $\theta_1$ is true and if $\theta_2$ is true, based on different strategies. So there is really alot you can do, because you can even mix mixtures of strategies.
+
+A strategy $s$ is a dominant strategy to $s^*$ if $L(\theta_1, s) \leq L(\theta_1, s^*)$ and $L(\theta_2, s) \leq L(\theta_2, s^*)$. In other words no matter how the world turns out to be the things you do in $s$ is superior to the things you do in $s^*$. The class of admissible strategies as we call them (non-dominated) are the ones that lie on the boundary of the convex set $S$. 
+
+So i should take one of the admissible strategies. There usually might be some available information that can indicate or lead one to think that certain states are more likely than others. Or i should atleast seek to find the information that can help reveal the true state of nature and also understand more my own utility to those outcomes. 
+
+With information one may approximately measure one's "degree of belief" by some *a priori* probability of the $\theta$'s. Then from this point on apply the Bayes strategy. For example in investing we can look at all the relevant data about a company, the economy and general market and industry dynamics. Then if we can analyze and understand what that means, we can make a guess which is the best we can do with the data avaialble. Then over time update our belief as new information arrives, as according to Bayesian way of thinking. 
+
+
+## Bayes strategies {#sec-bayes-strategies}
+
+Suppose Mr. Nelson is informed that in North Phiggins it rains on the average two days out of three. In other words $\theta_1$ has probability 0.33 or 1/3 and $\theta_2$ has the probability 2/3. When we can attach such probabilities to the states of nature, we call them **priori probabilities**. This is in addition to our information that might help indicate what the weather is. Then the base rate or additional information like this about the nature of the world can help hone in on the right things to do. 
+
+For example suppose strategy $s_6$ is applied. 1/3 of the time the expected loss $L$ would be 0.7 and 2/3 of the time it would be 2.9. This would lead to an expected $L$ of 
+
+$L(s_6) = \frac 1 3 (0.7) + \frac 2 3 2.9 = \frac {6.5} {3}$ 
+
+One may evaluate $L(s)$ for all strategies $s$ and take a strategy which minimizes this weighted average of expected losses. Such a strategy is called a **Bayes strategy**. In general a Bayes strategy corresponding to the a priori probabilitites $1-w$ and $w$ is a strategy which minimizes 
+
+$L(s) = (1-w)L(\theta_1, s) + wL(\theta_2, s)$ 
+
+For every point we represented in the conves set there is a value of this kind and Bayes strategy is to locate the point of $S$ which minimize it. To find such a point we draw a line $(1-w)L_1 + wL_2 = c$ below S. We increase $c$ moving it upwards and parallel, until we hit the first admissible strategy or set of strategies. In this scenario $s_{18}$ would be optimal.
+
+In real world scenarios we might not really have access to some sort of probability distribution that describes the randomness of the states of nature. 
+
+
+## Minimax strategies {#sec-minimax-strategies}
+
+Bayes strategy proved one way to solve the decision problem if we had some prior knowledge or idea of the distribution of the states of nature outcome. There is also another approach called **minimax strategies**. 
+
+This strategy as the name might suggest tries to minimize the maximum expected loss overall. This can be reasonable way to go about making decisions. For example choosing strategy $s_{18}$ would ensure that Mr. Nelsons expected loss could not rise above 2.2 no matter if it rains or pours. 
+
+To show it graphically how it can solve a decision problem it's possibe to plot in points $L_1,L_2$ for certain constant values 1,1.5,2 and so on until *"The point where the wedge first meets S which is the point corresponding to the minimax expected loss strategy"*. 
+
+![](images/minimax-strategy.jpg)
+
+In this example the coordinates are at (30/14, 30/14) which mixes strategies $s_{18}$ and $s_{27}$. In this case the expected losses in either state is equal which is no surprise. However if the first point was not hit by the apex or the line we draw from the origin then it didn't have to be so. For example here below are some counter examples. When this happens the minimax strategies is also the Bayes strategies chosen for *a priori* probabilities (1,0) or (0,1). 
+
+![](images/minimax-points-for-various-sets.jpg)
+
+
+## Regret {#sec-regret}
+
+Another way to think about solving a decision problem is to minimze expected regret. For example what would you regret the most? Writing to a girl that you love her in the possibility that you find together or the pain of getting rejected? 
+
+In Mr. Nelsons example. If it rains his loss in utility is bound to be at least two. "If it rains and the loss were three, because in their ignorance they wore only raincoats, then their *regret due to not having guessed $\theta$ correctly* would be only one." 
+
+That is because the loss could have been 2 but instead it was 3. So one strategy is to consider these regrets, and possibly minimax the *expected regret* which we label *risk*. 
+
+The minimum losses attainable under $\theta_1$ and $\theta_2$ respectively are 0 and 2. Hence regrets $r(\theta, a$) are obtained by subtracting 0 and 2 from $l(\theta_1, a)$ and $l(\theta_2, a)$ respectively. For Mr. Nelsons problem we can see it here, where we have the regret table showing the regret of taking certain actions under the states of nature. 
+
+Then the table below shows the original expected losses and below that the regret. Notice that for $\theta_1$ state of nature the regret is always the same as the expected loss because the minimum loss is 0 so there will be no difference between regret and expected loss. If it rains however there will always be a minimum loss of 2 and so there is a difference. For example for strategy $s_1$ where we always take fair weather outfit the expected loss is 5 however in terms of regret it is 3 because the best that could be obtained is a loss of 2. 
+
+![](images/expected-regret.jpg)
+
+This might be a good way to think about decision problems and how to minimize one's regrets. 
+
+We can show the solution graphically althought we can see that atleast $s_6$ seems to be minimizing regret. We do it by moving $S$ vertically until the horizontal axis is a supporting line, and horizontally until the vertical axis is a supporting line. Here the solution is $R_1 = R_2 = 0.82$
+
+![](images/regret-graphical-representation.jpg)
+
+
+## Three or more states of nature {#sec-three-or-more-states-of-nature}
+
+We've so far considered the scenarios where there are only two states of nature (rain/not rain). Typically there are more outcomes which we are not knowing about which makes everything much more difficult. 
+
+The two-state of nature was helpful as we could graphically show the problem and solutions to them. With more states of nature and more pure strategies available it becomes impractical to to graphic representations. 
+
+We can generalize so that for each strategy $s$ there are $k$ expected losses given by $\bar L(s) = L(\theta_1, s), L(\theta_2, s), ..., L(\theta_k, s)$. As it was the case with the two state of nature problem, we can mix the pure strategies in a way and obtain the convex set. 
+
+A strategy *dominates* a strategy $s^*$ if s is at least as good as $s^*$ and s is not equivalent to $s^*$. In this case, each coordinate of the point representing $s$ is less than or equal to the corresponding coordinate of $s^*$, and at least one coordinate of $s$ is less than the corresponding coordinate of $s^*$. A strategy is *admissable* if there is not strategy which dominates it. 
+
+So many of the concepts still hold and we can find the optimal strategies by for example solving for Bayes strategy, minimax strategy or minimax risk as we have seen in the two-state of nature examples. 
+
+For example consider if the contractor from example 1.1 is informed or discovers that 30% of new home owners have peak loads of 15 amp, 45% have peak loads of 20 amp and 25% of have peak loads of 30 amp. In other words he can assume some *a priori* probabilities of 0.30, 0.45 and 0.25 for $\theta_1, \theta_2$ and  $\theta_3$. Then he would desire to minimize the weighted average of expected losses 
+
+$L(s) = 0.30L(\theta_1, s) + 0.45L(\theta_2,s) + 0.25L(\theta_3,s)$ and $L(s)$ is weighted coordinate with weights 0.30, 0.45 and 0.25. 
+
+"Any admissable strategy is a Bayes strategy for some a priori" 
+
+
+## Summary {#sec-summary}
+
+So we've seen uncertainty of ignorance of the state of nature. What i can learn is that when i approach such a problem, i should try to find or discover available information which may lead or indicate what state of nature is more likely. With this information i might approximately measure my "degree of belief" by some *a priori* probability of the $\theta$'s and apply Bayes strategy. A reasonable strategy uses the data to guess at the state of nature and then take an action which wouldbe good if the guess is correct. Sometimes the regret can be high and the wrong guess be catastrophic so thinking in terms of minimizing regret is a reasonable thing to do. 
+
+For example in the rain problem we have analyzed $a_2$ is not really good in any state of the world. So if the data strongly suggest it should rain, $a_3$ is better and otherwise we should choose $a_1$. However it might be a fair choose to hedge if there is no strong suggestion. This is why high quality data is essential and why it pays to be good at analytics and producing data assets. In many cases i have to be satisified with a certain amount of information and do the best i can from that. 
+
+It turns out we are very risk averse. We see it everywhere. People are looking for a secure job and security in general rather than taking chances.

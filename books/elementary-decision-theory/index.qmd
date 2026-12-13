@@ -1,7 +1,7 @@
 ---
 title: "Elementary Decision Theory"
 author: "Chernoff and Moses"
-description: "Chapter 4 of 10 moved here."
+description: "All 10 chapters. Chapter 4 is restructured for restudy; the others are as written in Obsidian."
 number-sections: false
 ---
 
@@ -9,8 +9,17 @@ number-sections: false
 
 | Chapter | Notes | Exercises |
 |---|---|---|
-| 4 Utility and descriptive statistics | [Notes](04-utility/notes.qmd) | [Exercises](04-utility/exercises.ipynb) |
+| 1 Introduction | [Notes](01-introduction/notes.qmd) | [Exercises](01-introduction/exercises.qmd) |
+| 2 Data processing | [Notes](02-data-processing/notes.qmd) | [Exercises](02-data-processing/exercises.qmd) |
+| 3 Introduction to probability and random variables | [Notes](03-probability-and-random-variables/notes.qmd) | [Exercises](03-probability-and-random-variables/exercises.qmd) |
+| 4 Utility and descriptive statistics | [Notes](04-utility/notes.qmd) | [Exercises](04-utility/exercises.ipynb), [first pass](04-utility/exercises-sketches.qmd) |
+| 5 Uncertainty due to ignorance of the state of nature | [Notes](05-ignorance-of-the-state-of-nature/notes.qmd) | [Exercises](05-ignorance-of-the-state-of-nature/exercises.qmd) |
+| 6 The computation of Bayes strategies | [Notes](06-bayes-strategies/notes.qmd) | [Exercises](06-bayes-strategies/exercises.qmd) |
+| 7 Introduction to classical statistics | [Notes](07-classical-statistics/notes.qmd) | [Exercises](07-classical-statistics/exercises.qmd) |
+| 8 Models | [Notes](08-models/notes.qmd) | [Exercises](08-models/exercises.qmd) |
+| 9 Testing hypotheses | [Notes](09-testing-hypotheses/notes.qmd) | [Exercises](09-testing-hypotheses/exercises.qmd) |
+| 10 Estimation and confidence intervals | [Notes](10-estimation-and-confidence-intervals/notes.qmd) |  |
 
-Chapters 1 to 3 and 5 to 10 are still in the Obsidian vault *Philosophy & logic*, under *4 Decision making*.
+Chapter 4 is written as numbered definitions, results and examples with recall questions at the end. The other chapters were brought over from the Obsidian vault *Philosophy & logic* as they were written; giving them the same treatment is the restudy work for each.
 
 This book is summarised in two subjects: [Probability and statistics](../../subjects/probability-and-statistics.qmd) and [Decision making](../../subjects/decision-making.qmd).

@@ -1,0 +1,67 @@
+---
+title: "Data processing"
+subtitle: "Notes on chapter 2 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+The last chapter made the connection between decision problems, science and statistics. By applying decision theoretical ideas we are applying science to decision problems. We saw how information and data is a useful and sometimes critical input when it comes to solving decision problems. In this chapter we look at ways we can process and analyze data. For example how we can reduce the data by summarizing it which can be a useful way to deal with this increasing complexity. What constitutes a good method of summarizing data is determined by the uses to which the data will be put. 
+
+We developed conditional probabilities based on the data which was collected about respondents. Another example could be to consider a manufacturer interested in the probability that an item produced by a certain machine will be defective. We could estimate it by looking at the proportion of defectives obtained during the output of one day. If, however he were interested in knowing whether his machine was "in control" i.e, whether the probability of producing a defective was constant during the day, then he might compare the proportion of defectives obtained during the morning with that for the afternoon. So in this case we can see how collecting different data helps answer different questions and indicate what the true state of nature is about these questions. This example makes me understand how Eye4Improve for example can use data to help their customers. 
+
+## Data representation
+
+When we have raw data it sometimes need processing, in fact it often does. We might group data by size such as 10 groups. By doing this we reduce the number of data points and summarize it into fewer batches. This chapter goes over ways of presenting data or processing data such as grouping data and showing it in histograms, cumulative frequencies and general distributions. It concers with summary statistics such as mean, variance, standard deviation. 
+
+Let's look at an example from the world of business. Consider a new process for making automobile tires has been developed by a research staff of the Wearwell Rubber Company. The research team take a sample of 60 tires and test them on a device which simulates the ordinary environment of automobile tires in use. The tires are tested and it's recorded at what mileage the tread was worn off. Here we see the information from the experiment. However in this raw form data is quite difficult to really use or interpret. 
+
+![](images/table-2-1.png){fig-alt="Table 2.1"}
+As statisticians and scientists of decisions it's an artform to look at this data consider how it could be represented. Let's organize it by grouping it into 10 groups. We note that the smallest mileage rounded is 37.4 and the higest is 52. This leaves a total range of 52 - 37.4 = 14.6. We can then consider 10 interval groups of 14.6/10 = 1.46 or 1.5 starting from 37. 
+
+![](images/tabular-data.png){fig-alt="Summarized data"}
+It's easier to consider the data when represented like this and even more so if we visualize it with something such as a histogram, which we see here. 
+
+![](images/histogram.png){fig-alt="Histogram"}
+
+In the histogram all the intervals have the same length. We can notice that the data is centered around the middle interval range and is like a bell shaped distribution. 
+
+Another way to represent the data is to extend the data above and get a cumulative relative frequency. For every cell boundary a dot is made with a height equal to the cumulative frequency. So the first point is at 38,5, the next at 40 and so on. We can again that many observations are in the middle of the interval range as here the height are growing the fastests, while at both ends of the graph the change in height is relative low. 
+
+![](images/exercise-2-2-cumulative-relative-frequency.png){fig-alt="Cumulative relative frequency"}
+What we can see in this polygon that represents the cumulative relative frequency is also *percentiles*. A percentile is a number such that a certain percentage of observations are less than or equal to this number, and the rest are no smaller. Referring to our cumulative frequency polygon, we see that a 20th percetile of the sample is approximately 42.80. That means 20% of the observations are less than or equal to this number. The 50th percentile might be of particular interest as it is called the *median*. Here approximately 45. This means 50% of the observations are less than or equal to 45. 
+
+## Descriptive measures
+
+For the sample of wear for 60 tires, there are a couple of numbers or measures which indicate much of the essential information contained in the entire *sample* of 60 observations. One of these measures is the *sample mean* or *average*. In the above example, the sample mean is 
+$$
+\frac {40.1 + 47.5 + 46.9 + ... + 44.8} {60} = 45.008
+$$
+In general the sample mean or average is defined as "'*the sum of all the observations divided by the number of observations in the sample*". Let's name a observations $X$ we can label the observations as $X_1, X_2, X_3... X_n$ and so on. The sum $X_1 + X_2 ... + X_n$ can written concisely as 
+$$\sum_{i=1}^n X_i$$
+The mean can be useful for example consider a manager of a large fleet of taxis who has to decide on what brand of tires to use. The sample mean divided by the cost per tire is a good indication of how many miles of use he can expect (on the average) per dollar invested in Wearwell tires. The sample mean is in this case a very relevant measure of what constitutes a "typical" wear for Wearwell tires. 
+
+We are also interested in the sum of squares written as 
+$$
+\sum_{i = 1}^n X_i^2
+$$
+Further useful applications of the summation symbol.
+
+$$\sum_{i=1}^n (X_i + Y_i) = \sum_{i=1}^n X_i + Y_i$$
+$$\sum_{i=1}^n aX_i = a(\sum_{i=1}^n X_i)$$
+$$\sum_{i=1}^n a = na$$
+Refering to [Data processing exercises](exercises.qmd) for more exercises. 
+
+In addition to descriptive measures on sums, means and averages of a set of quantitative data we can also have\
+Variability among a random variable is also of interest. This can be measured by the sample variance computed as follows.
+
+$$
+d_x^2 = \frac 1 n \sum_[i=1]^n (X_i - \bar X)^2
+$$
+The sample *standard deviation* is then the positive square root of the variance. This measures the spread of observations. If observations were close they would lie close to the mean and the average spread would be small. If we added a constant to every observation the standard deviation would be the same, however if we multiplied the random variable $X$ the standard deviation would also increase. 
+
+#flashcards 
+
+What is data processing?:: Data processing is the way we process data collected from what we in decision science call an experiment. For example we might collect data about the profits of the last 12 months. The development since last year or over the year can be an indicator of whether the business is going in the correct direction, atleast it's a very cut to chase experiment because businesses are inherently profit maximizing. However there are many other data which could be important to measure which are also part of the successfull business. How satisfied are the customers? This is also something that indicate the true state of nature about the overall question that all business owners ask themselves? Are we on the right path and are our strategies effective at making us progess and move to where we want to be which for the most part is whether the business is becoming more profitable. However it could be interesting to look at it more holistically. Is the business having a more positive social impact? Is it a nice place to work? And so on. 
+
+From what i see we need a marketing and sales person. I could be that one. But that would mean i throw away my technical abilities which i am not sure i am willing to make that trade-off. Hiring one for that purpose is difficult. And we also really don't know where we are heading and what the vision is. 
+
+What is qualitative and quantitative data?:: Quantitative data is numeric. It's something we can apply mean and standard deviation to. Something we can analyze with these summation tools we have been seen in this chapter. Qualitative data are things like the face expression of a person you talk to, the answer of a questionarie, the answer of a respondent to a question. The behavior of a person.

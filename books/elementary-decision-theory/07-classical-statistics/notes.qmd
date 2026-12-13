@@ -1,0 +1,819 @@
+---
+title: "Introduction to classical statistics"
+subtitle: "Notes on chapter 7 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Hypothesis example 1 {#sec-hypothesis-example-1}
+
+In the decision problems we have seen so far, we have been simplifying quite a lot to only a few states of nature and a few possible observations of data. That simplification allowed us to calculate the reasonable strategies. 
+
+Now in this chapter we will look to understand some statistical practice where problems are posed as **hypothesis testing, estimation or confidence intervals**. This chapter treats one or two simple examples of each. This note covers hypothesis testing (section 2).
+
+In most statistical problems and likely also practical ones things are more complex — but the book's point is that *some* idealisation is still needed, just less than before, so that we can do the computing needed to propose and evaluate strategies.
+
+### Example 7.1 — Mr. Good's parachute cord
+
+**The problem.** Mr. Good buys batches of fibre from Mr. Lacey. 
+
+![](images/sketch-example-mr-good.svg){fig-alt="Example Mr. Good"}
+To begin with we consider there are two alternative actions. $a_1$ accept the batch, $a_2$ reject it and rent out the factory. 
+
+The outcome of the decision depends heavily on the strength of the fiber as if it is of high quality strength then it will be able to produce high quality chord which seems to behave like a random variable, that is normally distributed. sells. 
+
+Mr. Good is lucky to have some knowledge of his business. This is where information comes in handy because he has observed through experience that the strength of the fiber seems to be behaving like a random variable that is normally distributed. 
+
+He has observed that if the mean strength is below 32, that is $\theta < 32$ the ability to sell the fabric is reduced. He has through experience defined the following regret function. Where the graph is settled on 32. 
+
+![](images/sketch-fbh8vtdt.svg){fig-alt="Fbh8VTdt"}
+
+We can see that as the mean strength of fiber decreases from 32 action $a_1$ becomes worse at $\theta = 32$ he can sell everything and so it is equally good to do either. If the strength of the fiber is above 32 then he both sell everything and his reputation is improved. Notice that the regret is asymmetric which means that accepting a bad batch hurts far more than rejecting a good one. This is important to the decision problem. This means we really need good data otherwise we are probably best of just renting out the factory. 
+
+if $\theta = 31$ or below he might as well rent out the facilities. 
+
+So the model of the states of nature is $\theta$ = mean fibre strength of the batch (grams), unknown, varies batch to batch. The strength $X$ of a single fibre is approximately normal with mean $\theta$ and $\sigma_X = 8$.
+
+To indicate what the state of nature is Mr. Good is making experiments and observations using laboratory tests on several batches. From that he can take a sample mean. **The experiment.** Draw 64 fibres, test each; data $\mathbf Z = (X_1, \ldots, X_{64})$. The last batch gave the 64 values listed on p. 197, with $\bar X = 31.97$.
+
+Based on the observations he might have several strategies to consider. Where as we remember a strategy is a recipe assigning an action to every possible sample. The natural family uses the sample mean:
+$$s_c:\ \text{take } a_1 \text{ (accept) if } \bar X \ge c,\ a_2 \text{ otherwise}$$
+There are infinitely many ($c$ is any number). However we can also think of other kinds of strategies. For example the contrary man (accept if $\bar X < 31$), the absent-minded man (always accept), the lazy man (use only $X_1, X_2$), the involved man (some weird weighted sum). Chapter 9 will show that in this problem **the class of all Bayes strategies, hence all admissible ones, is exactly the $s_c$ family** (with $s_{-\infty}$ = always accept and $s_\infty$ = always reject included). So nothing else needs looking at.
+
+### Computing the risk of a strategy — Table 7.1, strategy $s_{31.5}$
+
+Let's consider a example of the strategy $s_{31.5}$  We use the known recipe from chapter-5 one, but with $\theta$ on a grid instead of two rows:
+
+![](images/computation-of-the-action-probabilities-and-risks.jpg)
+
+Here we see regretes for the actions under different states of nature and how likely it is that we observe the sample mean below or above 31.5 given those states of nature. We can see that under this strategy there are not that great chance of taking $a_1$ if the mean strength of the fiber is only 28. That is because it's quite unlikely that the sample from our observation will be that so in general it seems that the data and observations we are making are quite useful. The **Action probabilities.** $\bar X$ is normal with mean $\theta$ and standard deviation $\sigma_X / \sqrt{64} = 8/8 = 1$. So $P\{a_1 \mid \theta\} = P\{\bar X \ge 31.5 \mid \theta\}$ is a normal-table lookup at $z = 31.5 - \theta$.
+
+Worked row, $\theta = 30.5$: $r(30.5, a_1) = 3.55$, $r(30.5, a_2) = 0$. $P\{\bar X \ge 31.5 \mid \theta = 30.5\} = P\{Z \ge 1\} = 0.1587$.
+
+Thus there is around 15% chance that we will see the sample mean above or equal to 31.5 if it's only 30.5. This then turns into a loss of $0.1587 \times 3.55 = 0.563$ 
+
+Generally we have the formula for risk = action probabilities × regrets, added: $R(\theta, s) = P\{a_1 \mid \theta\}\, r(\theta, a_1) + P\{a_2 \mid \theta\}\, r(\theta, a_2)$.
+$$R(30.5, s_{31.5}) = (0.1587)(3.55) + (0.8413)(0) = 0.563$$
+Do this for every $\theta$ on the grid and you have the **risk function** $R(\theta, s_{31.5})$, one curve in Figure 7.2.
+
+::: {.callout-important}
+
+## Only one regret is ever nonzero
+
+For every $\theta$ one action is right (regret 0) and the other wrong. So the risk is always *probability of the wrong action × regret of the wrong action*. Below 31 the wrong action is $a_1$; above 31 it is $a_2$. That is why each risk curve has two humps meeting at 0 at $\theta = 31$.
+:::
+
+#### Reading Figure 7.2 — risk functions for $s_{31.5}, s_{31.25}, s_{31}, s_{30.5}$
+
+Moving $c$ slides risk from one hump to the other:
+
+- **Lower $c$** (accept more readily) → smaller hump for $\theta > 31$ (you reject good batches less often), bigger hump for $\theta < 31$.
+- **Higher $c$** → the reverse.
+
+$s_{31.5}$ has a bigger right hump (≈1.18) than left (≈0.59). $s_{30.5}$ has a huge left hump (≈2.4). The humps are equalised at roughly $s_{31.25}$: **minimax strategy ≈ $s_{31.25}$, minimax risk ≈ 0.91**.
+
+![](images/risk-functions-for-several-strategies.jpg)
+
+Two lessons the book draws out:
+
+1. So it seems that because the regret is higher of accepting a bad batch than denying a good we would like to have a strategy which is more likely to do that. We might want a cutoff such as $s_{31.0}$  which could seem like the obvious choice, since $\bar X$ is close to $\theta$ and 31 is the break-even. But because $r(\theta, a_1)$ (accepting a bad batch) is so much larger than $r(\theta, a_2)$, it pays to **make accepting a bit harder**, i.e. raise $c$ above 31. The asymmetric regret tilts the cut-off.
+2. The tilt is small (31 → 31.25), and gets smaller with more data (Exercise 7.1: $n = 256$). *A good strategy depends on the regret function, but is relatively insensitive to small changes in it when there is plenty of data.*
+
+#### Adding a prior — Table 7.2 and Figure 7.3
+
+So we saw how the assymetry of the regret function made it adviseable to modify the strategy slightly to decrease the probabilty of taking action $a_1$. Suppose that Mr. Good have additional useful information. He knows because he is so knowledgeable about his business and has experience that the mean strength of batches of fibers behave like a random variable with a descrete density instead. 
+
+![](images/distribution-of-mean-fiber-strength-for-a-random-variable-of-fibers-recieved-from-mr-lacey.jpg)
+
+Here mass concentrated at 31–33, with $P\{\theta \ge 31\} = 0.82$. Then the Bayes weighted risk of a strategy is the prior-weighted sum of its risk function:
+$$\mathcal R(s_{31.5}) = (0.00)(0.00932) + (0.01)(0.0371) + \cdots + (0.03)(0.0342) = 0.61$$
+Do this for each $c$, plot against $c$ (Figure 7.3, a U-shape), and read off the minimum: **Bayes strategy ≈ $s_{30.85}$, average risk 0.42.**
+
+![](images/weighted-average-risk-of-strategy-s-c-in-example-7-1.jpg)
+
+Note the direction: the prior says good batches are much more common, so the Bayes strategy *lowers* $c$ (accepts more readily), the opposite of the minimax tilt. The Bayes risk curve is tailored: small hump where the prior puts its mass ($\theta > 31$), larger hump where $\theta$ is unlikely anyway.
+
+::: {.callout-note}
+
+## Minimax vs Bayes pull in opposite directions here
+
+- Minimax looks only at the regret function: big regret for accepting bad → raise $c$ (31.25).
+- Bayes also looks at the prior: bad batches are rare → lower $c$ (30.85).
+With $\bar X = 31.97$ observed, both accept (Exercise 7.3).
+:::
+
+### 2.2 Why this is called "testing hypotheses"
+
+We can look at this as an example of hypothesis testing. There are two actions, and each is right on one side of 31:
+
+- $a_1$ (accept batch) = **act as though $\theta \ge 31$** = *accept the hypothesis* $H: \theta \ge 31$.
+- $a_2$ (reject batch) = *reject $H$ in favour of the alternative* $\theta < 31$.
+
+"*Accepting the hypothesis*" says nothing about whether it is *true* or whether Mr. Good is convinced — it is an action, chosen because acting that way has lower risk. Bad luck or thin data can lead him to reject when $H$ is true or accept when it is false.
+
+**Error probability** $\varepsilon(\theta, s)$ = probability of taking the wrong action when $\theta$ is the state = the gap between the actual action probability $\alpha_s(\theta, a_1)$ and the ideal (1 if $\theta \ge 31$, 0 if $\theta < 31$). Figure 7.4 plots the $\alpha_s(\theta, a_1)$ curves (S-shaped, steeper for larger $n$) and below them the $\varepsilon$ curves (two humps meeting at 31, like the risk curves but without the regret weighting).
+
+We can see that ideally we would have a crystal ball that correctly accepts or rejects the batch. Howver since that is not the case and we have ignorance we are operating with the curved lines. We can see that the smaller cutoff we have the larger probability of error of accepting when it's above and conversely the smaller probability of rejecting the batch if it's above 31. 
+
+![](images/action-probabilities-and-error-probabilities-for-several-strategies.jpg)
+
+**“R = ε · r.”** The general risk formula is a sum over both actions: P(a₁)·regret(a₁) + P(a₂)·regret(a₂). But at any θ, one of those regrets is zero, because one action is right. So the sum collapses to one term: probability of the wrong action × regret of the wrong action. Table 7.1 row θ = 30.5: wrong action is a₁, P(a₁) = 0.1587, regret 3.55, risk 0.563. Nothing else contributes.Error probabilities are the handy one because, for two-action problems,
+
+$$R(\theta, s) = \varepsilon(\theta, s)\, r(\theta)$$
+where $r(\theta)$ is the regret of the wrong action at $\theta$. The risk factorises into a piece that depends only on the strategy and the data ($\varepsilon$) and a piece that depends only on the economics ($r$). Raising $c$ lowers $\alpha_s(\theta, a_1)$ everywhere, so error goes *up* for $\theta \ge 31$ and *down* for $\theta < 31$.
+
+::: {.callout-tip}
+
+## Dictionary to standard statistics vocabulary (not in the book, but this is what it is)
+
+Hypothesis $H: \theta \ge 31$ · reject $H$ when true = "type I error" · accept $H$ when false = "type II error" · $\alpha_s(\theta, a_1)$ as a function of $\theta$ is the *operating characteristic* (or 1 − it is the *power*). The book deliberately doesn't privilege one error over the other; the regret function does that job.
+:::
+
+
+## Hypothesis example 2 {#sec-hypothesis-example-2}
+
+Let's look at another example to solidify the understanding of statistical practice. 
+
+### 2.3 Example 7.2 — Mr. Baker's cake mix (same template, proportions instead of means)
+
+Mr. Baker is looking to introduce a new mix or keep his old mix for reatil consumption. However he is not sure if it will be the right choice. He has an idea (hypothesis) that if 60% of the customers like it then it will pay off to introduce it. So he wants to make this decision scientific. 
+
+He is interestested in knowing the state of nature which in this case is $p$ = proportion of customers who prefer the new mix. 
+
+We consider that he has two actions. 
+
+- **Actions**: $a_1$ introduce the new mix, $a_2$ keep the old. Break-even at $p = 0.6$; regrets in Figure 7.5 (top), roughly symmetric this time.
+
+To make this decision data driven Mr. Baker uses data and estimate $\hat p$ = proportion of 100 random customers preferring the new mix. This data is meaningful because taking a random sample is usually something that can say something about the whole population if done right. 
+
+**Action probabilities** by the normal approximation: $\hat p$ has mean $p$ and standard deviation $\sqrt{p(1-p)/100}$, so
+
+$$\alpha_{s_{0.6}}(p, a_1) = P\{\hat p \ge 0.6 \mid p\} = P\left\{Z \ge \frac{0.6 - p}{\sqrt{p(1-p)/100}}\right\}$$
+
+Worked row, $p = 0.5$: sd $= \sqrt{0.25/100} = 0.05$, $z = (0.6 - 0.5)/0.05 = 2.0$, $P\{Z \ge 2\} = 0.0228$. Risk $= 0.0228 \times 0.241 = 0.0055$. Matches Table 7.3.
+
+The one wrinkle compared with Mr. Good: **the standard deviation now depends on the state** $p$, so $z$ isn't just $c - p$; each row needs its own sd. Otherwise Table 7.3 is Table 7.1 again.
+
+![](images/action-probabilities-and-risk-example-7-2.jpg)
+
+Figure 7.5 (bottom): $s_{0.58}$ vs $s_{0.60}$. Lowering $c$ to 0.58 shrinks the right hump ($p > 0.6$) and inflates the left one, exactly as in Figure 7.2. Yea so we can see again if we make a more optimistic choice of c then we are more likely to accept the batch than reject. The choice of strategy c should then depend on how our hypothesis or assumptions of regrets are. 
+
+Below we see the estimated regret function that Mr. Baker is working with, the action probabilities and the risk of some strategies, where as before the strategies can be an infinite many with $s_c$: $a_1$ if $\hat p \ge c$.
+
+![](images/regrets-action-probabilities-and-risk.jpg)
+
+### The template (what to carry to the rest of the chapter)
+
+| Step            | Mr. Good                                                     | Mr. Baker                               |
+| --------------- | ------------------------------------------------------------ | --------------------------------------- |
+| State $\theta$  | mean strength, continuous                                    | proportion $p$                          |
+| Data            | $\bar X$ of 64, sd 1                                         | $\hat p$ of 100, sd $\sqrt{p(1-p)/100}$ |
+| Strategy family | $s_c$: accept if $\bar X \ge c$                              | $s_c$: accept if $\hat p \ge c$         |
+| Action prob.    | normal cdf at $c - \theta$                                   | normal cdf at $(c-p)/\text{sd}$         |
+| Risk            | $\varepsilon(\theta, s)\, r(\theta)$                         | same                                    |
+| Choose $c$      | minimax: equalise humps; Bayes: minimise prior-weighted risk | same                                    |
+
+Everything from chapters 5–6 survives; the only change is that the risk "table" has become a risk *function* of a continuous $\theta$, and the strategy "list" has become a one-parameter family indexed by $c$. 
+
+### Self-test
+
+- Q: Why does every risk curve in Figure 7.2 touch zero at $\theta = 31$? *(A: both regrets are 0 there, so whichever action is taken costs nothing.)*
+- Q: Compute $R(32, s_{31.5})$. *(A: wrong action is $a_2$, regret 3.55; $P\{\bar X < 31.5 \mid 32\} = P\{Z < -0.5\} = 0.3085$; risk $= 1.095$.)*
+- Q: Why is the minimax cut-off above 31, and the Bayes cut-off below it? *(A: minimax responds to the asymmetric regret — accepting a bad batch is costlier, so accept less readily. Bayes responds to the prior — bad batches are rare, so accept more readily.)*
+- Q: What does "accept the hypothesis" mean here? *(A: take action $a_1$; act as though $\theta \ge 31$. Nothing about belief or truth.)*
+- Q: State the two-action risk factorisation. *(A: $R(\theta, s) = \varepsilon(\theta, s)\, r(\theta)$.)*
+- Q: What changes in the action-probability calculation between 7.1 and 7.2? *(A: the sd of the statistic depends on the state in 7.2, so $z = (c - p)/\sqrt{p(1-p)/n}$.)*
+- Q: Why can we restrict attention to the $s_c$ family? *(A: chapter 9 shows all admissible strategies for this problem are of that form.)*
+- Q: How does a larger sample change Figure 7.2? *(A: sd of $\bar X$ shrinks, S-curves steepen, humps shrink and narrow, and the best $c$ moves closer to 31.)*
+
+
+## Error probabilities {#sec-error-probabilities}
+
+The error probabilities is another are the probabilities of making Type 1 and Type 2 errors in a 2-action decision problem which we also can call hypothesis testing. The error probabilities are given by the difference between the probability of taking action $a_1$ and the ideal action. We saw how this looked for the Mr. Good example.
+
+*(Image missing in the Obsidian vault: Pasted image 20261014093451.png)*
+
+Where the first figure shows the action probabilities for different strategies. So for example for $s_{31}$ we can see that we don't always take action $a_1$ even when the true state of nature and the mean strength of the fibers in the chord is above 31. This is reflected by the gap between the curve line and the ideal sitting at the top since we have a margin of error because we only work with estimated values. Similarly we sometimes accept the batch where the fibers are below mean strength of 31 and this produces a gap between the ideal probability of 0 of taking $a_1$ in those scenarios. 
+
+The better the data we have the less of a gap we would have hopefully. 
+
+The second part of the figure shows the error probabilities themselves. We can see that we are most likely to make an error when the actual mean strength is around 31. This is because when this is the case then there is much uncertainty around the action as oppossed if it is far away from that. If for example the true state of nature is 29 then we are much more likely to not make the error of accepting the batch given that we only accept in these strategies if the mean strength is greater than 31. The same is true if the fiber strengths are well above 31, then our sample is also much more likely to make the correct guess. 
+
+Now this exercise asks me to plot the error probabilities for the two strategies in exercise 7.1 The error probabilities are essentially just computed by finding the probability of taking the wrong action in this case a_1 if mean fiber strenght is below 31 and taking a_2 if it's above. So we compute it straight forward. It also turns out that i can just use the Excel formula which picks the probability of taking a_1 if the state of nature is below 31 and takes a_2 otherwise.\
+`=IF(A11<31,E11,F11)`
+
+
+## Risk functions {#sec-risk-functions}
+
+In this chapter we are looking to relax our assumptions abit about the decision problem. We see how we can extend the decision making ideas to problems that typical occur in statistical practice. That is we are going to work with hypothesis tesing, estimation and confidence intervals. In the first exercise we are going to extend on the example which was introduced in this chapter. 
+
+This is a example which showcase the use of hypothesis testing and estimation. 
+
+**Exercise 7.1**\
+We can use the idea of hypothesis testing when we are working with decision problems with two actions because then we can think of taking action $a_1$ as accepting the hypothesis and taking $a_2$ as rejecting the hypothesis. 
+
+In statistical practice one gathers data in order to make a reasoned accept/reject choice of the hypothesis. So here is the problem statement. 
+
+Mr. Good increases his sample size to 256. Let us designate by $s^*_c$ the strategy which calls for action $a_1$ if $\bar X_{256}$, the mean of 256 observations, exceeds $c$. Evaluate the risk functions for $s^*_{31}, s^*_{31.25}$. Guess the strategy which would be minimax.
+
+The initial sample size is 64 drawn from a normal distribution with mean $\theta$ and standard deviation $\frac {\sigma_X} {\sqrt{64}} = 1$.
+
+The regrets are already given in the initial problem and do not change. These are the values from Table 7.1, where the risk functions are the functions which show the expected regret of a strategy under each possible state of nature. With a larger sample size the new standard deviation is $\frac 8 {\sqrt{256}} = 0.5$. 
+
+So as the amount of data increases the standard deviation is reduced. This is because we are now with more data sure about the estimate we can make. In this problem we have assumed that the individual fibre strengths are normally distributed with mean $\theta$ (the state of nature) and standard deviation 8, so $\bar X$ is normal with mean $\theta$ and standard deviation $8/\sqrt n$. We then decide an action based on the estimated mean from the sample mean. To do that we find the $z$ value for a specific possible state of nature which is calculated as the difference between that value and the mean divided by the standard deviation. 
+
+Then for the strategy $s^*_c$ and a state $\theta$ the action probability is
+$$
+P\{a_1 \mid \theta\} = P\{\bar X \geq c \mid \theta\} = P \left\{Z \geq \frac {c - \theta} {0.5}\right\}
+$$
+and the risk is, as in Table 7.1, probability of the wrong action times regret of the wrong action: 
+$$
+R(\theta, s^*_c) = P\{a_1 \mid \theta\}\, r(\theta, a_1) + P\{a_2 \mid \theta\}\, r(\theta, a_2)
+$$
+So to make an example we can start with $s^*_{31}$ at $\theta = 30.5$. Here $z = \frac {31-30.5} {0.5} = 1$, so $P\{a_1\} = P\{Z \ge 1\} = 0.1587$, and $R(30.5, s^*_{31}) = 0.1587 \times 3.55 + 0.8413 \times 0 = 0.563$. (With $n = 64$ this same risk belonged to $s_{31.5}$; halving the sd has the effect of moving the cut-off twice as far away in $z$-units.)
+
+::: {.callout-note}
+
+## No normal table needed
+
+$P\{Z \ge z\}$ is `=1-NORMSDIST(z)` in Excel. The whole computation, with the book's $\theta$ grid and regrets from Table 7.1 and $n$ and $c$ as inputs, is in *Exercise 7.1 risk functions.xlsx* (sheet *Ex 7.1 (n=256)*; sheet *Table 7.1 (n=64)* reproduces the book's table as a check).
+:::
+
+**Risk functions for $n = 256$** (regrets from Table 7.1; $s^*_{31.5}$ and $s^*_{31.1}$ added for comparison)
+
+|     $\theta$ | $r(\theta,a_1)$ | $r(\theta,a_2)$ | $R(\theta, s^*_{31})$ | $R(\theta, s^*_{31.1})$ | $R(\theta, s^*_{31.25})$ | $R(\theta, s^*_{31.5})$ |
+| -----------: | --------------: | --------------: | --------------------: | ----------------------: | -----------------------: | ----------------------: |
+|        28.00 |           40.00 |               0 |                 0.000 |                   0.000 |                    0.000 |                   0.000 |
+|        28.50 |           27.50 |               0 |                 0.000 |                   0.000 |                    0.000 |                   0.000 |
+|        29.00 |           19.40 |               0 |                 0.001 |                   0.000 |                    0.000 |                   0.000 |
+|        29.25 |           16.20 |               0 |                 0.004 |                   0.002 |                    0.001 |                   0.000 |
+|        29.50 |           13.15 |               0 |                 0.018 |                   0.009 |                    0.003 |                   0.000 |
+|        29.75 |           10.50 |               0 |                 0.065 |                   0.036 |                    0.014 |                   0.002 |
+|        30.00 |            8.00 |               0 |                 0.182 |                   0.111 |                    0.050 |                   0.011 |
+|        30.25 |            5.60 |               0 |                 0.374 |                   0.250 |                    0.127 |                   0.035 |
+|        30.50 |            3.55 |               0 |                 0.563 |                   0.408 |                    0.237 |                   0.081 |
+|        30.75 |            1.60 |               0 |                 0.494 |                   0.387 |                    0.254 |                   0.107 |
+|        31.00 |               0 |               0 |                 0.000 |                   0.000 |                    0.000 |                   0.000 |
+|        31.25 |               0 |            1.20 |                 0.370 |                   0.459 |                    0.600 |                   0.830 |
+|        31.50 |               0 |            2.20 |                 0.349 |                   0.466 |                    0.679 |                   1.100 |
+|        31.75 |               0 |            2.95 |                 0.197 |                   0.286 |                    0.468 |                   0.910 |
+|        32.00 |               0 |            3.55 |                 0.081 |                   0.128 |                    0.237 |                   0.563 |
+|        32.25 |               0 |            4.00 |                 0.025 |                   0.043 |                    0.091 |                   0.267 |
+|        32.50 |               0 |            4.40 |                 0.006 |                   0.011 |                    0.027 |                   0.100 |
+|        33.00 |               0 |            5.00 |                 0.000 |                   0.000 |                    0.001 |                   0.007 |
+|        33.50 |               0 |            5.35 |                 0.000 |                   0.000 |                    0.000 |                   0.000 |
+|        34.00 |               0 |            5.50 |                 0.000 |                   0.000 |                    0.000 |                   0.000 |
+| **max risk** |                 |                 |   **0.563** (at 30.5) |     **0.466** (at 31.5) |      **0.679** (at 31.5) |     **1.100** (at 31.5) |
+
+![](images/exercise-7-1-risk-functions-n64-vs-n256.png)
+
+**Reading the result.**\
+What we can see from the result is the risk functions given different strategies here. The dotted line is 31.5 and it seems to be more likely to have higher risk of making a type I error, which is to reject a batch which has a proper strength (rejecting a true hypothesis, $H$: the batch is good), and on the other hand very rarely make a type II error of accepting a batch which does not have a mean strength of 31 or more. That makes sense since it's strategy is the the one with the highest criteria for the mean strength of the test batch. It also means that the blue line which is represent the risk function if the mean strength of the test batch is accepted if strength is more than or equal to 31 or else rejected. This has a higher lump on the left side as it is now more likely that we fall into the area where we accept a batch with lower strength than 31 and thus a type II error is more likely with this strategy. If we look at the other strategies we can see that the green one which is 31.1 is the best one it seems. It has the lower maximum risk atleast which therefore would be the minimax strategy. 
+
+If we compare this result to one where $n = 64$ we see that we are reducing the risk alot with the new amount of data. With more data the mean is a sharper measure and estimate so mistakes become rarer and the tilt becomes less. 
+
+*A good strategy depends on the regret function, but is relatively insensitive to it when there is plenty of data.*
+
+Every risk is lower at $n = 256$ than at $n = 64$ for the same $c$ (e.g. $s_{31}$ at $\theta = 30$: 1.269 → 0.182). The only thing that changed is the sd of $\bar X$; the data themselves never enter a risk function.
+
+So basically this shows that having more data is able to reduce risk and can beneficial if the cost of obtaining it is less than the risk it reduces. 
+
+- The left hump shrinks faster than the right one as $c$ rises (the left regrets are large but the probabilities fall off steeply), so the balance point is closer to 31 than to 31.25. $s^*_{31.1}$ has both humps at about 0.47, which is nearly flat on top, so **the minimax is approximately $s^*_{31.1}$, with minimax risk about 0.47** (a fine search in the spreadsheet gives $c \approx 31.08$).
+- Compare $n = 64$: minimax $s_{31.25}$ with risk 0.91. Four times the data halves the minimax ri sk, and pulls the cut-off from 31.25 back toward the break-even 31. That is the point of the exercise: the asymmetric regret tilts the cut-off above 31, but with more data $\bar X$ is sharper, mistakes on either side become rarer, and the tilt matters less.
+
+**Exercise 7.2**\
+How much should Mr. Good be willing to pay for the laboratory report on the 64 breaking strengths?
+
+The value of the report is the difference between the best he can do *without* it and the best he can do *with* it, both measured as weighted average risk under the a priori probabilities of Table 7.2.
+
+**Without the report** this is a no-data problem (chapter 6): Mr. Good must still choose an action, but he has nothing to base it on except the prior. The only strategies are "always accept" ($a_1$) and "always reject" ($a_2$), and their average regrets are the prior-weighted regrets from Table 7.1:
+
+| $\theta$          | 28.0  | 28.5  | 29.0  | 29.5  | 30.0 | 30.5 | 31.0 | 31.5 | 32.0 | 32.5 | 33.0 | 33.5 | 34.0 |
+| ----------------- | ----- | ----- | ----- | ----- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| prior $w(\theta)$ | 0.00  | 0.01  | 0.02  | 0.03  | 0.05 | 0.07 | 0.12 | 0.15 | 0.20 | 0.15 | 0.10 | 0.07 | 0.03 |
+| $r(\theta, a_1)$  | 40.00 | 27.50 | 19.40 | 13.15 | 8.00 | 3.55 | 0    | 0    | 0    | 0    | 0    | 0    | 0    |
+| $r(\theta, a_2)$  | 0     | 0     | 0     | 0     | 0    | 0    | 0    | 2.20 | 3.55 | 4.40 | 5.00 | 5.35 | 5.50 |
+
+$$
+\mathcal R(a_1) = 0.01(27.5) + 0.02(19.4) + 0.03(13.15) + 0.05(8.00) + 0.07(3.55) = 1.71
+$$
+$$
+\mathcal R(a_2) = 0.15(2.20) + 0.20(3.55) + 0.15(4.40) + 0.10(5.00) + 0.07(5.35) + 0.03(5.50) = 2.74
+$$
+
+Bad batches are rare under the prior ($P\{\theta < 31\} = 0.18$) but expensive to accept; good batches are common but cheap to reject. The first effect wins: without data he should **always accept**, at an average regret of 1.71. Okay so since the probability of accepting a bad batch (<31) is quite low because they rarely show up it is still preferable to always pick that action even though the losses if that occurs is higher than rejecting a good batch. 
+
+**With the report** he can use the Bayes strategy found in the text, $s_{30.85}$, with weighted average risk 0.42 (Figure 7.3).
+
+**Value of the report:** $1.71 - 0.42 \approx 1.3$ in the units of the regret function. That is the most he should pay for the 64 tests; at any higher price he does better accepting every batch blind.
+
+::: {.callout-warning}
+
+## Where my first attempt went wrong
+
+I compared the Bayes risk 0.42 with $R(32, s_{31.5}) = 1.095$, a single cell of Table 7.1: one strategy evaluated at one state of nature. The right baseline is the *average over the prior* of the best no-data action. Also, without data Mr. Good does not "guess $\theta = 32$"; the actions are accept and reject, not values of $\theta$.
+:::
+
+**Exercise 7.3**\
+What action does Mr. Good's Bayes strategy call for when $\bar X = 31.97$ (the sample mean of the 64 observations recorded)? What action does the minimax strategy call for?
+
+Nothing to compute. A strategy is a rule fixed before the data arrive; applying it is a comparison.
+
+- Bayes strategy $s_{30.85}$: accept if $\bar X \ge 30.85$. $31.97 \ge 30.85$, so **accept** ($a_1$).
+- Minimax strategy $s_{31.25}$: accept if $\bar X \ge 31.25$. $31.97 \ge 31.25$, so **accept** ($a_1$).
+
+The two strategies disagree only for $\bar X$ between 30.85 and 31.25; the observed 31.97 is comfortably above both cut-offs. (One could also compute the posterior probability that $\theta > 31$ given $\bar X = 31.97$ and weigh the regrets directly, but that is redoing the work that produced 30.85 in the first place.)
+
+**Exercise 7.4**\
+Evaluate the weighted average of risks for both strategies of Exercise 7.1. Guess at the Bayes strategy. How much is the large sample worth if $s_{31}$ is used?
+
+Same recipe as Table 7.2: multiply the $n = 256$ risk functions from Exercise 7.1 by the prior and add. The prior lives on the half-gram grid, so only those rows enter.
+
+| $\theta$ | $w(\theta)$ | $R(\theta, s^*_{31})$ | $w \cdot R$ | $R(\theta, s^*_{31.25})$ | $w \cdot R$ |
+| -------: | ----------: | --------------------: | ----------: | -----------------------: | ----------: |
+|     28.0 |        0.00 |                 0.000 |       0.000 |                    0.000 |       0.000 |
+|     28.5 |        0.01 |                 0.000 |       0.000 |                    0.000 |       0.000 |
+|     29.0 |        0.02 |                 0.001 |       0.000 |                    0.000 |       0.000 |
+|     29.5 |        0.03 |                 0.018 |       0.001 |                    0.003 |       0.000 |
+|     30.0 |        0.05 |                 0.182 |       0.009 |                    0.050 |       0.003 |
+|     30.5 |        0.07 |                 0.563 |       0.039 |                    0.237 |       0.017 |
+|     31.0 |        0.12 |                 0.000 |       0.000 |                    0.000 |       0.000 |
+|     31.5 |        0.15 |                 0.349 |       0.052 |                    0.679 |       0.102 |
+|     32.0 |        0.20 |                 0.081 |       0.016 |                    0.237 |       0.047 |
+|     32.5 |        0.15 |                 0.006 |       0.001 |                    0.027 |       0.004 |
+|     33.0 |        0.10 |                 0.000 |       0.000 |                    0.001 |       0.000 |
+|     33.5 |        0.07 |                 0.000 |       0.000 |                    0.000 |       0.000 |
+|     34.0 |        0.03 |                 0.000 |       0.000 |                    0.000 |       0.000 |
+|  **sum** |             |                       |   **0.118** |                          |   **0.173** |
+
+$$
+\mathcal R(s^*_{31}) = 0.118, \qquad \mathcal R(s^*_{31.25}) = 0.173
+$$
+For comparison, with $n = 64$ the same two cut-offs give $\mathcal R(s_{31}) = 0.45$ and $\mathcal R(s_{31.25}) = 0.51$.
+
+**Guess at the Bayes strategy.** $s^*_{31}$ beats $s^*_{31.25}$, so the minimum lies at or below 31. The prior puts most of its mass on good batches, which pulls the cut-off *down* (accept more readily), exactly as it pulled $s_{30.85}$ below 31 for $n = 64$. But with the sharper $\bar X$ the prior has less work to do, so the pull is weaker: the Bayes strategy for $n = 256$ is about $s^*_{30.9}$, with average risk about 0.116, barely below $s^*_{31}$. (Spreadsheet: $\mathcal R(s^*_{30.85}) = 0.119$, $\mathcal R(s^*_{30.95}) = 0.116$, $\mathcal R(s^*_{31}) = 0.118$; the curve is very flat around the minimum.)
+
+**Worth of the large sample if $s_{31}$ is used.** $\mathcal R(s_{31})$ falls from 0.45 at $n = 64$ to 0.118 at $n = 256$, so the extra 192 observations are worth about **0.33**. Compare Exercise 7.2: the *first* 64 observations were worth 1.3. Each additional fibre buys less than the last, because the standard deviation of $\bar X$ only shrinks like $1/\sqrt n$. Whether the extra 192 tests are worth buying depends on what the laboratory charges per fibre.
+
+::: {.callout-note}
+
+## 7.1–7.4 together
+
+More data pulls *both* optimal cut-offs toward the break-even point 31: the minimax from 31.25 to about 31.08, the Bayes from 30.85 to about 30.9. The regret function tilts the cut-off one way, the prior tilts it the other, and both tilts fade as $\bar X$ sharpens. And the value of data has diminishing returns: 1.3 for the first 64 fibres, 0.33 for the next 192.
+:::
+
+
+## Estimation {#sec-estimation}
+
+Hypothesis testing had two actions. Estimation has **many** actions, one for every possible value of $\theta$, and the action *is* a guess at $\theta$. Everything else (strategy, action probabilities, risk) carries over unchanged.
+
+### Example 7.3 — Mr. Good has to name a price
+
+Mr. Good now sells cord to everyone, buys fibre batch by batch, and must **offer a price** for each batch. State of nature: $\theta$ = mean fibre strength, as before. Actions: any price. The regret is hard to pin down (offer too little and Mr. Lacey sells elsewhere; offer too much and the profit is thin), but Figure 7.6 gives the price Mr. Good *would* offer if he knew $\theta$, rising smoothly with $\theta$.
+
+![](images/the-price-a-that-mr-good-is-willing-to-offer-if-he-knows-the-state-of-nature.jpg)
+
+Since price and $\theta$ move together, **relabel each action by the $\theta$ it corresponds to**, and call that $T$. Offering a price is now the same as announcing an estimate $T$ of $\theta$. Regrets become $r(\theta, T)$, with
+
+- $r(\theta, T) = 0$ when $T = \theta$ (you guessed right, you offered the ideal price);
+- $r(\theta, T)$ growing as $T$ moves away from $\theta$ in either direction.
+
+This makes sense actually. If we estimate some T which then is continious with the state of nature than it will be 0 regret if we are right and otherwise the regret moves. 
+
+Figure 7.7 draws these for $\theta = 28, \ldots, 32$: V-shaped bowls with the bottom at $T = \theta$. Near the bottom each is well approximated by a parabola:
+$$r(\theta, T) \approx c(\theta)\,(T - \theta)^2 \tag{7.1}$$
+with $c(30) = 47$, $c(31) = 51$, $c(32) = 55$ in Mr. Good's problem. Exercise 7.9 shows where these numbers come from.
+
+::: {.callout-important}
+
+## Why the quadratic
+
+Any smooth regret that is zero at $T = \theta$ and rises on both sides looks like a parabola close to the bottom. So "squared error, scaled by $c(\theta)$" is the generic shape of estimation regret, not a special assumption. The scale $c(\theta)$ carries the economics; the $(T - \theta)^2$ carries the statistics.
+:::
+
+#### Estimators
+
+Same experiment: 64 fibres, data $\mathbf Z = (X_1, \ldots, X_{64})$. A strategy assigns an estimate (action) to every possible sample. Such a strategy is called an **estimator**, written $t$ instead of $s$; the estimate it produces is
+$$\mathbf T = t(\mathbf Z) \tag{7.2}$$
+Estimator = the rule (a function of data). Estimate = the number it gives for this sample. Three candidates:
+
+|       | rule                      | distribution of $\mathbf T$                      | risk $R(\theta, t)$             |
+| ----- | ------------------------- | ------------------------------------------------ | ------------------------------- |
+| $t_1$ | $\bar X$, sample mean     | $N(\theta,\ \sigma_X^2/64 = 1)$                  | $c(\theta) \cdot 1 = c(\theta)$ |
+| $t_2$ | $\breve X$, sample median | $\approx N(\theta,\ 1.57\,\sigma_X^2/64 = 1.57)$ | $1.57\,c(\theta)$               |
+| $t_3$ | 30, ignore the data       | the constant 30                                  | $c(\theta)(30 - \theta)^2$      |
+
+The risk computation is one line for each: $R(\theta, t) = E[c(\theta)(\mathbf T - \theta)^2] = c(\theta)\,E[(\mathbf T - \theta)^2]$, and for $t_1, t_2$ the expectation is just the variance because the mean is $\theta$. In general,
+$$R(\theta, t) = c(\theta)\, E[(\mathbf T - \theta)^2] \tag{7.3}$$
+Figure 7.8 shows both $R$ (top) and the bare $E[(\mathbf T - \theta)^2]$ (bottom). The bottom panel is the top one with $c(\theta)$ divided out, and it is the one that matters for *comparing* estimators.
+
+![](images/the-risks-and-e-t-theta-for-three-strategies.jpg)
+
+We can see different things here for the different estimators we have chosen to look at here. These are different ways to develop a rule that maps from the observed values to an action. So for example if our estimate is just a constant at 30 then the regret will be 0 at 30 but be increase when not at quite a fast rate which visually looks like a parabola. 
+
+The other estimators are based on the sample itself and thus does not ignore the data. One picks the median that is $t_2$ which we call it instead of $s_2$ now that it is a estimator. It's error is constant because it's based on the median. However we can also see that it's not as good as the mean estimator. So what we see is that:
+
+- **$t_2$ is dominated.** $R(\theta, t_1) < R(\theta, t_2)$ for every $\theta$: the median's variance is 57% larger than the mean's for normal data. No reason ever to use it here.
+- **$t_3$ is admissible**, despite ignoring the data. At $\theta = 30$ its risk is 0 and nothing can beat that. Its risk curve is a parabola crossing the mean's flat line at $\theta = 29$ and $31$: inside that band the guess wins, outside it loses badly.
+- Statisticians discard $t_3$ anyway: $t_1$ is almost certain to be close to $\theta$ *whatever $\theta$ is* once $n$ is large, and $t_3$ can't say that. Admissibility is a weak filter; it only removes the strictly foolish.
+
+::: {.callout-note}
+
+## Same lesson as chapter 5, new costume
+
+In Exercise 6.6 an action that was Bayes for no prior was inadmissible. Here $t_3$ *is* Bayes for the prior concentrated at $\theta = 30$, so it survives. Admissibility ≠ sensible; it just means "not beaten everywhere".
+:::
+
+#### The decomposition (7.4) — why you can mostly forget $c(\theta)$
+
+When regret is $c(\theta)(T - \theta)^2$, the whole action-probability distribution of an estimator is summarised by one number per $\theta$:
+$$E[(\mathbf T - \theta)^2] = \sigma_{\mathbf T}^2 + [E(\mathbf T) - \theta]^2 \tag{7.4}$$
+**Mean squared error = variance + bias².** Variance is how much the estimate scatters; bias is how far its centre sits from the truth. $t_1$ and $t_2$ are unbiased, so only variance counts and the smaller variance wins. $t_3$ has zero variance and bias $30 - \theta$.
+
+The practical point: to compare two estimators you need their $E[(\mathbf T - \theta)^2]$, not a precise $c(\theta)$ or the exact regret curve. The economics multiplies both by the same factor and can't change the ranking.
+
+#### Exercise 7.9 — where the regret curves came from (sketch, not the exercise)
+
+The book shows the machinery behind Figure 7.7 so the quadratic doesn't look pulled from the air:
+
+1. Fallback: $\$250$ sure profit from a stable supplier.
+2. If Mr. Good offers $a$ for Lacey's batch of quality $\theta$: profit $f(\theta) - a$ with probability $p(\theta, a)$ that Lacey accepts (Figure 7.10, S-curves rising in $a$), else fall back to $\$250$.
+3. Expected profit $u(\theta, a) = p(\theta, a)[f(\theta) - a] + [1 - p(\theta, a)](250)$, Figure 7.11: flat at 250 for low offers, a hump, then falling as the offer eats the profit.
+4. The hump's peak is the price to offer if $\theta$ is known (Figure 7.6). Offering the price appropriate to $T$ when the truth is $\theta$ costs $u(\theta, a^*_\theta) - u(\theta, a^*_T)$; that's $r(\theta, T)$, and near the peak it's a parabola.
+
+So $c(\theta)$ is the curvature of the expected-profit hump at its top. Figure 7.11 explains the flat left arms of Figure 7.7 too: a very low offer is simply refused and you get the $\$250$ fallback, so regret stops growing.
+
+### Example 7.4 — estimating a proportion
+
+Market research: what proportion $p$ of New York TV households heard a commercial? Sample 100, report $\hat p$. Action = the number reported. Action probabilities = the distribution of $\hat p$, approximately $N(p,\ p(1-p)/100)$.
+
+With the regret $r(p, T) = (T - p)^2 / p(1-p)$:
+$$R(p) = \frac{E[(\hat p - p)^2]}{p(1-p)} = \frac{p(1-p)/100}{p(1-p)} = 0.01$$
+**The risk is the same for every $p$.** The regret was chosen to scale by the variance, so the two cancel. Compare Exercise 7.10, where plain $(T - p)^2$ makes the risk $p(1-p)/n$, largest at $p = 1/2$ and zero at the ends.
+
+### Pointers for the exercises
+
+- **7.10** — plain squared error, $n = 400$: risk $= p(1-p)/400$, a parabola peaking at $0.000625$.
+- **7.11** — $t_1 = 0.5\hat p + 0.25$ shrinks toward $1/2$: variance $0.25 \cdot p(1-p)/100$, bias $0.25 - 0.5p$. Use (7.4); it beats $\hat p$ only near $p = 1/2$. $t_2$ = first 50 only: unbiased, variance $p(1-p)/50$, dominated.
+- **7.12** — $W/100$ estimates $\theta$; it is $N(\theta, 100^2/100 = 100)$, sd 10 lb.
+- **7.13** — $\bar X - 10{,}000$ is unbiased with variance $12/N$, so risk $= 14 \cdot 12/N = 168/N$; add $N$ for cost and minimise $168/N + N$ → $N \approx 13$.
+
+### Links
+
+- Hypothesis testing in the same chapter: [1. Hypothesis example 1](#sec-hypothesis-example-1), [2. Hypothesis example 2](#sec-hypothesis-example-2). There the "estimate" was collapsed to two actions; here the action space is the whole line.
+- (7.3) is the estimation twin of $R = \varepsilon \cdot r$: risk = (economics factor) × (a purely statistical number).
+- Chapter 10 will take the same $\bar X$ and turn it into a *confidence interval* rather than a point.
+
+### Self-test
+
+- Q: Estimator vs estimate. *(A: the rule $t$ vs the number $\mathbf T = t(\mathbf Z)$ it produces.)*
+- Q: Why is estimation regret approximately $c(\theta)(T-\theta)^2$? *(A: any smooth bowl with its minimum at $T = \theta$ is a parabola near the bottom; $c$ is its curvature.)*
+- Q: Risk of $\bar X$ from 64 normal observations with $\sigma_X = 8$? *(A: $c(\theta) \cdot 1$, since $\mathrm{var}(\bar X) = 64/64 = 1$.)*
+- Q: Why is the median dominated here? *(A: unbiased too, but variance 1.57 times the mean's, at every $\theta$.)*
+- Q: Why is "always say 30" admissible, and why discard it anyway? *(A: unbeatable at $\theta = 30$; but it can't get close to $\theta$ in general however large $n$ is.)*
+- Q: State (7.4) in words. *(A: mean squared error = variance + squared bias.)*
+- Q: Why doesn't $c(\theta)$ matter for choosing between estimators? *(A: it multiplies every estimator's risk by the same factor at each $\theta$; only $E[(\mathbf T - \theta)^2]$ differs.)*
+- Q: In Example 7.4, why is the risk flat at 0.01? *(A: the regret divides by $p(1-p)$, exactly the factor in $\hat p$'s variance.)*
+
+
+## Confidence intervals {#sec-confidence-intervals}
+
+When we make estimates and in general try to use data to indicate what the true state of nature is we would like some idea of how good our estimate is. If it is good our confidence in the action is high; otherwise, we would like to hedge. 
+
+Confidence intervals are statisticians' elegant way of doing this form of estimation. For example back in Example 5.1 there was a strategy $s_6 = (a_1, a_2, a_3)$. The observation "fair" is strong evidence in favor of no rain, and we take $a_1$, wear ordinary suit. 
+
+Observation "foul" is strong evidence in favor of $\theta_2$ and we take action $a_3$ (wear complete rain outfit). The observation "dubious" is inconclusive and to prevent guessing wrong we take $a_2$, which is not very bad but not optimal either. In other words, it's a hedge. 
+
+So our job is twofold: obtain data which helps indicate $\theta$, and measure how good that estimate is. The book's "rough answer" for the busy man who can't compare every strategy: *estimate $\theta$; if the estimate is good, act as though it were $\theta$; if it's poor, hedge.* I think for example many people consider whether they should get a girlfriend or start their own company. They don't really know the state of nature so they might hedge. I think for example i should have just stayed at Per Aarsleff A/S but reading the book such as rich dad poor dad made me doubt my decisions and really think this was a bad use of my time. Instead i could just have had a more relaxed time. When it comes to having a girlfriend i still don't know what the state of nature is. I think it's okay to have atleast if you are able to live in positive harmony where you don't mix up too much but get into positive corporation. It's funny how we are influenced like that. 
+
+It's good to think about confidence in the decisions and how well our data actually is in indicating the true state of nature. 
+
+### Why the standard deviation of the estimate isn't quite enough
+
+In Example 7.3, $\bar X$ is normal with mean $\theta$ and standard deviation $\sigma_X/\sqrt n = 1$. That standard deviation is a perfectly good measure of how inexact the estimate is, **as long as $\sigma_X$ is known.** If $\sigma_X$ is unknown, the standard deviation of $\bar X$ is unknown too. You can estimate it, but then you need to know how good *that* estimate is, and so on: estimates of standard deviations of estimates of standard deviations… For large samples this doesn't matter (the estimate of $\sigma_X$ is close enough). For small samples it is a nuisance, and worse when the estimate isn't normal.
+
+Confidence intervals package the same information more conveniently. For large samples they say nothing a standard deviation didn't; for small and medium samples they are mathematically cleaner. The book is candid that their role in *decision making* is obscure; where they shine is as a **descriptive device** in problems too messy to write down actions, states and regrets.
+
+### Definition
+
+A **confidence interval** $\Gamma = \Gamma(\mathbf Z)$ is a range of parameter values, computed from the data, which the statistician asserts contains the parameter. The method supplies two things:
+
+1. A **recipe** for building the interval from any data set.
+2. A **probability** that the recipe produces an interval that actually covers the unknown parameter.
+
+::: {.callout-important}
+
+## What is random here
+
+$\theta$ is fixed. The *interval* is random, because it's built from $\bar X$. "95% confidence" means: if you ran the experiment many times and built the interval each time, 95% of those intervals would cover $\theta$. It does not mean $\theta$ has a 95% chance of being in *this* interval; $\theta$ is where it is. The book makes this point with "no matter what the value of $\theta$, the probability that it will be covered by $\Gamma$ is 0.95."
+:::
+
+The usual recipe comes straight from hypothesis testing (chapter 10 will do this generally).
+
+### Case 1. $\sigma_X$ known
+
+$\sigma_{\bar X} = \sigma_X / \sqrt n$, and $\bar X$ is normal with mean $\theta$, so
+
+$$P\left\{-1.96\,\frac{\sigma_X}{\sqrt n} < \bar X - \theta < 1.96\,\frac{\sigma_X}{\sqrt n}\right\} = 0.95$$
+
+Read it two ways. *$\bar X$ is within $1.96\,\sigma_X/\sqrt n$ of $\theta$ with probability 0.95*; equally, *$\theta$ is within $1.96\,\sigma_X/\sqrt n$ of $\bar X$*, i.e. the random interval
+
+$$\Gamma = \left(\bar X - \frac{1.96\,\sigma_X}{\sqrt n},\ \bar X + \frac{1.96\,\sigma_X}{\sqrt n}\right)$$
+
+covers $\theta$ with probability 0.95. (1.96 is the point that cuts 2.5% off each tail of the standard normal.)
+
+Mr. Good: $\bar X = 31.97$, $\sigma_X/\sqrt n = 1$, so $\Gamma = (30.01, 33.93)$. "*With confidence 95%, the interval (30.01, 33.93) covers $\theta$.*"
+
+### Case 2. $\sigma_X$ unknown, $n$ large
+
+Replace $\sigma_X$ by the sample standard deviation $s_X$:
+$$\Gamma^* = \left(\bar X - \frac{1.96\, s_X}{\sqrt n},\ \bar X + \frac{1.96\, s_X}{\sqrt n}\right)$$
+
+Justified because for large $n$, $s_X$ is close to $\sigma_X$, so the coverage is still close to 0.95.
+
+### Case 3. $\sigma_X$ unknown, $n$ small (say 10)
+
+Now $\Gamma^*$ no longer covers with probability 0.95. The 1.96 came from
+
+$$P\left\{\left|\frac{\bar X - \theta}{\sigma_X/\sqrt n}\right| < 1.96\right\} = 0.95$$
+
+and swapping $\sigma_X$ for $s_X$ changes the distribution of the ratio. The quantity
+
+$$t_{n-1} = \frac{\bar X - \theta}{s_X/\sqrt n}$$
+
+follows the **$t$ distribution with $n-1$ degrees of freedom** (Appendix D₄; this depends on the $X_i$ being normal). Its tails are fatter than the normal's because $s_X$ adds noise of its own. For $n = 10$:
+
+$$P\left\{-2.262 < \frac{\bar X - \theta}{s_X/\sqrt{10}} < 2.262\right\} = 0.95 \quad\Rightarrow\quad \Gamma^{**} = \left(\bar X - 2.262\,\frac{s_X}{\sqrt{10}},\ \bar X + 2.262\,\frac{s_X}{\sqrt{10}}\right)$$
+
+Two changes versus Case 1: $\sigma_X \to s_X$, and the multiplier $1.96 \to 2.262$. As $n$ grows the $t$ multiplier falls back toward 1.96, which is why Case 2 works.
+
+| | sd used | multiplier (95%) | valid when |
+|---|---|---|---|
+| Case 1 | $\sigma_X$ | 1.96 | $\sigma_X$ known |
+| Case 2 | $s_X$ | 1.96 | $n$ large |
+| Case 3 | $s_X$ | $t_{n-1}$ value (2.262 at $n=10$) | normal data, any $n$ |
+
+### The other job: telling you your problem is wrong
+
+Suppose in Example 7.1 Mr. Good observed $\bar X = 65$. His strategy says accept, and that would be that. But the 95% interval is $(63.04, 66.96)$, fibres of absurd strength. A reasonable person would *reformulate the problem*: Mr. Good might add an action $a_3$, make twice as much cord from the batch; a scientist might add $a_4$, investigate why this batch is different; a statistician might check whether the lab technician was drunk.
+
+::: {.callout-note}
+
+## Why this matters
+
+The chapter 5–6 machinery assumes the list of actions and states is fixed before the data arrive. A confidence interval is a cheap way to see *where $\theta$ roughly is* so you can set up a sensible problem, with a short action list, before doing the full analysis. That is its real use in decision making.
+:::
+
+### Exercises (pointers)
+
+- **7.14** — 99% uses 2.576 instead of 1.96: $31.97 \pm 2.576 \cdot 1 = (29.39, 34.55)$.
+- **7.15** — $n = 9$, $s_X = 7$, 99%: $t_8$ multiplier is 3.355, half-width $3.355 \cdot 7/3 = 7.83$, so $\bar X \pm 7.83$.
+- **7.16** — $\hat p \pm 1.96\sqrt{\hat p(1-\hat p)/10{,}000}$: half-widths 0.0090, 0.0096, 0.0098 for $\hat p = 0.3, 0.4, 0.5$. A sample of 10,000 pins a proportion to about ±1 percentage point, widest at $p = 1/2$.
+
+### Links
+
+- [Estimation](#sec-estimation) — a confidence interval is a point estimate ($\bar X$) plus a statement about its spread, repackaged.
+- [1. Hypothesis example 1](#sec-hypothesis-example-1) — the interval is built from the same $\bar X \sim N(\theta, 1)$; chapter 10 shows the interval is the set of $\theta$ values a test would *not* reject.
+
+### Self-test
+
+- Q: What is random in a confidence interval, and what isn't? *(A: the interval; $\theta$ is fixed.)*
+- Q: State the 95% interval for a normal mean with $\sigma_X$ known. *(A: $\bar X \pm 1.96\,\sigma_X/\sqrt n$.)*
+- Q: Why can't you just plug in $s_X$ for small $n$? *(A: $(\bar X - \theta)/(s_X/\sqrt n)$ is $t_{n-1}$, not normal; fatter tails, bigger multiplier.)*
+- Q: What does "95% confidence" mean in repeated-sampling terms? *(A: the recipe covers $\theta$ in 95% of experiments, whatever $\theta$ is.)*
+- Q: Where did 1.96 and 2.262 come from? *(A: 2.5% tail of the standard normal; 2.5% tail of $t_9$.)*
+- Q: What does $\bar X = 65$ teach? *(A: use the interval to check the problem is well posed before trusting the strategy's answer.)*
+
+
+## Significance testing {#sec-significance-testing}
+
+Significance testing antedates the decision-making formulation of statistics. In a test of significance we consider a hypothesis specifying the value of a parameter. We call it the **null hypothesis**, and it is to be rejected if the sample turns out to be of a sort very unlikely to occur if the hypothesis is true, i.e. if the sample falls in a region, called the **rejection region**, which has a small probability under the hypothesis. Then the data are considered to be "significant" evidence against the hypothesis.
+
+A rational use of the method of significance testing requires contemplating the underlying decision-making problem and in particular those states of nature for which rejection is highly desirable.
+
+### The general procedure
+
+Running example: Mr. Good's cord (Example 7.1), $\bar X \sim N(\theta, 1)$ with $n = 64$.
+
+> 1. **Formulate the hypotheses**
+>    - **Null hypothesis ($H_0$):** a definite statement about the parameter, e.g. "the batch is good", $\theta \ge 31$. The test is built entirely around this hypothesis.
+>    - **Alternative hypothesis ($H_1$):** what we would conclude if $H_0$ is rejected, e.g. $\theta < 31$. It decides which *side* the rejection region sits on (one-tailed vs two-tailed), but otherwise plays no part in the construction.
+> 2. **Choose the significance level ($\alpha$)**
+>    The probability we are willing to accept of rejecting $H_0$ when it is true. Conventional values are 5% and 1%; they are conventions, not derived from anything.
+> 3. **Find the rejection region**
+>    Choose a statistic (here $\bar X$) and a cut-off such that the statistic falls beyond it with probability $\alpha$ when $H_0$ is true. For a one-tailed test at 5% the cut-off is $1.645$ standard deviations from the hypothesised value; at 1% it is $2.326$; two-tailed, $1.96$ and $2.576$. The standard deviation of the statistic (here $\sigma_{\bar X} = 8/\sqrt{64} = 1$) converts that into the units of the data. (With $\sigma$ unknown and $n$ small, the $t$ table replaces the normal table, as in [Confidence intervals](#sec-confidence-intervals).)
+>    For Mr. Good: reject $H_0: \theta \ge 31$ if $\bar X < 31 - 1.645 \times 1 = 29.36$.
+> 4. **Observe the data and compare**
+>    Either check whether the observed statistic falls in the rejection region, or compute the **p-value**: the probability, if $H_0$ were true, of a result at least as extreme as the one observed. The two are the same test: $p \le \alpha$ exactly when the statistic is in the rejection region.
+> 5. **Make a conclusion**
+>    If $p \le \alpha$, reject $H_0$: data this extreme would be very unlikely *if the null hypothesis were true*, so the data are taken as evidence against it. Otherwise, "fail to reject". Note the asymmetry: the test can discredit $H_0$ but never confirm it.
+
+::: {.callout-warning}
+
+## What a p-value is not
+
+The p-value is $P\{\text{data this extreme} \mid H_0\}$. It is **not** $P\{H_0 \mid \text{data}\}$. Turning one into the other needs a prior on the states of nature and the posterior calculation of chapter 6. A p-value of 0.03 for an a priori absurd hypothesis (ESP, [Exercise 7.17](exercises.qmd#sec-exercise-7-17)) leaves the null the far more likely truth.
+:::
+
+### How it sits inside the decision-theory framework
+
+A significance test is a two-action decision problem, $a_1$ = accept $H_0$ and $a_2$ = reject it, with a strategy of exactly the $s_c$ kind from [1. Hypothesis example 1](#sec-hypothesis-example-1). What differs is **how the cut-off $c$ is chosen**:
+
+| | decision-theoretic test (§2) | significance test (§5) |
+|---|---|---|
+| ingredients used | regrets $r(\theta, a)$, action probabilities for *every* $\theta$, possibly a prior | action probabilities under $H_0$ only |
+| how $c$ is chosen | minimise risk (minimax, or Bayes against a prior) | fix $P\{\text{reject} \mid H_0\} = \alpha$ |
+| the alternative $H_1$ | enters through its regrets and probabilities | ignored, except for choosing the tail |
+| costs of the two errors | both enter, with their relative size | only the error of a false rejection is controlled |
+| Mr. Good, $n = 64$ | minimax $c = 31.25$, Bayes $c = 30.85$ | $\alpha = 5\%$: $c = 29.36$ |
+
+In the language of [Error probabilities](#sec-error-probabilities): the significance level is the error probability on the null side, $\alpha = \max_{\theta \in H_0} \varepsilon(\theta, s)$. The error probabilities on the alternative side, $\varepsilon(\theta, s)$ for $\theta \in H_1$, are simply not looked at. (Classical statistics calls $1 - \varepsilon$ on the alternative side the *power* of the test.)
+
+### What goes wrong when the decision problem is ignored
+
+Mr. Good's example shows how far the two answers can drift apart. With $c = 29.36$ the test only rejects a batch when $\bar X$ is nearly two grams below the break-even point. At $\theta = 30$, a batch that is plainly bad ($r(30, a_1) = 8$), the test accepts with probability $P\{\bar X \ge 29.36 \mid \theta = 30\} = P\{Z \ge -0.64\} = 0.74$. The 5% level protects Mr. Lacey's good batches very well and Mr. Good's customers hardly at all.
+
+And the whole answer flips with the **choice of which hypothesis is called null**. Had Mr. Good taken $H_0: \theta \le 31$ ("bad until proven good"), the 5% test would accept a batch only if $\bar X > 32.64$, and would then reject good batches with $\theta = 32$ three times in four. Nothing in the method says which choice is right; only the regrets do, and the method never asks for them.
+
+So the three things a significance test leaves out are the three things chapters 1–6 were about:
+
+1. **The alternatives.** How the test behaves when $H_0$ is false is not controlled.
+2. **The costs.** Whether a false rejection or a false acceptance is the expensive mistake never enters.
+3. **The prior.** How believable $H_0$ was before the data never enters, which is why a p-value is so easily misread as a posterior probability.
+
+### When it is reasonable, and how to choose the level
+
+The book does not reject the method; it says to use it with the decision problem in mind. In practice that means the significance level should be set by:
+
+- **The cost of a false rejection** relative to a false acceptance. If rejecting $H_0$ wrongly is the expensive mistake, use a small $\alpha$; if failing to reject wrongly is expensive, a larger $\alpha$ is appropriate.
+- **The prior plausibility of $H_0$.** Rejecting a well-established hypothesis should take more evidence than rejecting a doubtful one. Extraordinary claims require extraordinary evidence ([Exercise 7.17](exercises.qmd#sec-exercise-7-17), *Exrcise 7.18*).
+- **The sample size.** The level $\alpha$ fixes the error on the null side; the sample size then determines the error on the alternative side. With large $n$ a small $\alpha$ still leaves small error probabilities for the alternatives that matter, so a strict level costs little. With small $n$, a strict level may make the test nearly powerless, and a larger $\alpha$ may be the only way to have a reasonable chance of detecting what you are looking for.
+
+The pattern from [Risk functions](#sec-risk-functions) applies here too: with plenty of data the cut-offs from all methods crowd together near the break-even point, and the choice of $\alpha$, like the choice of regret function, matters less. With little data it matters a great deal.
+
+::: {.callout-note}
+
+## In one line
+
+A significance test is the $s_c$ strategy with $c$ chosen so that the error probability under the null hypothesis is a fixed small number; it is a sensible shortcut when the alternatives, the costs and the prior have been thought about, and a dangerous one when they have not.
+:::
+
+### Links
+
+- [1. Hypothesis example 1](#sec-hypothesis-example-1) — the $s_c$ strategies, and the minimax and Bayes cut-offs the significance test is compared with.
+- [Error probabilities](#sec-error-probabilities) — $\alpha$ is the error probability on the null side; $\varepsilon$ on the alternative side is what the test ignores.
+- [Confidence intervals](#sec-confidence-intervals) — a confidence interval is the set of hypotheses a significance test would *not* reject (chapter 10 §8 makes this exact).
+- [Exercise 7.17](exercises.qmd#sec-exercise-7-17), *Exrcise 7.18* — choosing the level from costs and prior plausibility.
+- Chapter 8 §5 — regret functions are modelling choices; the significance level is one made without saying so.
+
+### Self-test
+
+- Q: Define the null hypothesis, the rejection region and the significance level. *(A: the hypothesis under test; the set of samples that lead to rejection; the probability of the rejection region when $H_0$ is true.)*
+- Q: What is a p-value, and what is it often mistaken for? *(A: $P\{\text{data at least this extreme} \mid H_0\}$; mistaken for $P\{H_0 \mid \text{data}\}$.)*
+- Q: In terms of §2's $s_c$ strategies, what does a significance test do differently? *(A: picks $c$ from $P\{\text{reject} \mid H_0\} = \alpha$ instead of from regrets and action probabilities over all $\theta$.)*
+- Q: Which three ingredients of the decision problem does a significance test ignore? *(A: the alternatives, the costs, the prior.)*
+- Q: Mr. Good, $n = 64$, $H_0: \theta \ge 31$, $\alpha = 5\%$: the cut-off? *(A: $31 - 1.645 = 29.36$.)*
+- Q: Why does the book say the level should depend on the sample size? *(A: $\alpha$ fixes the null-side error only; with small $n$ a strict $\alpha$ leaves the alternative-side errors large.)*
+- Q: Two reasons to demand a lower level for an ESP experiment than for a dress-preference survey? *(A: a false rejection is far more consequential, and $H_0$ is far more plausible a priori.)*
+
+
+## Decision making problem where common statistical procedures do not apply {#sec-decision-making-problem-where-common-statistical-procedures-do-not-apply}
+
+So we have seen how classical statistics might apply to decision problems: hypothesis testing for two-action problems, estimation when the action is to name a number, confidence intervals when the action is to name a range, significance testing when one hypothesis is singled out. In each case the state of nature is unknown, the data tell us something about it, and a strategy turns the data into an action. (Note the roles: "it rains with probability 0.7" is a *prior* over the states of nature, not an estimate; an estimator is a *rule* that turns data into a number, like $\bar X$ or $\hat p$.)
+
+Statisticians propose reasonable strategies, compare their risks, and select strategies for which the risk is small.
+
+Sometimes there is such a variety of possible observations that they cannot all be considered. In such cases, if prior probabilities are relevant and available, one should apply the Bayes strategy. This is possible because the action determined by Bayes depends only on the regrets, the a priori probabilities, and the data actually observed.
+
+One need not consider the entire set of possible observations to make appropriate use of the data. We need only cross the bridges we come to. It's like a detective at work, using the evidence to update beliefs and reach a judgement.
+
+### The classical moulds
+
+Each procedure in this chapter is a decision problem of a particular shape:
+
+| procedure | actions | what makes a problem fit |
+|---|---|---|
+| hypothesis testing (§2) | two: accept, reject | the states split into "accept is right" and "reject is right" |
+| estimation (§3) | a number $T$ | regret depends on how far $T$ is from $\theta$ |
+| confidence interval (§4) | an interval | regret: missing the truth, or being needlessly wide |
+| significance test (§5) | two, with $H_0$ singled out | the problem is really about one hypothesis |
+
+Plenty of real decisions have none of these shapes:
+
+- **More than two actions.** The rain problem has three (coat, umbrella, nothing). Mr. Good, once chapter 8 lets him think properly, has four (accept, reject, return and offend Mr. Lacey, readjust the machinery). A doctor chooses among treatments.
+- **Actions that aren't a number or a yes/no.** A buyer chooses a quantity *and* a price; a planner chooses a schedule.
+- **Data that aren't a sample of $n$ independent observations.** Readings of different kinds, from different sources, arriving at different times.
+- **Sequential problems.** Observe a little, then decide whether to pay for more (the thread running through Exercises 7.1, 7.4 and 7.13).
+
+For these there is no "test" and no "estimate" to compute. The procedures of §§2–5 simply don't apply.
+
+### What survives: everything from chapters 1–6
+
+The framework of the first six chapters never assumed a shape. Its recipe is:
+
+1. List the reasonable strategies (data → action).
+2. Compute each one's risk function, $R(\theta, s) = E[\text{regret}]$ over the possible samples, for every $\theta$.
+3. Discard dominated strategies.
+4. Choose among the admissible ones: minimax, or Bayes against a prior.
+
+Hypothesis testing *was* this recipe with two actions. Estimation *was* this recipe with numeric actions and quadratic regret. Take away the shape and the recipe is untouched. That is the sense in which the classical procedures are special cases, and the decision-theoretic view is the general one, not the other way round.
+
+### The practical obstacle, and the Bayes way round it
+
+Step 2 is the problem. A risk function averages the regret over *every sample the experiment could produce*. For Mr. Good that is one normal-table lookup per θ, because $\bar X$ summarises 64 numbers into one. For a problem with many kinds of observation, there is no such summary; the set of possible samples is enormous, and the average has to be done for every candidate strategy and every state.
+
+The Bayes approach sidesteps this entirely:
+
+::: {.callout-important}
+
+## Why Bayes fits where the common procedures don't
+
+The Bayes action depends only on the regrets, the prior, and **the data actually observed**. Compute one posterior, for the sample you got, and choose the action with the smallest expected regret under it. Samples you did not get never have to be considered.
+:::
+
+That is chapter 6's "cross the bridges as you come to them" ([04 Computation of Bayes strategies](../06-bayes-strategies/notes.qmd#sec-computation-of-bayes-strategies)). Minimax has no such shortcut: to know a strategy's *worst* risk you need its whole risk function, which means every possible sample after all. So the book's advice follows: where the common procedures don't apply and prior probabilities are relevant and available, use the Bayes strategy. Seen this way, the classical procedures are what one falls back on when a prior can't be named.
+
+### What carries over from classical statistics anyway
+
+Even when a problem has five actions and no hypothesis, the habits this chapter taught still apply, because they were decision-theory habits all along:
+
+- **Ask which mistake is the expensive one** before looking at any data. In a test it was accepting a bad batch vs rejecting a good one; with five actions there are more kinds of mistake, but the question is the same, and it is still the regret function that answers it ([Significance testing](#sec-significance-testing), [Exercise 7.17](exercises.qmd#sec-exercise-7-17)).
+- **Separate the statistical part from the economic part.** $R = \varepsilon \cdot r$ in testing, $R = c(\theta) \times \text{MSE}$ in estimation ([Error probabilities](#sec-error-probabilities), [Estimation](#sec-estimation)). The probabilities of the various mistakes can be computed by someone who knows nothing about the costs; the costs then weight them.
+- **More data shrinks every error probability**, usually like $1/\sqrt n$, and data has a price, so ask what the next observation is worth ([Risk functions](#sec-risk-functions), 7.2 and 7.4).
+- **Ask how believable each state is beforehand.** A prior is what turns "the data are unlikely under $H_0$" into "$H_0$ is unlikely", and it is what the Bayes shortcut runs on.
+
+### The detective
+
+The detective analogy fits the Bayes half of the picture: start with prior beliefs about the suspects and revise them clue by clue, never needing to imagine the clues that didn't turn up. But a detective, or a court, also has a regret function, and the law states it openly: "better that ten guilty persons escape than that one innocent suffer" says that one kind of error costs ten times the other. Posterior probabilities alone do not say whom to charge. Posterior probabilities weighted by regrets do. That is the whole of the Bayes recipe, and it is as much the detective's as the statistician's.
+
+::: {.callout-note}
+
+## In one line
+
+The classical procedures are decision problems of special shapes; when a problem has no such shape, go back to strategies, risks and regrets, and if a prior is available use Bayes, because it only ever needs the data you actually have.
+:::
+
+### Links
+
+- [04 Computation of Bayes strategies](../06-bayes-strategies/notes.qmd#sec-computation-of-bayes-strategies) — the "cross bridges as you come to them" argument this section relies on.
+- [Significance testing](#sec-significance-testing) — the last of the special shapes, and the one most often used without thinking about the decision problem.
+- [7 Summary](#sec-summary) — the chapter's own list of what classical statistics does and doesn't cover.
+- Chapter 8 — modelling the actions, states and regrets when the problem doesn't come pre-shaped.
+
+### Self-test
+
+- Q: Name the four classical shapes and the kind of action each has. *(A: testing, two actions; estimation, a number; confidence interval, an interval; significance test, two actions with $H_0$ singled out.)*
+- Q: Give two kinds of decision problem that fit none of them. *(A: more than two actions, e.g. the rain problem; sequential problems where you decide whether to gather more data.)*
+- Q: What part of the general recipe becomes impractical when there are many possible observations? *(A: computing the risk function, which averages over every possible sample, for every strategy.)*
+- Q: Why does the Bayes strategy escape that difficulty? *(A: its action depends only on regrets, prior and the data actually observed, so one posterior suffices.)*
+- Q: Why doesn't minimax get the same shortcut? *(A: the worst-case risk needs the whole risk function, hence every possible sample.)*
+- Q: Which chapter-7 habit applies to any decision problem, shaped or not? *(A: asking which error is costly, i.e. specifying the regret function, before looking at the data.)*
+
+
+## Summary {#sec-summary}
+
+In this chapter we have taken a look at the decision-theory machinery of chapters 5–6 and pointed it at the three problem types statisticians actually meet: testing hypotheses, estimation, confidence intervals. What changed: **the states of nature are no longer a finite list** ($\theta$ is a real number) and the data are many observations, not one of three readings. What did not change: strategy, action probabilities, regret, risk, Bayes, minimax, admissibility. The chapter is those ideas, re-run on a continuous $\theta$.
+
+### Testing hypotheses
+
+Two actions, each right for some states. Taking $a_1$ in Example 7.1 = acting as though $\theta > 31$ = *accepting the hypothesis* $\theta > 31$. The risk of a strategy is
+$$R(\theta, s) = \alpha_s(\theta, a_1)\, r(\theta, a_1) + \alpha_s(\theta, a_2)\, r(\theta, a_2) = \varepsilon(\theta, s)\, r(\theta)$$
+where the $\alpha_s$ are the action probabilities (they sum to 1), $r(\theta)$ is the regret of the *wrong* action at $\theta$, and $\varepsilon(\theta, s)$ is the probability of taking it. Because $\alpha_s(\theta, a_1) + \alpha_s(\theta, a_2) = 1$ and $\varepsilon$ is one of the two, any one of the three curves describes the strategy completely. The useful split: $\varepsilon$ is statistics (strategy + data), $r$ is economics; risk is their product. Notes: [1. Hypothesis example 1](#sec-hypothesis-example-1), [2. Hypothesis example 2](#sec-hypothesis-example-2).
+
+### Estimation
+
+We can relax the assumptions of only having two actions and instead think about a continious set of actions such as Mr. Good who has to offer a price for the batch. He will offer it based on what he believes the mean strength of the material is. The higher the better so he makes a function that maps a state of nature to a price he will offer. To make the offer based on data instead of just guessing he takes a sample from the population. Then he can use that sample data to make an offer which basically means we transform the set of choices or actions, we call it an estimator where for each $\theta$,  each action *is* an estimate $T$ of $\theta$. With regret approximated by
+$$r(\theta, T) = c(\theta)(T - \theta)^2$$
+the job is to find an estimator $t$, giving $\mathbf T = t(\mathbf Z)$, for which
+$$R(\theta, t) = c(\theta)\, E[(\mathbf T - \theta)^2]$$
+is small. That means we have found an estimator that very gets very close to the true state of nature and thereby minimizes the risk and the cost $E[(\mathbf T - \theta)^2] = \text{variance} + \text{bias}^2$ is what you compare; $c(\theta)$ scales both candidates equally and drops out of the ranking. Note: [Estimation](#sec-estimation).\
+We saw that the sample mean for normally distributed random variables such as the mean fiber strength was performing quite well compared to the median or just picking a random constant. However all of this depends on the decision problem and each decision problem is unique. 
+
+### Confidence intervals
+
+Sometimes we look at strategies and actions people do and just think, why in the world would they do that? Well in their model of the world at that specific time that can seem like the right thing to do. For problems too loosely specified to list actions and regrets, estimate $\theta$ and say how good the estimate is. A random interval $\Gamma$ built from the data with
+$$P\{\Gamma \text{ covers } \theta\} = \gamma \quad \text{whatever } \theta \text{ is}$$
+is a **$\gamma$ confidence interval**; $\gamma = 0.95$ and $0.99$ are the usual choices. Note: [Confidence intervals](#sec-confidence-intervals).
+
+- **Significance testing** (§5) predates the decision framework. Reject the null hypothesis when the data fall in a region improbable under it. Used rationally, it still needs the underlying decision problem in view, especially *which* states make rejection the right call. [Significance testing](#sec-significance-testing)
+- **When the standard procedures don't apply** (§6): propose reasonable strategies, compare risks, keep the small ones. When observations are too varied to enumerate and a prior exists, go Bayes: the Bayes action needs only regrets, prior, and *the data actually observed*. Cross the bridges you come to. [6. Decision making problem where common statistical procedures do not apply](#sec-decision-making-problem-where-common-statistical-procedures-do-not-apply)
+
+### What the chapter leaves out
+
+Design of experiments: choosing *what* to observe and *how much*, rather than what to do with the observations once made. Touched only in the exercises (7.1, 7.13, Example 9.3's sample size).
+
+### The one-table version
+
+| | Actions | Right action for | Risk | Choose by |
+|---|---|---|---|---|
+| Testing | two | $\theta$ on either side of a line | $\varepsilon(\theta, s)\, r(\theta)$ | shape of the error curve, then prior/regrets |
+| Estimation | a continuum | each $\theta$ its own | $c(\theta)\, E[(\mathbf T - \theta)^2]$ | variance + bias², $c$ cancels |
+| Confidence interval | report a range | — | — | coverage probability $\gamma$ |
+
+::: {.callout-note}
+
+## If you remember three things
+
+1. Risk always factors into a statistical part and an economic part; study them separately.
+2. Accepting a hypothesis is an *action*, not a belief.
+3. Chapter 5–6 ideas survive the move to continuous $\theta$; only the pictures get harder to draw.
+:::

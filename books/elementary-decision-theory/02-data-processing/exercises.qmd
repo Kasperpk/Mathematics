@@ -1,0 +1,219 @@
+---
+title: "Exercises: Data processing"
+subtitle: "Worked exercises for chapter 2 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+## Exercise 2.3
+
+Draw a histogram and a cumulative frequency polygon of the annual rainfall at the McDonald Nylon Farm, 1881 to 1955.
+
+![](images/exercise-2-3-histogram.png){fig-alt="Exercise 2.3 Histogram"}
+
+The histogram shows that annual rainfall is approximately normally distributed. The most frequent rainfall lies in the 750 to 850 range.
+
+The cumulative relative frequency polygon:
+
+![](images/exercise-2-3-cumulative-relative-frequency.png){fig-alt="Exercise 2.3 cumulative relative frequency"}
+
+## Exercise 2.4
+
+The cumulative frequency polygon is a useful tool for graphically comparing two sets of data; for this purpose it can be much more suitable than the histogram. Below are two frequency distributions, presenting (in grouped form) the heights (in inches) of 50 men and 40 women enrolled in the same statistics course.
+
+**(a)** Complete the two tables by calculating and entering the relative frequencies and the cumulative relative frequencies.
+
+**(b)** In one graph, plot the two histograms using relative frequencies for the ordinate.
+
+![](images/height-relative-frequency-histogram.png){fig-alt="Exercise 2.4"}
+
+**(c)** Plot the cumulative frequency polygons for the two samples together on a second sheet of paper. Use relative frequency for the ordinate so that both polygons rise to the same height.
+
+![](images/cumulative-relative-frequency.png){fig-alt="Exercise 2.4b"}
+
+The polygon comparison shows clearly that the women's heights are concentrated lower and more tightly (the curve rises steeply between 64 and 68), while the men's heights are spread over a wider range and shifted to the right.
+
+## Exercise 2.6
+
+Use the summation symbol to abbreviate the following expressions.
+
+**(a)** $X_3^2 + X_4^2 + X_5^2 + X_6^2 + X_7^2$
+$$
+\sum_{i=3}^{7} X_i^2
+$$
+
+::: {.callout-warning}
+
+## Corrected
+
+Originally written with lower limit $i = 1$, which would also include $X_1^2 + X_2^2$. The expression starts at $X_3$, so the index must run from 3 to 7.
+:::
+
+**(b)** $X_1 + 2X_2 + 3X_3 + \dots + nX_n$
+
+$$
+\sum_{i=1}^{n} iX_i
+$$
+
+**(c)** $1^2(X-1) + 2^2(X-2) + \dots + 7^2(X-7)$
+
+$$
+\sum_{i=1}^{7} i^2(X-i)
+$$
+
+## Exercise 2.7
+
+Given
+
+$$
+\sum_{i=1}^{7} X_i = 17 \qquad \text{and} \qquad \sum_{i=1}^{7} X_i^2 = 53,
+$$
+
+find the following.
+
+**(a)** $\displaystyle\sum_{t=1}^{7} (X_t - 2)$
+
+Subtracting 2 from each of the 7 observations subtracts $7 \times 2 = 14$ from the total:
+
+$$
+\sum_{t=1}^{7} (X_t - 2) = \sum_{t=1}^{7} X_t - 7 \cdot 2 = 17 - 14 = 3
+$$
+
+**(b)** $\displaystyle\sum_{j=1}^{7} (2X_j + 1)$
+
+Split the sum into two parts. Doubling every observation doubles the total, and adding 1 to each of the 7 observations adds 7:
+
+$$
+\sum_{j=1}^{7} (2X_j + 1) = 2\sum_{j=1}^{7} X_j + \sum_{j=1}^{7} 1 = 2 \cdot 17 + 7 = 41
+$$
+
+::: {.callout-warning}
+
+## Corrected
+
+The original answer was 48, from computing $(17 + 7) \times 2$. The $+1$ is added to each term *after* it is doubled, so the seven 1s are not doubled. The result is $2 \cdot 17 + 7 = 41$, not $2(17 + 7)$.
+:::
+
+**(c)** $\displaystyle\sum_{j=1}^{7} (X_j + 3)^2$
+
+Expand the square first, then split the sum:
+
+$$
+(X_j + 3)^2 = X_j^2 + 6X_j + 9
+$$
+
+$$
+\sum_{j=1}^{7} (X_j + 3)^2 = \sum_{j=1}^{7} X_j^2 + 6\sum_{j=1}^{7} X_j + 7 \cdot 9 = 53 + 102 + 63 = 218
+$$
+
+::: {.callout-warning}
+
+## Corrected
+
+The original answer was 116, which relied on $\sum (X_i + Y_i)^2 = \sum X_i^2 + \sum Y_i^2$. That identity is false, since $(a + b)^2 = a^2 + 2ab + b^2$. The cross term $2 \cdot 3 \sum X_j = 102$ must be included. The rule that does hold is $\sum (X_i + Y_i) = \sum X_i + \sum Y_i$, with no square.
+:::
+
+## Exercise 2.8
+
+Compute the following
+
+![](images/exercise-2-8.png)
+
+For the first one the solution is quite simple just the sum of the numbers from 1 to 10. We can solve this as $1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 55$
+
+The second one is the sum of squares for the numbers 1 to 5. We get the sum as $(1+1)^2 + (2+1)^2 + (3+1)^2 + (4+1)^2  + (5+1)^2 = 4 + 9 + 16 + 25 + 36 = 90$ 
+
+For the third one we have the square of the number $j$ from 1 to 4 with 4 added for every observation. So we have $(1^2 + 4) + (2^2 + 4) + (3^2 + 4) + (4^2 + 4)$. Thus we get $5 + 8 + 13 + 20 = 46$. 
+
+## Exercise 2.9
+
+Let $x_1 = 4$, $x_2 = 3$, $x_3 = 1$, $x_4 = 3$, $y_1 = 2$, $y_2 = 0$, $y_3 = 2$, $y_4 = 4$. Compute the following.
+
+![](images/exercise-2-9.png)
+
+So in this exercise we have solve some equations with the summation sign involved.\
+$(a)$ 
+$$\sum_{i=1}^4 X_i = 4 + 3 + 1 + 3 = 11$$ $(b)$ 
+$$\sum_{i=1}^4 = 2 + 0 + 2 + 4 = 8$$
+$(c)$ 
+$$
+\sum_{i=1}^4 = (X_i + Y_i) = (4+2)+(3+0)+(1+2)+(3+4) = 6 + 3 + 5 + 7 = 21
+$$
+$(d)$
+$$
+\sum_{i=1}^4 X^2_i = 4^2 + 3^2+ 1^2 + 3^2 = 16 + 9 + 1 + 9 = 35
+$$
+
+$(e)$ 
+$$
+\sum_{i=1}^4 Y_t^2 = 2^2 + 0^2 + 2^2 + 4^2 = 4 + 4 + 16 = 24
+$$
+$(f)$
+$$
+\sum_{i=1}^4 = (X_i + Y_i)^2 = (4+2)^2+(3+0)^2+(1+2)^2+(3+4)^2 = 36 + 9 + 9 + 49 = 104
+$$
+$(g)$
+
+$$
+\sum_{i=1}^4 = (X_i - Y_i)^3 = (4-2)^3+(3-0)^3+(1-2)^3+(3-4)^3 = 8 + 27 + (-1) + (-1) = 33
+$$
+
+## Exercise 2.10
+
+![](images/exercise-2-10.png)
+
+$(a)$ can be computed since it can be written as the two seperate sums which is just 17 + 53. $(b)$ can also be evaluated. The first term we already know to be 17. The second term is 106 and therefore the entire sum is 106 + 17. $(c)$ cannot be evaluated as we don't know exactly what each observation is, we would have to know that. $(d)$ can be evaluated since we can write it seperately as the sum of the first seven digits with that of the sum we know as 17. So it is $1+2+3+4+5+6+7+17=28+17 = 45$. 
+
+$(e)$ not sure and not sure about $(f)$ either. 
+
+## Exercise 2.11
+
+![](images/exercise-2-11.png)
+
+If we look at these equations. Start by inspecting the first one. WIth a simple example assuming values for $X_i, Y_i, Z_I$ we can see that the total sum of the individual random variables is equal to the sum of the random variales indivividually. This is the associative rule for addition in mathematics. This same rule applies to equation 2.5 and also 2.6 
+
+![](images/sketch-exercise-2-11.svg){fig-alt="Exercise 2.11"}
+
+## Exercise 2.12 
+
+![](images/exercise-2-12.png)
+
+Equation 2.11 is as follows $$\sum_{i=1}^n (X_i - \bar X) =0$$
+Using the sample we first need to compute the mean. We do this as follows. We add the observations from the sample as $2+4+5+6+8 = 25$ and the divide by the number of observations so we obtain $\frac {25} 5 = 5$. 
+
+Equation 2.12 is as follows
+
+$$
+d^2_X = \frac 1 n \sum_{i=1}^n (X_i - \bar X)^2
+$$
+Equation 2.13 is as follows
+
+If $Y_t = a + X_t$ then $\bar Y = a + \bar X$ and $d_y = d_x$. 
+
+Say $a = 3$ then the sample of Y is $5, 7, 8, 9, 11$ . Let's then check if it follows. 
+
+## Exercise 2.14
+
+Compute the mean and standard deviation for the sample height of seven West. A table of square roots may be convient. 
+
+![](images/exercise-2-14.png)
+
+## Exercise 2.15
+
+Why would a prospective buyer of Mr. MacDonald's nylon farm in South Phiggins be especially interested in the mean and standard deviation of the annual rainfall? 
+
+They would like to understand how the weather could impact the result of their farm activities. Since the weather can impact the outcome of the farm activities. For example if it rains alot or not at all it might be very difficult for the buyer to have success with farming. This is therefore important information that can indicate the true state of the world -> here "succesful farming or not". 
+
+What sort of buyer would be relatively uninterested in the standard deviation?\
+if they are not that affected by variation in the rain fall but just how much that comes over a longer period. So it could be if they have stable crops which are not affected by single days of a lot of rain or complete dryness. 
+
+## Exercise 2.16
+
+The lengths of five cat tails are 12,14,16,10 and 8 inches. For this sample compute the mean, median, variance and standard deviation. 
+
+## Exercise 2.18
+
+![](images/exercise-2-18.png)
+
+In this exercise we have to show that the two are equal. 
+
+![](images/sketch-exercise-2-18.svg){fig-alt="Exercise 2.18"}

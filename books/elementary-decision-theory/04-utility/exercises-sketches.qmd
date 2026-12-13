@@ -1,0 +1,78 @@
+---
+title: "Exercises: first pass with sketches"
+subtitle: "Earlier hand-worked attempts at chapter 4 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+These are the earlier attempts from the Obsidian vault, kept for their sketches. The current worked solutions are in the [exercises notebook](exercises.ipynb).
+
+## Exercise 4.1
+
+If $u(P_0) = 7$ and $u(P_1) = 19$, find $u(P)$ in the following three cases where you are indifferent between. 
+
+1. $P$ and the mixutre of $P_0$ and $P_1$ where you face $P_1$ with probability $\frac 1 6$. 
+The mixture of $P_0$ and $P_1$ has a utility of $\frac 5 6 \times 7 + \frac 1 6 \times 13 = 5.83 + 2.16 = 7.99$. So this will be the utility of $P$ for which the decision maker is indifferent. 
+
+2. $P_0$ and the mixture of $P$ and $P_1$ where you face $P_1$ with probability $\frac 1 5$ 
+The mixture of $P_0$ and $P_1$ has a utility of $\frac 5 6 \times 7 + \frac 1 6 \times 13 = 5.83 + 2.16 = 7.99$. So this will be the utility of $P$ for which the decision maker is indifferent. 
+
+3. $P_1$ and the mixture of $P$ and $P_0$ where you face $P_0$ with probability $\frac 2 3$ 
+
+At (2-to-1 odds) on the flip of an ideal coin, how big bet should Mr. Campbell be illing to take? that is, at what size of bet should he decide that he is indifferent between betting and not betting? 
+
+Exercise 4.5 Suppose Mr. Campbell has only $1000 and therefore utility 0.03. Should he invest $1000 in an enterprise which will take his money with probability 5/6 and yield him $5000 this includes his investment) with probability 1/6?
+
+This is a mixture problem with tro possible prospects. One yields 0 utility and the other yields 0.4 with probability 1/6. This yields 0.066 and is greater than the current utility so he should take the chance.
+
+![](images/utility-and-descriptive-statistics-exercise-4-5.svg){fig-alt="Exercise 4.5"}
+In other words the expected value is. Maybe in life i should take more bets.
+
+Exercise 4.7
+
+![](images/utility-and-descriptive-statistics-exercise-4-7.svg){fig-alt="Exercise 4.7"}
+
+Exercise 4.8
+
+![](images/utility-and-descriptive-statistics-exercise-4-8.svg){fig-alt="Exercise 4.8"}
+
+Exercise 4.9\
+Here i am asked to draw utility functions for three people with three different circumstances. Albert and Bertram has no cash at all so any money recieved would immediately increase their utility as it is a scarce resource. Charles on the other hand owns a bank so recieving anywhere from 0 to 10 dollars makes no difference. The reason Bertram's utility function does a kink at 5 dollars is that the big game he wants to enter costs 5 dollars. 
+
+![](images/utility-and-descriptive-statistics-exercise-4-9.svg){fig-alt="Exercise 4.9"}
+Exercise. 4.10 For the sake of concreteness and to develop practice in set language, it is good exercise to label the various sets. Thus $A_1 = (H,H)$ corresponds to both heads, that is $P(A_1)$ is the probability that both coins fall heads;\
+$A_2 = (H,H), (H,T)$ corresponds to "the nickel falls heads"\
+$A_3 = (H,T)(T,H)$ corresponds to "exactly one of the coins falls heads" or equivalent "the two coins do not match". List two of the other stes and label them.\
+$A_4$ = $(T,T)$ corresponds to both coins fall tails\
+$A_5$ = $(T,H)(T,T)$ corresponds to "the nicklet fall heads"
+
+Exercise 4.1 - Expected value\
+The expected value is the raw mathematical value we can assign based on probability. In this case we can count the number of ways in which something can occur (probability). So for every coin to turn up tails there is only 1 sequence. We can find the probability also by using the formula for independent events which multiples each of the probabilities individually. So $\frac 1 2 ^4 = 16$. 
+
+For $p(x) = 1$ we have four different sequences so we can add them together. There are six different ways we can obtain $x=2$ and four different ways to obtain $x=3$ and a single way to obtain $x=4$. 
+
+![](images/utility-and-descriptive-statistics-exercise-4-16.svg){fig-alt="Exercise 4.16"}
+
+Exercise 4.20\
+In this example we see scenario which has a *random prospect P* with a random utility $u(P)$. The possible values of the random prospects are the four different $P_1, P_2, P_3$ and $P_4$. Then we have the $E(u(P))$. 
+
+![](images/utility-and-descriptive-statistics-exercise-4-20.svg){fig-alt="Exercise 4.20"}
+
+Exercise 4.21\
+Some large companies do not carry insurance against certain kinds of losses, e.g., small fires; most households do. Might both be acting in a reasonable way? Why?
+
+Exercise 4.22\
+What is the best fair bet for Mr. Campbell to make if he has $4000? If he has $500?
+
+![](images/strategies-in-decision-problem-1.png)
+
+Taking a look at the convex set we can see the set of utilities available through fair bets at each $M$ thousand dollars. At $4000 we see that the best utility is 0.5. Since the current point lies at 0.25 it means that there is some fair bet which is favorable. 
+
+One option is to stake everything at a 50/50 chance of doubling the money or losing everything. This is a fair game since $½(8000) + ½(0) = 4000$.
+
+If we look at the expected utility we have $½(1.00) + ½(0) = 0.50$ and **0.50** is above the 0.25 and is the maximum utility available at that amount of money. 
+
+What he can do with $500 to engage in a fair bet is for example to enter a bet to gain $7500 and lose his $500 at a $\frac {500} {8000} = \frac 1 {16}$ ratio. This would be a fair bet. The expected utility is something like 0.0625 which looks to be above the almost 0.01 he currently has and is the maximum he can obtain. 
+
+A sixfold improvement, because at $500 the curve is hugging zero while the hull boundary rises linearly.
+
+Notice we are always trying to go for as much as we can until the curve flattens again which is why we aim for the $8000 as the target. When above that the fair game is not favorable to enter. 

@@ -20,6 +20,17 @@ This is the page to open first when coming back to the subject: the main results
 
 EDT is [*Elementary Decision Theory*](../books/elementary-decision-theory/index.qmd).
 
+## Chapters to draw on
+
+Notes that belong to this subject but are not yet summarised in the table above.
+
+- [EDT 2 Data processing](../books/elementary-decision-theory/02-data-processing/notes.qmd)
+- [EDT 3 Introduction to probability and random variables](../books/elementary-decision-theory/03-probability-and-random-variables/notes.qmd)
+- [EDT 6 The computation of Bayes strategies](../books/elementary-decision-theory/06-bayes-strategies/notes.qmd): conditional and a posteriori probability
+- [EDT 7 Introduction to classical statistics](../books/elementary-decision-theory/07-classical-statistics/notes.qmd)
+- [EDT 9 Testing hypotheses](../books/elementary-decision-theory/09-testing-hypotheses/notes.qmd)
+- [EDT 10 Estimation and confidence intervals](../books/elementary-decision-theory/10-estimation-and-confidence-intervals/notes.qmd)
+
 ## To restudy
 
 Do the [recall questions](../books/elementary-decision-theory/04-utility/notes.qmd#recall-questions) first, then redo one [exercise](../books/elementary-decision-theory/04-utility/exercises.ipynb) without looking at the old solution. Afterwards, update `reviewed` at the top of this file.

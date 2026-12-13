@@ -5,6 +5,87 @@ subtitle: "Notes on chapter 4 of Chernoff and Moses, *Elementary Decision Theory
 
 Source: @chernoff1959, chapter 4. Worked problems for this chapter are in the [exercises](exercises.ipynb).
 
+Up until now we have seen examples of decision problems. The problem arose in the first place due to some sort of uncertainty. This uncertainty could be on a spectrum. We might understand there there is some randomness related to the outcome of the relevant variables. However we know the true distribution of the randomness and can use that to make and calculate optimal behavior. In many cases particularly practical decisions problems uncertainty is from ignorance of the true state of nature which we are not able to describe. 
+
+![](images/utility-and-descriptive-statistics-introduction.svg){fig-alt="Introduction"}
+
+In many practical problems we cannot design experiments and make enough trails to scientifically determine the true statistical properties of the uncertainty. However that does not mean we have to rely on our gut feelings. 
+
+To solve the decision problems of uncertainty we created a model consisting of a set of alternatives, a set of possible states of nature and a measure of *utility*  to the decision maker for each possible combination of state of nature and actions. We then introduced information as a key ingredient for the decision maker where observations and experiments could be set up to reveal useful information, particularly regarding the true state of nature. 
+
+In this chapter we focus our study on how a decison agent will make decision in that environment, particularly understand deeper the concept of *utility.*
+
+## Utility
+
+The concept of utility can be understood through some hypothetical decision problems where the states of nature are known. 
+
+1. Recieving $2 if a (well-balanced) coin falls heads and i pay $1 if it falls tails
+2. Recieve $20.000.000 million if a coin falls on heads or lose entire fortune of $10.000.000 if it falls otherwise
+3. I intend to spend all my cash on beer to drink for the evening. I have $3 which will buy a good deal of beer. I recieve $3 extra if the coin falls heads and i lose $3 otherwise. 
+4. I am desperate to see "the big game". I have $3 but a ticket cost $5. I recieve $3 extra if the coin falls heads and lose $3 otherwise. 
+
+If we look at the first two options. The probabilities are the same and we know them. In general we assume in this chapter that uncertainty is random. The randomnness involved is 50% because that is the probablity that a balanced coin toss turns head or tails. The first bet had an expected value of $0.5 \times 2 + 0.5 \times 1 = 1.5$. Thus there is more to gain 1,5 than to lose 1. 
+
+Looking at the second bet, the expected value is mathematically higher than the current net worth, however this is where utility differs from pure mathematics and expected values. The *value* of money to an owner is not necessarily proportional with amount. 30.000.000 is not three times as valueable as 10.000.000. But $6 dollars may be many times more valueable than $3 to the big-game enthusiast, thus a the gamble in the fourth example is probably worth taking. 
+
+![](images/utility-and-descriptive-statistics-utility.svg){fig-alt="Utility"}
+In our everday life decisions and practical problems we are essentially making these kinds of bets. We bet wether to cross the street, whether to send the message, whether to talk to that girl, whether to apply to that job. These practical decision problems are different from the bets presented above because the number of factors to be considered are often vast and both long term and short term which makes it often extremely difficult. 
+
+A key components as we saw above in this problem space is to understand the concept of utility. We saw the challenge of this when presented with the contractor problem where as a part of defining and solving the decision problem had to define the *loss* table. 
+
+The table summarized the loss of taking one of actions $a_1$, $a_2$, $a_3$ under the different states of nature. The contractor considered things such as reputatio, cost of material and so on. Utility then summarize these consequences on all of these things into a single number. While this can be a difficult exercise and is based on subjective assumption "in many applications , certain simple properties of utility make it feasible for one to make intelligent decisions". That is it might not be possible to capture every single aspect of a decision but even then it can help make more intelligent decisions. 
+
+**Key insight**: Utility is a measure which foregoes the shortcomings that just using money would do. It considers all factors that matters for the choice of action so that it can be used to make optimial decisions and therefore is important to understand. 
+
+If we assume an agent has some utility for each combination of actions and states of nature. Then we can say that there is a utility function $U$ which has a value for each such prospect. This function has certain properties which we will see here.
+
+The first property **propery 1** says how we might compare two prospects namely that the utility $u(P_1) > u(P_2)$ if and only if the individual prefers $P_1$ to $P_2$. So if you prefer the outcome of some action in some state of nature then the utility will be higher. In other words utility increases when prospect improves. 
+
+The second property **property 2** states that if $P$ is the prospect where, with probability $p$, the individual faces $P_1$ and with\
+probability $1-p$ he faces $P_2$ then
+$$u(P) = pu(P_1) + (1- p)u(P_3)$$
+In other words utility unlike money can always be computed with according to ordinary odds. 
+
+### The assumptions behind utility
+
+Let $H$ denote the entire future history of a given individual, including all joys and sorrows. Given the choice between two histories $H_1$ and $H_2$. Consider a young man who rushes across the street at the sight of a pretty young lady. With some probability say 0.8 he crosses the street, meets her, marries her and lives happily for the remaining of his life. With 0.2 probability he gets struck by a car.. 
+
+We can discuess four assumptions. 
+
+1. The first assumption is that with sufficient calculation an individual face with two prospects $P_1$ and $P_2$ will be able to decide whether he or she prefers $P_1$ to $P_2$, whether he likes each equally well, or whether he prefers $P_2$ to $P_1$. 
+2. If $P_1$ is regarded at least as well as $P_2$ and $P_2$ at least as well as $P_3$ then $P_1$ is regarded at least as well as $P_3$. 
+
+We could suppose that he is given the choice between $P_2$ on one hand and gambling between $P_1$ and $P_3$ on the other hand. A prospect $P$ which consist of applying some random device to select one of several prospects is called a *mixture* of these prospects. 
+
+Thus the prospect of facing $P_1$ with probability 0.8 and $P_2$ with probability 0.2 is a mixture of $P_1$ and $P_3$. If say $P_1$ is the prefered prospect in such case then mixtures which gives higher probability of $P_1$ is is prefered. 
+
+3. The third assumption states that If $P_1$ is preferred to $P_2$, which is preferedd to $P_3$, then there is a mixture of $P_1$ and $P_2$ which is preferred to $P_3$ and there is a mixture of $P_1$ and $P_3$ over which $P_2$ is preferred. 
+4. Suppose the individual prefers $P_1$ to $P_2$ and $P_3$ is another prospect. Then we assume that the individual will prefer a mixture of $P_1$ and $P_3$ to the same mixture of $P_2$ and $P_3$. 
+
+These assumptions may raise some questions. For example the immediate loss of life is evidently not considering incomparably bad since people are always crossing dangerous intersections and risking immeidate loss of life rather than face the inconvenience of waiting several hours for traffic to slow down. 
+
+The existence of *utility* is based on these four assumptions and from now on we assume that these exists for individuals and groups alike who make decisions. 
+
+To continue with our example we consider the young man who is faced with the mixture of $P_0$ and $P_1$ That is the prospect of being killed in his attempt to cross the street and $P_1$ the prospect of successfully crossing the street to meet the young lady. Suppose that $u(P_0) = -3$ and $U(P_1) = 5$. (Evidently the prospect of married life attracts the young man.)
+
+What would be the utility of the mixed prospect if the probability of successfully crossing the street is 1/2. It would be $(1 \div 2 )(-3) + (1 \div 2 )(5) = 1$. If we were to plot the utilities of $P_0, P_1$ and the above mixture on the horizontal axis of graph paper we would have two points and one $P_2$ halfway between them.  We could assume different probabilities (number of ways things can occur) of succesfully crossing the street was 4/5 instead. Then utility would be 3.4. We can plot this in as $P_3$ which would be between the points of $P_0$ and $P_1$. 
+
+![](images/utility-and-descriptive-statistics-utility-and-mixture.svg){fig-alt="Utility and mixture"}
+
+As the probability of successfully crossing the street increases from zero to one, the value of the utility of the mixture moves towards $P_1$.  $P_2$ is the mixture of $P_1$ and $P_0$ each with probability 1/2. $P_3$ is mixture of $P_1$ and $P_0$ with probabilities 4/5 and 1/5 respectively. To increase the probability of success the young man could take extra good care of crossing the street and extra good care of how he approach the woman. 
+
+There might also be an alternative action which is not crossing the street and living an ordinary life. We might call it $P$. If we assume it lies between $P_1$ and $P_0$ it corresponds to some mixture of $P_0$ and $P_1$ such that there is a mixture of $P_0$ and $P_1$ such that the young man is indifferent between this mixture and $P$. The young man might sit sufficiently long and meditate on it, he would be able to determine that probability of succesfully crossing the street which he would just as soon not cross as cross. If it takes to long he may be too late to face $P_1$. This is how many practical problems are. However suppose he after sufficient introspection decideds that, if the probability of succesfully crossing the street is only 0.3 he would just as soon cross as not cross. 
+
+Then the utility of $P$ is the same as that for the mixed prospect. That is $(0.7){-3} + (0.3)(5) = -0.6$. In this way he can evaluate $u(P)$ for any mixture.  
+
+If he instead would prefer death to the ordinary life. Then both $P_1$ and $P_0$ would be prefered to $P$. How can we evaluate $u(P)$ in this case? 
+
+In this case we know that $P_0$ will have the same utility as some mixture of $P$ and $P_1$ because it is between the two. By making some assumption about the probability of $P_1$ say it's 0.4 we can calculate $u(P_0) = 0.6u(P) + 0.4u(P_1) = -3 = 0.6u(P) + (0.4)(5)$ and solve for $u(P) = -8.33$ so the utility of not doing anything would in that case fall to -8.33. 
+
+So once we know the value of $u$ for any two special prospects we can calculate the utility for some arbitrary prospect $P$. 
+
+So now we have discussed the assumptions of utility. The expected utility is the sole guide for choice.
+
 ## Applications of utility
 
 Utility is the measure we use to guide actions.
@@ -211,11 +292,50 @@ The monetary expected value is still \$8000, however the reason it's not favoura
 
 This could be visualized geometrically as a point again at 8000 on the X axis but slightly below 1 on the Y axis. This point lies on a chord that connects the points of the curve at 10.000 and 7.000. Now Mr. Campbell is an enterprising man. He wants to know whether there are any fair bets for which he can actually improve his utility.
 
+The reason this is, is that when we look at his utility function it is not linear. We can see it here. If he had only 1000 dollars initially he would be on the curve where it's convex and it pay him to take the bet. 
+
+![](images/utility-and-descriptive-statistics-utility-function.svg){fig-alt="Utility function"}
+Had the line been linear he would have been equally likely to take the gamble or not. So it's because the extra 2000 dollars does not increase the utility as much when it starts from 8000.
+
+![](images/utility-and-convex-set.png)
+
+So what we can conclude is that fair bets are not always preferable when it comes to utility, that depends on the utility function. If we draw the set of points which lies in the segment between the upper and lower bound we have something called the *convex set*. The _convex set generated by_ the utility curve is the smallest convex set containing the curve — its convex hull. 
+
+Since it contains every chord of the curve, its upper boundary tells you, at each wealth level M, the best utility reachable through any fair bet. Where the boundary sits strictly above the curve (the shaded region at low M), some fair gamble improves him; where boundary and curve coincide, no fair bet helps.
+
 ## Descriptive parameters
 
 We have been considering a range of examples of decision problems. These were cases where the uncertainty was due to randomness, and we looked at whether these decisions or *bets* would be favourable gambles. We assumed that the probability distributions were known, and the utility for each action/outcome. The goal, as in all decision problems, was to find the action that leads to the highest utility. When we have a great deal of data we can perhaps begin to assume some probability distribution, or we at least have more information that might help us bring some statistical insight to the problem.
 
 Imagine this scenario. Mr. Sheppard has a large collection of rifles, among them one he generally prefers. Even though this rifle tends to point in a direction slightly different from the one in which it is aimed, Mr. Sheppard compensates for this "bias" and does very well at target shooting.
+
+Statisticians are often interested in *estimating* parameters. Rarely can we for example know true *properties* an instead we have to estimate from observation of a random variable. For example we can estimate it's *probability distribution* and the usefulness of that estimate depends on "goodness of fit" which relates to how well it approximates the true state of nature. 
+
+Uunderstanding the probability distribution can be of importance and interest to many problems. In particularly knowing the characteristics 
+
+1. *Mean* $u_x = E(X)$ 
+2. *Variance* = $\sigma^2_x = E(X - u_x)^2$
+3. Median
+4. Mode
+
+For other problems, other characteristics are important. If we have a large sample we can approximate these characteristics. That is for large samples $\bar X$ is close to $u_x$ and so on..
+
+**The mean and variance**\
+There are certain properties which are of interest to the statistician. For example the mean and variance for a population which we designate 
+
+1. The mean of $X$ by $u_x = E(X)$ 
+2. The variance of $X$ by $\sigma^2_x = E(X - u_x)^2$
+3. The standard deviation of $X$ by $\sigma_x$ 
+
+The mean is a measure of center of the distribution of some random variable $X$ and $\sigma_x$ the measure of tedency of this random variable to vary. The smaller the variation the less disperse the random variable is. 
+
+When it comes to decision making we are often interested in the characteristics of probability distributions. For repeated small bets the law of large numbers means we are interested in the expected value and if $E(X) > 0$ then it's profitable in the long run. 
+
+If instead the bet is a single one high in magnitude relative to the bankroll size, then the avaerage is not only of interest. The spread or variability of $X$ is also an important parameter of the distribution.
+
+In other words we instead maximize $E(u(X))$ which requires the entire distribution. In many practical applications *utility* depends on a handful of measures including mean, variance, median and mode. 
+
+In this chapter we have assumed that we know the probability distributions and that they are true. In the next chapter we will relax this assumption.
 
 ## Recall questions {.unnumbered}
 

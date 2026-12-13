@@ -1,0 +1,150 @@
+---
+title: "Testing hypotheses"
+subtitle: "Notes on chapter 9 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+When we have a two-action problem such as the butler's trial (acquit / convict), buy/sell a stock, text/not-text, approach/not-approach and Mr. Good's fibres (accept / reject) we can consider it to be hypothesis testing. In each, one action is right for some states of nature and the other action for the rest.
+
+These decision problems do appear quite frequently and it was introduced in chapter 7. The simplest version has only **two states**, $\theta_1$ and $\theta_2$. Real problems of that shape are rare, but studying it gives insight into the common case: two actions and *many* states that split naturally into two classes (Mr. Good's "good fibres" = all the $\theta > 31$).
+
+Let's make some more general notation for this type of problem. We have first the actions $a_1$ and $a_2$ which each are appropiate under the different states of nature either two or more states. 
+
+- $a_1$ is optimal for $\theta \in \mathcal N_1$, $a_2$ for $\theta \in \mathcal N_2$; the two sets don't overlap and $\theta$ is in one of them.
+
+Action $a_1$ is the same as accepting $H_1$ because $a_1$ is the action one would take if i believe $H_1$ to be true. At the same time we can say that $a_2$ is the same as rejecting $H_1$ or accepting $H_2$. 
+
+- Hypotheses: $H_1: \theta \in \mathcal N_1$ and $H_2: \theta \in \mathcal N_2$.
+
+In this case we can say that the hypothesis $H_1$ is simple if the set $N_1$  has a single element and **composite** if more. A simple problem of testing a simple hypotheis versus a simple hypothesis is a two action, two-state problem. 
+
+What we also have is that a strategy is called a **test** for problems in hypothesis testing. A pure strategy (test) is described by $A_1$ = the set of outcomes leading to $a_1$ ("accepting $H_1$"), or equally by its complement $A_2 = \tilde A_1$ ("rejecting $H_1$" / "accepting $H_2$").
+
+As a statistician one can make two types of errors when it comes to hypothesis testing. A **Type I error** (false positive): reject $H_1$ when it is true (take $a_2$ under $\theta_1$). **Type II error** (false negative): accept $H_1$ when it is false (take $a_1$ under $\theta_2$). 
+
+We describe the risk of the testing problem as
+$$R(\theta, s) = \alpha_s(\theta, a_1)\, r(\theta, a_1) + \alpha_s(\theta, a_2)\, r(\theta, a_2) \tag{9.1}$$
+Where $\alpha_s(\theta, a_1)\, r(\theta, a_1) + \alpha_s(\theta, a_2)\, r(\theta, a_2)$ are the action probabilities for strategy $s$. But if $\theta$ was known, one of the two actions would be appropiate, and the corresponding regret would be zero. We call the probability of taking the wrong action the *error probability* $\varepsilon(\theta, s)$, and the regret due to the error of taking the wrong action we call $r(\theta)$. Then 
+
+$$R(\theta, s) = \varepsilon(\theta, s)\, r(\theta) \tag{9.1a}$$
+
+::: {.callout-important}
+
+## Risk factorises
+
+Risk = (error probability, which depends on the test and the data) × (regret, which depends only on the economics). The two halves can be studied separately, and §3 does exactly that.
+:::
+
+**Example 9.1 — Mr. Jones and the coin**\
+Here we see an example where we have two actions. Either 1) bet a large sum that a coin will be heads or 2) bet tails. It is known that the probability $p$ of fallling heads is either given by $H_1 : p = p_1 \frac 3 5$ or $H_2 : p = p_2 = \frac 1 3$. Suppose the regrets due to the *errors* of taking action $a_2$ when $H_1$ is correct and action $a_1$ when $H_2$ is correct are 3 and 5. 
+
+Our model looks like this.
+
+* Actions: $a_1$ bet heads, $a_2$ bet tails.
+- States: $H_1: p = p_1 = 3/5$, $H_2: p = p_2 = 1/3$.
+- Regrets of the wrong action: $r(\theta_1) = 3$ (betting tails when $p = 3/5$), $r(\theta_2) = 5$ (betting heads when $p = 1/3$).
+
+Now what we also can introduce into the decision model is data. In this case he is allowed to toss the coin three times before betting. This can produce some information about the true state of nature namely of the probability of the coin falling heads. 
+
+In **Table 9.2** tabulates the probability distribution of tossing the coin three times. We can see for example that we observe three heads in a row. There is 21.6 chance of observing this data given the hypothesis $H_1$ is true and the probability is 3/5. The **likelihood ratio** $\lambda(z) = f(z \mid \theta_1) / f(z \mid \theta_2)$. 
+
+|              | $z_1$ | $z_2$ | $z_3$ | $z_4$ | $z_5$ | $z_6$ | $z_7$ | $z_8$ |
+| ------------ | ----: | ----: | ----: | ----: | ----: | ----: | ----: | ----: |
+|              |   HHH |   HHT |   HTH |   THH |   HTT |   THT |   TTH |   TTT |
+| $p = 3/5$    | 0.216 | 0.144 | 0.144 | 0.144 | 0.096 | 0.096 | 0.096 | 0.064 |
+| $p = 1/3$    | 0.037 | 0.074 | 0.074 | 0.074 | 0.148 | 0.148 | 0.148 | 0.296 |
+| $\lambda(z)$ |  5.84 |  1.95 |  1.95 |  1.95 |  0.65 |  0.65 |  0.65 |  0.22 |
+
+(Check a cell: $HHT$ under $p = 3/5$ is $0.6 \cdot 0.6 \cdot 0.4 = 0.144$; under $1/3$ it is $\frac13 \cdot \frac13 \cdot \frac23 = 0.074$. Only the *number* of heads matters, so $\lambda$ takes just four values.)
+
+Here in this figure we see the risk points obtained from the set of error points by multiplying the scales by $r(\theta_1)$ and $r(\theta_2)$ respectively. It is clear that both sets are convex and that the admissible strategies correspond to the admissible part of hte boundary of each set. The admissible part of the boundary of the set of error points is called the *error curve*. In this example there are 256 pure strategies. 
+
+![](images/error-probabilities-and-risk-for-all-strategies-example-9-1.jpg)
+
+It would be very difficult to find and evaluate all of these strategies. What we can do to find the admissible strategies is to make a *likelihood-ratio test*. It is defined as follows. If the data $Z$ are observed, $f(Z | \theta)$ is called the *likelihood* of $\theta$. The likelihood ratio test is then given by $$\lambda(z) = \frac {f(z \mid \theta_1)}  {f(z \mid \theta_2)}$$A test is said to be a *likelihood-ratio if there is a number k such that this test leads to*
+
+$a_1$ if $\lambda(z) > k$\
+$a_2$ if $\lambda(z) < k$\
+$a_1$ or $a_2$ if $\lambda(z) = k$ 
+
+To give an example we can consider the evaluation of the likelihoo-ratio test with k = 1. This is the test $s$ where action $a_1$ is taken if $a_1$ if $\lambda(z) > 1$. Refering to the table above we see that the action $a_1$ is taken if $Z \in A_1 = \{z_1, z_2, z_3, z_4\}$ as these are the outcomes for which likelihood rato is > 1. For $\theta_1 \space (p = 3/5)$, the probability of taking action $a_1$ is $$a_s(\theta_1, a_1) = P\{Z \in A_1 | p = 3/5\} = 0.216 + 0.144 + 0.144 + 0.144 = 0.648$$ 
+And the $a_s(\theta_2, a_1) = 0.259$. Similarly we can find the probability of action $a_2$ in the same fashion or subtracting from 1. Notice that the error probality then is 0.259 for action $a_1$ and 0.352 for $a_2$. 
+
+Finally the risk $R(\theta_1, s) = 3(0.352) = 1.056$ and $R(\theta_2, s) = 5(0.259) = 1.295$.
+
+This is considering a specific value of $k$. We can see here is the result of the evaluation of different likelihood-ratio tests for different values of $k$. 
+
+| $k$ | $A_1$ (take $a_1$ when) | $\varepsilon_1 = \alpha_s(\theta_1, a_2)$ | $\varepsilon_2 = \alpha_s(\theta_2, a_1)$ | $R_1 = 3\varepsilon_1$ | $R_2 = 5\varepsilon_2$ |
+| --- | ----------------------- | ----------------------------------------: | ----------------------------------------: | ---------------------: | ---------------------: |
+| 7   | never                   |                                     1.000 |                                     0.000 |                  3.000 |                  0.000 |
+| 5   | HHH                     |                                     0.784 |                                     0.037 |                  2.352 |                  0.185 |
+| 1   | ≥ 2 heads               |                                     0.352 |                                     0.259 |                  1.056 |                  1.295 |
+| 0.5 | ≥ 1 head                |                                     0.064 |                                     0.703 |                  0.192 |                  3.515 |
+| 0.2 | always                  |                                     0.000 |                                     1.000 |                  0.000 |                  5.000 |
+
+The shortcut comes from chapter 5: every admissible strategy is Bayes for some prior. Appendix E₁₁ then shows that **every Bayes strategy is a likelihood-ratio test**. So instead of 256 tests you only look at the ones that sort the outcomes by $\lambda$ and cut somewhere. The possible values of $\lambda$ are 5.84, 1.95, 0.65, 0.22. Take one $k$ in each gap: $k = 1.5$ gives the same $A_1$ as $k = 1$, because no outcome has $\lambda$ between 1 and 1.95. Only where $k$ crosses a possible value of $\lambda$ does the test change. 
+
+1. **These five tests are the vertices** of the admissible boundary.
+2. **$k$ equal to a possible value of $\lambda$** (say $k = 1.946$) leaves the tie outcomes HHT, HTH, THH free to go either way, giving $2^3 = 8$ pure tests. Their points lie on the straight segment between the $k = 5$ and $k = 1$ vertices, so they're equivalent to mixtures of those two. That's how the segments get filled in.
+
+The *inadmissible* part of the boundary comes from replacing each $A_1$ by its complement: accept $H_1$ when $\lambda$ is *small*. Foolish, but it completes the picture. 
+
+::: {.callout-note}
+
+## The theorem of the section
+
+For simple vs simple: **every admissible test is Bayes, and every Bayes test is a likelihood-ratio test.** High $\lambda$ supports $H_1$, low $\lambda$ supports $H_2$; the only decision left is where to cut, and that is where the prior and the regrets come in.
+:::
+
+So basically what we find here is the likelihood of the different states of nature given some data and make a ratio. If the ratio is above 1 it means that given the data one state of nature is more likeli than the other. For example if 3 tails is the data it is more likely that the true probability of heads is 1/3 and not 3/5. Which gives a likelihood ratio of 0.22 for $\theta_1$ over $\theta_2$. The only thing we need to decide is where to make that sort of cut. In this case it is more costly to take action $a_1$ when $H_2$ is correct, in other words believe that the true proportion of heads is 3/5 when it's actually 1/3. That would perhaps lead us to chose a choose a higher k value. 
+
+### Where $k$ comes from (Remark 1)
+
+The error curve doesn't involve $r(\theta_1)$ or $r(\theta_2)$: **admissibility never depends on the regrets.** Regrets and prior decide *which* admissible test to use. Appendix E₁₁ gives the Bayes cut-off, with $w$ the prior on $\theta_2$:
+
+$$k = \frac{w\, r(\theta_2)}{(1 - w)\, r(\theta_1)}$$
+
+Read it: if $r(\theta_1)$ is large (wrongly taking $a_2$ hurts), $k$ falls and $a_1$ is taken more readily; if $(1-w)/w$ is large (you believe $H_1$), same direction. Check against Table 6.6 logic: it's the same "prior × regret" trade-off, now packed into one number.
+
+Remark 2: the discrete-data assumption in the proof isn't needed; the result holds for continuous data too.
+
+## Example 9.2 — the binomial case, any $n$
+
+Generalise: any $p_1 > p_2$, any regrets, $n$ tosses. Appendix E₁₂ shows the likelihood-ratio tests reduce to
+
+$$\text{accept } H_1 \text{ if } \hat p > k', \quad \text{reject if } \hat p < k', \quad \text{either if } \hat p = k'$$
+
+with $\hat p$ the observed proportion of heads. Why: when $p_1 > p_2$, $\lambda$ is an increasing function of the number of heads, so "cut on $\lambda$" and "cut on $\hat p$" are the same family. The *form* of the test doesn't depend on the particular $p_1, p_2$, only on $p_1 > p_2$. In Example 9.1, $\hat p$ runs $1, \tfrac23, \tfrac23, \tfrac23, \tfrac13, \tfrac13, \tfrac13, 0$ across $z_1 \ldots z_8$, matching the four $\lambda$ levels.
+
+**Figure 9.2**: error curves for $n = 3, 10, 50, 100$. More tosses pulls the curve toward the origin; by $n = 100$ both errors can be held under 2% at once. The $n = 3$ curve is the top-left boundary of Figure 9.1.
+
+Exercise 9.2 preview: for large $n$, $\hat p \approx N\!\big(p, \sqrt{p(1-p)/n}\big)$, so points on the $n = 100$ curve can be read from the normal table.
+
+## Example 9.3 — choosing the sample size (setup)
+
+Find $n$ so that $\varepsilon(p_1, s) = 0.05$ and $\varepsilon(p_2, s) = 0.01$ for $p_1 = 3/5$ vs $p_2 = 1/3$. Figure 9.3 draws the two approximate densities of $\hat p$ and a cut-off $k'$ between them: $\varepsilon_1$ is the left tail of the $H_1$ curve below $k'$, $\varepsilon_2$ the right tail of the $H_2$ curve above $k'$.
+
+::: {.callout-tip}
+
+## Sketch of the computation (the book finishes it on the next page)
+
+Two equations, two unknowns $(k', n)$, using the normal approximation:
+$$\frac{k' - p_1}{\sqrt{p_1 q_1 / n}} = -1.645 \quad(\varepsilon_1 = 0.05), \qquad \frac{k' - p_2}{\sqrt{p_2 q_2 / n}} = 2.326 \quad(\varepsilon_2 = 0.01)$$
+Eliminate $k'$: $p_1 - p_2 = \big(1.645\sqrt{p_1 q_1} + 2.326\sqrt{p_2 q_2}\big)/\sqrt n = (0.806 + 1.096)/\sqrt n$, so $\sqrt n \approx 7.13$, **$n \approx 51$**, and $k' \approx 0.49$. Two tails you want small, pushing the distributions apart until they fit — that's what sample size buys.
+:::
+
+## Links
+
+- Chapter 7's treatment of the same ideas with a continuous $\theta$: [1. Hypothesis example 1](../07-classical-statistics/notes.qmd#sec-hypothesis-example-1). There the cut was on $\bar X$; here the book proves *why* cutting on a statistic like $\bar X$ or $\hat p$ is the right family.
+- "Every admissible strategy is Bayes for some prior" from chapter 5 is the engine of this whole section.
+
+## Self-test
+
+- Q: Define a likelihood-ratio test in one line. *(A: pick $k$; take $a_1$ when $f(z\mid\theta_1)/f(z\mid\theta_2) > k$, $a_2$ when $< k$.)*
+- Q: Why only five vertices in Table 9.3 when there are 256 tests? *(A: $\lambda$ takes four values, so there are only five ways to cut; everything else is dominated or a mixture.)*
+- Q: What happens when $k$ equals a possible value of $\lambda$? *(A: tied outcomes can go either way; the resulting tests lie on the segment between two vertices, equivalent to randomising.)*
+- Q: Does the error curve depend on the regrets 3 and 5? *(A: no. Regrets only stretch the axes to make the risk set, and with the prior pick the point on the curve.)*
+- Q: Write the Bayes $k$ and say which way it moves if $r(\theta_1)$ grows. *(A: $k = w r(\theta_2)/((1-w) r(\theta_1))$; $k$ falls, $a_1$ taken more readily.)*
+- Q: For the binomial with $p_1 > p_2$, what does the LR test reduce to? *(A: accept $H_1$ iff $\hat p > k'$.)*
+- Q: Compute $\varepsilon_1, \varepsilon_2$ for the test "accept $H_1$ iff at least one head" from Table 9.2. *(A: $\varepsilon_1 = 0.064$, $\varepsilon_2 = 1 - 0.296 = 0.704$.)*
+- Q: Type I vs type II in Mr. Jones's words. *(A: I = betting tails when the coin favours heads; II = betting heads when it favours tails.)*

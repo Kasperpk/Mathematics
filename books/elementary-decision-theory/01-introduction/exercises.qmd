@@ -1,0 +1,380 @@
+---
+title: "Exercises: Introduction"
+subtitle: "Worked exercises for chapter 1 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+Exercise 1.1 Suppose that our contractor is a "fly-by-night operator" and his loss table is not given by table 1.1 but by the following table 1.6
+
+| States of nature | $a_1$ | $a_2$ | $a_3$ |
+| ---------------- | ----- | ----- | ----- |
+| $\theta_1$       | 1     | 2     | 3     |
+| $\theta_2$       | 1     | 2     | 3     |
+| $\theta_3$       | 1     | 2     | 3     |
+
+Remember the loss table from the opening example was the subjective quantification of $loss$ given the available actions and possible states of nature. In this case we see that choosing $a_1$ always bears the lowest loss i.e. we can call it a *dominant strategy* to those $a_1$ no matter what.
+
+*Analyzing the loss or utility function is quite interesting*. It can change and shape the whole decision problem. In this case if really it is like this and the contractor has no possible loss of reputation he can shift the entire strategy. This is where strategic thinking really can come in if you can understand nuances of decision problems like this and manipulate them however you want. 
+
+Exercise 1.2 Suppose the contract discovers a new type of wire available on the market. This is a 25-amp wire. Even though this wire would not be appropiate for any state of nature if the state of nature were known, a reasonable strategy may call for it's use occasionally. Introduce at least two new "reasonable" strategies which occasionally call for $a_4$. Evaluate the assoicated average losses. 
+
+| States of nature | $a_1$ | $a_2$ | $a_3$ | $a_4$ |
+| ---------------- | ----- | ----- | ----- | ----- |
+| $\theta_1$       | 1     | 2     | 3     | 2.4   |
+| $\theta_2$       | 1     | 2     | 3     | 2.4   |
+| $\theta_3$       | 1     | 2     | 3     | 4     |
+
+Imagine we had now other information to guide us. Then we might prefer a strategy where we choose $a_4$ with half the time and $a_2$ half the time. Without knowing more about probabilities of each state of nature then it's hard to calculate the expected utility. 
+
+## Exercise 1.3
+
+Exercise 1.3 Construct and carry through the details of a problem which exhibits all the characteristics of decision making summarized in section 4. Present and evaluate some reasonable and unreasonable strategies. Indicate which, if any, of the simplifications introduced into this problem are liable to be serious in that they may strongly affet the nature of a good strategy. 
+
+Example decision problem
+
+$a_1$: Write or call back and try to be honest about what i think and feel and how i see the situation.\
+$a_2$: Go about my day without writing back\
+$a_3$: Focus mostly on my own inner work but write or call back and try to be honest about what i think and feel and how i see the situation.\
+$a_4$: Focus mostly on my inner work and go about my day without writing back
+
+**Possibles states of nature**\
+$\theta_1$: With the inner work practice and work this relationship could become a long-term beneficial one\
+$\theta_2$: Even with the inner work practice and work it would still not be a long-term win-win relationship because we are 1) either us specifically are not meant to be or 2) romantic/monogamious relationships are actually never a healthy construct\
+$\theta_3$: Even with the inner work practice and work it would still not be a romantic long-term win-win relationship (to much to handle), but a friendship could be strong and beneficial so sustained contact is good.
+
+Loss table 
+
+| States of nature | $a_1$ | $a_2$ | $a_3$ | $a_4$ |
+| ---------------- | ----- | ----- | ----- | ----- |
+| $\theta_1$       | 5     | 9     | 0     | 2     |
+| $\theta_2$       | 9     | 5     | 3     | 1     |
+| $\theta_3$       | 7     | 7     | 2     | 2     |
+
+The state of nature is not known, however if i knew if we were meant to be then it would be easy. The states of nature represents the "*underlying facts of life*" which we would like knowledge of in order to choose the proper action. A state of nature can be made to reveal itself partially through an *experiment* which leads to one.
+
+a) of *the possible observations $z_1, z_2....,$* where the probabilities of these various observations depend upon what the state of nature actually is.\
+b) *The table of frequency responses* shows this dependence. 
+
+An informative experiment is one where the frequencies of responses depend heavily on the state of nature. So what kind of information or observation could be informative for revealing which state of nature is actually present here? It's extremely difficult to know also because there are so many variables at play. 
+
+This has been so hard for me to figure out. In general i think that relationships and partnerships like that are sort of born out of some *need* related to the things Pernille Bretton Meyer teaches about. It's where we as childs turn us away from ourselves in order to fit in to the group, thus at that point becoming attached and dependent. As adults we haven't healed that and so we are still controlled by the *ego* which is the persona we built up to protect us against that wound of "abandoning ourselves". In that way i think most relationships are actually kind of unhealthy because it is "short-term solution" to a long-term problem. Instead i think i should focus on healing my inner child and *give myself what that child have been longer and now tries to get from others*. I think that is sort of the true state of nature. 
+
+With that said i think relationships can be beneficial and that i have experienced good things from our relationship, i am just not sure where to put those feelings. So i am not totally thinking that means partnerships is not for me or are completely out of the picture, however i think it's better to focus on healing oneself and then meet others from the place of contentment and ease instead of dependency. 
+
+That's why i currently focus more on healing myself and doing inner work so that i can be less dependent and actually meet other people from this place so i can *connect* with them more authentically and from the highest place in ourselves. I've seen some of this transformation happen in me which is why i have become more in peace and at ease with the relationship than in the beginning. 
+
+However i am still not sure what to do here because even from this place it might be that another person still fits my *ego* better. Because i still have some ego on the physical level which also has to be at ease. Here i have probably been worrying abit to much about her health for example astma and other things like hormonal issues. It's not everything for me but it's something my ego perhaps have a hard time relaxing with. So that leaves me again confused. No matter what the state of nature here is i think the most important is that i keep working on those patterns, my deep work, my mediations and relationship with god. Then probably the right relationship might come because i would be able to better connect. 
+
+*Observations*\
+I am not sure what i could do to observe what state of nature is actually true. I've been trying to play out a movie sometimes to see how things might shape out and i have a hard time being at peace with some of the things i might imagine. Although much of this is probably ego i still has to be able to relax.
+
+For example 
+
+* If she gets sick it might hurt my mental health
+* It hurts my own health because it's generally not good for my spirit
+* I end up isolated and alone 
+* I am not able to thrive professionally
+
+These have been some of my initial fears and worries which might have overshadowed the positives that i have been ignorant of. Which is yet another thing i would have to then analyze and so it's becomes quite complex. 
+
+So i think the issues here might be that i don't entirely know my own utility function. I know that i love deep work and just get a lot out of working in general that i where i from observation have found the most joy. However i can be afraid that in the long-term it would be better to also think about getting a partner and so on but i am not sure. Having stepped out of it and tried that for some months now it does not seem that i would get anything out of it, although i have actually seen signs that a relationship could also boost my productivity and mood - but it's difficult to say. In the beginning it definitely hurt my deep work as i was thinking more and i had more things to coordinate with setting up dates and so on. But i am still not sure about it. 
+
+You don't need a mystical way to read the future — you need a defined observation whose frequencies depend on θ. A natural one: reopen limited contact for a fixed trial period (say two months) and observe how it goes, collapsed to three outcomes:
+
+- z₁ "promising" — you stay grounded, contact feels nourishing, she engages with mutual growth
+- z₂ "ambiguous" — some good moments, some anxiety; mixed signals
+- z₃ "difficult" — you get destabilised, or she pulls toward the old dependent pattern
+
+Response-frequency table $P(z\mid\theta)$ (your "table of frequency responses"):
+
+| States of nature/ observations | $z_1$ | $z_2$ | $z_3$ |
+| ------------------------------ | ----- | ----- | ----- |
+| $\theta_1$                     | 0.5   | 0.3   | 0.2   |
+| $\theta_2$                     | 0.1   | 0.3   | 0.6   |
+| $\theta_3$                     | 0.3   | 0.5   | 0.2   |
+
+The rows differ, so it's informative in your sense — but they overlap (a "promising" two months can still happen under θ₂), so it's not decisive. These numbers are guesses; see the last section.
+
+**Component 5: strategies**\
+A strategy is $s = (\text{action if } z_1,\ \text{action if } z_2,\ \text{action if } z_3)$.
+
+Reasonable:
+
+- $s_1 = (a_3, a_3, a_4)$ — stay in grounded contact unless the trial is clearly difficult
+- $s_2 = (a_3, a_4, a_4)$ — keep contact only if clearly promising, otherwise withdraw
+- $s_3 = (a_3, a_3, a_3)$ — always keep grounded
+- $s_4 = (a_4, a_4, a_4)$ — always withdraw to solo work (ignores the experiment — "hopelessly committed" in the book's sense)
+
+Unreasonable:
+
+- $s_5 = (a_4, a_4, a_3)$ — withdraw when promising, reach out when difficult (perverse — runs against the data)
+- $s_6 = (a_1, a_1, a_1)$ — always reach out with full emotional investment, no inner-work focus (uses a dominated action)
+- $s_7 = (a_2, a_2, a_2)$ — always ghost (dominated action)
+
+**Component 6: the average-loss table**\
+$R(\theta, s) = \sum_z P(z\mid\theta), L(\theta, s(z))$. Worked example, $s_1$ under $\theta_2$: $0.1(3) + 0.3(3) + 0.6(1) = 1.8$.
+
+Evaluation:
+
+- $s_1$ dominates $s_5$ (0.4<1.6, 1.8<2.2, strategy is not just unwise, it's inadmissible. $s_6, s_7$ are dominated by everything sensible).
+- Admissible: $s_1, s_2, s_3, s_4$. None dominates another.
+- Minimax: $s_1, s_2, s_4$ tie at 2.0. Minimax can't decide — because your loss table has $L(\theta_3, a_3) = L(\theta_3, a_4) = 2$, so every sensible strategy scores exactly 2.0 under θ₃ and the worst case is pinned there. The friendship state currently does no work in the problem.
+
+The clean result: every reasonable strategy agrees on the extremes — clearly promising trial → stay in grounded contact ($a_3$); clearly difficult → withdraw to solo work ($a_4$). The only thing in question is the ambiguous outcome $z_2$, and that hinges entirely on how likely you think θ₁ is. More optimism → stay in contact through ambiguity ($s_1$); more pessimism → withdraw ($s_2$).
+
+Which simplifications are serious?
+
+The exercise's real target. In rough order of how much they could change the good strategy:
+
+1. The state of nature is not fixed and independent of your action — it's partly created by the inner work. The framework assumes θ is a static "underlying fact." Here, doing the work plausibly moves you from θ₂ toward θ₁/θ₃. This is the deepest violation and it undercuts the whole setup. Serious.
+2. The experiment is itself one of the actions. Running the "trial period" is resuming contact — you can't observe without acting, and the observation changes the relationship. Chernoff & Moses assume experiment and action are separable. Serious.
+3. One-shot vs. sequential. In reality you re-decide continually and can tune contact intensity on a dial, not pick one of four fixed actions once. A sequential "start light, adjust monthly" strategy almost certainly beats any fixed action. Serious.
+4. The loss numbers are subjective and you say you don't know your own utility function. The Bayes answer flips between $s_1$ and $s_2$ on modest changes, and collapsing incommensurable things (spiritual growth, productivity, companionship, worry about her health) into one number hides the tradeoff you haven't actually resolved. Serious — and it's the thing to work on first.
+5. The θ₃ row tie ($L=2$ for both $a_3$ and $a_4$). If you actually believe contact matters for a good friendship outcome, you should set $L(\theta_3, a_4) > L(\theta_3, a_3)$ — and then θ₃ starts pulling toward $s_1/s_3$ and minimax becomes usable. Serious, and easy to fix.
+6. $P(z\mid\theta)$ is invented. If the trial period is far less diagnostic than assumed (rows nearly equal), no strategy beats the no-data actions and you'd just pick $a_3$ or $a_4$ from the prior. Moderately serious.
+7. Only 3 states, only 3 observations. Coarse, but fine as a first pass. Not serious.
+8. The exact prior. Across the optimistic-to-pessimistic range the answer only moves between $s_1$ and $s_2$ — two responsive strategies differing on one observation. The family of good strategies is stable. Not serious.
+
+*Key insight*: Try to lay out the decision problem and think about what kind of information can help reveal what the state of nature is. That is sort of the key thing that information can provide of value. For example the contractor who asked the households questions about their use of amps tried to reveal the state of nature. The HR person who asks question to a candidate tries to reveal the state of nature of the candidates fit with the job. 
+
+This is how i can develop a liking for numbers and quantitative thinking as i understand more how we can solve decision problem which is much about making intelligent observations, that is probably the most valueable skill if you can pick the right experiments and places to get data, then you actually have it. 
+
+Business can for example have some goals of which they try to attain. Then they can try to adjust on different leverage points to obtain those. 
+
+## Exercise 1.4
+
+::: {.callout-note}
+
+## The task
+
+Apply *minimax average loss* and *minimax average regret* to the relationship problem from Exercise 1.3. Must the two principles always pick the same strategy?
+:::
+
+## The method in three steps
+
+::: {.callout-tip}
+
+## Recipe
+
+1. **Average-loss table** — one row per state $\theta$, one column per strategy $s$: $R(\theta,s)=\sum_z P(z\mid\theta)\,L(\theta,s(z))$.
+2. **Minimax loss** — take the max of each column, pick the column with the smallest max.
+3. **Regret** — subtract the *row minimum* from every entry in that row. Then repeat step 2 on the regret table.
+:::
+
+## Step 1 — Average losses (the four admissible strategies)
+
+| $\theta$          | $s_1$ | $s_2$ | $s_3$ | $s_4$ |
+| ----------------- | ----- | ----- | ----- | ----- |
+| $\theta_1$        | 0.4   | 1.0   | 0     | 2     |
+| $\theta_2$        | 1.8   | 1.2   | 3     | 1     |
+| $\theta_3$        | 2.0   | 2.0   | 2     | 2     |
+| **max**           | 2.0   | 2.0   | 3     | 2     |
+
+- $s_1=(a_3,a_3,a_4)$ stay grounded unless clearly difficult
+- $s_2=(a_3,a_4,a_4)$ keep contact only if clearly promising
+- $s_3=(a_3,a_3,a_3)$ always grounded contact
+- $s_4=(a_4,a_4,a_4)$ always withdraw
+
+**Minimax loss → three-way tie** $s_1, s_2, s_4$ at 2.0. The $\theta_3$ row is 2 for everyone, so the worst case is pinned there and the criterion can't separate them.
+
+## Step 2 — Regret (row minima: $\theta_1\!:0,\ \theta_2\!:1,\ \theta_3\!:2$)
+
+| $\theta$          | $s_1$   | $s_2$   | $s_3$ | $s_4$ |
+| ----------------- | ------- | ------- | ----- | ----- |
+| $\theta_1$        | 0.4     | 1.0     | 0     | 2     |
+| $\theta_2$        | 0.8     | 0.2     | 2     | 0     |
+| $\theta_3$        | 0       | 0       | 0     | 0     |
+| **max**           | **0.8** | 1.0     | 2     | 2     |
+
+**Minimax regret → $s_1$ alone.** Subtracting row minima wiped out the uninformative $\theta_3$ row; the decision is now made on $\theta_1$ vs $\theta_2$, where $s_1$ is the most balanced.
+
+## Must they agree? No.
+
+::: {.callout-important}
+
+## Why they can differ
+
+Regret subtracts a **different constant from each row**. Within a row nothing changes — the best strategy for that state is still the best. But minimax only cares about each strategy's *worst row*, and shifting rows by different amounts changes *which* row is the worst. So the two criteria can land on different strategies. (Exercise 1.5 gives a clean case: minimax loss → $s_1$, minimax regret → $s_3$.)
+:::
+
+::: {.callout-note}
+
+## Intuition
+
+- **Minimax loss** asks: *how bad can it get, in absolute terms?*
+- **Minimax regret** asks: *how far below the best possible could I end up?*
+- A state where **every** action is bad dominates the first question and is irrelevant to the second.
+:::
+
+***
+
+## Exercise 1.5
+
+When Mr. Clark passed through East Phiggins in its pioneer days, he was expected to bring back information to guide the coming settlers on whether or not to take along air conditioners. The available actions for the settlers were $a_1$ to take air conditioners, $a_2$ to leave them behind. He considered three possible states of nature describing the summer weather in East Phiggings. States (summer climate): 
+
+* $𝜃_1$ 80% very hot / 20% hot 
+* $𝜃_2$ 50% very hot, 30% hot, 20% mild 
+* $𝜃_3$ 20% very hot, 30% hot, 50% mild 
+
+**Loss table** (Table 1.9)\
+The loss table is as follows. We can see that if it is very hot and we leave the air conditioneers behind we have the biggest loss of 10. So we would want to really avoid this outcome. Taking is a flat cost of 3 whatever happens; leaving is a gamble that pays off only if summers are mild.
+
+| $\theta$   | $a_1$ take | $a_2$ leave |
+| ---------- | ---------- | ----------- |
+| $\theta_1$ | 3          | 10          |
+| $\theta_2$ | 3          | 4           |
+| $\theta_3$ | 3          | 1           |
+
+::: {.callout-note}
+
+## Setup
+
+Settlers must decide whether to bring air conditioners to East Phiggins. Mr. Clark passes through for **one day** and reports the weather.
+
+- **Actions**: $a_1$ take them, $a_2$ leave them behind
+- **States** (summer climate): $\theta_1$ 80% very hot / 20% hot · $\theta_2$ 50 / 30 / 20 · $\theta_3$ 20 / 30 / 50 (very hot / hot / mild)
+:::
+
+The data that Mr. Clark uses to solve this problem consist of observing the weather during the day. It can be $z_1$ very hot, $z_2$ hot or $z_3$ mild. These observations does not uniquely describe the state of nature and instead the data provides some indication which is turned in to probabilities. The rows are just the climate percentages — under $\theta_1$, 80% of days are very hot, so $P(z_1\mid\theta_1)=0.8$.
+
+| $\theta$   | $z_1$ very hot | $z_2$ hot | $z_3$ mild |
+| ---------- | -------------- | --------- | ---------- |
+| $\theta_1$ | 0.8            | 0.2       | 0          |
+| $\theta_2$ | 0.5            | 0.3       | 0.2        |
+| $\theta_3$ | 0.2            | 0.3       | 0.5        |
+
+::: {.callout-note}
+
+## How informative is one day?
+
+Weakly. The rows differ, so the experiment carries *some* information — but only $z_3$ (mild) actually rules something out ($\theta_1$). A "hot" or "very hot" day is consistent with all three climates.
+:::
+
+Let's list five strategies. Recall that a strategy = (action if $z_1$, action if $z_2$, action if $z_3$). There are $2^3=8$; here are five.
+
+| Strategy | Rule            | In words              |
+| -------- | --------------- | --------------------- |
+| $s_1$    | $(a_1,a_1,a_1)$ | always take           |
+| $s_2$    | $(a_2,a_2,a_2)$ | never take            |
+| $s_3$    | $(a_1,a_1,a_2)$ | take unless mild      |
+| $s_4$    | $(a_1,a_2,a_2)$ | take only if very hot |
+| $s_5$    | $(a_2,a_2,a_1)$ | take only if mild     |
+
+To progress from here we can calculate the weighted loss for each strategy. However if we assume priors we can compute the average loss. If we assume that each outcome is equally likely we obtain the following. Always taking the air conditioneers is the hedge, the minimax of loss. However with equal probability of the states of nature we can do better by using the data and follow strategy 3 which leave them behind when mild weather is observed. 
+
+Average loss $R(\theta,s)=\sum_z P(z\mid\theta)\,L(\theta,s(z))$:
+
+| $\theta$               | $s_1$ | $s_2$ | $s_3$    | $s_4$ | $s_5$ |
+| ---------------------- | ----- | ----- | -------- | ----- | ----- |
+| $\theta_1$             | 3     | 10    | 3        | 4.4   | 10    |
+| $\theta_2$             | 3     | 4     | 3.2      | 3.5   | 3.8   |
+| $\theta_3$             | 3     | 1     | 2.0      | 1.4   | 2.0   |
+| **max**                | **3** | 10    | 3.2      | 4.4   | 10    |
+| **mean** (equal prior) | 3     | 5     | **2.73** | 3.1   | 5.27  |
+
+::: {.callout-note}
+
+## Worked entries
+
+- $s_3,\theta_2$: $0.5(3)+0.3(3)+0.2(4)=3.2$
+- $s_4,\theta_1$: $0.8(3)+0.2(10)+0(10)=4.4$
+- $s_5,\theta_3$: $0.2(1)+0.3(1)+0.5(3)=2.0$
+:::
+
+$s_5$ acts *against* the data (leaves them when it's hot, takes them when it's mild) and is dominated by $s_3$ in every state. The three strategies not listed are the other perverse ones and are dominated too.
+
+## (c) Which strategy?
+
+| Criterion                               | Winner                 | Value          |
+| --------------------------------------- | ---------------------- | -------------- |
+| Minimax average loss                    | $s_1$ always take      | max 3          |
+| Bayes, $\theta$'s equally likely        | $s_3$ take unless mild | mean 2.73      |
+| Minimax average regret (for comparison) | $s_3$ take unless mild | max regret 1.0 |
+|                                         |                        |                |
+
+- **Minimax loss picks the "hopelessly committed" strategy** — $s_1$ ignores the experiment entirely. It's the only strategy that can *guarantee* a loss ≤ 3.
+- **Bayes with a flat prior uses the data**: bring them, unless Clark's one day happened to be mild — the only observation that carries real information.
+
+Regret table for the record (row minima 3, 3, 1):
+
+| $\theta$   | $s_1$ | $s_2$ | $s_3$   | $s_4$ | $s_5$ |
+| ---------- | ----- | ----- | ------- | ----- | ----- |
+| $\theta_1$ | 0     | 7     | 0       | 1.4   | 7     |
+| $\theta_2$ | 0     | 1     | 0.2     | 0.5   | 0.8   |
+| $\theta_3$ | 2     | 0     | 1.0     | 0.4   | 1.0   |
+| **max**    | 2     | 7     | **1.0** | 1.4   | 7     |
+
+Minimax loss → $s_1$, minimax regret → $s_3$: the concrete counterexample Exercise 1.4 asked for.
+
+## (d) Clark saw a hot day
+
+A hot day is $z_2$. Look up the second slot of each strategy:
+
+- $s_1=(a_1,\mathbf{a_1},a_1)$ → take
+- $s_3=(a_1,\mathbf{a_1},a_2)$ → take
+
+**Both say: take the air conditioners.** The two principles disagree about the *strategy* (the full contingency plan) but agree on the *action* for the observation that actually occurred.
+
+## What to remember
+
+::: {.callout-note}
+
+## Three ideas
+
+1. **A strategy is a complete plan**, fixed *before* the data arrive: one action for every possible observation. Different plans can still coincide on the observation you actually get (1.5d).
+2. **Minimax loss and minimax regret are different criteria** and need not agree. Regret removes the "every action is bad here" states from consideration; minimax loss is dominated by exactly those states (1.4, 1.5c).
+3. **Check how informative the experiment is** before trusting a data-driven strategy. One day in East Phiggins only helps when it's mild — so the sensible strategy, $s_3$, is the one that acts only on that observation.
+:::
+
+::: {.callout-note collapse="true"}
+
+## Self-test (click to expand)
+
+**Q1.** How do you turn an average-loss table into a regret table?\
+*Subtract each row's minimum from every entry in that row.*
+
+**Q2.** Why can minimax loss and minimax regret disagree?\
+*Regret shifts each row by a different constant, which changes which row is each strategy's worst case.*
+
+**Q3.** In 1.5, why does minimax loss choose the strategy that ignores the data?\
+*Because $a_1$ costs exactly 3 in every state, so "always take" is the only strategy with a guaranteed ceiling; any use of $a_2$ risks 10 under $\theta_1$.*
+
+**Q4.** In 1.5, which single observation actually changes the decision under $s_3$, and why?\
+*$z_3$ (mild) — it's the only observation impossible under $\theta_1$, the state where leaving the air conditioners is disastrous.*
+:::
+
+## Exercise 1.6
+
+For a decision-making problem with losses, frequency of responses and strategies given in Tables 1.10(a), (b) and (c), evaluate the average losses for strategies $s_1$, $s_2$ , $s_3$ and $s_4$. How many possible strategies are there?
+
+![](images/table-action-probabilities.png)
+
+Since there are 4 observations and 4 actions there will be $4^4 = 256$ 
+
+## Exercise 1.7
+
+Jane Smith can cook spaghetti, hamburger or steak for dinner. She has learned from past experience that if her husband is in a good mood she can serve him spaghetti and save money, but if he is in a bad mood, only a juicy steak will calm him down and make him bearable. In short, there are three actions:
+
+$a_1$ : prepare spaghetti\
+$a_2$ : prepare hamburger\
+$a_3$ : prepare steak
+
+Three states of nature\
+$\theta_1$ : Mr. Smith is in a good mood\
+$\theta_2$ : Mr. Smith is in a normal mood\
+$\theta_3$ : Mr. Smith is in a bad mood
+
+We can write the loss table as follows.
+
+|            | $a_1$ | $a_2$ | $a_3$ |
+| ---------- | ----- | ----- | ----- |
+| $\theta_1$ | 0     | 2     | 4     |
+| $\theta_2$ | 5     | 3     | 5     |
+| $\theta_3$ | 10    | 9     | 6     |
+
+So to figure out what mood Mr. Smith is in the wife performs an experiment is to tell him when he returns hom e that she lost the afternoon paper. She foresees four possible responses. There are 
+
+$z_1$ : Newspapers will get lost\
+$z_2$ : I keep telling you a place for everything and everything is in its place\
+$z_3$ : Why did i ever get married\
+$z_4$ : An absent-minded far-away look

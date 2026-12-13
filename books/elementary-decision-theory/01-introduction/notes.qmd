@@ -1,0 +1,215 @@
+---
+title: "Introduction"
+subtitle: "Notes on chapter 1 of Chernoff and Moses, *Elementary Decision Theory*"
+number-sections: false
+---
+
+#decision-theory #chapter-1\
+In this first chapter we are introduced to the basic concepts and general idea of decision theory. We also get a introduction to how it's related to science and especially statistics. We can't trust our reasoning skills and brain to be perfectly equipped to answer all the decision problems we have. This is why we study decisions. If we weren't designing these experiments deliberately to try and deal with uncertainty our brains would anyway try to grab any information or pattern available to it and make these calculations. The problem is that this is a very unforgiven task and our job as decision scientists is to structure this process in order to achieve better results in decision making over the long haul. 
+
+## Science and decisions
+
+When we solve decision problem particularly under uncertainty the outcome also comes from our ability to understand really what the true state of nature is. That means the process of solving a decision problem is very much matches the process of making scientific arguments. 
+
+In every inductive sciences scientists work to progress our understanding of the true state of nature. The findings and subsequent arguments that is presented has to be based on rational and logical chain of thoughts and reason. Claims cannot be based on gut feelings, individual experience or quick judgement. Instead it has to be based on very strong evidence. To create evidence strong enough to change how we think about the world scientists must think about how to prove it. In inductive sciences like biology, physics, chemistry or any social science the scientist must observe the world as objectively as possible and  design experiments which removes "noise" and reveals the true state of the world. For example for a physcist to make claims about certain physical phenomena they would design experiments to measure it directly. They would collect data based of these experiments and analyze them rigoursly and perhaps combine it with mathematics to form new laws such as Ohm's law which states how the current flowing through a conductor is based on the voltage, current and resistance. 
+
+A social scientist might invite different groups to participate in their experiments to make claims about a the effect of a drug, the framing of a question and so on. 
+
+Another important idea in science is that we can build on previous results both successful and unsucessful attempts of proving some truth. The way science progresses by building on what has already been proven is fascinating an is an idea that also come into the decision theoretical process. 
+
+While the results of decision making in private and professionally are not published in scientific journals it is to be a decision *scientist* to bring in these ideas in decision making. It's important to acknowledge that science is a paid activity where scientists go great lengths to make sure their claims are true. It is particularly costly for scientist to make claims with a untrue. This would lead to perhaps poor outcomes when beliefs are made on those assumptions and perhaps to a lot of wasted work and loss of reputation for the scientists involved. It's not the same playing field when decisions are made in everyday practical life. Where time and money is a constraint and there is a necessity to get on with life. In that reality we have to find a suiting balance between the serious and professional scientific process and relying our decision on the more intuitive parts of our judgement. 
+
+With that said i believe that many businesses are starting to view many of their decisions problems with the same seriousness as scienctist and go great lengths in terms of investing in systems which collect data and people who can work with it. I also think that those decisions we might consider "small" and "innocent" that we might skirt over everyday are not as innocent as they look. The accumulation of these in our everyday life if made on wrongly assumptions might end up making a large difference over a life time. In this view i believe we should take the same care or atleast make great efforts to make our decisions in the same way a scientist make a scientific argument.  
+
+That means we should base our decisions on well formed experiments and data collections. A good example of this is the founder of SmartOdds Matthew Benham. With his team he began capturing data which they had identified as those which could determine or atleast indicate with great accurcary the outcome of football matches. What he excelled as was using the sharp domain knowledge with a strong mathematical and statistical background. Before SmartOdds came around the standard models used a Possion distribution to calculate probabilities of goals scored for each team. Benham's team instead corrected for factors they knew through domain knowledege where important. For example that a match played 3 months ago versus a week ago weighted less. They also developed the xG which evaluates a team based on the quality and quantity of shots they generated which is a superior predictor of future performance than past wins and losses. Finally they had human observers on the stands that were live recording qualitative nuances which the algorithm misses. Here they identified important data points such as weather, player body language and game specific situations. They followed a scientific process of identifying and collecting the data which could indicate the state of nature better than the standard models and not surprsingly Their Dixon-Coles model outperformed the standard models. In this case Benham and his team turned this into a money making machine and is an example of how the utility can make a huge difference in life. 
+
+**Decision making, on this view, is "a pretentious name for merely estimating the state of nature" (p. 2).** The decision maker estimates the state of nature and acts on it; the statistician's contribution is doing that estimation rigorously — via experiment, observation, and data — rather than by guesswork.
+
+We define a decision problem formally as: pick an **action**, when the right action depends on an unknown **state of nature**, and you may be able to run an **experiment** first — a **strategy** is a rule fixed *in advance* for turning whatever you observe into an action, and you judge strategies by their **average loss**.
+
+## 1. Two kinds of uncertainty
+
+When we talk about uncertainty we have to briefly distinguish between uncertainty from randomness and uncertainty from ignorance of the state of nature. 
+
+**1. Uncertainty from randomness.** Tossing a coin: you don't know the outcome, but you know the *laws of randomness* governing it. If offered "$2 if heads, you pay $1 if tails," you'd take the bet — you *know* heads is as likely as tails.
+
+**2. Uncertainty from an unknown state of nature.** Here you don't even know which laws of randomness apply. If the coin were bent, its bias would be unknown. The **state of nature** is this unknown fact about the world you'd need in order to decide correctly. When it's unknown, the only way in is to run experiments and observe — e.g., toss the bent coin many times to estimate its bias, and base the decision on that estimate. This is the uncertainty we are mostly interested in, in this decision problem. 
+
+::: {.callout-note}
+
+## Why the distinction matters
+
+Type 1 uncertainty is a known probability distribution — you can reason about it directly. Type 2 uncertainty is uncertainty *about the nature of the world*  and we can only try to improve our understanding through information and designing experiments and estimate.
+:::
+
+## 2. The decision model
+
+In order to scientfically deal with decision problems we built a model. This is a model which if good captures all the most important features of the decision problem.  We define a set of actions for which there are different outcomes given the states of nature. If the outcome was the same no matter what state of nature then we could pick any action. Instead there is often a particular utility connected between an action and a state of nature. For example wearing your rain jacket is mostly useful if it rains. As decision makers we often try to figure out what the true state of nature is by making observations. For example you might look out the window to check if the clouds are forming or if it actually already rains. You might check the weather application or any other kind of device you may have. Perhaps you may be able to detect the true state of nature in some way not before imagined. This is where there is a lot of utility to be gained in many decision problems by making clever and creative collection of information and data, which may call conducting an experiment to use the words of science. In science we make carefully designed experiments to find the true state of the world. Perhaps in life we should do that as well. 
+
+Let's check out a real decision problem. 
+
+## 3. Worked example — the contractor (1.1)
+
+**Setup.** An electrical contractor knows from experience that houses fall into three types by peak amperage draw: **15, 20, or 30 amp**. He can install 15-, 20-, or 30-amp wire. So: 3 possible **states of nature** (θ = the house's true draw) × 3 possible **actions** (a = the wire he installs).
+
+The eontractor doesn't know which type a given house is. Because of the following is true there is different consequences for different actions and states of nature. 
+
+- Installing 30-amp everywhere wastes materials.
+- Installing 15-amp everywhere risks blown fuses, re-wiring costs, and reputational damage.
+
+So he has a decision problem. 
+
+The contractor has to make his own subjective estimates of cost — materials, re-installation, reputation — for each (action, true state) pair. (Bold = the correct action for that row.). We see them summed up here in the table below. 
+
+| State of nature ↓ / Action →   | $a_1$: install 15 amp | $a_2$: install 20 amp | $a_3$: install 30 amp |
+| ------------------------------ | --------------------- | --------------------- | --------------------- |
+| $\theta_1$: family uses 15 amp | **1**                 | 2                     | 3                     |
+| $\theta_2$: family uses 20 amp | 5                     | **2**                 | 3                     |
+| $\theta_3$: family uses 30 amp | 7                     | 6                     | **3**                 |
+
+We see something in this loss table. It would be more costly to install the 15-amp in a house with 30-amp usage than installing a 30-amp in a house with 15-amp usage. So in order to hedge the contractor would probably just install 30-amps in all the houses. This is a typical scenario where we have to consider our own utility and also consider the risks, something which i might sometimes not really see. 
+
+::: {.callout-note}
+
+## Why is under-sizing (e.g. installing 15-amp in a 30-amp house, loss 7) punished more heavily than over-sizing (installing 30-amp in a 15-amp house, loss 3)?
+
+The loss table is **asymmetric on purpose**: wasted copper is just money, but an undersized circuit means blown fuses, a return visit, and damage to his reputation as a contractor. This asymmetry is *why* "just install the cheapest wire everywhere" is a bad strategy — it's cheap only when he happens to guess right.
+:::
+
+This is important to understand. For example when i make an investment in talking to a girl. Then i should be willing to lose that investment. 
+
+ However so far in this model the contractor has no real information. He only has the actions, states of nature and the consequences of each combination. He has no information that can help him indicate what the real amp usage is of a household and this is problematic because in such case he needs to confine himself to for example minimize the loss and install the 30-amp in every house. This is wasteful and costly for him but right now that is perhaps the only option he really has. This is where the statistical and scientific ideas comes around. Because with the domain knowledge of the contractor what experiments, observations and data might indicate the real amp-usage of the household? 
+
+### Learning through experiment
+
+He could like a scientist design a experiment which could help him reveal information about the true state of the world i.e, what the true load would be. For example he might look at the size of the houses and the number of people living in the house. We could also imagine that he asks the occupant how many amps they use. Then assume that occupants only ever answer 10, 12, 15, or 20 amp — and from experience he knows how those answers relate to the true state: (we simplify to progress). So now he has designed and experiment. If he had don't it before he would have to go and ask and then record what they answer and what the true state of nature turned out to be. Then over time he could build a model of how responses connect with real usage. In this case we assume that he has made such experiments and come to the conclusions of the following conditional probabilities.
+
+| State of nature ↓ / Response → | $z_1$: 10 amp | $z_2$: 12 amp | $z_3$: 15 amp | $z_4$: 20 amp |
+| ------------------------------ | ------------- | ------------- | ------------- | ------------- |
+| $\theta_1$: 15 amp             | 1/2           | 1/2           | 0             | 0             |
+| $\theta_2$: 20 amp             | 0             | 1/2           | 1/2           | 0             |
+| $\theta_3$: 30 amp             | 0             | 0             | 1/3           | 2/3           |
+
+This is a table of $P(z \mid \theta)$ — the probability of each observation *given* each true state. (In statistics this is often called a **likelihood table**.) An experiment is *informative* to the extent that these response frequencies actually depend on the true state — if every row looked identical, asking would tell him nothing. So we can see for example that if the occupant responds 10 amp, then there is 1/2 chance that the true state of nature 15 amp. If the occupant responds 12 amp then there is 1/2 chance it could be 15 amp or 20 amp. These are again some assumptions that has to be made on the best available grounds. Many times our own experience and knowledge has to come in to play as well as all the relevant information we could gather. 
+
+In general we might say that more observations are always better however the real decisions run on limited samples. We always have to consider the cost of making further experiments with the utility we expect to gain with the additional information. Cheap and valueable information is always the best. As an example we might consider the cost of a trial to be a nickel instead of a cent, you'd run fewer trials. However if the utility gained If the wager rose from \$1,000 to \$2,000, you'd want *more* observations — enough that your estimate of the state of nature is trustworthy enough to make the right action near-certain.
+
+1. **The cost of a trial** (running the experiment)
+2. **The cost of a wrong decision**
+
+::: {.callout-note}
+
+## Why does raising the stakes push you toward *more* observations, while raising the cost-per-trial pushes you toward *fewer*?
+
+Both are the same trade-off — if there is more to be gained from having better information then you are willing to invest in more trails vs. cost of getting it — pulling in opposite directions. Higher stakes raise the *payoff* of a good estimate; higher trial cost raises the *price* of getting one.
+:::
+
+Even with a large sample, the true state of nature may stay unreachable: 100 tosses of a fair coin can land 100 heads. Evaluating the chance of being misled by a run like that is exactly what the theory of probability is for.
+
+### What is a strategy?
+
+Now when we have modeled the decisions, states of nature and the utility we can make a strategy. In the no-data example the strategy might be to always install 30-amp, just to minimize the potential loss, we call this the minimax strategy. It could also be to always install 15-amp because then there is a chance that it's going to be the lowest utility (1) that is the outcome. This is quite optimistic and probably not a very clever strategy. However it seems that it's something i sometimes roll with particularly when i become blind to risks. These are very simple strategies with not much data. It might also be that a dice is rolled and based on the result a certain amp is installed. We can call this a randomized strategy where over time we would expect the probability of each action to be 1/3. 
+
+We can define a **strategy** $s$ as a complete decision rule, fixed *before* the data comes in: for every possible observation, it says in advance which action to take. Instead the contractor could use the information he generates through his experiments. 
+
+**Example strategy:** "install 20-amp if I hear 10 amp; 15-amp if I hear 12 amp; 20-amp if I hear 15 amp; 30-amp if I hear 20 amp" — written $s = (a_2, a_1, a_2, a_3)$, one action per observation $z_1, z_2, z_3, z_4$ in order.
+
+A strategy needn't use the data at all: $s = (a_3, a_3, a_2, a_1)$ — always answer the same regardless of what's heard — "someone hopelessly in love," as the book puts it. It's a legal strategy; it's just a bad one, since it throws away the information the experiment provides. It's one that disregard the information we have just gathered and so is probably very unreasonable. 
+
+### 3.4 Computing average loss for a strategy
+
+Now that we have formulated a list of strategies like for example $s_1 = (a_1, a_1, a_2, a_3)$: install 15-amp if you hear 10 or 12 amp, 20-amp if you hear 15 amp, 30-amp if you hear 20 amp. We can sketch it out like this. 
+
+```{mermaid}
+flowchart LR
+    z1["z₁ = 10 amp"] --> a1["a₁ install 15-amp"]
+    z2["z₂ = 12 amp"] --> a1
+    z3["z₃ = 15 amp"] --> a2["a₂ install 20-amp"]
+    z4["z₄ = 20 amp"] --> a3["a₃ install 30-amp"]
+```
+
+We can do something now that might help us see more clearly which strategy to choose.\
+For each true state, combine the response probabilities with what $s_1$ does with each response, to get **action probabilities** — then weight the losses by those probabilities. The action probabilities are the probabilities of taking a certain action given a true state of nature. 
+
+Let's look at how we fill this out for a srategy like $s_1$. What we do is we place ourselves in one state of nature, say 15-amp. When then look at the conditional probabilities we assumed of making certain observations. With the assumptions we have made we observe 10-amp with 1/2 probability and 12-amp with 1/2 probability. Now the strategy $s_1$ as we see above says take action $a_1$ when we make those observations. Therefor if we are in the state of nature of 15-amp we will always end up taking $a_1$ and actually installing 15-amp. Therefore the action probability under this state of nature is $P(a_1) = 1$ and the others are never chosen in this state of nature. This yields a loss over 1. 
+
+We then move on to the next state of nature of 20-amp. From our experiments we have observed that the respondent would answer 12-amp with 1/2 probability and 15 amp with 1/2 probability. Next we look at what the strategy says. It says pick $a_1$ if 12-amp is observed and pick $a_2$ if 15-amp is observed. Therefore the action probabilities are $P(a_1)=1/2$ and $P(a_2)=1/2$ in this state of nature. The average loss is then the probability times the utility of taking that action in this state of nature which comes out as 3.5 
+
+Finally we move to the final state of nature. Here the weighted loss is 4. 
+
+| State $\theta$ | $L(a_1)$ | $L(a_2)$ | $L(a_3)$ | $P(a_1)$ | $P(a_2)$ | $P(a_3)$ | Average loss |
+| --------------- | -------- | -------- | -------- | -------- | -------- | -------- | -------------------------- |
+| 15 amp | 1 | 2 | 3 | 1 | 0 | 0 | $1 \times 1 = 1$ |
+| 20 amp | 5 | 2 | 3 | 1/2 | 1/2 | 0 | $5 \cdot \tfrac12 + 2 \cdot \tfrac12 = 3.5$ |
+| 30 amp | 7 | 6 | 3 | 0 | 1/3 | 2/3 | $6 \cdot \tfrac13 + 3 \cdot \tfrac23 = 4$ |
+
+Reading the logic for the middle row: if the true state is 20-amp, the occupant says "12 amp" half the time and "15 amp" half the time. Under $s_1$, "12 amp" triggers $a_1$ and "15 amp" triggers $a_2$ — so the contractor takes $a_1$ half the time and $a_2$ half the time, and the average loss blends $L(a_1){=}5$ and $L(a_2){=}2$ accordingly.
+
+What we can do then is to compare strategies. We say that a strategy dominates another if its average loss is never worse, across every state of nature. (Enrich a strategy comparison further — e.g. by knowing the *actual relative frequency* of 15-/20-/30-amp households — and picking a good strategy gets much easier. Without that knowledge, the choice is inherently harder.)\
+We say that a strategy is **admissible:** if it's a strategy that no other strategy dominates. Decision theory's central question is often exactly this: *find all the admissible strategies* — the ones that can't be rejected outright.
+
+**Minimax average loss rule:** pick the strategy whose *worst-case* average loss (its maximum, across states of nature) is as small as possible. This is a deliberately pessimistic rule — it only asks "how bad can this get," and ignores how likely that worst case actually is. 
+
+### How realistic is this?
+
+The example simplifies a lot: households are forced into exactly three buckets, and only four responses are possible. Interviewing multiple family members separately, or gathering different data entirely (counting appliances, reading the meter), would multiply the number of possible strategies — and in general, **intelligent use of more data lowers average loss.** But it's a real question whether the simplification itself could push you toward strategies with quietly bad real-world consequences.
+
+## 4. Decision-making as a general scientific activity
+
+Every scientist designing experiments and drawing conclusions is doing decision making: the cost side is time and money spent experimenting; the loss side is damage to society and to their own reputation if the conclusion turns out wrong. "Scientifically proved" is mostly nonsense — almost nothing in real life is certain. (Even a million coin tosses wouldn't pin down the exact probability of heads.) Because scientists attach a large loss to *presenting a wrong conclusion*, they tend to adopt strategies that only announce a conclusion when the evidence is very strong.
+
+A scientist usually spent a lot of time upfront to understand and design experiments. This is because the cost of making a false claim or rejecting a true one is high. This is something scientist wants to make sure they are not because it could cost a lost of waste of time to be believing something that is false. 
+
+## 5. Summary — the six components of a decision problem
+
+| # | Component | Role |
+| - | --------- | ---- |
+| 1 | **Actions** $a_1, a_2, \dots$ | The available choices. A decision problem exists only because there's a choice, and the right one depends on the (unknown) state of nature. |
+| 2 | **States of nature** $\theta_1, \theta_2, \dots$ | The underlying fact about the world you'd want to know to choose correctly. |
+| 3 | **Loss table** | Cost of taking action $a_i$ when the true state is $\theta_j$. If $\theta$ were known, picking the best action would be trivial. |
+| 4 | **Experiment** → observations $z_1, z_2, \dots$ + a table of response frequencies | A state of nature can partly reveal itself through data. An experiment is *informative* when those frequencies depend heavily on the true state. |
+| 5 | **Strategy** $s_1, s_2, \dots$ | A recipe for which action to take given any possible data — fixed in advance. (Paul Revere's assistant used the strategy: *"one if by land, two if by sea."*) |
+| 6 | **Average loss table** | The consequence of each strategy — the table you actually judge strategies by. A well-designed experiment makes it possible for some strategy to have small average loss. |
+
+::: {.callout-note collapse="true"}
+
+## Self-check: can you reconstruct the pipeline from memory?
+
+Try re-drawing the §"Big picture" diagram from scratch before expanding this — then compare.
+:::
+
+## Related
+
+- *02 Decision making* — your broader notes on decision making as a topic
+
+***
+
+## Flashcards
+
+#flashcards
+
+What does a modern statistician mean by "decision making under uncertainty"?:: It reframes statistics as a general problem: choosing well when the right action depends on something unknown — which covers most inductive science and everyday choice, not just formal statistics.
+
+What are the two sources of uncertainty distinguished in the chapter?:: (1) Randomness under *known* laws (e.g. a fair coin — you know the odds), and (2) uncertainty about *which* laws of randomness apply (e.g. a bent coin — the state of nature itself is unknown).
+
+What is a "state of nature"?:: The unknown underlying fact about the world that you'd need to know in order to pick the correct action with certainty.
+
+What two costs determine how many observations are worth taking?:: The cost of running a trial, and the cost of making a wrong decision.
+
+Why does a bigger wager justify more observations, while a pricier trial justifies fewer?:: Both are the same value-of-information trade-off pulling opposite ways — higher stakes raise the payoff of a good estimate; a pricier trial raises what that estimate costs to obtain.
+
+In Chernoff & Moses's contractor example, what are the three states of nature and three actions?:: States: households that peak at 15, 20, or 30 amps. Actions: install 15-, 20-, or 30-amp wire.
+
+Why is the contractor's loss table asymmetric (under-sizing costs more than over-sizing)?:: Over-sizing only wastes materials; under-sizing causes blown fuses, a return visit to rewire, and reputational damage — real costs beyond the wire itself.
+
+What does a "strategy" specify, and when is it fixed?:: A complete rule mapping every possible observation to an action — decided in advance, before any data comes in.
+
+What does it mean for one strategy to "dominate" another?:: Its average loss is never worse, across every state of nature.
+
+What is an "admissible" strategy?:: One that no other strategy dominates.
+
+What is the minimax average loss rule, and why is it called pessimistic?:: Pick the strategy whose worst-case (maximum) average loss is smallest. It's pessimistic because it only weighs the worst outcome, ignoring how likely that worst case is.
+
+What are the six essential components of a decision problem?:: (1) Available actions, (2) possible states of nature, (3) a loss table, (4) an experiment yielding observations with a response-frequency table, (5) available strategies, (6) an average loss table.
+
+What decision rule did Paul Revere's assistant use, and what does it illustrate?:: "One if by land, two if by sea" — a strategy: a fixed rule mapping any possible observation (lantern count) to an action, decided in advance.
