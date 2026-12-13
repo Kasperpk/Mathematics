@@ -1,0 +1,250 @@
+---
+title: "Utility and descriptive statistics"
+subtitle: "Notes on chapter 4 of Chernoff and Moses, *Elementary Decision Theory*"
+---
+
+Source: @chernoff1959, chapter 4. Worked problems for this chapter are in the [exercises](Exercises.ipynb).
+
+## Applications of utility
+
+Utility is the measure we use to guide actions.
+
+::: {#def-choice-rule}
+## Choosing by utility
+
+If $a$ and $a^*$ are two available actions and these actions lead to prospects $P$ and $P^*$ which have utilities $u(P)$ and $u(P^*)$, then of these two actions we should take the one for which the corresponding utility is larger [@chernoff1959, p. 86].
+:::
+
+The utility is then often a mixture of certain prospects when there is uncertainty involved.
+
+::: {#def-mixture}
+## Utility of a mixture
+
+If $P$ is a mixture which presents you with $P_1$ with probability $p_1$, $P_2$ with probability $p_2$, $P_3$ with probability $p_3$ and $P_4$ otherwise with probability $p_4$, then
+
+$$
+u(P) = p_1 u(P_1) + p_2 u(P_2) + p_3 u(P_3) + p_4 u(P_4)
+$$ {#eq-mixture}
+:::
+
+I like this follow-up quote which says "This simple computation may save hours of introspection" [@chernoff1959, p. 87].
+
+Actually it's really simple to make decisions when you are aware of the underlying mechanisms that drive utility and thereby good decision making.
+
+However as we consider uncertainty we have to face the truth that it is very difficult to consider all the relevant aspects, such as the histories of the whole life including all joys and sorrows. So in practice we have to confine ourselves to what is particularly relevant and some "rough idea of how utility is affected by certain changes". By doing this we can make very reasonable decisions, much better than what we used to.
+
+An example is presented in the book to emphasize these ideas. We are asked to consider a person Mr. Campbell who has a utility $u(P_0) = 1$ of his current situation with a monthly income of \$90 and a savings of \$8000. We compare that with a scenario where he has \$0 savings. This would be undesirable for him since he is a person who likes to have savings and his behavior depends on it.
+
+![Mr. Campbell with \$0 (utility 0) and with \$8000 (utility 1)](Drawings/mr-campbell.svg){#fig-mr-campbell}
+
+Mr. Campbell's utility seems to be closely related to his income and from that he estimates the following utility function.
+
+![Utility function: utility $u$ against money in thousands](Drawings/utility-function.svg){#fig-utility-function}
+
+::: {#exm-campbell-bet}
+## Mr. Campbell's favourable bet (Example 4.1)
+
+Mr. Campbell can make \$2000 with probability $\frac 1 2$ and lose \$1000 with probability $\frac 1 2$. His present utility is 1.
+
+If he takes the bet there is a 0.5 chance he will end up with \$7000 and utility 0.86. There is also a 0.5 chance he will end up with \$10.000, which yields a utility of 1.18, as can be read off @fig-utility-function.
+
+By @eq-mixture the utility of the bet is $(0.86 + 1.18)/2 = 1.02$, which compared with his present utility of 1 represents an improvement, and therefore taking the bet is the better action (@def-choice-rule).
+:::
+
+In this case we evaluate the decision on money gained solely. "Indeed only his utility for money over the range \$0 to \$15.000 has come under consideration. This simplification allows us to analyze this specific decision and we may be fairly confident that a reasonable treatment of his problem has resulted, even though he may lack a full utility function embracing all possible prospects."
+
+## Probability and expectations
+
+We will now look more into aspects of probability theory. In the frequentist and classical statistical view, probability refers to "*the long-run frequency in many repetitions of an experiment under similar circumstances*" [@chernoff1959, p. 89].
+
+We can be more precise and formulate it using mathematics.
+
+::: {#def-prob-dist}
+## Probability distribution
+
+$k$ is the set of all possible outcomes of the experiment. To each set $A$ of possible outcomes is associated a probability $P\{A\}$. This is the proportion of times, in many trials, that the outcome of the experiment will be an element of $A$.
+
+The rule or function $P$ which associates to each set $A$ of possible outcomes the number $P\{A\}$ is called the *probability distribution* for the experiment.
+:::
+
+"The probability distribution satisfies certain basic properties in terms of which the theory of probability is developed."
+
+To illustrate with an example we can have the possible outcomes of tossing a nickel and a penny given by
+
+$$
+k = \{(H,H), (H,T), (T,H), (T,T)\}
+$$
+
+Earlier I introduced set theory and why it is foundational for mathematics. Here we see it in action, helping us precisely describe what probability is conceptually.
+
+::: {#def-subset}
+## Subset
+
+Set $A$ is a subset of $B$ if $B$ contains all the elements of $A$. For example the set $\{(H,H)\}$ is a subset of $\{(H,H), (T,H)\}$.
+:::
+
+::: {#def-union}
+## Union
+
+The union of several sets $A_1, A_2, \dots, A_n$ is the set $A$ of elements which are in at least one of the sets $A_1, A_2, \dots, A_n$. It is denoted
+
+$$
+A = A_1 \cup A_2 \cup \dots \cup A_n
+$$
+:::
+
+In our coin toss example we can write the following
+
+$$
+\{(H,H)\} \cup \{(H,H),(H,T)\} \cup \{(H,T), (T,H)\} = \{(H,H),(H,T),(T,H)\}
+$$
+
+So in other words the set of (heads, heads), (heads, tails) together with (heads, tails), (tails, heads) gives the entire set of possible outcomes of tossing two coins.
+
+::: {.callout-warning title="To check"}
+Compare the right-hand side of the union above with $k$, element by element. Does the sentence that follows it hold?
+:::
+
+::: {#def-nonoverlapping}
+## Nonoverlapping sets
+
+Two sets are called nonoverlapping if they have no elements in common. "Three or more sets will be called nonoverlapping if every pair is nonoverlapping, that is, if no two of these sets have any element in common" [@chernoff1959, p. 92].
+:::
+
+Thus $\{(H,H)\}$ and $\{(H,T), (T,H)\}$ are nonoverlapping. Also $\{(x,y): x^2 + y^2 \leq 4\}$ and $\{(x,y): (x-4)^2 + (y-4)^2 \leq 1\}$ are nonoverlapping. The two sets $\{(x,y): x^2 + y^2 < 1\}$ and $\{(x,y): x^2 + y^2 < 1\}$ are quite close to one another but they are nonoverlapping too.
+
+::: {.callout-warning title="To check"}
+The last two sets are written identically. What does the second one have to be for the pair to be "close to one another" and still have no element in common?
+:::
+
+The basic properties of probability distributions are the following.
+
+::: {#prp-properties}
+## Basic properties of a probability distribution
+
+1. $0 \leq P\{A\} \leq 1$ for every set $A$ of possible outcomes.
+2. $P\{k\} = 1$ and $P\{\emptyset\} = 0$.
+3. $P\{A\} + P\{\overline A\} = 1$.
+4. $P\{A_1 \text{ or } A_2 \text{ or } \dots\} = P\{A_1\} + P\{A_2\} + \dots$ if $A_1, A_2, \dots$ are nonoverlapping sets (@def-nonoverlapping).
+5. $P\{A\} \leq P\{B\}$ if $A$ is a subset of $B$ (@def-subset).
+:::
+
+"These properties are easily explained and form the core from which the theory of probability is developed. The first property merely states that a probability is always between 0 and 1. The second property merely states that the outcome of every trial of the experiment is in $k$."
+
+Property 3 is just stating that the probabilities of complementary sets add up to one. This makes sense because the probability that something happens and the probability that something does not happen add up to 1. This is clearly correct. The probability that a girl is the right one for me and the probability she is not the right one for me is equal to 1.
+
+The 4th property is related. It states that if sets are nonoverlapping, say the percentage of the population that like beer and the percentage of people that don't like beer, then the share of people in those two categories together is just the sum of the percentages.
+
+Finally property 5 says that the probability of $A$ is at most the probability of $B$ if $A$ is a subset of $B$. For example the probability that a person is a bank teller and a socialist is at most the probability that the person is a bank teller.
+
+::: {#exm-sharp}
+## Mr. Sharp's games (Example 4.2)
+
+In this example we follow Mr. Sharp who takes up gambling as a business. He has investigated an interesting game which yields the customer a gain of 8 dollars if a certain bent coin falls heads and a loss of 2 dollars otherwise. Let $X = \text{Mr. Sharp's gain in dollars}$. Then $X$ has $-8$ and $2$ as possible values. After many observations Mr. Sharp has decided that the probability of heads with this coin is about 0.3. He is interested in whether it would pay for him to attempt to entice customers to play this game. He estimates that if customers play this game 1.000.000 times he will lose 8 dollars about 300.000 times and gain 2 dollars about 700.000 times. Thus in all he will be ahead about
+
+$$
+300.000(-8) + 700.000(2) = -1.000.000
+$$
+
+So in this game he will expect to lose 1.000.000 dollars. If Mr. Sharp's customers had played the game and successive values of $X$ were labeled
+
+$$
+X_1, X_2, \dots, X_{1.000.000}
+$$
+
+then $\bar X$, the average value of these observations, is what we have just estimated to be close to $-1$ dollars.
+
+This game is not interesting to Mr. Sharp so he develops a variation where he will win 2 dollars with probability 0.4, 1 dollar with probability 0.3, 0 dollars with probability 0.2, or $-5$ dollars with probability 0.1.
+
+Here he estimates that, if he has customers play a million times, giving him $X_1, X_2, \dots, X_{1.000.000}$, he will win 2 dollars about 400.000 times, 1 dollar about 300.000 times, 0 dollars about 200.000 times and lose 5 dollars about 100.000 times. That is, in all he will win
+
+$$
+(400.000)2 + (300.000)1 + (200.000)0 - (100.000)5 = 600.000
+$$
+
+This is an average value of 0.6 dollars per game.
+:::
+
+This is the long run expected average of $X$ and "is called the expectation $E(X)$". The second game is a better game to enter and a better gamble for Mr. Sharp to make. Even if he can't be sure to win over, say, 100 games, it will still in the long run be a good bet to take and he can feel quite certain that if enough customers play, then his average winnings will tend to be close to 60 cents per game, and if enough play he will get richer.
+
+We can generalize this calculation of expected value.
+
+::: {#def-expectation}
+## Expectation of a discrete random variable
+
+If $X$ takes the possible values $x_1, x_2, \dots$ with probabilities $p_1, p_2, \dots$, then
+
+$$
+E(X) = p_1x_1 + p_2x_2 + \dots
+$$ {#eq-expectation}
+:::
+
+The reader should compare @eq-expectation with @exm-sharp to check that the same reasoning will yield this result.
+
+In the exercises and so far we have looked at expectations for discrete random variables. The same ideas apply to continuous random variables.
+
+What we can learn here is that decisions under uncertainty are like gambles, and in such cases we can talk about the uncertainty using probability and expected values. If we can calculate a positive expected value from the bet and we have the ability to repeat it many times, then we should take it.
+
+Quote from the book: *"In general, the expectation of utility arising from a course of action is the one criterion for measuring how good that course of action is"* [@chernoff1959, p. 99].
+
+## Application of utility to fair bets
+
+::: {#exm-fair-bet}
+## Mr. Campbell's fair bet
+
+Say Mr. Campbell now faces another bet, a less favourable one because he has been delaying. This new gamble is "fair" in the sense that the expected profit is 0. It's given by
+
+$$
+\tfrac 1 3 \times \$2000 + \tfrac 2 3 \times (-\$1000) = 0
+$$
+
+Its utility is, by @eq-mixture,
+
+$$
+u = \tfrac 1 3 \, u(\$10.000) + \tfrac 2 3 \, u(\$7000) = \tfrac 1 3 \times 1.18 + \tfrac 2 3 \times 0.86 \approx 0.97
+$$
+
+Clearly it's not a favourable gamble for Mr. Campbell.
+:::
+
+The monetary expected value is still \$8000, however the reason it's not favourable in terms of utility is that the marginal utility of money is decreasing for Mr. Campbell. In other words his utility curve is concave around this point.
+
+This could be visualized geometrically as a point again at 8000 on the X axis but slightly below 1 on the Y axis. This point lies on a chord that connects the points of the curve at 10.000 and 7.000. Now Mr. Campbell is an enterprising man. He wants to know whether there are any fair bets for which he can actually improve his utility.
+
+## Descriptive parameters
+
+We have been considering a range of examples of decision problems. These were cases where the uncertainty was due to randomness, and we looked at whether these decisions or *bets* would be favourable gambles. We assumed that the probability distributions were known, and the utility for each action/outcome. The goal, as in all decision problems, was to find the action that leads to the highest utility. When we have a great deal of data we can perhaps begin to assume some probability distribution, or we at least have more information that might help us bring some statistical insight to the problem.
+
+Imagine this scenario. Mr. Sheppard has a large collection of rifles, among them one he generally prefers. Even though this rifle tends to point in a direction slightly different from the one in which it is aimed, Mr. Sheppard compensates for this "bias" and does very well at target shooting.
+
+## Recall questions {.unnumbered}
+
+Answer each one out loud or on paper before opening it.
+
+::: {.callout-note collapse="true" icon=false title="1. Two actions lead to prospects $P$ and $P^*$. Which one do you take?"}
+The one whose prospect has the larger utility: @def-choice-rule.
+:::
+
+::: {.callout-note collapse="true" icon=false title="2. How do you get the utility of a mixture of prospects with known utilities?"}
+Weight each utility by its probability and add: @eq-mixture.
+:::
+
+::: {.callout-note collapse="true" icon=false title="3. Mr. Campbell has \$8000 (utility 1). He can win \$2000 or lose \$1000, each with probability ½. Should he take the bet, and how do you know?"}
+Yes: the bet has utility $(0.86 + 1.18)/2 = 1.02 > 1$. See @exm-campbell-bet.
+:::
+
+::: {.callout-note collapse="true" icon=false title="4. A bet has expected profit 0. Why can it still be a bad bet for Mr. Campbell?"}
+Its expected *utility* is about $0.97 < 1$, because his marginal utility of money is decreasing (the curve is concave there). See @exm-fair-bet.
+:::
+
+::: {.callout-note collapse="true" icon=false title="5. State the five basic properties of a probability distribution."}
+@prp-properties.
+:::
+
+::: {.callout-note collapse="true" icon=false title="6. When are three or more sets nonoverlapping?"}
+When every pair is nonoverlapping: @def-nonoverlapping.
+:::
+
+::: {.callout-note collapse="true" icon=false title="7. Mr. Sharp wins 2, 1, 0 or −5 dollars with probabilities 0.4, 0.3, 0.2, 0.1. What is $E(X)$?"}
+$0.4 \cdot 2 + 0.3 \cdot 1 + 0.2 \cdot 0 + 0.1 \cdot (-5) = 0.6$ dollars per game, by @eq-expectation.
+:::

@@ -1,0 +1,29 @@
+---
+title: "Probability and statistics"
+description: "Utility, probability distributions and expectation, from Chernoff and Moses."
+reviewed: 2026-12-13
+number-sections: false
+---
+
+This is the page to open first when coming back to the subject: the main results on one page, each linked to where it is worked out.
+
+## Utility and descriptive statistics
+
+Chapter 4 of @chernoff1959. Full [notes](notes.qmd) and [exercises](Exercises.ipynb).
+
+| Idea | Statement | Where |
+|---|---|---|
+| Choosing by utility | Of two actions, take the one whose prospect has the larger utility. | [Definition](notes.qmd#def-choice-rule) |
+| Utility of a mixture | $u(P) = p_1u(P_1) + p_2u(P_2) + \dots$ | [Definition](notes.qmd#def-mixture) |
+| Probability distribution | $P$ assigns to each set $A$ of outcomes its long-run frequency $P\{A\}$. | [Definition](notes.qmd#def-prob-dist) |
+| Basic properties | $0 \le P\{A\} \le 1$; $P\{k\} = 1$; complements sum to 1; nonoverlapping sets add; subsets are no more likely. | [Proposition](notes.qmd#prp-properties) |
+| Expectation | $E(X) = p_1x_1 + p_2x_2 + \dots$ | [Definition](notes.qmd#def-expectation) |
+| Fair bet, concave utility | Expected profit 0 can still lower expected utility. | [Example](notes.qmd#exm-fair-bet) |
+
+: {tbl-colwidths="[22,56,22]"}
+
+To restudy: do the [recall questions](notes.qmd#recall-questions) first, then redo one exercise without looking at the old solution. Afterwards, update `reviewed` at the top of this file.
+
+## Open questions
+
+What I do not yet understand goes here.

@@ -1,0 +1,77 @@
+project:
+  type: website
+  output-dir: _site
+  # Only notes (.qmd) and worked problems (.ipynb) become pages.
+  # README.md, CLAUDE.md and the templates are left out.
+  render:
+    - index.qmd
+    - "mathematics/**/*.qmd"
+    - "mathematics/**/*.ipynb"
+    - "!mathematics/notes/TEMPLATE.qmd"
+    - "!mathematics/**/TEMPLATE.ipynb"
+
+website:
+  title: "Mathematics"
+  search:
+    location: sidebar
+    type: textbox
+  page-navigation: true
+  back-to-top-navigation: true
+  sidebar:
+    style: floating
+    collapse-level: 2
+    # A page appears here only when it is placed here on purpose.
+    contents:
+      - text: "Overview"
+        href: index.qmd
+      - section: "Probability and statistics"
+        href: mathematics/07-probability-and-statistics/index.qmd
+        contents:
+          - text: "Notes"
+            href: mathematics/07-probability-and-statistics/notes.qmd
+          - text: "Exercises"
+            href: mathematics/07-probability-and-statistics/Exercises.ipynb
+      - section: "Geometry"
+        contents:
+          - text: "Trigonometry"
+            href: mathematics/05-geometry/euclidean-geometry/Trigonometry.ipynb
+      - section: "Problem solving"
+        contents:
+          - text: "Session of 25 May"
+            href: mathematics/09-problem-solving/problem_solving_25_05.ipynb
+      - section: "Books"
+        contents:
+          - text: "Gelfand: problems and applications"
+            href: "mathematics/books/algebra by gelfand/problems and applications.ipynb"
+          - text: "Lang: addition and subtraction"
+            href: "mathematics/books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.ipynb"
+          - text: "Lang: multiplication"
+            href: "mathematics/books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.ipynb"
+
+bibliography: mathematics/notes/references.bib
+
+format:
+  html:
+    theme: [default, styles/theme.scss]
+    grid:
+      sidebar-width: 270px
+      body-width: 760px
+      margin-width: 280px
+      gutter-width: 2rem
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    number-sections: true
+    number-depth: 2
+    html-math-method: mathjax
+    code-fold: true
+    code-summary: "Code"
+    code-tools: false
+    fig-align: center
+    smooth-scroll: true
+    link-external-newwindow: true
+
+# Notebooks (.ipynb) are shown with the outputs saved in them and are never re-run.
+# Code inside .qmd notes is run once and cached until that file changes.
+execute:
+  freeze: auto

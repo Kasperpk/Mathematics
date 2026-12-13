@@ -1,0 +1,9 @@
+# Quarto build output: the site is regenerated with `quarto render`
+/_site/
+/.quarto/
+**/*.quarto_ipynb
+
+# Python
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/

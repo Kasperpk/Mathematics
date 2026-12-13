@@ -1,0 +1,38 @@
+/*-- scss:defaults --*/
+// Serif text from fonts already on the machine, so the site works offline.
+$font-family-serif: "Charter", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+$font-family-base: $font-family-serif;
+$headings-font-family: $font-family-serif;
+$font-size-root: 18px;
+$line-height-base: 1.6;
+$body-color: #22262b;
+$link-color: #7a2e2e;
+$headings-font-weight: 600;
+$code-color: #3d4852;
+
+/*-- scss:rules --*/
+h1.title { font-weight: 600; letter-spacing: -0.01em; }
+h2 { border-bottom: 1px solid #d9d6cf; padding-bottom: 0.25rem; margin-top: 2.4rem; }
+p.subtitle, .description { font-style: italic; color: #5b6168; }
+
+// Definitions, propositions and examples: set apart so they can be found again.
+.theorem, .definition, .proposition, .lemma, .corollary {
+  border-left: 3px solid #7a2e2e;
+  background: #faf8f4;
+  padding: 0.7rem 1rem 0.2rem 1rem;
+  margin: 1.2rem 0;
+}
+.example, .exercise, .remark {
+  border-left: 3px solid #b9b3a6;
+  padding: 0.2rem 1rem 0.01rem 1rem;
+  margin: 1.2rem 0;
+}
+.proof { margin: 1rem 0 1.4rem 0; }
+
+blockquote { border-left: 2px solid #d9d6cf; color: #444a51; font-style: italic; }
+
+// Recall questions: the question is the heading, the answer stays folded.
+.callout.recall > .callout-header { font-weight: 400; }
+
+.sidebar, .sidebar-title, #quarto-margin-sidebar { font-family: $font-family-serif; }
+.table { font-size: 0.95em; }
