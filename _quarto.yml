@@ -5,13 +5,16 @@ project:
   # README.md, CLAUDE.md and the templates are left out.
   render:
     - index.qmd
+    - "subjects/**/*.qmd"
+    - "books/**/*.qmd"
+    - "books/**/*.ipynb"
     - "mathematics/**/*.qmd"
     - "mathematics/**/*.ipynb"
     - "!mathematics/notes/TEMPLATE.qmd"
-    - "!mathematics/**/TEMPLATE.ipynb"
+    - "!**/TEMPLATE.ipynb"
 
 website:
-  title: "Mathematics"
+  title: "Study notes"
   search:
     location: sidebar
     type: textbox
@@ -21,40 +24,48 @@ website:
     style: floating
     collapse-level: 2
     # A page appears here only when it is placed here on purpose.
+    # Notes live under books/. Subjects are summaries that link into the books,
+    # so the same chapter can be reached from more than one subject.
     contents:
       - text: "Overview"
         href: index.qmd
-      - section: "Probability and statistics"
-        href: mathematics/07-probability-and-statistics/index.qmd
+      - section: "Subjects"
         contents:
-          - text: "Notes"
-            href: mathematics/07-probability-and-statistics/notes.qmd
-          - text: "Exercises"
-            href: mathematics/07-probability-and-statistics/Exercises.ipynb
-      - section: "Geometry"
+          - subjects/probability-and-statistics.qmd
+          - subjects/decision-making.qmd
+      - section: "Books"
+        contents:
+          - section: "Elementary Decision Theory"
+            href: books/elementary-decision-theory/index.qmd
+            contents:
+              - text: "4 Utility: notes"
+                href: books/elementary-decision-theory/04-utility/notes.qmd
+              - text: "4 Utility: exercises"
+                href: books/elementary-decision-theory/04-utility/exercises.ipynb
+          - section: "Gelfand, Algebra"
+            contents:
+              - text: "Problems and applications"
+                href: "books/algebra by gelfand/problems and applications.ipynb"
+          - section: "Lang, Basic Mathematics"
+            contents:
+              - text: "Addition and subtraction"
+                href: "books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.ipynb"
+              - text: "Multiplication"
+                href: "books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.ipynb"
+      - section: "Practice"
         contents:
           - text: "Trigonometry"
             href: mathematics/05-geometry/euclidean-geometry/Trigonometry.ipynb
-      - section: "Problem solving"
-        contents:
-          - text: "Session of 25 May"
+          - text: "Problem solving, 25 May"
             href: mathematics/09-problem-solving/problem_solving_25_05.ipynb
-      - section: "Books"
-        contents:
-          - text: "Gelfand: problems and applications"
-            href: "mathematics/books/algebra by gelfand/problems and applications.ipynb"
-          - text: "Lang: addition and subtraction"
-            href: "mathematics/books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.ipynb"
-          - text: "Lang: multiplication"
-            href: "mathematics/books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.ipynb"
 
-bibliography: mathematics/notes/references.bib
+bibliography: references.bib
 
 format:
   html:
     theme: [default, styles/theme.scss]
     grid:
-      sidebar-width: 270px
+      sidebar-width: 290px
       body-width: 760px
       margin-width: 280px
       gutter-width: 2rem

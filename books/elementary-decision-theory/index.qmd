@@ -1,0 +1,16 @@
+---
+title: "Elementary Decision Theory"
+author: "Chernoff and Moses"
+description: "Chapter 4 of 10 moved here."
+number-sections: false
+---
+
+@chernoff1959.
+
+| Chapter | Notes | Exercises |
+|---|---|---|
+| 4 Utility and descriptive statistics | [Notes](04-utility/notes.qmd) | [Exercises](04-utility/exercises.ipynb) |
+
+Chapters 1 to 3 and 5 to 10 are still in the Obsidian vault *Philosophy & logic*, under *4 Decision making*.
+
+This book is summarised in two subjects: [Probability and statistics](../../subjects/probability-and-statistics.qmd) and [Decision making](../../subjects/decision-making.qmd).

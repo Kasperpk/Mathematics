@@ -1,35 +1,51 @@
 ---
-title: "Mathematics"
-subtitle: "Study notes and worked problems"
+title: "Study notes"
+subtitle: "What I am learning, kept so I can come back to it"
 number-sections: false
 toc: false
 listing:
-  id: subjects
-  contents: "mathematics/*/index.qmd"
-  type: table
-  fields: [title, description, reviewed]
-  field-display-names:
-    title: "Subject"
-    description: "Contents"
-    reviewed: "Last restudied"
-  sort: "reviewed"
-  sort-ui: false
-  filter-ui: false
+  - id: subjects
+    contents: "subjects/*.qmd"
+    type: table
+    fields: [title, description, reviewed]
+    field-display-names:
+      title: "Subject"
+      description: "Contents"
+      reviewed: "Last restudied"
+    sort: "reviewed"
+    sort-ui: false
+    filter-ui: false
+  - id: books
+    contents: "books/*/index.qmd"
+    type: table
+    fields: [title, author, description]
+    field-display-names:
+      title: "Book"
+      author: "Author"
+      description: "Progress"
+    sort: "title"
+    sort-ui: false
+    filter-ui: false
 ---
 
 ## Subjects
 
-The subject restudied longest ago is listed first.
+Summaries, one page each. The subject restudied longest ago is listed first.
 
 ::: {#subjects}
 :::
 
+## Books
+
+Where the notes and exercises live, chapter by chapter.
+
+::: {#books}
+:::
+
 ## How this is organised
 
-Each subject has three kinds of page:
+- **A book** gets one folder under `books/`, with notes and exercises per chapter. Notes are written as numbered definitions, results and examples, and end in recall questions.
+- **A subject** is a single summary page under `subjects/` that links into the books. One chapter can be linked from several subjects.
+- A folder is created only when there is content, and a page appears in the sidebar only when it is placed there in `_quarto.yml`.
 
-- a **summary** with the main results on one page,
-- **notes**, written as numbered definitions, results and examples, ending in recall questions,
-- **exercises**, worked in a notebook.
-
-A subject gets a folder only when it has content, and a page appears in the sidebar only when it is placed there in `_quarto.yml`.
+The test for whether something belongs here: *am I learning this from a source, and do I want to restudy it?*

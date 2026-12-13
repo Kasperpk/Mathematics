@@ -1,0 +1,33 @@
+---
+title: "Probability and statistics"
+description: "Probability distributions, their basic properties, and expectation."
+reviewed: 2026-12-13
+number-sections: false
+---
+
+This is the page to open first when coming back to the subject: the main results on one page, each linked to where it is worked out.
+
+## Main results
+
+| Idea | Statement | Where |
+|---|---|---|
+| Probability distribution | $P$ assigns to each set $A$ of outcomes its long-run frequency $P\{A\}$. | [EDT 4, definition](../books/elementary-decision-theory/04-utility/notes.qmd#def-prob-dist) |
+| Subset, union, nonoverlapping | The set language the properties are stated in. | [EDT 4, definitions](../books/elementary-decision-theory/04-utility/notes.qmd#def-subset) |
+| Basic properties | $0 \le P\{A\} \le 1$; $P\{k\} = 1$; complements sum to 1; nonoverlapping sets add; subsets are no more likely. | [EDT 4, proposition](../books/elementary-decision-theory/04-utility/notes.qmd#prp-properties) |
+| Expectation | $E(X) = p_1x_1 + p_2x_2 + \dots$ | [EDT 4, definition](../books/elementary-decision-theory/04-utility/notes.qmd#def-expectation) |
+
+: {tbl-colwidths="[24,50,26]"}
+
+EDT is [*Elementary Decision Theory*](../books/elementary-decision-theory/index.qmd).
+
+## To restudy
+
+Do the [recall questions](../books/elementary-decision-theory/04-utility/notes.qmd#recall-questions) first, then redo one [exercise](../books/elementary-decision-theory/04-utility/exercises.ipynb) without looking at the old solution. Afterwards, update `reviewed` at the top of this file.
+
+## Connections
+
+How this subject ties to others, in my own words. Expected utility is an expectation in the sense above; see [Decision making](decision-making.qmd).
+
+## Open questions
+
+What I do not yet understand goes here.

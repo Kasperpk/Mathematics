@@ -4,7 +4,7 @@ author: ""
 date: today
 abstract: |
   One paragraph: the question this topic answers and the main result.
-bibliography: references.bib
+bibliography: ../../references.bib
 number-sections: true
 format:
   pdf:
