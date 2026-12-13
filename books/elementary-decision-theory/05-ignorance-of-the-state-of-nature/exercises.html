@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercises: Uncertainty due to ignorance of the state of nature – Study notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../books/elementary-decision-theory/06-bayes-strategies/notes.html" rel="next">
+<link href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-f907374528d7c1f1ebad59f7b38e6e19.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Books</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Elementary Decision Theory</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.html">5 Ignorance of the state of nature</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/exercises.html">Exercises</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">Study notes</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Subjects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../subjects/probability-and-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probability and statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../subjects/decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision making</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Books</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../books/elementary-decision-theory/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Elementary Decision Theory</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Elementary Decision Theory">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">1 Introduction</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/01-introduction/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/01-introduction/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">2 Data processing</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/02-data-processing/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/02-data-processing/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">3 Probability</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/03-probability-and-random-variables/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/03-probability-and-random-variables/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">4 Utility</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/04-utility/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/04-utility/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/04-utility/exercises-sketches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: first pass</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">5 Ignorance of the state of nature</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/exercises.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">6 Bayes strategies</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/06-bayes-strategies/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/06-bayes-strategies/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">7 Classical statistics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/07-classical-statistics/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">8 Models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/08-models/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/08-models/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">9 Testing hypotheses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/09-testing-hypotheses/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/09-testing-hypotheses/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">10 Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/10-estimation-and-confidence-intervals/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Gelfand, Algebra</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/algebra by gelfand/problems and applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problems and applications</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Lang, Basic Mathematics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Addition and subtraction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multiplication</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../mathematics/05-geometry/euclidean-geometry/Trigonometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../mathematics/09-problem-solving/problem_solving_25_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem solving, 25 May</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-exercise-5-18" id="toc-sec-exercise-5-18" class="nav-link active" data-scroll-target="#sec-exercise-5-18">Exercise 5.18</a>
+  <ul class="collapse">
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#part-1-list-and-evaluate-all-pure-strategies" id="toc-part-1-list-and-evaluate-all-pure-strategies" class="nav-link" data-scroll-target="#part-1-list-and-evaluate-all-pure-strategies">Part 1 — List and evaluate all pure strategies</a></li>
+  <li><a href="#part-2-risk-set-and-admissible-strategies" id="toc-part-2-risk-set-and-admissible-strategies" class="nav-link" data-scroll-target="#part-2-risk-set-and-admissible-strategies">Part 2 — Risk set and admissible strategies</a></li>
+  <li><a href="#part-3-bayes-strategies" id="toc-part-3-bayes-strategies" class="nav-link" data-scroll-target="#part-3-bayes-strategies">Part 3 — Bayes strategies</a></li>
+  <li><a href="#part-4-minimax-strategy" id="toc-part-4-minimax-strategy" class="nav-link" data-scroll-target="#part-4-minimax-strategy">Part 4 — Minimax strategy</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Books</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Elementary Decision Theory</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.html">5 Ignorance of the state of nature</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/exercises.html">Exercises</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Exercises: Uncertainty due to ignorance of the state of nature</h1>
+<p class="subtitle lead">Worked exercises for chapter 5 of Chernoff and Moses, <em>Elementary Decision Theory</em></p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Exercise 5.3</strong><br>
+If Mr.&nbsp;Nelson replaced his weather meter by a crystal balll which told him the state of nature, reasonable use of this information would provide him with ideal action probabilities. Present this table of ideal action probabilities. These are called ideal because with ordinary information no strategy could do this well.</p>
+<p>If he had perfect information basically what we have here, he would always pick fair-wheater outfit with a expected loss of 0 when in fact it is going to be sunny and pick the full rain outfit when it’s actually going to be raining for an expected loss of 2.</p>
+<p>This is how closing the gap towards perfect information really can improve life and utility. Imagine i knew perfectly everything. I would then just always do the right thing.</p>
+<p>This will be the table of action probabilities. It will never be useful to make the sort of hedge or middleway of putting on only the rain coat.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Fair weather</th>
+<th>Raincoat</th>
+<th>Raincoat, boots, rain hat and umbrella</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No rain</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Rain</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exercise 5.4</strong><br>
+Suppose that there is rain in North Phiggins about 2/3 of the days. Then the expected loss corresponding to a strategy is <span class="math inline">\((1/3)L(\theta_1, s) + (2/3)L(\theta_2, s)\)</span>. Find the best pure strategy. That is, the pure strategy which minimizes this expected loss.</p>
+<p>For example strategy <span class="math inline">\(s_1\)</span> would have a expected loss of <span class="math inline">\(\frac 1 3 \times 0 + \frac 2 3 \times 5\)</span> because in this strategy going out without rain coat is chosen always. So that will be an expected loss of <span class="math inline">\(3 \frac 1 3\)</span>.</p>
+<p>If we look at <span class="math inline">\(s_{15}\)</span> we can do a similar algorithm.</p>
+<ol type="1">
+<li>Look at the strategy based on observations of the random variable X. Here <span class="math inline">\(a_2\)</span> is chosen if we observe <span class="math inline">\(x_1\)</span> or <span class="math inline">\(x_2\)</span>. If we observe <span class="math inline">\(x_3\)</span> action <span class="math inline">\(a_3\)</span> is chosen. So here we first look at what the strategy says we do given the observations we see. Here the indicator is the only information.</li>
+<li>Look at each state of nature and what the chances are of observing different information and thereby the chances of different actions</li>
+<li>Compute the expected loss under each state of nature given probabilities for the actions under each state and the expected loss for those combinations.</li>
+</ol>
+<p>So for <span class="math inline">\(a_{15}\)</span>. As mentioned <span class="math inline">\(a_2\)</span> is chosen if we observe <span class="math inline">\(x_1\)</span> or <span class="math inline">\(x_2\)</span>. If we observe <span class="math inline">\(x_3\)</span> action <span class="math inline">\(a_3\)</span> is chosen. That is the plan given information observed.</p>
+<p>Starting with the state of nature that it is sunny. We know from observation or atleast it is our prior about how things work that there is <span class="math inline">\(0.60 + 0.25 = 0.85\)</span> that we observe <span class="math inline">\(x_1\)</span> or <span class="math inline">\(x_2\)</span> in that state which means we choose <span class="math inline">\(a_2\)</span> 0.85 of the time. It also means that there is going to be 0.15 percentage of the time where <span class="math inline">\(a_3\)</span> is chosen even though it will be sunny. This yields an expected loss of <span class="math inline">\(0.85 \times 1 + 0.15 \times 3 = 0.85 + 0.45 = 1.30\)</span> under that state.</p>
+<p>Similarly if the state of nature is rain, we see there is <span class="math inline">\(0.20 + 0.30 = 0.5\)</span> chance of observerving <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> so half of the time it rains the indicator indicates fair wheather or dubious. I think we need a better indicator over here. It also means there is 0.5 chance of taking <span class="math inline">\(a_2\)</span> because that is what the strategy tells. In that case the loss is 3. There is then 0.50 chance of putting on all the rain gear which is a loss of 2. Together that provides an expected loss of <span class="math inline">\(0.5 \times 3 + 0.5 \times 2 = 2.5\)</span></p>
+<p>Now given that we are informed with the base rate of probability distribution for this discrete random variable we can calculate the expected loss as <span class="math inline">\(\frac 1 3 \times 1.30 + \frac 2 3 \times 2.5 = 2.1\)</span> which is quite lower than for the strategy <span class="math inline">\(a_1\)</span> so we would prefer this one. That makes sense since it rains more than its sunny so always going out without rain jacket seems like a wrong move.</p>
+<p>In terms of geometrical solutions we see here every strategy becomes a point.</p>
+<p><img src="images/sketch-exercse-5-4.svg" class="img-fluid" alt="Exercse 5.4"> The expected loss is stragiht line and the three values 1, 1.5 and 2 give the three parallel lines we see here. The slope is here <span class="math inline">\(-1/2\)</span>. Every point is equally good so we can slide the line until the last point of contact with the risk set. It stops at the vertex which is the best pure strategy.</p>
+<p>Exercise 5.7 Represent in set notation the lines through:</p>
+<ol type="a">
+<li><p>The points (2.2) and (4.4)<br>
+Let <span class="math inline">\(S\)</span> be the set of points (2,2) and (4,4). Then S = {(2,2),(4,4)</p></li>
+<li><p>The points (2,2) and (6,1)<br>
+Let <span class="math inline">\(S\)</span> be the set of points (2,2) and (6,1). Then S = {(2,2),(6,1)}</p></li>
+<li><p>The points (6,1) and (4,4)<br>
+Let <span class="math inline">\(S\)</span> be the set of points (6,1) and (4,4). Then S = {(6,1),(4,4)}</p></li>
+</ol>
+<p><strong>Exercise 5.27</strong><br>
+Mr.&nbsp;Nelson i reliably informe that it rain 40% of the time in North Phiggins. Locate the appropiate Bayes strategy graphically. This means that there is a prior <span class="math inline">\(w = 0.4\)</span> and we have to find the pointwhich minimizes <span class="math inline">\(L(s) = (1-w)L(\theta_1, s) + wL(\theta_2, s)\)</span>. Given that the weight here is slightly towards not raining then it seems plausible to find a strategy which minimizes loss when it’s dry. For example <span class="math inline">\(s_6\)</span> would have the following <span class="math inline">\(0.6 \times 0.7 + 0.4 \times 2.9 = 0.42 + 1.16 = 1.58\)</span></p>
+<p>To plot it graphically we can start with the convex set we already have and draw a straight line which we do by reexpressing the bayes strategy in to the familar form of straight lines.</p>
+<p>So we can write the whole expression in the form 0.6·L₁ + 0.4·L₂ = c where every strategy with the same Bayes risk lies on.</p>
+<p>Rearrange it into the familiar y = m·x + b form:</p>
+<p>0.4·L₂ = c − 0.6·L₁<br>
+L₂ = c/0.4 − (0.6/0.4)·L₁<br>
+L₂ = 2.5c − 1.5·L₁</p>
+<p>So the intercept is <span class="math inline">\(2.5\)</span> c and the slope is <span class="math inline">\(-1.5\)</span>.</p>
+<p>Below here we see there lines where the green would be the Bayes strategy shifting and rotating the line and choosing <span class="math inline">\(s_1\)</span> if it always rained and at the other end of the spectrum we have <span class="math inline">\(s_27\)</span> which is when it always rains. In this case where the priori is 40% we have the orange line which intersect at <span class="math inline">\(s_6\)</span>.</p>
+<p><img src="images/sketch-exercise-5-27.svg" class="img-fluid" alt="Exercise 5.27"> The weather reads “dubious”. What action should he take?<br>
+If it reads dubious he should choose according to <span class="math inline">\(s_6\)</span> which is action <span class="math inline">\(a_2\)</span></p>
+<p><strong>Exercise 5.40</strong><br>
+Compute the minimax expected loss strategy and the minimax risk stratey in the following example with two states of nature and two pure strategies.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(s_1\)</span></th>
+<th><span class="math inline">\(s_2\)</span></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\theta_1\)</span></td>
+<td>0</td>
+<td>99</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\theta_2\)</span></td>
+<td>100</td>
+<td>99</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>To solve this problem i have plotted the two points corresponding to the two strategies in the graph. Then drawn a wedge which moves from the origin at 0.0 out and upwards.</p>
+<p><img src="images/sketch-exercise-5-40a.svg" class="img-fluid" alt="Exercise 5.40a"> It seems for this problem that strategy 2 which minimizes the maximum loss at (99,99) is the solution for this minimax strategy.</p>
+<p>The regret is instead the difference between the expected loss and the minimum loss for that value of <span class="math inline">\(\theta\)</span>. So we have</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(s_1\)</span></th>
+<th><span class="math inline">\(s_2\)</span></th>
+<th>min loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\theta_1\)</span></td>
+<td>0</td>
+<td>99</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\theta_2\)</span></td>
+<td>100</td>
+<td>99</td>
+<td>99</td>
+</tr>
+</tbody>
+</table>
+<p>Regret is therefore 0 and 1 in the first strategy and 99 and 99 in the second strategy.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(s_1\)</span></th>
+<th><span class="math inline">\(s_2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\theta_1\)</span></td>
+<td>0</td>
+<td>99</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\theta_2\)</span></td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/sketch-exercise-5-40b.svg" class="img-fluid" alt="Exercise 5.40b"> Here it becomes quite obvious that strategy 1 is indeed preferable and it makes a lot of sense. If this strategy is chosen we can at worst loose 1 unit of utility while the other strategy has a chance of loosing 99 utility thus much bigger regret.</p>
+<p><strong>Exercise 5.41</strong><br>
+The group is joined by a fourth person who assume things will turn out well and accordingly, he selected the strategy which minimized the minimum expected loss. Compute the minimum expected loss and minimim risk strategies in Mr.&nbsp;Nelson’s problem.</p>
+<section id="sec-exercise-5-18" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-5-18">Exercise 5.18</h2>
+<p>When Mr.&nbsp;Smith arrives home, Mrs.&nbsp;Smith tells him that a dozen cookies disappeared from the cookie jar. Mr.&nbsp;Smith feels that, if his son John has been naughty and has eaten the cookies without permission he should be punished. His loss of utility table is given as follows.</p>
+<section id="setup" class="level3">
+<h3 class="anchored" data-anchor-id="setup">Setup</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Loss <span class="math inline">\(L(\theta, a)\)</span></th>
+<th><span class="math inline">\(a_1\)</span> Punish</th>
+<th><span class="math inline">\(a_2\)</span> Do not punish</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\theta_1\)</span> (Naughty)</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\theta_2\)</span> (Innocent)</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 27%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(P(z \mid \theta)\)</span></th>
+<th><span class="math inline">\(z_1\)</span> eats heartily</th>
+<th><span class="math inline">\(z_2\)</span> eats moderately</th>
+<th><span class="math inline">\(z_3\)</span> barely eats</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\theta_1\)</span> Naughty</td>
+<td>0.1</td>
+<td>0.4</td>
+<td>0.5</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\theta_2\)</span> Innocent</td>
+<td>0.2</td>
+<td>0.6</td>
+<td>0.2</td>
+</tr>
+</tbody>
+</table>
+<p>A pure strategy is a function from <span class="math inline">\(\{z_1, z_2, z_3\}\)</span> to <span class="math inline">\(\{a_1, a_2\}\)</span>, so there are <span class="math inline">\(2^3 = 8\)</span> of them. The expected loss under a state is</p>
+<p><span class="math display">\[L(\theta, s) = \sum_{j} P(z_j \mid \theta)\, L\big(\theta, s(z_j)\big)\]</span> In other words we find the expected loss of a given state and strategy by summing the probability of being in that state given observation and the loss expected in that state from the action taking given that observation.</p>
+</section>
+<section id="part-1-list-and-evaluate-all-pure-strategies" class="level3">
+<h3 class="anchored" data-anchor-id="part-1-list-and-evaluate-all-pure-strategies">Part 1 — List and evaluate all pure strategies</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Shortcut
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Under <span class="math inline">\(\theta_1\)</span> both actions cost at least 1, and <span class="math inline">\(a_2\)</span> costs one <em>extra</em>. Under <span class="math inline">\(\theta_2\)</span> only <span class="math inline">\(a_1\)</span> costs anything (4). <span class="math display">\[L(\theta_1, s) = 1 + P(\text{choose } a_2 \mid \theta_1) \qquad L(\theta_2, s) = 4 \cdot P(\text{choose } a_1 \mid \theta_2)\]</span> This makes every row below a one-liner.</p>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 38%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(s\)</span></th>
+<th><span class="math inline">\(z_1\)</span></th>
+<th><span class="math inline">\(z_2\)</span></th>
+<th><span class="math inline">\(z_3\)</span></th>
+<th><span class="math inline">\(L(\theta_1, s)\)</span></th>
+<th><span class="math inline">\(L(\theta_2, s)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(s_1\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(4\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_2\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(0.1(1) + 0.4(1) + 0.5(2) = 1.5\)</span></td>
+<td><span class="math inline">\(0.2(4) + 0.6(4) + 0.2(0) = 3.2\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(s_3\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(0.1(1) + 0.4(2) + 0.5(1) = 1.4\)</span></td>
+<td><span class="math inline">\(0.2(4) + 0.6(0) + 0.2(4) = 1.6\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_4\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(0.1(1) + 0.4(2) + 0.5(2) = 1.9\)</span></td>
+<td><span class="math inline">\(0.2(4) + 0.6(0) + 0.2(0) = 0.8\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(s_5\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(0.1(2) + 0.4(2) + 0.5(1) = 1.5\)</span></td>
+<td><span class="math inline">\(0.2(0) + 0.6(0) + 0.2(4) = 0.8\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_6\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(0.1(2) + 0.4(1) + 0.5(1) = 1.1\)</span></td>
+<td><span class="math inline">\(0.2(0) + 0.6(4) + 0.2(4) = 3.2\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(s_7\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(0.1(2) + 0.4(1) + 0.5(2) = 1.6\)</span></td>
+<td><span class="math inline">\(0.2(0) + 0.6(4) + 0.2(0) = 2.4\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_8\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The labelling follows the order in <a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/exercises.html">Exercises</a> (note <span class="math inline">\(s_5\)</span> and <span class="math inline">\(s_6\)</span> are swapped relative to the “binary counting” order the book usually uses; it changes nothing).</p>
+<p>The interesting ones in words:</p>
+<ul>
+<li><span class="math inline">\(s_1\)</span> / <span class="math inline">\(s_8\)</span> ignore the supper entirely: always punish / never punish.</li>
+<li><span class="math inline">\(s_6\)</span> is “punish unless he eats heartily”, <span class="math inline">\(s_5\)</span> is “punish only if he barely eats”, <span class="math inline">\(s_3\)</span> is “punish unless he eats moderately” (the odd one: it treats hearty and barely-eating the same).</li>
+</ul>
+</section>
+<section id="part-2-risk-set-and-admissible-strategies" class="level3">
+<h3 class="anchored" data-anchor-id="part-2-risk-set-and-admissible-strategies">Part 2 — Risk set and admissible strategies</h3>
+<p>The next part here is interesting. Once we have the action probabilities and expected losses we can plot them geometrically. This revals the risk set <span class="math inline">\(S\)</span>.</p>
+<p>Plot each strategy as the point <span class="math inline">\(\big(L(\theta_1, s),\, L(\theta_2, s)\big)\)</span>. The risk set <span class="math inline">\(S\)</span> is the convex hull (dashed); mixtures fill it in.</p>
+<p><img src="images/risk-set-exercise-5-18.svg" class="img-fluid"></p>
+<p><span class="math inline">\(s\)</span> dominates <span class="math inline">\(s^*\)</span> when it is at least as good under both states and strictly better under one, i.e.&nbsp;it lies weakly to the <em>lower-left</em> of <span class="math inline">\(s^*\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th>Point</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(s_1\)</span></td>
+<td><span class="math inline">\((1,\ 4)\)</span></td>
+<td>admissible (nothing has a smaller <span class="math inline">\(L(\theta_1)\)</span>)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_6\)</span></td>
+<td><span class="math inline">\((1.1,\ 3.2)\)</span></td>
+<td>admissible</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(s_3\)</span></td>
+<td><span class="math inline">\((1.4,\ 1.6)\)</span></td>
+<td>not dominated by any <em>pure</em> strategy, but see below</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_5\)</span></td>
+<td><span class="math inline">\((1.5,\ 0.8)\)</span></td>
+<td>admissible</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(s_8\)</span></td>
+<td><span class="math inline">\((2,\ 0)\)</span></td>
+<td>admissible (nothing has a smaller <span class="math inline">\(L(\theta_2)\)</span>)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_2\)</span></td>
+<td><span class="math inline">\((1.5,\ 3.2)\)</span></td>
+<td><strong>dominated</strong> by <span class="math inline">\(s_6\)</span> (same <span class="math inline">\(L(\theta_2)\)</span>, lower <span class="math inline">\(L(\theta_1)\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(s_4\)</span></td>
+<td><span class="math inline">\((1.9,\ 0.8)\)</span></td>
+<td><strong>dominated</strong> by <span class="math inline">\(s_5\)</span> (same <span class="math inline">\(L(\theta_2)\)</span>, lower <span class="math inline">\(L(\theta_1)\)</span>)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_7\)</span></td>
+<td><span class="math inline">\((1.6,\ 2.4)\)</span></td>
+<td><strong>dominated</strong> by <span class="math inline">\(s_3\)</span> and by <span class="math inline">\(s_5\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong><span class="math inline">\(s_3\)</span> is the subtle case.</strong> No pure strategy beats it, but the mixture <span class="math inline">\(\tfrac34 s_5 + \tfrac14 s_6\)</span> sits at</p>
+<p><span class="math display">\[\Big(\tfrac34(1.5) + \tfrac14(1.1),\ \tfrac34(0.8) + \tfrac14(3.2)\Big) = (1.4,\ 1.4)\]</span></p>
+<p>which is directly below <span class="math inline">\(s_3 = (1.4, 1.6)\)</span>. So once randomized strategies are allowed, <span class="math inline">\(s_3\)</span> is inadmissible: it lies <em>inside</em> the lower-left boundary of <span class="math inline">\(S\)</span>, not on it. Geometrically, the chord <span class="math inline">\(s_6 \to s_5\)</span> has slope <span class="math inline">\(-6\)</span> while <span class="math inline">\(s_6 \to s_3\)</span> has slope <span class="math inline">\(-5.3\)</span>, so <span class="math inline">\(s_3\)</span> is above that chord.</p>
+<p><strong>Admissible set:</strong> the lower-left boundary <span class="math inline">\(s_1 \to s_6 \to s_5 \to s_8\)</span> and every mixture of two <em>adjacent</em> corners on it.</p>
+<p>What we can see here is the strategies that not admissible at all. <span class="math inline">\(s_2\)</span> or <span class="math inline">\(s_7\)</span>. It kind of makes sense because these are not reasonable given the information. However the experiment is also kind of weak and a wrongful punishment (loss 4) costs twice an unpunished misdeed (loss 2). So it means that it’s almost always best to not punish. In fact i think i will never punish others no matter how tempting it might feel like inside. It always feels bad. So unless Mr.&nbsp;Smith is already more than about 62% sure John did it, the data cannot move him to punish at all.</p>
+</section>
+<section id="part-3-bayes-strategies" class="level3">
+<h3 class="anchored" data-anchor-id="part-3-bayes-strategies">Part 3 — Bayes strategies</h3>
+<p>Let <span class="math inline">\(w = P(\theta_1)\)</span> be Mr.&nbsp;Smith’s a priori probability that John is naughty. The Bayes risk of <span class="math inline">\(s\)</span> is <span class="math inline">\(w\,L(\theta_1, s) + (1-w)\,L(\theta_2, s)\)</span>; the Bayes strategy minimizes it. Geometrically: slide a line of slope <span class="math inline">\(-\tfrac{w}{1-w}\)</span> up from the origin until it first touches <span class="math inline">\(S\)</span>. It can only touch a corner of the lower-left boundary, which is why <span class="math inline">\(s_3\)</span> is never Bayes.</p>
+<p>Instead of computing eight Bayes risks per prior, decide <em>observation by observation</em>. After seeing <span class="math inline">\(z_j\)</span>, punish iff the posterior expected loss of <span class="math inline">\(a_1\)</span> is lower:</p>
+<p><span class="math display">\[w\,P(z_j \mid \theta_1)\cdot 1 + (1-w)\,P(z_j \mid \theta_2)\cdot 4 \;&lt;\; w\,P(z_j \mid \theta_1)\cdot 2 \iff w &gt; \frac{4\,P(z_j \mid \theta_2)}{P(z_j \mid \theta_1) + 4\,P(z_j \mid \theta_2)}\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Observation</th>
+<th>Punish iff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(z_1\)</span> eats heartily</td>
+<td><span class="math inline">\(w &gt; 8/9 \approx 0.889\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(z_2\)</span> eats moderately</td>
+<td><span class="math inline">\(w &gt; 6/7 \approx 0.857\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(z_3\)</span> barely eats</td>
+<td><span class="math inline">\(w &gt; 8/13 \approx 0.615\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Reading the thresholds off gives the Bayes strategy for every prior at once:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prior <span class="math inline">\(w = P(\text{naughty})\)</span></th>
+<th>Bayes strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(w &lt; 8/13\)</span></td>
+<td><span class="math inline">\(s_8\)</span> never punish</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(8/13 &lt; w &lt; 6/7\)</span></td>
+<td><span class="math inline">\(s_5\)</span> punish only if he barely eats</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(6/7 &lt; w &lt; 8/9\)</span></td>
+<td><span class="math inline">\(s_6\)</span> punish unless he eats heartily</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(w &gt; 8/9\)</span></td>
+<td><span class="math inline">\(s_1\)</span> always punish</td>
+</tr>
+</tbody>
+</table>
+<p>At a boundary value any mixture of the two neighbours is Bayes.</p>
+<p><strong>Example, <span class="math inline">\(w = \tfrac12\)</span>:</strong> Bayes risks are <span class="math inline">\(s_1: 2.5,\ s_2: 2.35,\ s_3: 1.5,\ s_4: 1.35,\ s_5: 1.15,\ s_6: 2.15,\ s_7: 2.0,\ s_8: 1.0\)</span>. Bayes strategy <span class="math inline">\(s_8\)</span>, never punish, with Bayes risk <span class="math inline">\(1.0\)</span>.</p>
+<p><strong>Example, <span class="math inline">\(w = \tfrac23\)</span>:</strong> <span class="math inline">\(s_5\)</span> wins with <span class="math inline">\(\tfrac23(1.5) + \tfrac13(0.8) = 1.27\)</span>, just ahead of <span class="math inline">\(s_8\)</span> at <span class="math inline">\(1.33\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Interpretation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The supper experiment is weak evidence, and a wrongful punishment (loss 4) costs twice an unpunished misdeed (loss 2). So unless Mr.&nbsp;Smith is already more than about 62% sure John did it, the data cannot move him to punish at all.</p>
+</div>
+</div>
+</section>
+<section id="part-4-minimax-strategy" class="level3">
+<h3 class="anchored" data-anchor-id="part-4-minimax-strategy">Part 4 — Minimax strategy</h3>
+<p>Minimax minimizes <span class="math inline">\(\max\big(L(\theta_1, s), L(\theta_2, s)\big)\)</span>: the point of <span class="math inline">\(S\)</span> closest to the origin along the line <span class="math inline">\(L(\theta_1) = L(\theta_2)\)</span>.</p>
+<p><strong>Among pure strategies:</strong> the maxima are <span class="math inline">\(s_1: 4,\ s_2: 3.2,\ s_3: 1.6,\ s_4: 1.9,\ s_5: 1.5,\ s_6: 3.2,\ s_7: 2.4,\ s_8: 2\)</span>. Pure minimax is <span class="math inline">\(s_5\)</span> with worst-case loss <span class="math inline">\(1.5\)</span>.</p>
+<p><strong>Allowing randomization:</strong> the 45° line crosses the boundary on the segment <span class="math inline">\(s_6 \to s_5\)</span>. Take <span class="math inline">\(s_5\)</span> with probability <span class="math inline">\(p\)</span> and <span class="math inline">\(s_6\)</span> with <span class="math inline">\(1-p\)</span>:</p>
+<p><span class="math display">\[L(\theta_1) = 1.1 + 0.4p, \qquad L(\theta_2) = 3.2 - 2.4p\]</span> <span class="math display">\[1.1 + 0.4p = 3.2 - 2.4p \iff 2.8p = 2.1 \iff p = \tfrac34\]</span></p>
+<p>Minimax strategy: <span class="math inline">\(\tfrac34 s_5 + \tfrac14 s_6\)</span>, i.e.&nbsp;“punish if he barely eats; if he eats moderately, punish with probability <span class="math inline">\(\tfrac14\)</span>; never punish if he eats heartily”, with risk <span class="math inline">\((1.4,\ 1.4)\)</span>. The worst-case loss drops from <span class="math inline">\(1.5\)</span> to <span class="math inline">\(1.4\)</span>, and this is exactly the mixture that dominates <span class="math inline">\(s_3\)</span> in Part 2.</p>
+</section>
+<section id="summary" class="level3">
+<h3 class="anchored" data-anchor-id="summary">Summary</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 78%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pure strategies</td>
+<td>8, evaluated in the Part 1 table</td>
+</tr>
+<tr class="even">
+<td>Admissible (pure)</td>
+<td><span class="math inline">\(s_1, s_6, s_5, s_8\)</span>; <span class="math inline">\(s_3\)</span> only until mixtures are allowed</td>
+</tr>
+<tr class="odd">
+<td>Bayes strategy</td>
+<td><span class="math inline">\(s_8\)</span> / <span class="math inline">\(s_5\)</span> / <span class="math inline">\(s_6\)</span> / <span class="math inline">\(s_1\)</span> as <span class="math inline">\(w\)</span> crosses <span class="math inline">\(8/13\)</span>, <span class="math inline">\(6/7\)</span>, <span class="math inline">\(8/9\)</span></td>
+</tr>
+<tr class="even">
+<td>Minimax (pure)</td>
+<td><span class="math inline">\(s_5\)</span>, worst case <span class="math inline">\(1.5\)</span></td>
+</tr>
+<tr class="odd">
+<td>Minimax (mixed)</td>
+<td><span class="math inline">\(\tfrac34 s_5 + \tfrac14 s_6\)</span>, worst case <span class="math inline">\(1.4\)</span></td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.html" class="pagination-link" aria-label="Notes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Notes</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../books/elementary-decision-theory/06-bayes-strategies/notes.html" class="pagination-link" aria-label="Notes">
+        <span class="nav-page-text">Notes</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

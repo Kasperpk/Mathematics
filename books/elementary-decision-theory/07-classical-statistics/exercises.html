@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercises: Introduction to classical statistics – Study notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../books/elementary-decision-theory/08-models/notes.html" rel="next">
+<link href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html" rel="prev">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-f907374528d7c1f1ebad59f7b38e6e19.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Books</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Elementary Decision Theory</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html">7 Classical statistics</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/07-classical-statistics/exercises.html">Exercises</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../../">Study notes</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Subjects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../subjects/probability-and-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probability and statistics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../subjects/decision-making.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Decision making</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Books</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../books/elementary-decision-theory/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Elementary Decision Theory</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Elementary Decision Theory">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">1 Introduction</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/01-introduction/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/01-introduction/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">2 Data processing</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/02-data-processing/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/02-data-processing/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">3 Probability</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/03-probability-and-random-variables/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/03-probability-and-random-variables/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">4 Utility</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/04-utility/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/04-utility/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/04-utility/exercises-sketches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: first pass</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">5 Ignorance of the state of nature</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">6 Bayes strategies</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/06-bayes-strategies/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/06-bayes-strategies/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">7 Classical statistics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/07-classical-statistics/exercises.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">8 Models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/08-models/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/08-models/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">9 Testing hypotheses</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/09-testing-hypotheses/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/09-testing-hypotheses/exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">10 Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/elementary-decision-theory/10-estimation-and-confidence-intervals/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Gelfand, Algebra</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/algebra by gelfand/problems and applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problems and applications</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Lang, Basic Mathematics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Addition and subtraction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multiplication</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../mathematics/05-geometry/euclidean-geometry/Trigonometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Trigonometry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../mathematics/09-problem-solving/problem_solving_25_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Problem solving, 25 May</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-exercise-7-6-action-probabilities-and-risk-functions" id="toc-sec-exercise-7-6-action-probabilities-and-risk-functions" class="nav-link active" data-scroll-target="#sec-exercise-7-6-action-probabilities-and-risk-functions">Exercise 7.6 Action probabilities and risk functions</a></li>
+  <li><a href="#sec-exercise-7-7-hypothesis-testing" id="toc-sec-exercise-7-7-hypothesis-testing" class="nav-link" data-scroll-target="#sec-exercise-7-7-hypothesis-testing">Exercise 7.7 Hypothesis testing</a>
+  <ul class="collapse">
+  <li><a href="#decision-problem" id="toc-decision-problem" class="nav-link" data-scroll-target="#decision-problem">Decision problem</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-9-inspecting-and-understanding" id="toc-sec-exercise-7-9-inspecting-and-understanding" class="nav-link" data-scroll-target="#sec-exercise-7-9-inspecting-and-understanding">Exercise 7.9 Inspecting and understanding</a></li>
+  <li><a href="#sec-exericse-7-10-risk-functions" id="toc-sec-exericse-7-10-risk-functions" class="nav-link" data-scroll-target="#sec-exericse-7-10-risk-functions">Exericse 7.10 Risk functions</a></li>
+  <li><a href="#sec-exercise-7-11-action-probabilities-and-risk-estimation" id="toc-sec-exercise-7-11-action-probabilities-and-risk-estimation" class="nav-link" data-scroll-target="#sec-exercise-7-11-action-probabilities-and-risk-estimation">Exercise 7.11 Action probabilities and risk estimation</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem" id="toc-understanding-the-problem" class="nav-link" data-scroll-target="#understanding-the-problem">Understanding the problem</a></li>
+  <li><a href="#making-the-plan" id="toc-making-the-plan" class="nav-link" data-scroll-target="#making-the-plan">Making the plan</a></li>
+  <li><a href="#carrying-out-the-plan" id="toc-carrying-out-the-plan" class="nav-link" data-scroll-target="#carrying-out-the-plan">Carrying out the plan</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-12" id="toc-sec-exercise-7-12" class="nav-link" data-scroll-target="#sec-exercise-7-12">Exercise 7.12</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-1" id="toc-understanding-the-problem-1" class="nav-link" data-scroll-target="#understanding-the-problem-1">Understanding the problem</a></li>
+  <li><a href="#looking-back" id="toc-looking-back" class="nav-link" data-scroll-target="#looking-back">Looking back</a></li>
+  </ul></li>
+  <li><a href="#sec-7-13" id="toc-sec-7-13" class="nav-link" data-scroll-target="#sec-7-13">7.13</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-2" id="toc-understanding-the-problem-2" class="nav-link" data-scroll-target="#understanding-the-problem-2">Understanding the problem</a></li>
+  <li><a href="#the-plan" id="toc-the-plan" class="nav-link" data-scroll-target="#the-plan">The plan</a></li>
+  <li><a href="#carrying-out" id="toc-carrying-out" class="nav-link" data-scroll-target="#carrying-out">Carrying out</a></li>
+  <li><a href="#looking-back-1" id="toc-looking-back-1" class="nav-link" data-scroll-target="#looking-back-1">Looking back</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-14" id="toc-sec-exercise-7-14" class="nav-link" data-scroll-target="#sec-exercise-7-14">Exercise 7.14</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-3" id="toc-understanding-the-problem-3" class="nav-link" data-scroll-target="#understanding-the-problem-3">Understanding the problem</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-15" id="toc-sec-exercise-7-15" class="nav-link" data-scroll-target="#sec-exercise-7-15">Exercise 7.15</a></li>
+  <li><a href="#sec-exercise-7-16" id="toc-sec-exercise-7-16" class="nav-link" data-scroll-target="#sec-exercise-7-16">Exercise 7.16</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-4" id="toc-understanding-the-problem-4" class="nav-link" data-scroll-target="#understanding-the-problem-4">Understanding the problem</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-17" id="toc-sec-exercise-7-17" class="nav-link" data-scroll-target="#sec-exercise-7-17">Exercise 7.17</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-5" id="toc-understanding-the-problem-5" class="nav-link" data-scroll-target="#understanding-the-problem-5">Understanding the problem</a></li>
+  <li><a href="#answer" id="toc-answer" class="nav-link" data-scroll-target="#answer">Answer</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-18" id="toc-sec-exercise-7-18" class="nav-link" data-scroll-target="#sec-exercise-7-18">Exercise 7.18</a>
+  <ul class="collapse">
+  <li><a href="#answer-1" id="toc-answer-1" class="nav-link" data-scroll-target="#answer-1">Answer</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-19" id="toc-sec-exercise-7-19" class="nav-link" data-scroll-target="#sec-exercise-7-19">Exercise 7.19</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-6" id="toc-understanding-the-problem-6" class="nav-link" data-scroll-target="#understanding-the-problem-6">Understanding the problem</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-20" id="toc-sec-exercise-7-20" class="nav-link" data-scroll-target="#sec-exercise-7-20">Exercise 7.20</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-7" id="toc-understanding-the-problem-7" class="nav-link" data-scroll-target="#understanding-the-problem-7">Understanding the problem</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-21" id="toc-sec-exercise-7-21" class="nav-link" data-scroll-target="#sec-exercise-7-21">Exercise 7.21</a>
+  <ul class="collapse">
+  <li><a href="#understanding-the-problem-8" id="toc-understanding-the-problem-8" class="nav-link" data-scroll-target="#understanding-the-problem-8">Understanding the problem</a></li>
+  </ul></li>
+  <li><a href="#sec-exercise-7-22" id="toc-sec-exercise-7-22" class="nav-link" data-scroll-target="#sec-exercise-7-22">Exercise 7.22</a>
+  <ul class="collapse">
+  <li><a href="#understand-the-problem" id="toc-understand-the-problem" class="nav-link" data-scroll-target="#understand-the-problem">Understand the problem</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Books</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/index.html">Elementary Decision Theory</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html">7 Classical statistics</a></li><li class="breadcrumb-item"><a href="../../../books/elementary-decision-theory/07-classical-statistics/exercises.html">Exercises</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Exercises: Introduction to classical statistics</h1>
+<p class="subtitle lead">Worked exercises for chapter 7 of Chernoff and Moses, <em>Elementary Decision Theory</em></p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-exercise-7-6-action-probabilities-and-risk-functions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-6-action-probabilities-and-risk-functions">Exercise 7.6 Action probabilities and risk functions</h2>
+<p>Compute the action probabilities and risk function for strategy <span class="math inline">\(s_{0.61}\)</span> in example 7.2. (For convinience, approximate by 1/2 for p between 0.25 and 0.75).</p>
+<p>To establish the scene we have a problem here where a Baker is trying to choose between introducing or not introducing a new recipe for a cake mix. The state of nature that determines whether this choice is good is according to him based on how well the customers will prefer it to the old mix.</p>
+<p>His assumption or hypothesis is that it will be profitable if atleast 60% of customers will prefer the new cake mix. So in order to generate useful information he makes experiments and observations by taking a random sample of 100 customers and based on that he estimate some proportion <span class="math inline">\(\hat p\)</span> of customers who prefer the new mix.</p>
+<p>Then we can establish a strategy <span class="math inline">\(s_c\)</span> where <span class="math inline">\(c\)</span> is some constant for which the baker will take action <span class="math inline">\(a_1\)</span> if <span class="math inline">\(\hat p \geq c\)</span> and otherwise <span class="math inline">\(a_2\)</span>. So again we have a two-action problem which means we have a problem equivalent of hypothesis testing.</p>
+<p>The action probabilities in such a decision problem is based on how likely it is to draw a sample where the proportion of customers <span class="math inline">\(\hat p\)</span> exceeds the chosen value of <span class="math inline">\(c\)</span> based on different possible states of nature. Again this is a continious range of possibles states of nature we are working with, thus relaxing the assumption of a few selected.</p>
+<p>In the example we saw the regret functions developed by the baker’s own estimate of what it will cost to choose under certain states of nature. For example we can see that it would be quite costly choosing to introduce the new cake mix if the proportion of customers that prefer it really is only 0.450, or even worse reject it if the true proportion of customers who prefer it actually is 0.75.</p>
+<p><img src="images/action-probabilities-and-risk-example-7-2.jpg" class="img-fluid"></p>
+<p>The action probabilities in this specific example 7.2 is calculated by figuring out the probability of drawing the sample proportion of <span class="math inline">\(c \geq 0.6\)</span> given the considered range of true state of nature. The way this is done is that it has been assumed that the proportion comes from a normal distribution with mean <span class="math inline">\(p\)</span> and standard deviation of <span class="math inline">\(\sqrt {p(1-p)/100}\)</span>.</p>
+<p>An example row from the table above is for the row corresponding to the true state of nature is <span class="math inline">\(p = 0.66\)</span>. Then for the strategy chosen above we are interested in the probability <span class="math inline">\(a_{0.6}(p, a_1) = P\{\hat p \geq 0.6 | p = 0.66\}\)</span>.</p>
+<p>The distance between 0.6 and the mean of p is 0.06 which is 1.267 standard deviations. This yields <span class="math inline">\(a_{0.6}(p, a_1) = 0.8974\)</span>.</p>
+<p>So in this exercise we look at what it would be if the strategy was a bit more strict and required the proportion to be <span class="math inline">\(c \geq 0.61\)</span>. So i made this in Excel because it is just much easier to see the things in there.</p>
+<p><img src="images/exericse-7-6.png" class="img-fluid" alt="Exercise 7.6"></p>
+</section>
+<section id="sec-exercise-7-7-hypothesis-testing" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-7-hypothesis-testing">Exercise 7.7 Hypothesis testing</h2>
+<p>An election is being held for Governor of Phiggings. Mr.&nbsp;Smith, whose money is invested in stocks would <span class="math inline">\(a_1\)</span> convert to bonds if he know that he incumbent would be defeated. He would <span class="math inline">\(a_2\)</span> stick to stocks if he knew that the incumbent would be re-elected. Indicate what would seem a reasonable regret function for Mr.&nbsp;Smith. Indicate a reasonable strategy if he had available the results of a poll of 400 voters selected at random, and evaluate the risk function. (The regret functions for this problem are somewhat unusual in that it is not very important by how many votes the incumbent wins or loses the election. Assume that the population of Phiggindian voters is very large and approximate <span class="math inline">\(\sqrt {p(1-p)}\)</span> by 0.5 for <span class="math inline">\(p\)</span> between 0.2 and 0.8.</p>
+<section id="decision-problem" class="level3">
+<h3 class="anchored" data-anchor-id="decision-problem">Decision problem</h3>
+<p><strong>Actions - equivalent to a problem of hypothesis testing.</strong><br>
+Thus we have a problem of hypothesis testing which is similar to the ones of Mr.&nbsp;Good and Mr.&nbsp;Baker in the previous examples.</p>
+<p><span class="math inline">\(a_1\)</span> : Convert to bonds<br>
+<span class="math inline">\(a_2\)</span> : Stick with stocks</p>
+<p><strong>State of nature</strong><br>
+<span class="math inline">\(p\)</span> : proportion of voters for the incumbent Governor</p>
+<p><strong>Regret function</strong><br>
+Since we are working with hypothesis testing we can talk about type 1 and type 2 errors. A type 1 error is when one incorrectly reject a true null hypothesis. We might say that the null hypothesis is to convert to bonds. So a type 1 error here is to stick with stocks <span class="math inline">\(a_2\)</span> when the governor is not re-elected. A type 2 error is to failing to reject a false null hypothesis. That means in this case converting to bonds <span class="math inline">\(a_1\)</span> even though the governor is re-elected.</p>
+<p>So let’s think about what is worst here. It’s probably a tad worse to stick with stocks if the governor is not re-elected given that stocks are historically more volatile and it could be a substantial shock to the market. That is just an assumption. Historically bonds are more stable so i here assume the loss of converting to bonds if the governor wins is not as bad since bonds typically are offering a stable return no matter the political and economic landscape.. usually.</p>
+<p>If <span class="math inline">\(p \leq 0.5\)</span> then i assume the governor is not re-elected. If that is the case then then loss of utility is quite low and i assume only the hassle and cost of converting. On the other hand if the proportion of voters is <span class="math inline">\(p &gt; 0.5\)</span> then i assume the governor is re-elected and then converting to bonds produces a higher loss of utility. This is a type 2 error if you will. On the other hand if the governor does not recieve enough votes to be re-elected then staying with stocks is producing a loss of utility of 0.6. This is the type 1 error of inccorectly rejecting a true null hypothesis that the governor would be re-elected.</p>
+<p><img src="images/exercise-7-7-regret-functions.png" class="img-fluid" alt="Exercise 7.7"> <strong>Reasonable strategy</strong><br>
+Since it’s more costly to make a type 1 error and rejecting the null hypothesis that the Governor will not be re-elected or that <span class="math inline">\(p &lt; 0.5\)</span> it might be reasonable to require quite strong proof against it. However with a large sample size of 400 then it makes it quite reasonable that the estimate of the proportion <span class="math inline">\(\hat p\)</span> of voters is close to the true state of nature.</p>
+<p>We can see with <span class="math inline">\(c = 0.51\)</span> that risk is very low and only at <span class="math inline">\(p = 0.55\)</span> is the risk substantially different from 0 because there is 0.05 chance of converting to bonds while the rovernor is re-elected that is drawing a sample proportion less than 0.51 when the true state of nature is 0.55, which is a type 2 error. We also see a small risk at <span class="math inline">\(p = 0.45\)</span> where there is 0.0079 chance of staying in stocks even if the propotion of votes is not enough to re-elect the governor. So with these quite high intervals of proportions of observations and with the amount of data there is not much risk.</p>
+<p><img src="images/exercise-7-7-b-risk-functions.png" class="img-fluid" alt="Exercise 7.7b"></p>
+<p>With n = 400 the standard error of p̂ is 0.5/√400 = 0.025, so a cutoff of 0.51 is only 0.4 SE above 0.5. What the large sample buys you is that the risk collapses to ~0 as soon as p is 0.05 or more from 0.5 (i.e.&nbsp;2 SE), which your grid shows clearly.</p>
+</section>
+</section>
+<section id="sec-exercise-7-9-inspecting-and-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-9-inspecting-and-understanding">Exercise 7.9 Inspecting and understanding</h2>
+<p>This exercise shows how one could compute the regret function for Mr.&nbsp;Good’s problem if it were very important to do so. We suppose that Mr.&nbsp;Good has a supplier of fibers whose material and price are very stable and such that Mr.&nbsp;Good can be assured of $250 profit by using this supplier’s fibers. The batch brought by Mr.&nbsp;Lacey might yield a greater profit. On the other hand, if he overpays, he might not do so well. Let us suppose if Mr.&nbsp;Good uses Mr.&nbsp;Lacey’s batch, his profit will be <span class="math inline">\(f(\theta) - a\)</span> where <span class="math inline">\(a\)</span> is the price he pays for the batch.</p>
+<p>So what we see here is that his revenue is a function of the state of nature of the fibers. Then the profit is that subtracting the price <span class="math inline">\(a\)</span> from that.</p>
+<p><img src="images/exercise-7-9-figure-7-9.jpg" class="img-fluid"></p>
+<p>This is sort of a interactive game because Mr.&nbsp;Lacey don’t accept any price, it also depends on the state of nature (strength of fibers). We can describe this as a probability distribution of how likely Mr.&nbsp;Lacy is to accept the offer of <span class="math inline">\(a\)</span> dollars, the probability that Mr.&nbsp;Lacey will agree to accept is <span class="math inline">\(p(\theta, a\)</span>) as given in figure 7.10. Obviously this is another assumption we have to make and which is based on our knowledge.</p>
+<p><img src="images/exercise-7-9-figure-7-10.jpg" class="img-fluid"></p>
+<p>Thus Mr.&nbsp;Good either (1) profits by <span class="math inline">\(f(\theta) - a\)</span> with probability <span class="math inline">\(p(\theta, a)\)</span>. (If Mr.&nbsp;Lacy accepts) or (2) profits by $250 with probability <span class="math inline">\(1- p(\theta, a)\)</span> (if Mr.&nbsp;Lacy refuses, and Mr.&nbsp;Good has to revert to his other supplier).</p>
+<p>Since $1000 is a relavitely small amount in this big business, we shall assume that utility is proportional to dollars. In figure 7.11, we graph the expected profit against the offered price for given values of <span class="math inline">\(\theta\)</span>. Check a few points on the curves of figure 7.11.</p>
+<p><img src="images/exercise-7-9-figure-7-11.jpg" class="img-fluid"></p>
+<p>We see in this figure the expected profit in different states of nature and for different prices offered. We can see that it’s these curved lines where if we for example offer 0.8 or 800 and the state of nature is 30 then it’s around 300 of expected profit. The highest expected profit is when the state of nature is 32 and the offer is around 1000.</p>
+<p>Check a few points on the curves of Figure 7.6 which yield the price that should be offered if <span class="math inline">\(\theta\)</span> is known. If <span class="math inline">\(T\)</span> is an estimate of <span class="math inline">\(\theta\)</span>, we act as though <span class="math inline">\(T\)</span> were <span class="math inline">\(\theta\)</span> and offer the price that would then be appropiate. Now check a few points on the curves representing <span class="math inline">\(r(\theta, T)\)</span>. Here we see exactly that the optimal price when <span class="math inline">\(\theta = 32\)</span> is 1000.</p>
+<p><img src="images/figure-7-6-optimal-action.jpg" class="img-fluid"></p>
+<p>We <span class="math inline">\(T\)</span> as out estimate of <span class="math inline">\(\theta\)</span> we act is if <span class="math inline">\(T\)</span> is <span class="math inline">\(\theta\)</span> and offer a price then that would be appropiate.</p>
+</section>
+<section id="sec-exericse-7-10-risk-functions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exericse-7-10-risk-functions">Exericse 7.10 Risk functions</h2>
+<p>If, in example 7.4 <span class="math inline">\(r(p, T) = (T - p)^2\)</span>, evaluate and graph the risk function for using <span class="math inline">\(\hat p\)</span> based on a sample of 400.</p>
+<p><strong>Understanding the problem</strong><br>
+To reiterate the example 7.4 is a market research firm which is asked to determine what proportion <span class="math inline">\(p\)</span> of New York families owning television sets heard a certain commercial. The firm has a random sample of 100 families owning television sets (the population of New York families owing television sets is very large).</p>
+<p>The sample proportion is <span class="math inline">\(\hat p\)</span> and the market research firm uses this to estimate <span class="math inline">\(p\)</span> for the population. In this example the action isn’t accept/reject, it’s a <em>number</em>: the proportion <span class="math inline">\(T\)</span> you report. So the action here is to report an estimate of <span class="math inline">\(p\)</span> where the state of nature is the true proportion <span class="math inline">\(p\)</span>. The firm has the strategy is to use this estimate. The action probabilities are the probabilities with which <span class="math inline">\(\hat p\)</span> takes on possible values of 0.00, 0.01, 0.02, …, 0.99, 1.00 and so on.</p>
+<p>The regret function in this example has to say how bad it is to report <span class="math inline">\(T\)</span> when the truth is <span class="math inline">\(p\)</span>. In this example the following regret function is used. <span class="math display">\[r(p, T) = \frac{(T - p)^2}{p(1-p)}.\]</span> We can see that what matters is the squared difference between the estimate and the true proportion. The nominator makes sense because being off by twice as much is four times as bad and the squared error captues this. The denominator is the new part, and it answers the question: is an error of 0.02 equally bad whatever <span class="math inline">\(p\)</span> is?</p>
+<p><strong>What dividing does.</strong> Look at how big <span class="math inline">\(p(1-p)\)</span> is for different <span class="math inline">\(p\)</span>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(p\)</span></th>
+<th>0.50</th>
+<th>0.10</th>
+<th>0.03</th>
+<th>0.01</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(p(1-p)\)</span></td>
+<td>0.25</td>
+<td>0.09</td>
+<td>0.029</td>
+<td>0.0099</td>
+</tr>
+<tr class="even">
+<td>dividing by it multiplies by</td>
+<td>4</td>
+<td>11</td>
+<td>34</td>
+<td>101</td>
+</tr>
+</tbody>
+</table>
+<p>Take the same mistake, reporting a number 0.02 too high, so <span class="math inline">\((T-p)^2 = 0.0004\)</span>:</p>
+<ul>
+<li>truth <span class="math inline">\(p = 0.50\)</span>: regret <span class="math inline">\(= 0.0004 / 0.25 = 0.0016\)</span></li>
+<li>truth <span class="math inline">\(p = 0.03\)</span>: regret <span class="math inline">\(= 0.0004 / 0.029 = 0.0137\)</span></li>
+</ul>
+<p>Same-sized error, about 8.5 times the regret. That’s all the denominator does mechanically: it shrinks toward 0 at the ends, so dividing by it inflates the regret there.</p>
+<p><strong>Why that’s a sensible thing to want.</strong> Think about how much the survey answer naturally wobbles. If <span class="math inline">\(p = 0.5\)</span>, households are a coin flip, and a sample of 100 gives anything from about 40 to 60 yeses; <span class="math inline">\(\hat p\)</span> wobbles by about ±0.05. If <span class="math inline">\(p = 0.03\)</span>, almost everyone says no, and a sample of 100 gives 1 to 5 yeses; <span class="math inline">\(\hat p\)</span> wobbles by only about ±0.017. Near 0 or 1 the data are very predictable.</p>
+<p>So an error of 0.02 means different things:</p>
+<ul>
+<li>at <span class="math inline">\(p = 0.5\)</span> it’s 0.4 of a typical wobble, entirely ordinary</li>
+<li>at <span class="math inline">\(p = 0.03\)</span> it’s 1.2 typical wobbles, a noticeably bad estimate -<br>
+The regret is built to judge an error <strong>relative to how big errors normally are at that <span class="math inline">\(p\)</span></strong>, not in raw percentage points. What happens is that we create a risk function which can be thought of as the expected regret, averaged over what the sample might give.</li>
+</ul>
+<p>In the original example the risk function became constant. Because the expected regret took the form of <span class="math inline">\(R(p) =\frac {p(1-p)/100} {p(1-p)}\)</span> and the denominator is always the same.</p>
+<p>Let’s look at an example of n=2 and p=0.3. In this case there is only three possible values of <span class="math inline">\(\hat p\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 10%">
+<col style="width: 42%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>yeses</th>
+<th><span class="math inline">\(\hat p\)</span></th>
+<th>probability</th>
+<th>error <span class="math inline">\(\hat p - p\)</span></th>
+<th>squared error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td><span class="math inline">\(0.7 \times 0.7 = 0.49\)</span></td>
+<td><span class="math inline">\(-0.3\)</span></td>
+<td>0.09</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0.5</td>
+<td><span class="math inline">\(2 \times 0.3 \times 0.7 = 0.42\)</span></td>
+<td><span class="math inline">\(+0.2\)</span></td>
+<td>0.04</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>1</td>
+<td><span class="math inline">\(0.3 \times 0.3 = 0.09\)</span></td>
+<td><span class="math inline">\(+0.7\)</span></td>
+<td>0.49</td>
+</tr>
+</tbody>
+</table>
+<p>We see the squared error to the right. The expected squared error then becomes <span class="math inline">\(0.49(0.09) + 0.42(0.04) + 0.09(0.49) = 0.0441 + 0.0168 + 0.0441 = 0.105\)</span>.</p>
+<p>And we can use the general formula <span class="math inline">\(p(1-p)/n\)</span> for that since <span class="math inline">\(p(1-p)/n = 0.3 \times 0.7 / 2 = 0.105\)</span> So instead of summing up all the probabiltiies and squared errors of every possible outcome we can use the general formula.</p>
+<p>Let’s now understand how the regret function is. Every row is divided for <span class="math inline">\(n = 2\)</span>, <span class="math inline">\(p = 0.3\)</span>, so <span class="math inline">\(p(1-p) = 0.21\)</span> So we can take an example where both said yes, so you report <span class="math inline">\(\hat p = 1\)</span>, “100% heard the ad”. You’re off by 0.7. The regret is <span class="math display">\[r(0.3,\ 1) = \frac{(1 - 0.3)^2}{0.3 \times 0.7} = \frac{0.49}{0.21} = 2.333.\]</span> In general for all possible observations we can make with n = 2 we have.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 16%">
+<col style="width: 19%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(\hat p\)</span></th>
+<th>probability</th>
+<th>squared error</th>
+<th>regret <span class="math inline">\(=\)</span> squared error <span class="math inline">\(/\, 0.21\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0.49</td>
+<td>0.09</td>
+<td>0.429</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>0.42</td>
+<td>0.04</td>
+<td>0.190</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0.09</td>
+<td>0.49</td>
+<td>2.333</td>
+</tr>
+</tbody>
+</table>
+<p>Risk = probability × regret, added:</p>
+<p><span class="math display">\[0.49(0.429) + 0.42(0.190) + 0.09(2.333) = 0.210 + 0.080 + 0.210 = 0.50.\]</span> Each row was divided by the same 0.21, so you could equally have added up the squared errors first (getting 0.105) and divided once at the end: <span class="math inline">\(0.105 / 0.21 = 0.50\)</span>. That “add first, divide once” is the step of pulling <span class="math inline">\(p(1-p)\)</span> out of the <span class="math inline">\(E\)</span>. And <span class="math inline">\(0.50 = 1/n\)</span> for <span class="math inline">\(n = 2\)</span>, just as <span class="math inline">\(1/100\)</span> for <span class="math inline">\(n = 100\)</span></p>
+<p>So what we have to do is evaluate the risk function using <span class="math inline">\(\hat p\)</span> based on a sample of 400 and what has changed is that the regret function is <span class="math inline">\((T - p)^2\)</span>. This means risk the expected regret is</p>
+<p><span class="math inline">\(R(p) = E[(\hat p - p)^2]\)</span> which means the risk is just the expected squared error, on its own. We found that <span class="math inline">\(p(1-p)/n\)</span> is a general formula for the expected squared error. So in this case with <span class="math inline">\(n = 400\)</span> we have <span class="math inline">\(R(p) = p(1-p)/400\)</span>. Now risk is a function of <span class="math inline">\(p\)</span> and not constant.</p>
+<p>So here we have for different proportions of people. We can see that the risk is 0 at 0 and 1 because if noone or everyone have heard the ad then the sample proportion <span class="math inline">\(\hat p\)</span> will always also follow that and there is no noise in the sample of 400. We also see that the risk is largest at <span class="math inline">\(p = 0.5\)</span> because this is where the uncertainty is highest around the true proportion of people who have seen the ad based on the formula for the squared error.</p>
+<p><img src="images/exercise-7-10.png" class="img-fluid" alt="Exercise 7.10"> The worst case is <span class="math inline">\(0.000625\)</span>, so the standard deviation at worst is <span class="math inline">\(\sqrt{0.000625} = 0.025\)</span>: with 400 households <span class="math inline">\(\hat p\)</span> is typically within about 2.5 percentage points of the truth, and that’s the worst it gets.</p>
+<p>The two problems share states, actions and experiment, and differ only in the regret; the strategy <span class="math inline">\(\hat p\)</span> can be used in both, but how good it is, and whether something else is better, depends on which regret you have</p>
+<p>Here we see the two examples. In general a regret function isn’t right or wrong on its own; it’s right or wrong <em>for a particular decision maker</em>, depending on whether it describes what their mistakes actually cost them. That’s the standard to judge it by. <strong>Plain squared error fits</strong> someone whose loss depends on the absolute size of the error. Say the advertiser pays the TV station per household reached, among a million households. Reporting 32% when the truth is 30% misstates reach by 20,000 households, and that costs the same whether the true figure is 3% or 50%. An error of 0.02 is equally bad everywhere, which is exactly what <span class="math inline">\((T-p)^2\)</span> says</p>
+<p><img src="images/exercise-7-10-risk-function.png" class="img-fluid"></p>
+<p><strong>The scaled regret fits</strong> someone who cares about relative error. If you’re judging whether a niche ad worked, telling the client “4% heard it” when the truth is 2% doubles the apparent effect and could change their whole campaign, while 52% vs 50% changes nothing. Errors near 0 and 1 should count for more, which is what dividing by <span class="math inline">\(p(1-p)\)</span> does.</p>
+<p>So learnings</p>
+<ol type="1">
+<li><strong>Don’t pick the regret because of the risk curve it gives.</strong> The scaled regret makes <span class="math inline">\(\hat p\)</span> look uniformly good, but that’s not evidence the scaled regret is better; you’d be choosing your yardstick to flatter your estimator. The regret comes first, from the economics of the problem, and the risk curve follows.</li>
+<li><strong>Mathematical convenience is a real but secondary reason.</strong> The book uses the scaled version in Example 7.4 partly because the cancellation is clean and the constant risk is easy to work with. That’s legitimate for a textbook, and quadratic regrets in general are popular because they’re easy to compute with. But convenience should only break ties between regrets that are roughly equally realistic.</li>
+</ol>
+<p><strong>Looking back</strong><br>
+So this was another decision problem analysis, a problem with continious action under the <a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html#sec-estimation">Estimation</a> part. In these types of problems the action is the estimate based on a random sample from the population. We can call the strategy in such case an <em>estimator</em> because it’s how we estimate the parameter that determines what actions are taken. Estimation forms a core pillar of inferential statistics, helping analysts move beyond simple yes-or-no hypothesis tests to measure <em>how large</em> an effect is or <em>what value</em> a parameter holds. So instead collecting data or sampling data to reject or accept some hypothesis (action) as we did before we now try to measure what value the state of nature is and form a strategy which holds the best action for each estimate. In this problem the estimate was the guess we would make for proportion of watchers that has seen an ad. So that might be the first action. Namely to decide on the proportion of people who has watched the ad. Based on this information the firm might pick other strategies, such as whether to continue with tv ads or otherwise change their marketing efforts. This is also kind of what the problem 7.9 where it was a voting problem.</p>
+<p>In such a problem here it makes kind of sense to use squared error as a measure of regret if your action is to estimate some parameter from a normal distribution for example. This is what we have tried to do here. Another important thing is that regret might not be exactly the squared error but depends on the economics of the problem. This is really important to understand what is actually costly.</p>
+</section>
+<section id="sec-exercise-7-11-action-probabilities-and-risk-estimation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-11-action-probabilities-and-risk-estimation">Exercise 7.11 Action probabilities and risk estimation</h2>
+<p>For example 7.4, we define the estimators <span class="math inline">\(t_1\)</span> and <span class="math inline">\(t_2\)</span> by <span class="math inline">\(t_1(Z) = T_1 = 0.5 \hat p + 0.25\)</span> and <span class="math inline">\(t_2(Z) = T_2\)</span> equal the proportion of the first 50 people sampled who heard the commercial. Indicate the action probabilities and compute and graph the risk funtions for <span class="math inline">\(t_1\)</span> and <span class="math inline">\(t_2\)</span>. Is there any value of <span class="math inline">\(p\)</span> for which <span class="math inline">\(t_1\)</span> is better than <span class="math inline">\(t\)</span> which consist of using <span class="math inline">\(\hat p\)</span>.</p>
+<section id="understanding-the-problem" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem">Understanding the problem</h3>
+<p>We revisit example 7.4 The problem where the available actions no longer are two but continious. In that problem the regrets depends on <span class="math inline">\(\theta\)</span> and the estimate <span class="math inline">\(T\)</span> and how far they are from eachother. Here the marketing research firms strategy is one that assigns an action for the possible estimates. So we write that <span class="math inline">\(T = t(Z)\)</span></p>
+<p>In Mr.&nbsp;Goods chord example from 7.1 three estimators were originally proposed here <span class="math inline">\(t_1(Z) = T_1 = \bar X\)</span>, <span class="math inline">\(t_2(Z) = T_2 = X (Median)\)</span> and <span class="math inline">\(t_3(Z) = T_3 = 30\)</span>. These are three possible ways of making an estimate of <span class="math inline">\(\theta\)</span> and thereby the action. Notice that <span class="math inline">\(t_3\)</span> ignores the data and just guesses 30. The risk for such strategy (estimator) is defined as <span class="math inline">\(R(\theta, t) = c(\theta)E[(30- \theta)^2]\)</span> We found that the mean was likely the most appropiate estimator.</p>
+<p>Now this problem introduces two new estimators.</p>
+<p><span class="math inline">\(t_1(Z) = T_1 = 0.5 \hat p + 0.25\)</span></p>
+<p><span class="math inline">\(t_2(Z) = T_2\)</span> equal the proportion of the first 50 people sampled who heard the commercial</p>
+<p>First we have to make the action probabilities. It was noted in the original example that we could summarize the action probabilities by the fact that <span class="math inline">\(\hat p\)</span> was assumed to be approximately normally distributed with mean <span class="math inline">\(p\)</span> and variance <span class="math inline">\(p(1-p)/1\)</span>. The generalized formula for variance came from the fact that the expected squared deviation from the mean <span class="math inline">\(E[(\hat p - p)^2]\)</span> could be summarex as the single number using <span class="math inline">\(p(1-p)/n\)</span> for n samples.</p>
+<p>So we have to make the same summarization of the action probabilities instead of the probability with which <span class="math inline">\(\hat p\)</span> take on the possible values 0.0, 0.01, 0.02…0.99, 1.00 and what the estimator is. This is what can be done because a random variable that is assumed to be normal distributed is described fully by its mean and variance. That should be straight forward to do.</p>
+<p>Secondly we have to find out the risk function and decsribe that. Remember that the risk function is the expected regret. Nothing is said about the regret particularly here so i asumme that it is the same function as the original problem which is <span class="math inline">\(r(p,T) = (T - p)^2/p(1-p)\)</span>.</p>
+<p>The risk for the second estimator is just similar to the original problem but with another sample size.</p>
+</section>
+<section id="making-the-plan" class="level3">
+<h3 class="anchored" data-anchor-id="making-the-plan">Making the plan</h3>
+<ol type="1">
+<li>Expressing the action probabilities of the two estimators by the mean and variance</li>
+<li>Calculate the risk function</li>
+</ol>
+</section>
+<section id="carrying-out-the-plan" class="level3">
+<h3 class="anchored" data-anchor-id="carrying-out-the-plan">Carrying out the plan</h3>
+<p><strong>Estimator <span class="math inline">\(t_1\)</span></strong><br>
+The estimator <span class="math inline">\(t_1\)</span> also assumed normal distribution but scale and shifts the mean and when that happens it also impacts the variance. In general we have that when the estimation is expressed as <span class="math inline">\(E(a\mathbf X + b) = a\,E(\mathbf X) + b\)</span> (the centre is transformed the same way). Then the standard deviation becomes <span class="math inline">\(\sigma_{a\mathbf X + b} = |a|\,\sigma_{\mathbf X}\)</span> (shifting doesn’t change spread; scaling scales it) and the variance becomes <span class="math inline">\(\sigma^2_{a\mathbf X + b} = a^2\,\sigma^2_{\mathbf X}\)</span> (variance is sd squared).</p>
+<p>This means that the standard deviation of the first estimator is <span class="math inline">\(0.5 \cdot p(1-p)/100\)</span>.</p>
+<p>We can summarize the action probabiltities by the definition of the probability distribution with mean <span class="math inline">\(0.5p + 0.25\)</span>, <strong>sd</strong> <span class="math inline">\(0.5\sqrt{p(1-p)/100}\)</span>.</p>
+<p><strong>Estimator <span class="math inline">\(t_2\)</span></strong><br>
+For the second estimator we have more straightforwardly the mean and the known variance <span class="math inline">\(p(1-p)/50\)</span> formula which we have seen before how to estimate in the original decision problem. So we have the probability distribution with mean p and sd <span class="math inline">\(\sqrt {p(1-p)/50}\)</span>.</p>
+<p>Now with the action probabilities in place we could answer the question of the probability of guessing some proportion <span class="math inline">\(\hat p\)</span> given a certain state of nature <span class="math inline">\(p\)</span>. For example if say the true proportion that heard the commercial is 0.45. Then the probability of different guesses can be summarized as follows for the different estimators.</p>
+<p><strong>Risk</strong><br>
+The risk is the expected regret. For the original problem it was expressed by the equation where the top of the equation is equivalent to the expected squared difference from the mean. <span class="math display">\[R(p) = \frac {p(1-p)/100} {p(1-p)} = 0.01\]</span> For the second estimator it is also constant where we can cancel out and get <span class="math display">\[R(p) = \frac {p(1-p)/50} {p(1-p)}\]</span> <span class="math display">\[
+R(p) = \frac 1 {50} = 0.02
+\]</span> The first estimator is different as it depends on the p as we can’t cancel out. <span class="math display">\[R(p, t_1) = 0.0025 + \frac{(0.25 - 0.5p)^2}{p(1-p)}\]</span> It’s interesting that that for some values of <span class="math inline">\(p\)</span> then the estimator <span class="math inline">\(t_1\)</span> is actually superior to the other estimators, while <span class="math inline">\(t_2\)</span> is always dominated by <span class="math inline">\(t_1\)</span> since it just has more data which makes sense.</p>
+<p><img src="images/action-probabilities-and-risk-for-exercise-7-11.png" class="img-fluid"></p>
+<p><strong>Looking back</strong><br>
+Again a difficult problem. One of the keys is that when we are working with estimation we can summarize the action probabilities by the distribution and here a normal distribution is assumed so it’s completely described by the mean and standard deviation what the probability is of each action given a true state of nature.</p>
+<p>Another key idea is <strong>you don’t need to know the true state to compute a risk function, and you shouldn’t estimate it first.</strong> The risk function is a list of “what if” answers, one for every possible state: <em>if</em> the truth were 0.40, <span class="math inline">\(t_1\)</span>’s risk would be 0.0129; <em>if</em> it were 0.45, 0.0050; <em>if</em> it were 0.50, 0.0025; and so on across all <span class="math inline">\(p\)</span>. You never pick one <span class="math inline">\(p\)</span> as the real one. You compute the whole curve and look at it.</p>
+<p>You already did exactly this in Exercise 7.1. Mr.&nbsp;Good doesn’t know θ either, and Table 7.1 has a row for every θ from 28 to 34. Your own note for 7.1 ends with: <em>“the data themselves never enter a risk function.”</em> Same here. The risk function describes how a <em>rule</em> behaves across all possible worlds, before any survey is run. That’s why the exercise gives you no data and no true <span class="math inline">\(p\)</span>: it doesn’t need them.</p>
+<p>Which estimator should the firm actually <em>use</em> is a separate question, and that’s where your instinct about “we don’t know the true state” comes in properly. Neither curve is lower everywhere, so you can’t settle it from the curves alone. You need one of the tools from chapters 5–6:</p>
+<ul>
+<li><strong>Minimax:</strong> compare worst cases. <span class="math inline">\(\hat p\)</span>’s worst is 0.01; <span class="math inline">\(t_1\)</span>’s worst is enormous (near the ends). <span class="math inline">\(\hat p\)</span> wins.</li>
+<li><strong>Bayes:</strong> if the firm has a prior belief that <span class="math inline">\(p\)</span> is very likely near 0.5 (say, from past campaigns), weight the curves by that belief, and <span class="math inline">\(t_1\)</span> might come out ahead.</li>
+</ul>
+<p>In other words, choosing <span class="math inline">\(t_1\)</span> is a bet that <span class="math inline">\(p\)</span> is near 0.5. That bet only makes sense if you have reason to believe it <em>before</em> looking at the data, which is exactly what a prior is.</p>
+</section>
+</section>
+<section id="sec-exercise-7-12" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-12">Exercise 7.12</h2>
+<p>The pulling strength of a randomly selected South Phiggindian is approximately normally distributed with mean <span class="math inline">\(\theta\)</span> and standard deviation 100 lb. A team of 100 randomly selected South Phiggindians barely manage to pull a weight W. Estimate <span class="math inline">\(\theta\)</span>. What is the probability distribution of the estimate?</p>
+<section id="understanding-the-problem-1" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-1">Understanding the problem</h3>
+<p>The unknown: We are asked to estimate some <span class="math inline">\(\theta\)</span> here the pulling strength of a randomly selected South Phiggidian.</p>
+<p>The data: We are told that this random variable is approximately normal distributed with mean <span class="math inline">\(\theta\)</span> and standard deviation 100 lb. We are also told that the team of 100 randomly selected Phiggindians barely manage to pull a weight W.</p>
+<p>We can use this information to make an estimate <span class="math inline">\(T\)</span> of a single individual. Since we are told that the team of 100 randomly selected Phiggindians barely manage to pull the weight <span class="math inline">\(W\)</span> we might assume that a single individual on average is <span class="math inline">\(T = W/100\)</span>. Which is the sample mean <span class="math inline">\(\bar X\)</span>.</p>
+<p>The standard deviation for the whole group is 100 lb, which means the variance is <span class="math inline">\(100^2 = 10.000\)</span>. In order to scale that down to a single observation we can divide by <span class="math inline">\(n\)</span> to obtain <span class="math inline">\(10.000/100 = 100\)</span> and the standard deviation of that is <span class="math inline">\(\sqrt {100} = 10\)</span>.</p>
+<p>Thereby estimate it with the estimator that can summarize it as <span class="math display">\[T = \frac{W}{100} \sim N(\theta,\ 10^2)\]</span> Notice that we always write the estimator outside the definition of the distribution and keep the unknown value inside.</p>
+</section>
+<section id="looking-back" class="level3">
+<h3 class="anchored" data-anchor-id="looking-back">Looking back</h3>
+<p>I still struggle quite a bit with understanding these problems. For example didn’t catch that it was for a single individual and that to get the standard deviation you first had to scale the variance and then divide it down and find the square root.</p>
+</section>
+</section>
+<section id="sec-7-13" class="level2">
+<h2 class="anchored" data-anchor-id="sec-7-13">7.13</h2>
+<p>It is desired to estimate the systematic error <span class="math inline">\(\theta\)</span> (at 10.000 yards) of an optical range finder. The regret is given by <span class="math inline">\(14(T - \theta)^2\)</span>. Let <span class="math inline">\(\bar X\)</span> be the average of <span class="math inline">\(N\)</span> independent observations, each of which has mean 10.000 + <span class="math inline">\(\theta\)</span> and variance 12.</p>
+<ol type="1">
+<li>What is the risk based on the use of <span class="math inline">\(T = \bar X - 10.000\)</span></li>
+<li>Graph the risk as a function of the sample size <span class="math inline">\(N\)</span></li>
+<li>If each observation costs one unit, determine an optimal sample size by graphing risk plus cost of sampling as a function of <span class="math inline">\(N\)</span>.</li>
+</ol>
+<section id="understanding-the-problem-2" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-2">Understanding the problem</h3>
+<p>The unknown is</p>
+<ol type="1">
+<li>The risk based on the use of the estimator <span class="math inline">\(T = \bar X - 10.000\)</span>.</li>
+<li>The graph that shows the risk as a function of sample size <span class="math inline">\(N\)</span>.</li>
+<li>The optimal sample size</li>
+</ol>
+<p>The data we is that there is some optical range finder which behave like a random variable at 10.000 yards such that we can say <span class="math inline">\(\bar X\)</span> is the average of <span class="math inline">\(N\)</span> independent observations, each of which has mean 10.000 + <span class="math inline">\(\theta\)</span> and variance 12.</p>
+<p>We are also told that the regret function in terms of the true state of the systematic error is given by <span class="math inline">\(14(T - \theta)^2\)</span>. Here <span class="math inline">\(T\)</span> is the estimator (action) you choose based on your data.</p>
+<p>It seems intuitive to make an estimator <span class="math inline">\(T = \bar X - 10.000\)</span> since it isolates the variable of focus the systematic error.</p>
+</section>
+<section id="the-plan" class="level3">
+<h3 class="anchored" data-anchor-id="the-plan">The plan</h3>
+<ol type="1">
+<li>Research more on what risk functions are</li>
+<li>Find the risk function</li>
+<li>Graph it</li>
+<li>Find optimal sample</li>
+</ol>
+</section>
+<section id="carrying-out" class="level3">
+<h3 class="anchored" data-anchor-id="carrying-out">Carrying out</h3>
+<p>We can evaluate the estimator <span class="math inline">\(T = \bar X - 10.000\)</span> by evaluating the risk function which is the expected regret so we can write <span class="math display">\[
+R(\theta, T_1) = E_\theta [L(\theta, T_1)] = E_\theta[14(T_1 - \theta)^2]
+\]</span> The expected value of the estimator we can obtain as follows. We write in the estimator and we known that <span class="math inline">\(\bar X\)</span> is equal to <span class="math inline">\(10.000 + \theta\)</span> and hence we can substitute to get the following. <span class="math display">\[E[T] = E[\bar X - 10.000] = (10.000 + \theta) - 10.000 = \theta\]</span> since <span class="math inline">\(E[T] = \theta\)</span> then <span class="math inline">\(T\)</span> is an unbiased estimator of <span class="math inline">\(\theta\)</span>.</p>
+<p>The variance we also plug in <span class="math inline">\(T\)</span> for the formula of variance. So we have <span class="math inline">\(Var(T) = Var(\bar X - 10.000)\)</span>. The constant can drop out completely since if we shift say an entire set of data points 10.000 units they spread or distance between them remain the same. So we can write <span class="math inline">\(Var(\bar X - 10.000)\)</span>. Now we can look at the variance of a sample average.</p>
+<p>Since <span class="math inline">\(\bar X = \frac 1 N (X_1 + X_2 + ... + X_N)\)</span> and all observations are indepedent, pulling the constant <span class="math inline">\(\frac 1 N\)</span> out squares it. <span class="math display">\[
+Var(\bar X) = \frac 1 {N^2} \sum_{i = 1}^N Var(X_i)
+\]</span> The problem states that the variance of each individual observation is 12. Adding 12 together <span class="math inline">\(N\)</span> times yields 12N. So we have <span class="math display">\[
+Var(\bar X) = \frac 1 {N^2}(12N) = \frac {12} {N}
+\]</span> We can divide the risk into variance and bias. The variance is what we have above and measures the dispersion between observations. Bias on the other hand measures how far we are from the true target value.</p>
+<p>We can for example imagine another estimator say a terrible one that guesses <span class="math inline">\(E[T_2] = 10.000\)</span>. The variance here is <span class="math inline">\(Var(T_2) = 0\)</span> because we always guess the same so there is no spread. If we think that regret is only variance this estimator would be perfect.</p>
+<p>But let’s plug it into the regret function: <span class="math inline">\(r(\theta, T_2) = E_\theta[14(T_2 - \theta)^2]\)</span> which we can pull the constant out and replace the expected value of <span class="math inline">\(E_\theta(T_2)\)</span> with 10.000 so we get</p>
+<p><span class="math inline">\(r(\theta, T_2) = 14 (10.000 - \theta)^2]\)</span>. If the true systematic error <span class="math inline">\(\theta\)</span> is actually 50 then the expected regret is <span class="math inline">\(14 \times (10.000 -  50)^2 = 1.386.035\)</span>. So the whole regret comes from bias here.</p>
+<p>Since our estimator has no bias we can find the regret and risk from the variance alone and so we have</p>
+<p><span class="math inline">\(R(\theta, T_1) =  E[(T_1 - \theta)^2] = Var(T_1) + Bias^2\)</span></p>
+<p>Since bias was 0 we get that</p>
+<p><span class="math inline">\(R(\theta, T_1) =  E[(T_1 - \theta)^2] = Var(T_1) + Bias^2 = 14 \times Var(T_1)\)</span></p>
+<p><span class="math inline">\(R(\theta, T_1) =  14 \times \frac {12} {N} = \frac {168} {N}\)</span></p>
+<p>We see that the expected regret is constant and does not depend on the size of the error and drops as the denoniator grows that is as the sample size grows. This is sensible given the fact that more data makes it possible to better estimate and reduce variance of our estimates.</p>
+<p>Graphing risk as a function of the sample size produces.</p>
+<p><img src="images/exercise-7-13-risk-as-a-function-of-n.png" class="img-fluid"></p>
+<p>Now for the third question if a sample cost 1 unit. What we realize from this graph is that we also have to consider cost. While it seems the obvious choice of sampling as much data as possible the cost of doing so increases so the total risk + cost is lowest at around 11-15 with a cost of 26.</p>
+<p><img src="images/exercise-7-13-risk-and-cost-as-a-function-of-n.png" class="img-fluid"></p>
+</section>
+<section id="looking-back-1" class="level3">
+<h3 class="anchored" data-anchor-id="looking-back-1">Looking back</h3>
+<p>I still really struggle with this material. A few things to note</p>
+<ol type="1">
+<li><strong>Variance</strong> is a measure of <em>precision</em> (how close are your guesses to each other?).</li>
+<li><strong>Bias</strong> is a measure of <em>accuracy</em> (how close is the center of your guesses to the actual target?).</li>
+<li><strong>Expected Loss / Regret</strong> is the <em>total error</em> (how far did you miss the target by overall?</li>
+</ol>
+<p>It’s also important to consider cost of sampling data. This is important for data engineers as well as we try to solve problems and sell data and information. Our work and compensation has to atleast be covered by the increased utility or decreaes in risk that our products deliver. It’s simple as that.</p>
+</section>
+</section>
+<section id="sec-exercise-7-14" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-14">Exercise 7.14</h2>
+<p>What is 99% confidence interval for <span class="math inline">\(\theta\)</span> in Example 7.1 when <span class="math inline">\(\sigma_x = 8\)</span> and <span class="math inline">\(n = 64\)</span>?</p>
+<section id="understanding-the-problem-3" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-3">Understanding the problem</h3>
+<p>A confidence interval is a statistical measurement that is defines a set of possible values for a parameter. The statistical method of confidence intervals provide</p>
+<ol type="1">
+<li>A recipe for constructing the range of possible values</li>
+<li>A value for the probability that the method leads to an interval which actually succeeds in bracketing (or convering, or containing) the unknown parameter</li>
+</ol>
+<p>It’s related to hypothesis testing and the formula</p>
+<p><span class="math inline">\(\sigma_{\bar X} = \sigma_X / \sqrt n\)</span>, and <span class="math inline">\(\bar X\)</span> is normal with mean <span class="math inline">\(\theta\)</span>, so</p>
+<p><span class="math display">\[P\left\{-1.96\,\frac{\sigma_X}{\sqrt n} &lt; \bar X - \theta &lt; 1.96\,\frac{\sigma_X}{\sqrt n}\right\} = 0.95\]</span> Which can be read as <em><span class="math inline">\(\bar X\)</span> is within <span class="math inline">\(1.96\,\sigma_X/\sqrt n\)</span> of <span class="math inline">\(\theta\)</span> with probability 0.95</em>; equally, <em><span class="math inline">\(\theta\)</span> is within <span class="math inline">\(1.96\,\sigma_X/\sqrt n\)</span> of <span class="math inline">\(\bar X\)</span></em>, i.e.&nbsp;the random interval</p>
+<p>Since we in this problem want the 99% confidence interval we instead use the formula. We can look the value of t up in a Student’s t distribution with 0.005 degrees of freedom for n = 64 which is 2.576.</p>
+<p>So we can write which is the 99% confidence interval. <span class="math display">\[P\left\{-2.576\,\frac{8}{8} &lt; \bar X - \theta &lt; 2.576\,\frac{8}{8}\right\} = 0.99\]</span></p>
+</section>
+</section>
+<section id="sec-exercise-7-15" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-15">Exercise 7.15</h2>
+<p>What is 99% confidence interval for <span class="math inline">\(\theta\)</span> in Example 7.1 when <span class="math inline">\(\sigma_x\)</span> is unknown and <span class="math inline">\(s_x = 7\)</span> and <span class="math inline">\(n = 9\)</span>? Since <span class="math inline">\(n\)</span> here is small (&lt; 30) we have to use</p>
+<p>Swapping <span class="math inline">\(\sigma_X\)</span> for <span class="math inline">\(s_X\)</span> changes the distribution of the ratio. The quantity <span class="math display">\[t_{n-1} = \frac{\bar X - \theta}{s_X/\sqrt n}\]</span></p>
+<p>follows the <strong><span class="math inline">\(t\)</span> distribution with <span class="math inline">\(n-1\)</span> degrees of freedom</strong> (Appendix D₄; this depends on the <span class="math inline">\(X_i\)</span> being normal). Its tails are fatter than the normal’s because <span class="math inline">\(s_X\)</span> adds noise of its own. For <span class="math inline">\(n = 9\)</span>:</p>
+<p><span class="math display">\[P\left\{-3.355 &lt; \frac{\bar X - \theta}{s_X/\sqrt{9}} &lt; 3.355\right\} = 0.99 \quad\Rightarrow\quad \Gamma^{**} = \left(\bar X - 3.355\,\frac{s_X}{\sqrt{9}},\ \bar X + 3.355\,\frac{s_X}{\sqrt{9}}\right)\]</span> So we can see that when we want a 99% confidence the interval is becoming greater which makes sense.</p>
+</section>
+<section id="sec-exercise-7-16" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-16">Exercise 7.16</h2>
+<p>The proportion of the population of prospective voters favoring candidate <span class="math inline">\(A\)</span> is <span class="math inline">\(p\)</span>. A polling company has taken a random sample of 10.000 of the large population of prospective voters and finds the proportion <span class="math inline">\(\hat p\)</span> of the sample favoring <span class="math inline">\(A\)</span>. We know that <span class="math inline">\(\hat p\)</span> is approximately normally distributed with mean <span class="math inline">\(p\)</span> and standard deviation <span class="math inline">\(\sigma_{\hat p} = \sqrt{[p(1-p)]/n}\)</span>. What is an approximate 95% confidence interval for <span class="math inline">\(p\)</span>? Evaluate the interval for <span class="math inline">\(\hat p = 0.3, 0.4, 0.5\)</span>. Assume n is large and approximate <span class="math inline">\(\sigma_{\hat p} = \sqrt{[\hat p(1- \hat p)]/n}\)</span></p>
+<section id="understanding-the-problem-4" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-4">Understanding the problem</h3>
+<p>In this problem we have a random sample of 10.000 of a large population of prospective voters and that sample finds and estimates the proportion <span class="math inline">\(\hat p\)</span> of the sample favoring <span class="math inline">\(A\)</span>. It’s assumed that the proportion is normally distributed (approximately) with mean <span class="math inline">\(p\)</span> and standard deviation the square root of <span class="math inline">\(p(1-p)/n\)</span>.</p>
+<p>We are then asked for the 95% confidence interval for <span class="math inline">\(p\)</span> and to evaluate it for <span class="math inline">\(\hat p = 0.3, 0.4, 0.5\)</span> assuming <span class="math inline">\(n\)</span> is large and approximating the population standard deviation with the sample <span class="math inline">\(\sigma_{\hat p} = \sqrt{[\hat p(1- \hat p)]/n}\)</span>.</p>
+<p>So what we have to do is to evaluate the 95% confidence interval of the parameter <span class="math inline">\(p\)</span>. This is found by using the statistical formulas for confidence intervals. First i approximate the standard deviation as per the formula above. Then i create the interval and since it’s 95% i multiply 1.96 with the standard deviation. Then i find the confidence interval by subtracting and adding to the sample mean the interval just found.</p>
+<p><img src="images/exercise-7-16-confidence-intervals.png" class="img-fluid"></p>
+</section>
+</section>
+<section id="sec-exercise-7-17" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-17">Exercise 7.17</h2>
+<p>A psychologist is interested in two problems. First he wants to know if Mr.&nbsp;Brown has E S P and, consequently, has probability <span class="math inline">\(p &gt; 1/2\)</span> of guessing the color of a card selected at random from a deck of cards. Second, he wants to know if the proportion of women who prefer a white dress, when given a choice between white and black, exceeds 1/2. For each problem he has accumulated 1000 observations. In which case should he use a lower significance level? Why?</p>
+<section id="understanding-the-problem-5" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-5">Understanding the problem</h3>
+<section id="the-process-of-significance-testing" class="level4">
+<h4 class="anchored" data-anchor-id="the-process-of-significance-testing">The process of significance testing</h4>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>General example of the procedure (not from the book)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A website tests whether a green “buy” button converts better than a red one.</p>
+<ol type="1">
+<li><p><strong>Formulate the hypotheses</strong></p>
+<ul>
+<li><strong>Null hypothesis (<span class="math inline">\(H_0\)</span>):</strong> The button colour has <strong>no effect</strong>. The actual conversion rates are identical, and any observed difference is just random noise.</li>
+<li><strong>Alternative hypothesis (<span class="math inline">\(H_1\)</span>):</strong> The green button is <strong>genuinely better</strong> than the red button.</li>
+</ul></li>
+<li><p><strong>Choose the significance level (<span class="math inline">\(\alpha\)</span>)</strong> We set the standard threshold at <strong><span class="math inline">\(\alpha = 0.05\)</span> (5%)</strong>. This means that if the green button is in fact no better, we accept a 5% chance of wrongly claiming it is.</p></li>
+<li><p><strong>Calculate the test statistic</strong> Because we are comparing proportions between two independent groups, we use a <strong>two-proportion <span class="math inline">\(z\)</span>-test</strong>. Suppose the data give <span class="math inline">\(z = 1.99\)</span>: the observed difference is 1.99 standard deviations from what we would expect under the null hypothesis.</p></li>
+<li><p><strong>Determine the p-value</strong> <span class="math inline">\(z = 1.99\)</span> gives a <strong>one-sided p-value of about 0.023 (2.3%)</strong>.</p>
+<ul>
+<li><em>What this means:</em> If the green button is actually no better than the red one, there is only a <strong>2.3% chance</strong> of seeing a difference this large (or larger) by pure luck.</li>
+</ul></li>
+<li><p><strong>Make a conclusion</strong> Compare the p-value with the significance level: <strong><span class="math inline">\(0.023 &lt; 0.05\)</span> (<span class="math inline">\(p \le \alpha\)</span>)</strong>, so we reject <span class="math inline">\(H_0\)</span>. The logic is: data this extreme would be very unlikely <em>if the null hypothesis were true</em>, so we take the data as evidence against it.</p></li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>What a p-value is not
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The p-value is the probability of data this extreme <strong>given</strong> <span class="math inline">\(H_0\)</span>. It is <em>not</em> the probability that <span class="math inline">\(H_0\)</span> is true given the data. Turning one into the other requires a prior, as in chapter 6’s posterior calculations. This distinction is exactly what drives the answer to this exercise.</p>
+</div>
+</div>
+</section>
+<section id="choice-of-significance-level" class="level4">
+<h4 class="anchored" data-anchor-id="choice-of-significance-level">Choice of significance level</h4>
+<p>The level of significance might change according to the problem at hand. It’s a balance between how much it would cost to reject the null hypothesis and accept the alternative versus reject the alternative and accept the null. This depends on the problem.</p>
+<p>It’s also a matter of the sample size. If there is a large sample then a small significance level is called for. If there is not a great sample size the significance level might need to be larger just to have some chance of accepting the alternative hypothesis. (Here both problems have 1000 observations, so sample size does not separate them.)</p>
+<p>In science we are generally very concerned about not accepting facts which are not true, so we generally have to gather a lot of data and set a strict level of significance as protection against this, which then gives the trade-off of making it very difficult to demonstrate new “facts”.</p>
+<p>So for the two scenarios in this problem we have the first one where <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> are</p>
+<p><span class="math inline">\(H_0\)</span>: <span class="math inline">\(p = 1/2\)</span>, Mr.&nbsp;Brown does not predict the colour better than random guessing<br>
+<span class="math inline">\(H_1\)</span>: <span class="math inline">\(p &gt; 1/2\)</span>, Mr.&nbsp;Brown predicts better than chance (ESP)</p>
+<p>(One-sided: guessing <em>worse</em> than chance is not what the psychologist is testing for.)</p>
+<p>For the second one the hypothesis is whether the proportion of women picking a white over a black dress is larger than 0.5</p>
+<p><span class="math inline">\(H_0\)</span>: <span class="math inline">\(p = 1/2\)</span>, the choice between black and white is equally likely<br>
+<span class="math inline">\(H_1\)</span>: <span class="math inline">\(p &gt; 1/2\)</span>, women prefer a white dress over a black one</p>
+<p>So we can think what error would be most costly in this scenario?</p>
+<ul>
+<li><strong>Type I error (false positive):</strong> You claim there is an effect/difference when there actually isn’t. (Controlled by <span class="math inline">\(\alpha\)</span>.)</li>
+<li><strong>Type II error (false negative):</strong> You miss a real effect/difference because you were too strict.</li>
+</ul>
+</section>
+</section>
+<section id="answer" class="level3">
+<h3 class="anchored" data-anchor-id="answer">Answer</h3>
+<p>The psychologist should use a <strong>lower significance level for the ESP problem</strong>. Two reasons point the same way:</p>
+<ol type="1">
+<li><strong>Cost of a false positive.</strong> Wrongly concluding that Mr.&nbsp;Brown has ESP would be far more consequential than wrongly concluding that women slightly prefer white dresses. ESP would overturn a great deal of established physics and psychology; a mistaken claim about dress preference costs almost nothing.</li>
+<li><strong>Prior plausibility.</strong> Before any data, ESP is extremely implausible, while a mild preference for white (or black) is entirely ordinary. With a very small prior probability on <span class="math inline">\(H_1\)</span>, a result that is “significant at 5%” is still far more likely to be one of the 5% flukes (or a flaw in the experiment) than real ESP, because the p-value is not the probability that <span class="math inline">\(H_0\)</span> is true. To be convinced, the psychologist should demand much stronger evidence, i.e.&nbsp;a much smaller <span class="math inline">\(\alpha\)</span>. (“Extraordinary claims require extraordinary evidence.”)</li>
+</ol>
+<p>For the dress problem neither error is particularly costly and neither answer is implausible beforehand, so a conventional level such as 5% is reasonable.</p>
+<p>This is the point of <a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html#sec-significance-testing">Significance testing</a>: a rational choice of significance level requires contemplating the underlying decision problem, both what each error costs and how believable each state of nature is.</p>
+</section>
+</section>
+<section id="sec-exercise-7-18" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-18">Exercise 7.18</h2>
+<p>A biologist is involved in two experiments concerning the lengths of mouse tails. In one he compares males and females. In the second he compares ordinary mice with mice whose parents’ tails had been cut off. Specify the null hypothesis for the two problems in terms of mean tail lengths.</p>
+<p><strong>Experiment 1: males vs females</strong></p>
+<p><span class="math inline">\(H_0\)</span>: <span class="math inline">\(\mu_{\text{male}} = \mu_{\text{female}}\)</span>, the mean tail length of male and female mice is the same<br>
+<span class="math inline">\(H_1\)</span>: <span class="math inline">\(\mu_{\text{male}} \ne \mu_{\text{female}}\)</span>, the mean tail lengths differ</p>
+<p><strong>Experiment 2: ordinary mice vs mice whose parents’ tails were cut off</strong></p>
+<p><span class="math inline">\(H_0\)</span>: <span class="math inline">\(\mu_{\text{ordinary}} = \mu_{\text{cut-parents}}\)</span>, the mean tail length of ordinary mice and of mice whose parents’ tails were cut off is the same<br>
+<span class="math inline">\(H_1\)</span>: <span class="math inline">\(\mu_{\text{cut-parents}} &lt; \mu_{\text{ordinary}}\)</span>, mice whose parents’ tails were cut off are born with shorter tails</p>
+<p>Note that it is the <em>parents’</em> tails that were cut, not the tails of the mice being measured. The experiment asks whether a characteristic the parents acquired during their lives (a missing tail) is passed on to their offspring. <span class="math inline">\(H_1\)</span> is one-sided because that theory predicts <em>shorter</em> tails; a two-sided alternative is also defensible.</p>
+<p>Given the same number of observations in each experiment, which calls for a lower significance level? Why?</p>
+<p>Well I think we would suspect perhaps that male tails are different from female tails and therefore the level of significance might not need to be that strict because we have a prior belief that it’s likely different.</p>
+<p>Whereas in the second one we would not suspect a difference and thus we would want more evidence that there actually is a difference.</p>
+<section id="answer-1" class="level3">
+<h3 class="anchored" data-anchor-id="answer-1">Answer</h3>
+<p>The <strong>second experiment</strong> calls for the lower significance level. Two reasons point the same way, as in <a href="#sec-exercise-7-17">Exercise 7.17</a>:</p>
+<ol type="1">
+<li><strong>Prior plausibility.</strong> Males and females differ in body size and many other traits, so a difference in mean tail length is quite plausible before any data. Inheritance of acquired characteristics (Lamarckism) contradicts established genetics: cutting off a tail does not change the genes the parents pass on. A “significant” result in experiment 2 is therefore much more likely to be a fluke, or a flaw in the experiment, than a real effect, so we should demand much stronger evidence.</li>
+<li><strong>Cost of a false positive.</strong> Wrongly concluding that male and female tails differ costs little. Wrongly concluding that mutilation is inherited would be a headline claim against a central principle of biology and would send other researchers chasing a false lead.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>This experiment was actually done
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>August Weismann cut off the tails of mice over several generations in the 1880s and found no shortening of the tails in their offspring. It became one of the classic pieces of evidence against the inheritance of acquired characteristics.</p>
+</div>
+</div>
+<p>The general lesson, as in <a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html#sec-significance-testing">Significance testing</a>: the significance level should reflect the underlying decision problem, both what a wrong rejection would cost and how believable the alternative is beforehand.</p>
+</section>
+</section>
+<section id="sec-exercise-7-19" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-19">Exercise 7.19</h2>
+<p>Derive 0.01 significance level tests for Examples 7.5 and 7.6. Present a 20% significance level test for the teacher who suspects his students of falsifying the data.</p>
+<section id="understanding-the-problem-6" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-6">Understanding the problem</h3>
+<p>Example 7.5 is about the psychologist who studies Mr.&nbsp;Brown who claims to have ESP and consequently the ability to predict the color of a card selected at random from a deck with probability &gt; 0.5. The experiment consist of 10.000 trials.</p>
+<p><span class="math inline">\(H_0\)</span> : <span class="math inline">\(p\)</span> is equal to 0.5<br>
+<span class="math inline">\(H_1\)</span> : <span class="math inline">\(p &gt; 0.5\)</span></p>
+<p>We expect the proportion <span class="math inline">\(p\)</span> to be 0.50. The standard error is <span class="math inline">\(SE = \sqrt \frac {P_0 \times (1 - P_0)} {n}\)</span>. Pluggin in the numbers we get <span class="math inline">\(SE = 0.005\)</span> or 0.5%. Since we want a 0.01 significance level we use 2.326 standard deviations above the mean, since we only test if p &gt; 0.5.</p>
+<p>So the cutoff is <span class="math inline">\(0.5 + (2.326 \times 0.005) = 0.5116\)</span>. So we can say we woud only accept the alternative hypothesis if the person can guess more than 5116 cards correctly.</p>
+<p>Example 7.6 is whether a coin is well balanced.</p>
+<p><span class="math inline">\(H_0\)</span> : <span class="math inline">\(p\)</span> is equal to 0.5<br>
+<span class="math inline">\(H_1\)</span> : <span class="math inline">\(p \neq 0.5\)</span></p>
+<p>So in this case we have a two-sided test. In this case that means the Z-score is 2.576.</p>
+<p>The upper cutoff is <span class="math inline">\(0.5 + (2.576 \times  0.005) = 0.5129\)</span><br>
+The lower cutoff is <span class="math inline">\(0.5 - (2.576 \times 0.005) = 0.4871\)</span></p>
+<p>So if the number of heads either lies above 5129 or below 4871 after 10.000 trials we would accept the alternative hypothesis.</p>
+<p>In this third example we are trying to test if the data is faked which is when the data looks to perfect. For example a student might write down 5.001 heads would look real. We can therefore setup the null and alternative hypothesis as</p>
+<ul>
+<li><strong>The Null Hypothesis <span class="math inline">\(H_0\)</span>:</strong> The data is <strong>genuine</strong> <span class="math inline">\(p = 0.5\)</span> with normal random variation.</li>
+<li><strong>The Rejection Region:</strong> Instead of rejecting because a score is too high or too low, the instructor rejects <span class="math inline">\(H_0\)</span> if the data is <strong>too close to exactly 0.5</strong>.</li>
+</ul>
+<p>In this problem a 20% significance level is chosen. This means that the probability or risk of making a Type I error—which means accidentally rejecting the null hypothesis when it is actually true. In other words, a 20% significance level means there is a <strong>20% chance that the instructor will falsely accuse an innocent student of cheating</strong>. Usually, scientists use a strict 5% (α = 0.05) or 1% (α = 0.01) significance level because they want to be absolutely sure before claiming a discovery.</p>
+<p>However, in fraud detection, a high significance level like 20% is deliberately chosen for two reasons:</p>
+<ul>
+<li><strong>To Cast a Wide Net:</strong> It makes the test highly sensitive. Humans are incredibly bad at faking randomness and almost always cluster in the exact center. A 20% significance level creates a wider “trap” to catch them.</li>
+<li><strong>Screening Tool vs.&nbsp;Final Verdict:</strong> In the real world, a test like this is used as an initial screen. If a student falls into that 20% zone, the instructor doesn’t immediately fail them; instead, they might ask the student to perform the flips again under supervision.</li>
+</ul>
+<p>In this case we are testing whether the data lies within 10% of the exact center 0.5 and this produces the z-score of 0.253. The z-score indicates how much a given value differes from the standard deviation. For a normal distribution with mean and standard deviation of any data value <span class="math inline">\(x\)</span> is given by</p>
+<p><span class="math display">\[Z = \frac {x - \mu} {\sigma}\]</span> The above formula recenters the data around a mean of 0 and a standard deviation of 1, so that we can compare all normal distributions.</p>
+<p>We have<br>
+The upper cutoff: <span class="math inline">\(0.5 + (0.253 \times 0.005) = 0.501265\)</span><br>
+The lower cutoff: <span class="math inline">\(0.5 - (0.253 \times 0.005) = 0.498735\)</span></p>
+<p>If the students have the number of heads between 4987.35 and 5012.65 then we suspect that the data has been faked. Which means we reject the null hypothesis. If it’s outside of that we suspect that the data is proper and not faked.</p>
+</section>
+</section>
+<section id="sec-exercise-7-20" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-20">Exercise 7.20</h2>
+<p>For example 7.1 present a 0.05 significance level test of the hypothesis that the cord is satisfactory, i.e, state the null hypothesis <span class="math inline">\(H: \theta = 32\)</span> and reject if the evidence indicates that the cord is unsatisfactory.</p>
+<section id="understanding-the-problem-7" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-7">Understanding the problem</h3>
+<p>In example 7.1 we had Mr.&nbsp;Good who was manufacturing using cord he bought. The null hypothesis assumes that the cord is satisfactory with <span class="math inline">\(\theta = 32\)</span>. The alternative hypothesis is that the cord is not satisfactory i.e.</p>
+<p><span class="math inline">\(H_0: \theta = 32\)</span><br>
+<span class="math inline">\(H_1 : \theta &lt; 32\)</span></p>
+<p>In this case we are testing the left side of the center and if the data can reject the null hypothesis with a 5% significance level. This means we are satisfied with a 5% probability of rejecting the null hypothesis while it’s actually true. That is to say that the mean strength of the fiber in the cord is not satisfactory where it actually is. This is a one-tailed test as we only are interested in the rejection region on the left side of the mean.</p>
+<p>The next thing is to find the Z-score tells how much <em>how many Standard Errors away from the expected baseline the sample result will be allowed</em>.</p>
+<p>Now for the one-tailed z-test we look up the 0.05 significance level and it’s 1.645. Since we are working only with the left side of the center the z-score will be negative standard deviatons away from the mean therefore -1.645.</p>
+<p>In order to translate this into grams we need the standard error.</p>
+<p>The standard error in this case is <span class="math display">\[SE = \frac {\sigma} {\sqrt n}\]</span> Using the values we have this is <span class="math display">\[
+SE = \frac 8 {\sqrt 64} = \frac 8 8 = 1
+\]</span> The standard error of <strong>1.0</strong> tells you that if the true population mean is exactly 32, a random group of 64 subjects will yield a sample mean that typically bounces only between <strong>31 and 33</strong> due to pure chance. Now that we have the standard error.</p>
+<p>We get the result as <span class="math inline">\(32 -1.645 \times 1 = 30.375\)</span>. That is if the sample mean is below 30.375 we reject the null hypothesis with 95% probability.</p>
+</section>
+</section>
+<section id="sec-exercise-7-21" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-21">Exercise 7.21</h2>
+<p>Mr.&nbsp;Brown does very poorly in a preliminary ESP experiment. He claims that on some days he has negative ESP and <span class="math inline">\(p &lt; 0.5\)</span>. How should the next day’s experiment be analyzed?</p>
+<section id="understanding-the-problem-8" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-8">Understanding the problem</h3>
+<p>Well then you can have the null hypothesis that <span class="math inline">\(p = 0.5\)</span> and the alternative that <span class="math inline">\(p \neq 0.5\)</span> so it could be in either directions.</p>
+</section>
+</section>
+<section id="sec-exercise-7-22" class="level2">
+<h2 class="anchored" data-anchor-id="sec-exercise-7-22">Exercise 7.22</h2>
+<p>State a 0.01 significance level test of <span class="math inline">\(H : p = 0.2\)</span> based on 400 observations where rejection is desired if <span class="math inline">\(p\)</span> is far from 0.2 in either direction.</p>
+<section id="understand-the-problem" class="level3">
+<h3 class="anchored" data-anchor-id="understand-the-problem">Understand the problem</h3>
+<p>Again here we are just asked to set up a test. Writing up the hypothesis and the rules for when i’d reject.</p>
+<p>So first we have the hypothesis</p>
+<p><span class="math inline">\(H_0 : p = 0.2\)</span><br>
+<span class="math inline">\(H_1 : p \neq 0.2\)</span></p>
+<p>In order to write the rules for rejection we need the z-score and in this case it’s a 0.01 significance level two-tailed. We are basically looking for data that indicates that the null hypothesis that p = 0.2 would have 1% probability.</p>
+<p>We can find the z-score by using the <span class="math inline">\(NORM.S.INV\)</span> function in excel which basically finds the number of standard deviatons away from the mean we would need to reject the null hypothesis with this significance level. Alternatively we can look it up in t table as 2.5758</p>
+<p>Now to convert it to the proportion we need the standard error.<br>
+<span class="math inline">\(SE = \sqrt \frac {0.2 \times (1 - 0.2)} {400} = 0.02\)</span></p>
+<p>This means that a standard deviation corresponds to 0.02 proportion.</p>
+<p><img src="images/exercise-7-20.png" class="img-fluid" alt="Exercise 7.22"></p>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../books/elementary-decision-theory/07-classical-statistics/notes.html" class="pagination-link" aria-label="Notes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Notes</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../books/elementary-decision-theory/08-models/notes.html" class="pagination-link" aria-label="Notes">
+        <span class="nav-page-text">Notes</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
