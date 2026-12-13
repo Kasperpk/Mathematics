@@ -137,7 +137,7 @@ window.Quarto = {
 </header>
 
 
-<p><strong>Source:</strong> <em>author, title, edition, chapter — to be filled in</em></p>
+<p><strong>Source:</strong> <em>Kasper, Utility and descriptive statistics</em></p>
 <p><strong>Date:</strong></p>
 <hr>
 <section id="notation-and-conventions" class="level2">
@@ -184,7 +184,7 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p><strong>Theorem (to be stated).</strong></p>
 </blockquote>
-<div id="31c63441" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:21.623660Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:21.623397Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:21.949954Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:21.949130Z&quot;}}" data-execution_count="1">
+<div id="31c63441" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:21.623660Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:21.623397Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:21.949954Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:21.949130Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sympy <span class="im">import</span> Eq, Rational, solve, symbols</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math, pandas <span class="im">as</span> pd, matplotlib.pyplot <span class="im">as</span> plt, numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -320,7 +320,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="execution">Execution</h3>
 <p>So if <span class="math inline">\(u(P_0) = -3\)</span> is transformed to <span class="math inline">\(0\)</span> and <span class="math inline">\(u(P_1) = 5\)</span> is transformed to 1 then we must have that the difference of 8 covers the spectrum 0-1. It means the number <span class="math inline">\(-3 + 4 = 1\)</span> is halfway at 0.5 and each 0.1 increment is equal to an increase of 0.8 in utility. This means the function that describes it is <span class="math inline">\(f(x) = 0.8x -3\)</span> where x is the number between 0 and 1.</p>
 <p><strong>Looking back.</strong> <em>Can I check the result against the data? Does it lie where it must? Can I obtain it another way?</em></p>
-<div id="9cbe12b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.265469Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.264713Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.268374Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.267478Z&quot;}}" data-execution_count="8">
+<div id="9cbe12b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.265469Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.264713Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.268374Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.267478Z&quot;}}">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looking back (4.2): assert the result against the given data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <hr>
@@ -350,9 +350,6 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="execution-1">Execution</h3>
 <p>The relationship between the utility functions might be related to the change between <span class="math inline">\(P_0\)</span> and <span class="math inline">\(P_1\)</span>. For <span class="math inline">\(w\)</span> it grows with 4 and for <span class="math inline">\(u\)</span> it grows with 8, so we can say that <span class="math inline">\(u = 2w\)</span></p>
 <p><strong>Looking back.</strong> <em>Can I check the result against the data? Does it lie where it must? Can I obtain it another way?</em></p>
-<div id="1848b246" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-28T16:11:22.270206Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-28T16:11:22.269999Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-28T16:11:22.272892Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-28T16:11:22.272558Z&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looking back (4.3): assert the result against the given data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <hr>
 </section>
 </section>
@@ -367,30 +364,30 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="understanding-the-problem-3">Understanding the problem</h3>
 <p>In this problem i have to consider different bet size given his initial starting point of 8000 dollars. That is a 2-1 odds means that he will win twice as much as he loose. We know that his present utility is 1, so that is what we have to compare to figure out if he should take the bet or not.</p>
 <div id="f4604198" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> {<span class="dv">0</span>: <span class="dv">0</span>, <span class="dv">750</span>: <span class="fl">0.02</span>, <span class="dv">1000</span>: <span class="fl">0.03</span>, <span class="dv">1500</span>: <span class="fl">0.5</span>, <span class="dv">2000</span>: <span class="fl">0.66</span>,</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>             <span class="dv">2500</span>: <span class="dv">1</span>, <span class="dv">3000</span>: <span class="fl">1.5</span>, <span class="dv">3500</span>: <span class="fl">0.2</span>, <span class="dv">4000</span>: <span class="fl">0.25</span>,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>             <span class="dv">4500</span>: <span class="fl">0.3</span>, <span class="dv">5000</span>: <span class="fl">0.4</span>, <span class="dv">5500</span>: <span class="fl">0.5</span>, <span class="dv">6000</span>: <span class="fl">0.65</span>,</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>             <span class="dv">6500</span>: <span class="fl">0.8</span>, <span class="dv">7000</span>: <span class="fl">0.85</span>, <span class="dv">7500</span>: <span class="fl">0.95</span>, <span class="dv">8000</span>: <span class="dv">1</span>,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>             <span class="dv">8250</span>: <span class="fl">1.03</span>, <span class="dv">8500</span>: <span class="fl">1.05</span>, <span class="dv">9000</span>: <span class="fl">1.1</span>, <span class="dv">9500</span>: <span class="fl">1.15</span>, </span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>             <span class="dv">10000</span>: <span class="fl">1.2</span>, <span class="dv">10500</span>: <span class="fl">1.25</span>, <span class="dv">11000</span>: <span class="fl">1.28</span>, <span class="dv">12000</span>: <span class="fl">1.33</span>,</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>             <span class="dv">13000</span>: <span class="fl">1.38</span>, <span class="dv">14000</span>: <span class="fl">1.42</span>, <span class="dv">15000</span>: <span class="fl">1.45</span>, <span class="dv">16000</span>: <span class="fl">1.45</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> {<span class="dv">0</span>: <span class="dv">0</span>, <span class="dv">750</span>: <span class="fl">0.02</span>, <span class="dv">1000</span>: <span class="fl">0.03</span>, <span class="dv">1500</span>: <span class="fl">0.5</span>, <span class="dv">2000</span>: <span class="fl">0.66</span>,</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>             <span class="dv">2500</span>: <span class="dv">1</span>, <span class="dv">3000</span>: <span class="fl">1.5</span>, <span class="dv">3500</span>: <span class="fl">0.2</span>, <span class="dv">4000</span>: <span class="fl">0.25</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>             <span class="dv">4500</span>: <span class="fl">0.3</span>, <span class="dv">5000</span>: <span class="fl">0.4</span>, <span class="dv">5500</span>: <span class="fl">0.5</span>, <span class="dv">6000</span>: <span class="fl">0.65</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>             <span class="dv">6500</span>: <span class="fl">0.8</span>, <span class="dv">7000</span>: <span class="fl">0.85</span>, <span class="dv">7500</span>: <span class="fl">0.95</span>, <span class="dv">8000</span>: <span class="dv">1</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>             <span class="dv">8250</span>: <span class="fl">1.03</span>, <span class="dv">8500</span>: <span class="fl">1.05</span>, <span class="dv">9000</span>: <span class="fl">1.1</span>, <span class="dv">9500</span>: <span class="fl">1.15</span>, </span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>             <span class="dv">10000</span>: <span class="fl">1.2</span>, <span class="dv">10500</span>: <span class="fl">1.25</span>, <span class="dv">11000</span>: <span class="fl">1.28</span>, <span class="dv">12000</span>: <span class="fl">1.33</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>             <span class="dv">13000</span>: <span class="fl">1.38</span>, <span class="dv">14000</span>: <span class="fl">1.42</span>, <span class="dv">15000</span>: <span class="fl">1.45</span>, <span class="dv">16000</span>: <span class="fl">1.45</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="8ae1c6ef" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>starting_value <span class="op">=</span> <span class="dv">8000</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>probability <span class="op">=</span> <span class="fl">0.5</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>stakes <span class="op">=</span> [(<span class="dv">500</span>,<span class="dv">1000</span>), </span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">1000</span>,<span class="dv">2000</span>), </span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">2000</span>,<span class="dv">4000</span>), </span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">3000</span>, <span class="dv">6000</span>), </span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">4000</span>,<span class="dv">8000</span>)]</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>utility_list <span class="op">=</span> []</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>bet <span class="op">=</span> []</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lose, win <span class="kw">in</span> stakes: </span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    expected_utility <span class="op">=</span> probability <span class="op">*</span> utilities[starting_value <span class="op">-</span> lose] <span class="op">+</span> probability <span class="op">*</span> utilities[starting_value <span class="op">+</span> win]</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(lose, win, <span class="bu">round</span>(expected_utility,<span class="dv">2</span>), expected_utility <span class="op">&gt;</span> utilities[starting_value])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>starting_value <span class="op">=</span> <span class="dv">8000</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>probability <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>stakes <span class="op">=</span> [(<span class="dv">500</span>,<span class="dv">1000</span>), </span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">1000</span>,<span class="dv">2000</span>), </span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">2000</span>,<span class="dv">4000</span>), </span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">3000</span>, <span class="dv">6000</span>), </span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>          (<span class="dv">4000</span>,<span class="dv">8000</span>)]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>utility_list <span class="op">=</span> []</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>bet <span class="op">=</span> []</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lose, win <span class="kw">in</span> stakes: </span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    expected_utility <span class="op">=</span> probability <span class="op">*</span> utilities[starting_value <span class="op">-</span> lose] <span class="op">+</span> probability <span class="op">*</span> utilities[starting_value <span class="op">+</span> win]</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(lose, win, <span class="bu">round</span>(expected_utility,<span class="dv">2</span>), expected_utility <span class="op">&gt;</span> utilities[starting_value])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>500 1000 1.02 True
 1000 2000 1.02 True
@@ -420,17 +417,17 @@ window.Quarto = {
 <p>Mr.&nbsp;Campbell has 4000 dollars and utility 0.25. He is offered a bet which yields him 6000 with probability <span class="math inline">\(p\)</span> and 2000 with probability 1-<span class="math inline">\(p\)</span>. For what value of <span class="math inline">\(p\)</span> is he indifferent about accepting the bet?</p>
 <p>To solve this we simply love the equation <span class="math inline">\(u(6000) \times p + u(2000) \times (1-p) = 0.25\)</span></p>
 <div id="621bfe46" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>u_4000 <span class="op">=</span> <span class="fl">0.25</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>u_6000 <span class="op">=</span> <span class="fl">0.65</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>u_2000 <span class="op">=</span> <span class="fl">0.066</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> symbols(<span class="st">'p'</span>)</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>equation <span class="op">=</span> Eq(u_6000 <span class="op">*</span> p <span class="op">+</span> u_2000 <span class="op">*</span> (<span class="dv">1</span><span class="op">-</span>p), <span class="fl">0.25</span>)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>solution <span class="op">=</span> solve(equation, p)</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>u_4000 <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>u_6000 <span class="op">=</span> <span class="fl">0.65</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>u_2000 <span class="op">=</span> <span class="fl">0.066</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> symbols(<span class="st">'p'</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>equation <span class="op">=</span> Eq(u_6000 <span class="op">*</span> p <span class="op">+</span> u_2000 <span class="op">*</span> (<span class="dv">1</span><span class="op">-</span>p), <span class="fl">0.25</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>solution <span class="op">=</span> solve(equation, p)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(solution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[0.315068493150685]</code></pre>
 </div>
@@ -440,12 +437,12 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="exercise-4.8">Exercise 4.8</h2>
 <p>The prospect <span class="math inline">\(P\)</span> is a mixture of <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> and <span class="math inline">\(P_3\)</span> with probabilities <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.5\)</span> and <span class="math inline">\(0.3\)</span>. If <span class="math inline">\(P_1\)</span>, <span class="math inline">\(P_2\)</span> and <span class="math inline">\(P_3\)</span> have utilities 4,8 and 16. Find <span class="math inline">\(u(P)\)</span></p>
 <div id="3ed926b7" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>]</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> [<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>]</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>u_p <span class="op">=</span> math.sumprod(probabilities, utilities)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The utility of the prospect P is </span><span class="sc">{</span>u_p<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> [<span class="fl">0.2</span>, <span class="fl">0.5</span>, <span class="fl">0.3</span>]</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> [<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>u_p <span class="op">=</span> math.sumprod(probabilities, utilities)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The utility of the prospect P is </span><span class="sc">{</span>u_p<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>The utility of the prospect P is 9.6</code></pre>
 </div>
@@ -455,16 +452,16 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="exercise-4.9">Exercise 4.9</h2>
 <p>Draw reasonable utility functions for Albert, Bertram and Charles for money gifts up to $10. Albert and Bertram have no cash. Albert would spend all he recieved on beer to drink tonight. Bertram would love to go to the big game (entrance free $5). Charles owns a bank and could always use more money.</p>
 <div id="84d590ea" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gift"</span>: [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>],</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Albert"</span>: [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">6.5</span>, <span class="fl">7.5</span>, <span class="fl">8.3</span>, <span class="fl">8.9</span>, <span class="fl">9.3</span>, <span class="fl">9.6</span>, <span class="fl">9.8</span>, <span class="dv">10</span>],</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Bertram"</span>: [<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="dv">9</span>, <span class="fl">9.2</span>, <span class="fl">9.4</span>, <span class="fl">9.6</span>, <span class="fl">9.8</span>, <span class="dv">10</span>],</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Charles"</span>: [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>]</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>dataframe <span class="op">=</span> pd.DataFrame(data)</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>dataframe.plot(x<span class="op">=</span><span class="st">"Gift"</span>, subplots<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span>(<span class="dv">1</span>,<span class="dv">3</span>), marker<span class="op">=</span><span class="st">"o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gift"</span>: [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>],</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Albert"</span>: [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">6.5</span>, <span class="fl">7.5</span>, <span class="fl">8.3</span>, <span class="fl">8.9</span>, <span class="fl">9.3</span>, <span class="fl">9.6</span>, <span class="fl">9.8</span>, <span class="dv">10</span>],</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Bertram"</span>: [<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.4</span>, <span class="dv">9</span>, <span class="fl">9.2</span>, <span class="fl">9.4</span>, <span class="fl">9.6</span>, <span class="fl">9.8</span>, <span class="dv">10</span>],</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Charles"</span>: [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>]</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>dataframe <span class="op">=</span> pd.DataFrame(data)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>dataframe.plot(x<span class="op">=</span><span class="st">"Gift"</span>, subplots<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span>(<span class="dv">1</span>,<span class="dv">3</span>), marker<span class="op">=</span><span class="st">"o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="30">
 <pre><code>array([[&lt;Axes: xlabel='Gift'&gt;, &lt;Axes: xlabel='Gift'&gt;,
         &lt;Axes: xlabel='Gift'&gt;]], dtype=object)</code></pre>
@@ -472,7 +469,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Exercises_files/figure-html/cell-15-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="Exercises_files/figure-html/cell-14-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -480,26 +477,26 @@ window.Quarto = {
 <p>Based on these three different decision makers situation they have different utility functions from the money gift. Albert would get a lot of utility to begin with because he could go an drink beers and a beer is giving him alot of utility although at some point the utility from one extra beer diminishes which is why the curve rounds. Bertram wants to go the big game which costs 5 dollars and so the first 4 dollars brings in less utility than for Albert. However after 5 dollars the utility jumps since he can then go to the game. Finally there is Charles who have a bank and just always could use extra money so whether it’s 1,2,3 or whatever amount it will bring that in, in utility as well so the utility function is linear.</p>
 <p>Alternatively one could have used a mathematical function to describe the utility function for each decision maker. For example Alberts diminishing returns could be modeled by a quadratic function. Bertrams function is increasing at 5 and in all other increments it’s not increasing alot. Finally Charles is just a linear function</p>
 <div id="b3b95528" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>gift <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">201</span>)  <span class="co"># fine grid so Bertram's jump is drawn sharply</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Albert"</span>:  np.sqrt(gift <span class="op">/</span> <span class="dv">10</span>),                <span class="co"># concave: diminishing value of beer</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Bertram"</span>: np.where(gift <span class="op">&gt;=</span> <span class="dv">5</span>, <span class="fl">0.9</span>, <span class="fl">0.0</span>)      <span class="co"># jump when he can afford the ticket</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>               <span class="op">+</span> <span class="fl">0.01</span> <span class="op">*</span> gift,                     <span class="co"># leftover money is worth a little</span></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Charles"</span>: gift <span class="op">/</span> <span class="dv">10</span>,                         <span class="co"># linear: every dollar worth the same</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>pd.Index(gift, name<span class="op">=</span><span class="st">"Money gift ($)"</span>))</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The "Excel" view: utility at whole-dollar amounts</span></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>display(df.loc[<span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">11</span>)].<span class="bu">round</span>(<span class="dv">2</span>))</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, name <span class="kw">in</span> <span class="bu">zip</span>(axes, df.columns):</span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    ax.plot(df.index, df[name])</span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    ax.set_title(name)</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Money gift ($)"</span>)</span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Utility"</span>)</span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>gift <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">201</span>)  <span class="co"># fine grid so Bertram's jump is drawn sharply</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Albert"</span>:  np.sqrt(gift <span class="op">/</span> <span class="dv">10</span>),                <span class="co"># concave: diminishing value of beer</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Bertram"</span>: np.where(gift <span class="op">&gt;=</span> <span class="dv">5</span>, <span class="fl">0.9</span>, <span class="fl">0.0</span>)      <span class="co"># jump when he can afford the ticket</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>               <span class="op">+</span> <span class="fl">0.01</span> <span class="op">*</span> gift,                     <span class="co"># leftover money is worth a little</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Charles"</span>: gift <span class="op">/</span> <span class="dv">10</span>,                         <span class="co"># linear: every dollar worth the same</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>}, index<span class="op">=</span>pd.Index(gift, name<span class="op">=</span><span class="st">"Money gift ($)"</span>))</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># The "Excel" view: utility at whole-dollar amounts</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>display(df.loc[<span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">11</span>)].<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, name <span class="kw">in</span> <span class="bu">zip</span>(axes, df.columns):</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    ax.plot(df.index, df[name])</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    ax.set_title(name)</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Money gift ($)"</span>)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Utility"</span>)</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 
@@ -594,7 +591,7 @@ window.Quarto = {
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Exercises_files/figure-html/cell-16-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="Exercises_files/figure-html/cell-15-output-2.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -638,33 +635,70 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="exercise-4.12">Exercise 4.12</h2>
 <p>Let <span class="math inline">\(k\)</span> be the set of points in the plane. That is, <span class="math inline">\(k = \{(x,y)\}: \text{x and y are numbers}\)</span>. Represent the sets <span class="math inline">\(A_1 = \{(x,y): x^2 + y^2 \leq 4\}\)</span>, <span class="math inline">\(A_2 = \{(x,y): (x-1)^2 + (y-2)^2 \leq 1\}\)</span> and their union geomtrically.</p>
 <div id="a07b4f7b" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># np.meshgrid(x, y): Creates two 2D arrays representing every (x, y) point on your canvas.</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>X,Y <span class="op">=</span> np.meshgrid(x,y)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluates the inequality at every single point, converting True to 1 and False to 0</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span> <span class="op">&lt;=</span> <span class="dv">4</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Tells contourf to only shade the region where the value </span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="co"># is between 0.5 and 1 (i.e., where the condition is True)</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>plt.contourf(X,Y,Z, levels<span class="op">=</span>[<span class="fl">0.5</span>, <span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'skyblue'</span>], alpha<span class="op">=</span><span class="fl">.06</span>)</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a><span class="co">#  Draws the exact boundary line. If you were plotting a strict inequality </span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="co"># (&lt; instead of &lt;=), you could pass linestyles='dashed' here to show a dashed boundary</span></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span>, levels<span class="op">=</span>[<span class="dv">4</span>], colors<span class="op">=</span>[<span class="st">'blue'</span>], linewidths<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)  <span class="co"># x-axis</span></span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)  <span class="co"># y-axis</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>plt.gca().set_aspect(<span class="st">'equal'</span>)  <span class="co"># Keeps the circle from looking like an oval</span></span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="vs">r'Region for </span><span class="dv">$</span><span class="vs">x</span><span class="dv">^</span><span class="vs">2 </span><span class="op">+</span><span class="vs"> y</span><span class="dv">^</span><span class="vs">2 </span><span class="er">\</span><span class="vs">leq 4</span><span class="dv">$</span><span class="vs">'</span>)</span>
+<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x'</span>)</span>
+<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y'</span>)</span>
+<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a>plt.show</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Exercises_files/figure-html/cell-17-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>It makes a lot of sense that the boundary becomes a circle with boundary coordinates connecting the points (-2, 0), (2, 0), (0, -2) and (0, 2).</p>
+<div id="00283b68" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">400</span>)</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co"># np.meshgrid(x, y): Creates two 2D arrays representing every (x, y) point on your canvas.</span></span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>X,Y <span class="op">=</span> np.meshgrid(x,y)</span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluates the inequality at every single point, converting True to 1 and False to 0</span></span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span> <span class="op">&lt;=</span> <span class="dv">4</span></span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Tells contourf to only shade the region where the value </span></span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="co"># is between 0.5 and 1 (i.e., where the condition is True)</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>expr <span class="op">=</span> (X <span class="op">-</span> <span class="dv">1</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> (Y <span class="op">-</span> <span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> expr <span class="op">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>plt.contourf(X, Y, Z, levels<span class="op">=</span>[<span class="fl">0.5</span>, <span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'lightcoral'</span>], alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, expr, levels<span class="op">=</span>[<span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'darkred'</span>], linewidths<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>plt.contourf(X,Y,Z, levels<span class="op">=</span>[<span class="fl">0.5</span>, <span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'skyblue'</span>], alpha<span class="op">=</span><span class="fl">.06</span>)</span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="co">#  Draws the exact boundary line. If you were plotting a strict inequality </span></span>
-<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="co"># (&lt; instead of &lt;=), you could pass linestyles='dashed' here to show a dashed boundary</span></span>
-<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span>, levels<span class="op">=</span>[<span class="dv">4</span>], colors<span class="op">=</span>[<span class="st">'blue'</span>], linewidths<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)  <span class="co"># x-axis</span></span>
-<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)  <span class="co"># y-axis</span></span>
-<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>plt.gca().set_aspect(<span class="st">'equal'</span>)  <span class="co"># Keeps the circle from looking like an oval</span></span>
-<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="vs">r'Region for </span><span class="dv">$</span><span class="vs">x</span><span class="dv">^</span><span class="vs">2 </span><span class="op">+</span><span class="vs"> y</span><span class="dv">^</span><span class="vs">2 </span><span class="er">\</span><span class="vs">leq 4</span><span class="dv">$</span><span class="vs">'</span>)</span>
-<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x'</span>)</span>
-<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y'</span>)</span>
-<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>plt.show</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional: Plot the center point (1, 2)</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="dv">1</span>, <span class="dv">2</span>, <span class="st">'ko'</span>, label<span class="op">=</span><span class="st">'Center (1, 2)'</span>)</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Formatting</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>plt.gca().set_aspect(<span class="st">'equal'</span>)</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="vs">r'Set </span><span class="dv">$</span><span class="vs">A_2 = </span><span class="ch">\{</span><span class="kw">(</span><span class="vs">x,y</span><span class="kw">)</span><span class="vs">: </span><span class="kw">(</span><span class="vs">x-1</span><span class="kw">)</span><span class="dv">^</span><span class="vs">2 </span><span class="op">+</span><span class="vs"> </span><span class="kw">(</span><span class="vs">y-2</span><span class="kw">)</span><span class="dv">^</span><span class="vs">2 </span><span class="er">\</span><span class="vs">leq 1</span><span class="ch">\}</span><span class="dv">$</span><span class="vs">'</span>)</span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x'</span>)</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y'</span>)</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -673,82 +707,45 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>It makes a lot of sense that the boundary becomes a circle with boundary coordinates connecting the points (-2, 0), (2, 0), (0, -2) and (0, 2).</p>
-<div id="00283b68" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">400</span>)</span>
+<div id="1d40eed6" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># np.meshgrid(x, y): Creates two 2D arrays representing every (x, y) point on your canvas.</span></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>X,Y <span class="op">=</span> np.meshgrid(x,y)</span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluates the inequality at every single point, converting True to 1 and False to 0</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>expr <span class="op">=</span> (X <span class="op">-</span> <span class="dv">1</span>) <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> (Y <span class="op">-</span> <span class="dv">2</span>) <span class="op">**</span> <span class="dv">2</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> expr <span class="op">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>expr1 <span class="op">=</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>A1 <span class="op">=</span> expr1 <span class="op">&lt;=</span> <span class="dv">4</span></span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>plt.contourf(X, Y, Z, levels<span class="op">=</span>[<span class="fl">0.5</span>, <span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'lightcoral'</span>], alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, expr, levels<span class="op">=</span>[<span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'darkred'</span>], linewidths<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional: Plot the center point (1, 2)</span></span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="dv">1</span>, <span class="dv">2</span>, <span class="st">'ko'</span>, label<span class="op">=</span><span class="st">'Center (1, 2)'</span>)</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>expr2 <span class="op">=</span> (X <span class="op">-</span> <span class="dv">1</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (Y<span class="op">-</span><span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> expr2 <span class="op">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>union_set <span class="op">=</span> A1 <span class="op">|</span> A2</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">7</span>))</span>
 <span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Formatting</span></span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>plt.gca().set_aspect(<span class="st">'equal'</span>)</span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="vs">r'Set </span><span class="dv">$</span><span class="vs">A_2 = </span><span class="ch">\{</span><span class="kw">(</span><span class="vs">x,y</span><span class="kw">)</span><span class="vs">: </span><span class="kw">(</span><span class="vs">x-1</span><span class="kw">)</span><span class="dv">^</span><span class="vs">2 </span><span class="op">+</span><span class="vs"> </span><span class="kw">(</span><span class="vs">y-2</span><span class="kw">)</span><span class="dv">^</span><span class="vs">2 </span><span class="er">\</span><span class="vs">leq 1</span><span class="ch">\}</span><span class="dv">$</span><span class="vs">'</span>)</span>
-<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x'</span>)</span>
-<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y'</span>)</span>
-<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Tells contourf to only shade the region where the value </span></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="co"># is between 0.5 and 1 (i.e., where the condition is True)</span></span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>plt.contourf(X,Y, union_set, levels<span class="op">=</span>[<span class="fl">0.5</span>, <span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'mediumpurple'</span>], alpha<span class="op">=</span><span class="fl">.06</span>)</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, expr1, levels<span class="op">=</span>[<span class="dv">4</span>], colors<span class="op">=</span>[<span class="st">'blue'</span>], linewidths<span class="op">=</span><span class="fl">1.5</span>, linestyles<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, expr2, levels<span class="op">=</span>[<span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'darkred'</span>], linewidths<span class="op">=</span><span class="fl">1.5</span>, linestyles<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Formatting</span></span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>plt.gca().set_aspect(<span class="st">'equal'</span>)</span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="vs">r'Union </span><span class="dv">$</span><span class="vs">A_1 </span><span class="er">\</span><span class="vs">cup A_2</span><span class="dv">$</span><span class="vs">'</span>)</span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x'</span>)</span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y'</span>)</span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
 <p><img src="Exercises_files/figure-html/cell-19-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div id="1d40eed6" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">400</span>)</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co"># np.meshgrid(x, y): Creates two 2D arrays representing every (x, y) point on your canvas.</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>X,Y <span class="op">=</span> np.meshgrid(x,y)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluates the inequality at every single point, converting True to 1 and False to 0</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>expr1 <span class="op">=</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>A1 <span class="op">=</span> expr1 <span class="op">&lt;=</span> <span class="dv">4</span></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>expr2 <span class="op">=</span> (X <span class="op">-</span> <span class="dv">1</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (Y<span class="op">-</span><span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span></span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> expr2 <span class="op">&lt;=</span> <span class="dv">1</span></span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>union_set <span class="op">=</span> A1 <span class="op">|</span> A2</span>
-<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">7</span>))</span>
-<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Tells contourf to only shade the region where the value </span></span>
-<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="co"># is between 0.5 and 1 (i.e., where the condition is True)</span></span>
-<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>plt.contourf(X,Y, union_set, levels<span class="op">=</span>[<span class="fl">0.5</span>, <span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'mediumpurple'</span>], alpha<span class="op">=</span><span class="fl">.06</span>)</span>
-<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, expr1, levels<span class="op">=</span>[<span class="dv">4</span>], colors<span class="op">=</span>[<span class="st">'blue'</span>], linewidths<span class="op">=</span><span class="fl">1.5</span>, linestyles<span class="op">=</span><span class="st">'--'</span>)</span>
-<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>plt.contour(X, Y, expr2, levels<span class="op">=</span>[<span class="dv">1</span>], colors<span class="op">=</span>[<span class="st">'darkred'</span>], linewidths<span class="op">=</span><span class="fl">1.5</span>, linestyles<span class="op">=</span><span class="st">'--'</span>)</span>
-<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Formatting</span></span>
-<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>plt.gca().set_aspect(<span class="st">'equal'</span>)</span>
-<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="vs">r'Union </span><span class="dv">$</span><span class="vs">A_1 </span><span class="er">\</span><span class="vs">cup A_2</span><span class="dv">$</span><span class="vs">'</span>)</span>
-<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'x'</span>)</span>
-<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'y'</span>)</span>
-<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Exercises_files/figure-html/cell-20-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -782,11 +779,11 @@ window.Quarto = {
 </div>
 <p>The percent that like ice cream, beer or both is the 0.30 percent that only like beer + the 0.20 percent that only like Ice cream and the 0.1 that like both so in total 0.3 + 0.2 + 0.1 = 0.6.</p>
 <div id="3a03ce9c" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>venn2(subsets <span class="op">=</span> (<span class="fl">0.3</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>), set_labels<span class="op">=</span> (<span class="st">'Beer'</span>, <span class="st">'IceCream'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>venn2(subsets <span class="op">=</span> (<span class="fl">0.3</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span>), set_labels<span class="op">=</span> (<span class="st">'Beer'</span>, <span class="st">'IceCream'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Exercises_files/figure-html/cell-21-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="Exercises_files/figure-html/cell-20-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
@@ -810,18 +807,299 @@ window.Quarto = {
 </div>
 <p>This exercise</p>
 <div id="b842f882" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib_venn <span class="im">import</span> venn2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib_venn <span class="im">import</span> venn2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="28678b8e" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>venn2(subsets <span class="op">=</span> (<span class="fl">0.5</span>, <span class="fl">0.6</span>, <span class="fl">0.3</span>), set_labels<span class="op">=</span> (<span class="st">'Basketball'</span>, <span class="st">'Movies'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>venn2(subsets <span class="op">=</span> (<span class="fl">0.5</span>, <span class="fl">0.6</span>, <span class="fl">0.3</span>), set_labels<span class="op">=</span> (<span class="st">'Basketball'</span>, <span class="st">'Movies'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Exercises_files/figure-html/cell-23-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="Exercises_files/figure-html/cell-22-output-1.png" class="img-fluid figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+</section>
+<section id="exercise-4.16" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.16">Exercise 4.16</h2>
+<p>Let <span class="math inline">\(X\)</span> be the number of heads obtained in the toss of four well-balanced coins. Compute <span class="math inline">\(E(X)\)</span>. Suppose a gambler recieves <span class="math inline">\(Y = X^2\)</span> dollars after the toss. What is <span class="math inline">\(E(Y)\)</span>.</p>
+<p>So we have a random variable <span class="math inline">\(X\)</span> and the possible outcomes is the number of heads that can turn up in the toss of four-well balanced coins. It’s possible that all coins are heads and that all coins are tails. That is <span class="math inline">\(P(\{(H,H,H,H)\})\)</span> or <span class="math inline">\(P(\{(T,T,T,T)\})\)</span>. These can only happen in one way. However it’s also possible to have any combination between these two extremes such as 1,2 or 3 heads and these can occur in multiple ways and therefore have higher probability.</p>
+<ul>
+<li><span class="math inline">\(P(\{(H,T,T,T)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(T,H,T,T)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(T,T,H,T)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(T,T,T,H)\})\)</span></li>
+</ul>
+<p>resembles ways that there can be one head obtained after the toss. Then with two heads it can be obtained</p>
+<ul>
+<li><span class="math inline">\(P(\{(H,H,T,T)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(T,H,H,T)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(H,T,H,T)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(H,T,T,H)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(T,T,H,H)\})\)</span>,</li>
+<li><span class="math inline">\(P(\{(T,H,T,H)\})\)</span>.</li>
+</ul>
+<p>Three heads can be obtained as follows * <span class="math inline">\(P(\{(H,H,H,T)\})\)</span>, * <span class="math inline">\(P(\{(H,H,T,H)\})\)</span>, * <span class="math inline">\(P(\{(H,T,H,H)\})\)</span>, * <span class="math inline">\(P(\{(T,H,H,H)\})\)</span>.</p>
+<p>So in total there are 16 possible outcomes in the toss of four-well balanced coins. Out of those 16 possible outcomes the number of times each number of head can be counted and thereby the theoretical probability is</p>
+<ul>
+<li><span class="math inline">\(P(H = 0) = \frac 1 {16} = 0.0625\)</span></li>
+<li><span class="math inline">\(P(H = 1) = \frac 4 {16} = 0.25\)</span></li>
+<li><span class="math inline">\(P(H = 2) = \frac 6 {16} = 0.375\)</span></li>
+<li><span class="math inline">\(P(H = 3) = \frac 4 {16} = 0.25\)</span></li>
+<li><span class="math inline">\(P(H = 4) = \frac 1 {16} = 0.0625\)</span></li>
+</ul>
+<p>Now the gambler will recieve the number of heads squared so we can now calculate it, that we know the probabilities of each possible outcome for this random variable.</p>
+<div id="8206ec9d" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>e_x <span class="op">=</span> <span class="fl">0.065</span> <span class="op">*</span> <span class="dv">0</span> <span class="op">+</span> <span class="fl">0.0625</span> <span class="op">*</span> <span class="dv">4</span> <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> <span class="dv">1</span> <span class="op">+</span> <span class="fl">0.375</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> <span class="dv">3</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>e_y <span class="op">=</span> e_x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The gambler can expect to gain </span><span class="sc">{</span>e_y<span class="sc">}</span><span class="ss"> dollars in this gamble"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The gambler can expect to gain 4.0 dollars in this gamble</code></pre>
+</div>
+</div>
+<p>Another way to solve this instead of counting every outcome by listing them out explicitly is to use combinatorics. This enables us to generalize this solution for a broad set of problems, also those where listing each possible outcome is not practical. It turns out that instead of lsiting every outcome the combinatorics formula can find the solution for each possible outcome by using the formula.</p>
+<p><span class="math display">\[(\stackrel{n}{r}) = \frac {n!} {r!(n-r)!}\]</span></p>
+<p>Where <span class="math inline">\(n\)</span> is the total number of trails or items, in this case 4 coins tosses and <span class="math inline">\(r\)</span> is the number of specific outcomes such as 0,1,2,4 heads. The symbol ! here is the factorial which is multiplying a number by every whole number below it. So for example <span class="math inline">\(!3 = 3 \times 2 \times 1 = 6\)</span>.</p>
+<div id="b6187798" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>coins <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>number_of_ways <span class="op">=</span> []</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    e_x <span class="op">=</span> math.factorial(coins)<span class="op">/</span>(math.factorial(x)<span class="op">*</span>math.factorial(coins<span class="op">-</span>x))</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    number_of_ways.append(e_x)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> [x<span class="op">/</span><span class="bu">sum</span>(number_of_ways) <span class="cf">for</span> x <span class="kw">in</span> number_of_ways]</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>expected_y <span class="op">=</span> <span class="bu">sum</span>([p<span class="op">*</span>num <span class="cf">for</span> num,p <span class="kw">in</span> <span class="bu">enumerate</span>(probabilities)])</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The expected value for the gambler is </span><span class="sc">{</span>expected_y<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The expected value for the gambler is 2.0</code></pre>
+</div>
+</div>
+</section>
+<section id="exercise-4.17" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.17">Exercise 4.17</h2>
+<p>In Example 1.1, suppose the loss is measured in utility. If the state of nature is <span class="math inline">\(\theta_3\)</span>, compute the expected loss of utility involved in applying strategy <span class="math inline">\(s_1\)</span>.</p>
+<p>In example 1.1 the state of nature <span class="math inline">\(\theta_3\)</span> is that the family uses 30 amp. Strategy <span class="math inline">\(s_1\)</span> is based on the following rule based on the possible observations of the experiment that the contractor has designed.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(z_1\)</span></th>
+<th><span class="math inline">\(z_2\)</span></th>
+<th><span class="math inline">\(z_3\)</span></th>
+<th><span class="math inline">\(z_4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span class="math inline">\(a_3\)</span></td>
+<td><span class="math inline">\(a_3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Under the assumption that the true state of nature is that the house use 30 amps. The contractor has assumed the following conditional probabilities for the observations <span class="math inline">\(Z\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(z_1\)</span></th>
+<th><span class="math inline">\(z_2\)</span></th>
+<th><span class="math inline">\(z_3\)</span></th>
+<th><span class="math inline">\(z_4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>1/3</td>
+<td>2/3</td>
+</tr>
+</tbody>
+</table>
+<p>We have the action probabilities now since the contractor will with <span class="math inline">\(\frac 1 3\)</span> choose <span class="math inline">\(a_3\)</span> and with <span class="math inline">\(\frac 2 3\)</span> choose <span class="math inline">\(a_4\)</span>. Now we only need the loss table to calculate the expected the loss. We obtain that from table 1.1, in the example 1.1. Here only shown for the state of nature that was assumed.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(a_1\)</span></th>
+<th><span class="math inline">\(a_2\)</span></th>
+<th><span class="math inline">\(a_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>7</td>
+<td>6</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>So now we can calculate the expected loss given the strategy <span class="math inline">\(s_1\)</span> and the state of nature is <span class="math inline">\(\theta_3\)</span>. Since under this state of nature only <span class="math inline">\(z_3\)</span> and <span class="math inline">\(z_4\)</span> is assumed to be observed we know that action <span class="math inline">\(a_3\)</span> is chosen with certainty. Therefore the loss from chosing action <span class="math inline">\(a_3\)</span> in the state of nature <span class="math inline">\(\theta_3\)</span>, 3 is the expected loss. We can also calculate it as <span class="math inline">\(\frac 1 3 \times 3 + \frac 2 3 \times 3 = 3\)</span>.</p>
+</section>
+<section id="exercise-4.18" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.18">Exercise 4.18</h2>
+<p>If you recieve one cent for every dot that appears in throwing two well-balanced dice, what is the expected gain in cents?</p>
+<section id="understanding-the-problem-5" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-5">Understanding the problem</h3>
+<p>The unknown here is a random variable that is the number of dots from a throw of two well balanced dices. This random variable is discrete and can take on the values between 2 and 12, since there are the dots 1-6 on each dice. The expected value is the sum of the different probabilities for each possible outcome between 2 and 12.</p>
+</section>
+<section id="the-plan" class="level3">
+<h3 class="anchored" data-anchor-id="the-plan">The plan</h3>
+<p>Find the probability for each possible outcome. In other words describe the probability distribution in full. Then calculate the expected value as the sum of the weighted probability of the gain in each possible state of nature. So i will try to do this in python. To do this i think i will try to think about this probability distribution abit more.</p>
+<p>It’s a discrete probability distribution which is the sum of two disrete probability distributions which can be between 1-6 with 1/6 probability each.</p>
+<p>The sum is then a random variable we are interested in the expected value of.</p>
+<div id="ae2f4d84" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># carrying out</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>number_of_ways <span class="op">=</span> {}</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dice1 <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">7</span>):</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> dice2 <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">7</span>):</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> dice1<span class="op">+</span>dice2 <span class="kw">in</span> number_of_ways.keys():</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>            number_of_ways[dice1<span class="op">+</span>dice2] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>            number_of_ways[dice1<span class="op">+</span>dice2] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> {}</span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> outcome, count <span class="kw">in</span> number_of_ways.items():</span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>    probabilities[outcome] <span class="op">=</span> count<span class="op">/</span><span class="bu">sum</span>(number_of_ways.values())</span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>expected_value <span class="op">=</span> <span class="bu">sum</span>([outcome <span class="op">*</span> probability <span class="cf">for</span> outcome, probability <span class="kw">in</span> probabilities.items()])</span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'The expected value for the experiment and gain in cents is </span><span class="sc">{</span>expected_value<span class="sc">}</span><span class="ss"> cents'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The expected value for the experiment and gain in cents is 7.0 cents</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="looking-back-1" class="level2">
+<h2 class="anchored" data-anchor-id="looking-back-1">Looking back</h2>
+<p>To solve this exercise i have been using a nested for loop to count up the possible ways that a certain sum of dots in two dice tosses could appear. This is simply by counting every combination via the nested for loop. Then once we have the number of ways that the different sum of dots can show up we loop over those and divide it by the total outcome space here 36 to find the probabilities. The reason we can do this to find the probabilities is that the outcomes are equally likely. Because it’s a fair dice, like when it’s a fair coin. Otherwise we would have to find the probabilities in another way like calculating and summing the probability of each possible outcome. So this is a shortcut we can use when we have discrete uniform probabilities to work with.</p>
+</section>
+<section id="exercise-4.20" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.20">Exercise 4.20</h2>
+<p>Mr.&nbsp;Campbell engages in a complicated game. When the game is over he wil have either 2000, 4000, 8000 or 10.000 dollars with probabilities 0.3, 0.2, 0.4 and 0.1 Compute the utility.</p>
+<section id="understanding-the-problem-6" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-6">Understanding the problem</h3>
+<p>We have here a problem of computing the utility from a situation of uncertainty that is due to randomness. Here an action is already taking, to engage in a game and we want to compute the utility. For each possible outcome Mr.&nbsp;Campbell will have a utility which he has defined and described as he utility function which currently only considers money. So in order to solve this we have to find the utility for each given monetary amount and compute the weighted sum of those.</p>
+</section>
+<section id="the-plan-1" class="level3">
+<h3 class="anchored" data-anchor-id="the-plan-1">The plan</h3>
+<p>Lookup the utility for Mr.&nbsp;Campbell for each monetary amount and calculate the expected utility. We can reuse the earlier table but in a condensed format, which only includes those monetary amounts we are considering in this game.</p>
+<div id="943be24c" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> {<span class="dv">2000</span>: <span class="fl">0.066</span>,</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>             <span class="dv">4000</span>: <span class="fl">0.25</span>,</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>             <span class="dv">8000</span>: <span class="dv">1</span>, </span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>             <span class="dv">10000</span>: <span class="fl">1.2</span>}</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>expected_utility <span class="op">=</span> <span class="bu">sum</span>([utility <span class="op">*</span> probability <span class="cf">for</span> utility, probability <span class="kw">in</span> <span class="bu">zip</span>(utilities.values(), [<span class="fl">0.3</span>,<span class="fl">0.2</span>,<span class="fl">0.4</span>,<span class="fl">0.1</span>])])</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"The expected utility of the game for Mr. Campbell is </span><span class="sc">{</span>expected_utility<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The expected utility of the game for Mr. Campbell is 0.5898</code></pre>
+</div>
+</div>
+<p>We can see that the expected utility is quite below his current state at 1. This is because the probability of losing money from his current situation is just as great than staying where he is or earning. So utility from this bet is quite worse because the loss of utility of losing money is so much more than the gain he would experience in having 10.000.</p>
+</section>
+</section>
+<section id="exercise-4.21" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.21">Exercise 4.21</h2>
+<p>Some large companies do not carry insurance against certain kinds of losses, e.g., small fires; most households do. Might booth be acting in a resonable way? Why?</p>
+<section id="understanding-the-problem-7" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-7">Understanding the problem</h3>
+<p>In the section leading up to this problem, we hear about how Mr.&nbsp;Campbell an enterprising man look for favorable “fair” bets he could take. Because of his utility function for example he can gain utility by entering the gamble that with 0.5 probability sets him back to 0 and with 0.50 probability puts him at 8000. This is because his utility function is curved, where a small amount of money is bad and a huge amount of money is not really that much better either than just a comfortable amount of money. So because of this he can enter a bet, even an unfair one actually where the probability is not 50/50 and that the monetary expected value is below 4000.</p>
+<p>This is what keeps insurances companies in business. Namly where both can parties can increaes their utility while one party profits from entering an profitable bet at the other persons loss.</p>
+<p>Now in this question is about why larger companies might not insure against small fires, while most households would. The reason could be the loss of utility. For a household a fire would be detrimental to their situation while for a company a small fire is something that would not cause that much damage. Instead of paying the insurance premium they decide to take the risk and in case of fire pay for it themselves.</p>
+<p>In that sense both parties could be acting reasonable because for the household they would perhaps struggle to cover the cost and are dependent on a single building while a large company usually can easily cover the cost of a small fire and is not so dependent on a single building.</p>
+</section>
+</section>
+<section id="exercise-4.22" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.22">Exercise 4.22</h2>
+<p>What is the best fair bet for Mr.&nbsp;Campbell to make if he has 4000? If he has 5000?</p>
+<section id="understanding-the-problem-8" class="level3">
+<h3 class="anchored" data-anchor-id="understanding-the-problem-8">Understanding the problem</h3>
+<p>In other words which bet lands him at the highest utility where the expected monetary value leave his situation unchanged.</p>
+</section>
+<section id="the-plan-2" class="level3">
+<h3 class="anchored" data-anchor-id="the-plan-2">The plan</h3>
+<p>Relist his utilities and try out some bets that has expected value of 4000 and calculate the utility. For example 0.5 * 0 + 0.5 * 8000 which would yield utility 0.5. Try a few combinaiions for each, like all or nothing or half and half.</p>
+<div id="35a5d9a4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Carrying out</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> {<span class="dv">0</span>: <span class="dv">0</span>, <span class="dv">750</span>: <span class="fl">0.02</span>, <span class="dv">1000</span>: <span class="fl">0.03</span>, <span class="dv">1500</span>: <span class="fl">0.5</span>, <span class="dv">2000</span>: <span class="fl">0.66</span>,</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>             <span class="dv">2500</span>: <span class="dv">1</span>, <span class="dv">3000</span>: <span class="fl">1.5</span>, <span class="dv">3500</span>: <span class="fl">0.2</span>, <span class="dv">4000</span>: <span class="fl">0.25</span>,</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>             <span class="dv">4500</span>: <span class="fl">0.3</span>, <span class="dv">5000</span>: <span class="fl">0.4</span>, <span class="dv">5500</span>: <span class="fl">0.5</span>, <span class="dv">6000</span>: <span class="fl">0.65</span>,</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>             <span class="dv">6500</span>: <span class="fl">0.8</span>, <span class="dv">7000</span>: <span class="fl">0.85</span>, <span class="dv">7500</span>: <span class="fl">0.95</span>, <span class="dv">8000</span>: <span class="dv">1</span>,</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>             <span class="dv">8250</span>: <span class="fl">1.03</span>, <span class="dv">8500</span>: <span class="fl">1.05</span>, <span class="dv">9000</span>: <span class="fl">1.1</span>, <span class="dv">9500</span>: <span class="fl">1.15</span>, </span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>             <span class="dv">10000</span>: <span class="fl">1.2</span>, <span class="dv">10500</span>: <span class="fl">1.25</span>, <span class="dv">11000</span>: <span class="fl">1.28</span>, <span class="dv">12000</span>: <span class="fl">1.33</span>,</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>             <span class="dv">13000</span>: <span class="fl">1.38</span>, <span class="dv">14000</span>: <span class="fl">1.42</span>, <span class="dv">15000</span>: <span class="fl">1.45</span>, <span class="dv">16000</span>: <span class="fl">1.45</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="exercise-4.23" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.23">Exercise 4.23</h2>
+<p>Suppose he has 4000 and is offered a fair bet yielding a profit of 2000 with probability <span class="math inline">\(\frac 1 3\)</span> and a loss of 1000 with probability <span class="math inline">\(\frac 2 3\)</span>. Should he accept the bet?</p>
+<div id="c079f1d1" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>utilities <span class="op">=</span> {<span class="dv">0</span>: <span class="dv">0</span>, <span class="dv">750</span>: <span class="fl">0.02</span>, <span class="dv">1000</span>: <span class="fl">0.03</span>, <span class="dv">1500</span>: <span class="fl">0.5</span>, <span class="dv">2000</span>: <span class="fl">0.66</span>,</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>             <span class="dv">2500</span>: <span class="dv">1</span>, <span class="dv">3000</span>: <span class="fl">0.15</span>, <span class="dv">3500</span>: <span class="fl">0.2</span>, <span class="dv">4000</span>: <span class="fl">0.25</span>,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>             <span class="dv">4500</span>: <span class="fl">0.3</span>, <span class="dv">5000</span>: <span class="fl">0.4</span>, <span class="dv">5500</span>: <span class="fl">0.5</span>, <span class="dv">6000</span>: <span class="fl">0.65</span>,</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>             <span class="dv">6500</span>: <span class="fl">0.8</span>, <span class="dv">7000</span>: <span class="fl">0.85</span>, <span class="dv">7500</span>: <span class="fl">0.95</span>, <span class="dv">8000</span>: <span class="dv">1</span>,</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>             <span class="dv">8250</span>: <span class="fl">1.03</span>, <span class="dv">8500</span>: <span class="fl">1.05</span>, <span class="dv">9000</span>: <span class="fl">1.1</span>, <span class="dv">9500</span>: <span class="fl">1.15</span>, </span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>             <span class="dv">10000</span>: <span class="fl">1.2</span>, <span class="dv">10500</span>: <span class="fl">1.25</span>, <span class="dv">11000</span>: <span class="fl">1.28</span>, <span class="dv">12000</span>: <span class="fl">1.33</span>,</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>             <span class="dv">13000</span>: <span class="fl">1.38</span>, <span class="dv">14000</span>: <span class="fl">1.42</span>, <span class="dv">15000</span>: <span class="fl">1.45</span>, <span class="dv">16000</span>: <span class="fl">1.45</span>}</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>current_utility <span class="op">=</span> utilities[<span class="dv">4000</span>]</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(current_utility)</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>new_utility <span class="op">=</span> utilities[<span class="dv">6000</span>] <span class="op">*</span> <span class="dv">1</span><span class="op">/</span><span class="dv">3</span> <span class="op">+</span> utilities[<span class="dv">3000</span>] <span class="op">*</span> <span class="dv">2</span><span class="op">/</span><span class="dv">3</span></span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(new_utility)</span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes he should accept the bet since the utility is 0.3166 and the current with 4000 is 0.25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.25
+0.5822222222222222</code></pre>
+</div>
+</div>
+<p>Suppose he is offered a compound bet where win or lose he has to repeat the above bet a second time. Should he accept the bet? (It is necessary to calculate the utilities and probabilities for all final outcomes.)</p>
+<div id="3bab45bf" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>compound_utility <span class="op">=</span> <span class="dv">1</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> <span class="dv">1</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> utilities[<span class="dv">8000</span>] <span class="op">+</span> <span class="dv">1</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> <span class="dv">2</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> utilities[<span class="dv">5000</span>] <span class="op">+</span> <span class="dv">2</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> <span class="dv">2</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> utilities[<span class="dv">2000</span>] <span class="op">+</span> <span class="dv">1</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> <span class="dv">2</span><span class="op">/</span><span class="dv">3</span> <span class="op">*</span> utilities[<span class="dv">5000</span>]</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(compound_utility)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.5822222222222222</code></pre>
+</div>
+</div>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section">4.24</h2>
+<p>What is the convex set generated by two points?</p>
+<p>It is all the points on the line connecting the two points which produce favorable outcomes of fair bets.</p>
+<p>What is the convex set generated by three points?</p>
+<p>The circumference where</p>
+<p>Place five points haphazardly on graph paper and construct the convex set generated by these points.</p>
+</section>
+<section id="exercise-4.25" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.25">Exercise 4.25</h2>
+<p>Mrs.&nbsp;Steele escorts her husband to the airport. For 25 cents she can get 6250 worth of insurance. Mr.&nbsp;Steele ridicules the idea. He does not expect the plane to crash. Besides, he once had a course in probability theory and explains that the insurance company must make a profit and this must be done by not giving people their money’s worth in insurance. In fact, he estimates (probably incorrectly) that the probability of his wife collecint is only 1/62.500 and to be “fair” the insurance company should charge only a dime instead of a quarter. Unfortunately, the insurance company has certain clerical expenses and is out to make a profit, this, it insists on chargin a quarter. Although Mr.&nbsp;Steele is opposed to the insurance, Mrs.&nbsp;Steele knowns that by crying she can get him to agree to it.</p>
+<p>Should she invest? Give an argument for or against the insurance, and make use of certain utilities which you should be prepared to defend as reasonable.</p>
+</section>
+<section id="exercise-4.26" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-4.26">Exercise 4.26</h2>
+<p>Mr.&nbsp;Sheppard has several other rifles. On what basis should he select one of these rifles?</p>
+<p>This problems refers to the example from the text that revolves around descriptive parameters. In this section i am represent with the example of Mr.&nbsp;Sheppard who owns several rifles. In this example there is a random variable <span class="math inline">\(X\)</span> representing number of units to the right of the target. <span class="math inline">\(X\)</span> is a random variable because there are things like wind, different rifles, position and amount of powder. Mr.&nbsp;Sheppard has according to the problem studied the probability distribution of this random variable that is how many units to the right of the target his shot lands. Mr.&nbsp;Sheppard does according to the author aim at a point <span class="math inline">\(a\)</span> units to the right of the target. Instead of hitting <span class="math inline">\(X\)</span> which he would have aimed if he aimed at the target he will hit <span class="math inline">\(Y = X + a\)</span>. (p.&nbsp;107)</p>
+<p>Mr.&nbsp;Sheppard feels that if he hits <span class="math inline">\(Y\)</span> instead of 0 he will lose an amount of utility equal to <span class="math inline">\(l(Y) = 2.3Y^2\)</span></p>
 </section>
 
 </main>
