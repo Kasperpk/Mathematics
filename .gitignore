@@ -7,3 +7,16 @@
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Quarto writes pages next to their sources while it renders, then moves them
+# into _site/. Ignore them so a commit made during a render does not pick them up.
+/site_libs/
+/index.html
+/search.json
+/listings.json
+/*-listing.json
+/books/**/*.html
+/subjects/**/*.html
+/mathematics/**/*.html
+/books/**/*_files/
+/mathematics/**/*_files/
