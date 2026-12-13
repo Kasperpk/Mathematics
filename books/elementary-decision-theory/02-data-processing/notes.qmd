@@ -2,6 +2,7 @@
 title: "Data processing"
 subtitle: "Notes on chapter 2 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 The last chapter made the connection between decision problems, science and statistics. By applying decision theoretical ideas we are applying science to decision problems. We saw how information and data is a useful and sometimes critical input when it comes to solving decision problems. In this chapter we look at ways we can process and analyze data. For example how we can reduce the data by summarizing it which can be a useful way to deal with this increasing complexity. What constitutes a good method of summarizing data is determined by the uses to which the data will be put. 

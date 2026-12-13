@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-431.3 -319.2 565.1 520.0" width="565" height="520">
+<rect x="-431.3" y="-319.2" width="565.1" height="520.0" fill="#ffffff"/>
+<rect x="-122.1" y="-303.2" width="240.0" height="488.0" rx="8" fill="none" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<rect x="-114.1" y="-297.2" width="226.0" height="56.0" rx="8" fill="#a5d8ff" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text x="-1.1" y="-264.7" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Kernel</text>
+<rect x="-116.1" y="-234.2" width="227.0" height="96.0" rx="8" fill="#b2f2bb" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text x="-2.6" y="-181.7" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Stack</text>
+<rect x="-113.6" y="-70.2" width="227.0" height="96.0" rx="8" fill="#ffd8a8" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text x="-0.1" y="-17.7" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Heap</text>
+<rect x="-112.6" y="-131.2" width="222.0" height="49.0" rx="8" fill="#ffd8a8" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text x="-1.6" y="-102.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Shared libraries</text>
+<rect x="-105.6" y="32.8" width="217.0" height="46.0" rx="8" fill="#eaddd7" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text x="2.9" y="60.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Read/write</text>
+<rect x="-106.6" y="87.8" width="217.0" height="46.0" rx="8" fill="#ffc9c9" stroke="#ffffff" stroke-width="2" opacity="1.0"/>
+<text x="1.9" y="115.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Read-only code</text>
+<path d="M-187.1 -163.2 L-120.1 -139.2" fill="none" stroke="#1e1e1e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M-120.1 -139.2 L-135.0 -137.7" stroke="#1e1e1e" stroke-width="0.5" stroke-linecap="round" fill="none"/>
+<path d="M-120.1 -139.2 L-130.6 -149.9" stroke="#1e1e1e" stroke-width="0.5" stroke-linecap="round" fill="none"/>
+<text x="-300.1" y="-179.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">stack pointer</text>
+<text x="-415.3" y="54.1" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">Data and instructions</text>
+<text x="-415.3" y="79.1" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">loaded from exe file</text>
+<path d="M-193.9 73.6 L-124.9 73.7" fill="none" stroke="#1e1e1e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M-124.9 73.7 L-138.4 80.2" stroke="#1e1e1e" stroke-width="0.5" stroke-linecap="round" fill="none"/>
+<path d="M-124.9 73.7 L-138.3 67.1" stroke="#1e1e1e" stroke-width="0.5" stroke-linecap="round" fill="none"/>
+</svg>

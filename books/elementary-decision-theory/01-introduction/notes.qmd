@@ -2,6 +2,7 @@
 title: "Introduction"
 subtitle: "Notes on chapter 1 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 #decision-theory #chapter-1\

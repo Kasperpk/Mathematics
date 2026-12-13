@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-270.8 -276.2 604.0 535.0" width="604" height="535">
+<rect x="-270.8" y="-276.2" width="604.0" height="535.0" fill="#ffffff"/>
+<ellipse cx="31.2" cy="-8.7" rx="286.0" ry="251.5" fill="none" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<rect x="-110.8" y="-143.2" width="298.0" height="83.0" rx="8" fill="none" stroke="#1971c2" stroke-width="2" opacity="1.0"/>
+<text x="38.2" y="-97.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1971c2" text-anchor="middle" opacity="1.0">Data governance</text>
+<rect x="-203.8" y="-9.2" width="234.0" height="116.0" rx="8" fill="none" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text x="-86.8" y="32.4" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Foundational activities:</text>
+<text x="-86.8" y="52.4" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">- Metadata managemen</text>
+<text x="-86.8" y="72.4" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">  - data quality management</text>
+<rect x="47.2" y="-18.2" width="234.0" height="117.0" rx="8" fill="none" stroke="#2f9e44" stroke-width="2" opacity="1.0"/>
+<text x="164.2" y="43.9" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Data cycle activities</text>
+<text x="-90.8" y="-71.6" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">Why</text>
+<text x="-21.8" y="-70.6" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">What</text>
+<text x="53.2" y="-69.6" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">Who</text>
+<text x="114.6" y="-70.6" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">how</text>
+<text x="-63.8" y="-201.7" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">Data management</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-126.5 -345.2 409.5 353.0" width="410" height="353">
+<rect x="-126.5" y="-345.2" width="409.5" height="353.0" fill="#ffffff"/>
+<ellipse cx="150.5" cy="-218.2" rx="116.5" ry="109.0" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<ellipse cx="85.0" cy="-117.2" rx="116.5" ry="109.0" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<text x="85.1" y="-150.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0"></text>
+<text x="85.1" y="-125.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0"></text>
+<text x="85.1" y="-100.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Data</text>
+<text x="85.1" y="-75.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">management</text>
+<ellipse cx="6.0" cy="-220.2" rx="116.5" ry="109.0" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<text x="6.1" y="-228.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Insights</text>
+<text x="6.1" y="-203.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">requirements</text>
+<text x="116.0" y="-251.3" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="17.6" fill="#1e1e1e" text-anchor="start" opacity="1.0">Team enablement</text>
+</svg>

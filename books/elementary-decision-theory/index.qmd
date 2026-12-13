@@ -22,4 +22,4 @@ number-sections: false
 
 Chapter 4 is written as numbered definitions, results and examples with recall questions at the end. The other chapters were brought over from the Obsidian vault *Philosophy & logic* as they were written; giving them the same treatment is the restudy work for each.
 
-This book is summarised in two subjects: [Probability and statistics](../../subjects/probability-and-statistics.qmd) and [Decision making](../../subjects/decision-making.qmd).
+This book is summarised in two subjects: [Probability theory](../../mathematics/07-probability-and-statistics/index.qmd) and [Decision making](../../philosophy-and-logic/decision-making/index.qmd).

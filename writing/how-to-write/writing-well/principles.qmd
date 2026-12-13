@@ -1,0 +1,227 @@
+---
+title: "Principles"
+number-sections: false
+---
+
+#writing #zinsser
+
+::: {.callout-note}
+
+## About this note
+
+Restructured for retention rather than just coverage — same approach used on the decision theory notes.
+
+- Headers mirror the book's own two-part structure (Principles, then Methods).
+- `[!question]` callouts are self-test cues — try answering before reading on.
+- One diagram, because Zinsser's whole method is a two-step *arc* (strip down, then build back up), not a checklist — worth seeing as a shape, not just reading as a list.
+:::
+
+## Big picture
+
+::: {.callout-note}
+
+## Zinsser's core move
+
+Good writing isn't achieved by adding polish. It's what's left once clutter is stripped away and the writer's real self is let back in. **Strip down first. Rebuild second.**
+:::
+
+```{mermaid}
+flowchart LR
+    C["Clutter<br/>jargon, hedges, borrowed voice, mixed mood"]
+    B["Bare, clean sentences<br/>'is every word doing new work?'"]
+    S["Style<br/>let your own voice back in — 'be yourself'"]
+    G["Good writing<br/>clear AND alive"]
+
+    C -->|strip it| B -->|rebuild| S --> G
+```
+
+Everything below is this arc, worked through chapter by chapter.
+
+## Part I — Principles
+
+### 1. The transaction
+
+Writing is a personal transaction: you commit to an act of writing, and the self who emerges from it is usually less stiff than the one who sat down. *Writers put some part of themselves on paper.* This first principle — Zinsser calls it "the transaction" — is about understanding that: writing is really about finding the real person behind the tension of trying to write well.
+
+It's not the subject itself but who you are. It's your enthusiasm that matters, not the topic. Good writing lets the aliveness of the writer come through — not through gimmicks, but through language used with strength and clarity.
+
+::: {.callout-note}
+
+## Why call it a "transaction" rather than just a skill?
+
+A skill is something you apply to material that stays separate from you. A transaction implies both sides are changed — the reader gets information, but *you* get access to a less stiff version of yourself in the process. That's the reason clutter is a problem worth caring about: it isn't just inefficient, it's a barrier between the reader and the actual person writing.
+:::
+
+### 2. Simplicity — and the clutter that hides it
+
+*Clutter is a disease in writing.* We live in a world of unnecessary words, circular constructions, and jargon. The essence of good writing is to strip every sentence to its cleanest components. Readers have short attention spans, and clutter weakens every sentence before they even get to the point.
+
+::: {.callout-tip}
+
+## The two questions
+
+Before every sentence stays on the page, ask:
+
+1. What am I trying to say?
+2. Have I said it?
+:::
+
+**The bracket exercise.** Put brackets around every component of a sentence that isn't doing useful work — hedges like "sort of" or "in a sense," inflated words like "assistance" (for "help") or "numerous" (for "many"), padding like "due to the fact" (for "because") or "it is interesting to note" (just make it interesting). Then read the sentence without the bracketed parts and see if it still works. Practiced enough, this becomes the habit of noticing your *own* clutter in real time.
+
+*(Personal note: in data and analytics this shows up as "creating business value" or "being data driven" — jargon standing in for a claim that was never actually made.)*
+
+### 3. Style — what rebuilding looks like
+
+A fair question: if you strip away everything that counts as clutter, is there anything of *you* left? Zinsser's answer: you have to strip writing down before you can build it back up. First get clear what you want to say, then remove the clutter — only afterward do you add elegance, if that's your style. Readers notice if you're putting on airs; they notice whether the person talking to them is sound. The rule underneath all of it: **be yourself.**
+
+That requires relaxing and having confidence, which is often the hardest part — a writer will do almost anything to avoid writing. Writing is an intimate transaction between two people conducted on paper, and it goes well to the extent that it keeps its humanity. People care if you tell them something interesting, and if you use "I" and "me" and let it be human. Writers often think they have to earn the right to reveal emotion, or that doing so is egotistical or undignified — a fear that especially afflicts academic writing. But writing is an act of ego. You might as well admit it, and use its energy to keep going.
+
+### 4. The audience
+
+*"Who am I writing for?"*
+
+> "On the larger issue of whether the reader likes you, or likes what you are saying or how you are saying it, or agrees with it, or feels an affinity for your sense of humor or your vision of life, don't give him a moment's worry. You are who you are, he is who he is, and either you'll get along or you won't."
+
+You are writing primarily to please yourself. Approach it with enjoyment, and you'll likely entertain the readers worth writing for anyway.
+
+Mastering the craft — simplifying, decluttering, honoring the transaction, developing a style — is the mechanical half of the work. The other half is a creative act: the expression of who you are. Since style *is* who you are, you only need to stay true to yourself for it to gradually emerge from under the clutter, growing more distinctive over time. It may not solidify for years — just as it takes time to find yourself as a person, it takes time to find yourself as a stylist, and the style keeps changing as you do.
+
+Whatever your age, be yourself when you write. Never say anything in writing you wouldn't be comfortable saying in conversation. If you're not someone who says "indeed" or "moreover," or calls someone "a fine individual," don't write it.
+
+### 5. Words and usage
+
+You'll never make a mark as a writer without developing a near-obsessive respect for words and the shades of meaning between them. Take the time to find the exact word you want. Be finicky about your choices. Read what's written today and what the masters wrote earlier — writing is learned by imitation. Words are the only tools you have; learn to use them with care and originality.
+
+> "Good usage, to me, consists of using good words if they already exist — as they almost always do — to express myself clearly and simply to someone else."
+
+## Part II — Methods
+
+### 6. Unity
+
+*"You learn to write by writing"* — a truism, but a true one. And: *"All writing is ultimately a question of solving a problem."* It may be a problem of where to find the facts, how to organize the material, or one of approach, attitude, tone, or style — whatever it is, it has to be confronted and solved.
+
+**Unity is the anchor.** Three things must stay consistent within a single piece:
+
+1. **Pronoun** — first person (as a participant) or third person
+2. **Principal tense** — past or present
+3. **Mood** — casual, formal, or whatever tone — but not mixed
+
+Zinsser's example of a broken mood, from a travel piece that starts as a real person's story and then collapses into a brochure:
+
+> *"My wife, Ann, and I had always wanted to visit Hong Kong,"* the writer begins, his blood astir with reminiscence... Fine — he's a real person taking us along on a real trip. Then suddenly: *"Hong Kong affords many fascinating experiences to the curious sightseer... One can ride the picturesque ferry from Kowloon and gawk at the myriad sampans..."* Our writer is gone, and so are we. Then it turns into a guidebook: *"To enter Hong Kong it is necessary to have a valid passport, but no visa is required..."*
+
+Instead of controlling the material, the material is controlling him — which wouldn't happen if he'd fixed certain unities before starting.
+
+**Ask before you start:**
+
+| Question | Why it matters |
+|---|---|
+| What capacity am I addressing the reader in? (reporter, informant, participant) | Sets the whole voice of the piece |
+| What pronoun and tense? | The first unity to lock down |
+| What mood — impersonal, personal-formal, personal-casual? | The second unity; mixing it is what breaks the Hong Kong example |
+| What attitude toward the material — involved, detached, judgmental, ironic, amused? | Keeps the tone from drifting mid-piece |
+| How much do I want to cover? | Forces the necessary reduction — no piece covers everything |
+| **What one point do I want to make?** | The most important question — a reader should leave with one or two thoughts, not five |
+
+::: {.callout-note}
+
+## Why are the last two questions "really important," more than the others?
+
+Because they're the only ones about *scope*, not voice. Getting pronoun/tense/mood right keeps a piece from breaking internally — but deciding what single point to leave the reader with is what decides whether the piece was worth writing in the first place. Think small: pick one corner of the subject, cover it well, and stop.
+:::
+
+It's normal to make these decisions and then discover, mid-draft, that the material wants a different tone — writing generates thoughts you didn't anticipate. Don't become a prisoner of the original plan; if the second half drifts from the first, go back and make the beginning consistent with wherever your instincts actually took you.
+
+### 7. The lead and the ending
+
+The lead must capture the reader immediately — freshness, novelty, paradox, humor, surprise, an unusual idea, an interesting fact, a question. Anything that tugs at curiosity. Then it must do real work: give the hard details for why the piece exists and why the reader should keep going, without dwelling on the reason — keep them curious a little longer.
+
+Every paragraph should amplify the one before it, and the *last* sentence of each paragraph deserves special care — it's the springboard into the next one. An example of a lead that does exactly this:
+
+> *"I've often wondered what goes into a hot dog. Now I know and I wish I didn't."*
+
+Two short sentences, and it's hard not to continue. The next line explains the actual incident — the Department of Agriculture publishing the hot dog's legal ingredients after the poultry industry asked to add chicken — and lands the "snapper": *"can a chickenfurter find happiness in the land of the frank?"* One sentence to explain, one to restore the tone.
+
+Another important thing is to know when to end. The thought of the last sentence should get as much thought as did the first. "Some signs that i have been reaching the end is when i see the sentences on my screen emerges such as "in sum, it can be noted that.." or a question such as "What insights, then, have we been able to glean from...?" basically these are signs because you are trying to repeat in compressed form what you have already said in detail. " Readers can tell if i am bored by it or feel the stirrings of resentment. So again write for myself.
+
+"The perfect ending should take readers slightly by surprise and yet seem exactly right". In general if i have presented all the facts and made the point i want to make, look for the nearest exit. A few sentences to wrap things up encapsulating the idea of the piece and then with some finesse or unexpectedness. 
+
+### 8. Bits & Pieces
+
+The bits and pieces are small points and remarks on how to improve writing.
+
+1. Verbs
+"Use active verbs unless there is no comfortable way to get around using a passive verb. "Joe saw him is strong", "He was seen by Joe" is weak." In general verbs are very important tools to the writer. They push sentences forward and give it momentum and active verbs push hard, passive verbs tug fitfully. Active verbs also enable us to visualize an activity because they require a pronoun "he" or a noun "the boy" or a person "Mrs Scott" to put them in motion. They also carry in their imagery or in their sound a suggestion of what they mean: glitter, dazzle, twirl, beguile, scatter, swagger, poke, pamper, vex. Don't choose one that is dull or merely serviceable. Make active verbs active your sentences, and avoid the kind that need an appended preposition to complete their work. Use precise verbs. Don't  say that the president of a company stepped down. Did he resign? Did he retire? Did he get fired? Be precise. 
+
+2. Adverbs
+Most adverbs are unnecessary. They will clutter the sentences and annoy the reader if i choose a verb that has a specific meaning and then add an adverb that carries the same meaning. Don’t tell us that the radio blared loudly; “blare” connotes loudness. Don’t write that someone clenched his teeth tightly; there’s no other way to clench teeth. Again and again in careless writing, strong verbs are weakened by redundant adverbs. So are adjectives and other parts of speech: “effortlessly easy,” “slightly spartan,” “totally flabbergasted.” The beauty of “flabbergasted” is that it implies an astonishment that is total; Don’t use adverbs unless they do necessary work. Spare us the news that the winning athlete grinned widely. And while we’re at it, let’s retire “decidedly” and all its slippery cousins. Every day I see in the paper that some situations are decidedly better and others are decidedly worse, but I never know how decided the improvement is, or who did the deciding, just as I never know how eminent a result is that’s eminently fair, or whether to believe a fact that’s arguably true. “He’s arguably the best pitcher on the Mets,” the preening sportswriter writes, aspiring to Parnassus, which Red Smith reached by never using words like “arguably.” Is the pitcher—it can be proved by argument—the best pitcher on the team? If so, please omit “arguably.” Or is he perhaps—the opinion is open to argument—the best pitcher? Admittedly I don’t know. It’s virtually a toss-up.
+
+3. Adjectives
+Most adjectives are also unnecessary. Like adverbs, they are sprinkled into sentences by writers who don't stop to think that the concept is already in the noun. This kind of prose is littered with preciptious cliffs and lacy spiderwebs, or with adjectives denoting the color of an object whose color is well known: yellow daffodils and brownish dirt. If you want to make a value judgment about daffodils, choose an adjective like "garish" If you're in a part of the country where the dirt is red, feel free to mention the red dirt. Those adjectives would do a job that the noun alone wouldn't be doing. Most writers sow adjectives almost unconciously into the spil of their prose to make it more lush and pretty, and the sentences become longer and longer as they fill up with stately elms and frisky kittens and hard-bitten detectives and sleepy lagoons. This is adjective-by-habit -a habit you should get rid of. Not every oak has to be gnarled. The adjectives that exists solely as decoration is a self-indulgence for the writer and a burden for the reader. 
+
+Make your adjectives to work that needs to be done. "He looked at the gray sky and the black clouds and decided to sail back to the harbor." The darkness of the sky and the clouds is the reason for the decision. If it's important to tell the reader that a house was drab or a girl was beautiful, by all means use "drab" and "beautiful". They will have their proper power because you have learned to use adjectives sparsely. 
+
+4. Little qualifiers. Prune out the small words that qualify how you feel and how you think and what you saw. " a bit",  "a little", "sort of", "kind of", "rather", "quite", "very", "too", "pretty much" "in a sense" and dozens more. They dilute style and persuasiveness. Don't say you were a bit confused and sort of tired and somewhat annoyed. Be confused. Be tired. be depressed. Be annoyed. Don't hedge your prose with little timidities. Good writing is lean and confident. Don't say you weren't too happy because the hotel was pretty expensive. Say you weren't happy because the hotel was expensive. Don't tell us you were quite fortunate. How fortunate is that? Don't describe an event as rather spectacular or very awesome. Words like "spectactular" and "awesome" don't submit to measurement. "Very" is a useful word achieve emphasis, but far more often it's clutter. There's no need to call someone very methodical. Either he is methodical or he isen't. The large point is one of authority. Every little qualifier whittles away some fraction of the reader's trust. Readers want a writer who believes in himself and in what he is saying. Don't diminish that belief. Don't be kind of bold. Be bold.
+5. Punctuation. These are brief thoughs on punctionation. In no way intended as a primer. If you don't know how to punctuate.
+
+**Writing is not a contest**\
+Every writer is starting from a different point and is bout for different destinations. Yet many writers are paralyzed by the thought that they are competing with everybody else who is trying to write and presumably doing it better. This can often happen in a writing class. Inexperienced students are chilled to find themselves in the same class with students whose byline has appeared in college newspaper. But writing for the college paper is no great credential, i've often found that the hares who write for the paper are overtaken by the tortoises wo move studiously toward the goal of mastering the craft. The same fear hobbles freelance writers, who see the work of other writers appearing in magazines while their own keeps returning in the mail. Forget the competition and go at your own pace. Your only contenst is with yourself. Free myself of that. 
+
+**The subconcious mind**\
+The subconscious mind does writing. I might struggle all day trying to understand something and tangle with some hard problem or piece of writing. Then the next morning the solution might occur as i go back into it. While i slept, the writers mind didn't. 
+
+**The quickest fix**\
+Surprisingly often a difficult problem in a sentence can be solved by simply getting rid of it. Unfortunately, this solution is usually the last one that occurs to writers in a jam. First they will put the troublesome phrase through all kinds of exertions—moving it to some other part of the sentence, trying to rephrase it, adding new words to clarify the thought or to oil whatever is stuck. These efforts only make the situation worse, and the writer is left to conclude that there is no solution to the problem—not a comforting thought. When you find yourself at such an impasse, look at. the troublesome element and ask, “Do I need it at all?” Probably you don’t. It was trying to do an unnecessary job all along—that’s why it was giving you so much grief. Remove it and watch the afflicted sentence spring to life and breathe normally. It’s the quickest cure and often the best.
+
+**Paragraphs**\
+Keep your paragraphs short. Writing is visual—it catches the eye before it has a chance to catch the brain. Short paragraphs put air around what you write and make it look inviting, whereas a long chunk of type can discourage a reader from even starting to read. Newspaper paragraphs should be only two or three sentences long; newspaper type is set in a narrow width, and the inches quickly add up. You may think such frequent paragraphing will damage the development of your
+
+TRUST YOUR MATERIAL. The longer I work at the craft of writing, the more I realize that there’s nothing more interesting than the truth. What people do—and what people say—continues to take me by surprise with its wonderfulness, or its quirkiness, or its drama, or its humor, or its pain. Who could invent all the astonishing things that really happen? I increasingly find myself saying to writers and students, “Trust your material.” It seems to be hard advice to follow. Recently I spent some time as a writing coach at a newspaper in a small American city. I noticed that many reporters had fallen into the habit of trying to make the news more palatable by writing in a feature style. Their leads consisted of a series of snippets that went something like this: Whoosh! It was incredible. Ed Barnes wondered if he was seeing things. Or maybe it was just spring fever. Funny how April can do that to a guy. It wasn’t as if he hadn’t checked his car before leaving the house. But then again, he didn’t remember to tell Linda. Which was odd, because he always remembered to tell Linda. Ever since they started going together back in junior high. Was that really 20 years ago? And now there was also little Scooter to worry about. Come to think of it, the dog was acting kind of suspicious. The articles often began here, and I would read as far as “Continued here” and still have no idea of what they were about. Then I would dutifully turn to page 9 and find myself in an interesting story, full of specific details. I’d say to the
+
+reporter, “That was a good story when I finally got over here to page 9. Why didn’t you put that stuff in the lead?” The reporter would say, “Well, in the lead I was writing color.” The assumption is that fact and color are two separate ingredients. They’re not; color is organic to the fact. Your job is to present the colorful fact. In 1988 I wrote a baseball book called Spring Training. It combined my lifelong vocation with my lifelong addiction—which is one of the best things that can happen to a writer; people will write better and with more enjoyment if they write about what they care about. I chose spring training as my small corner of the large subject of baseball because it’s a time of renewal, both for the players and for the fans. The game is given back to us in its original purity: it’s played outside, in the sun, on grass, without organ music, by young men who are almost near enough to touch and whose salaries and grievances are mercifully put aside for six weeks. Above all, it’s a time of teaching and learning. I chose the Pittsburgh Pirates as the team I would cover because they trained in an old-time ballpark in Bradenton, Florida, and were a young club just starting to rebuild, with a manager, Jim Leyland, who was committed to teaching. I didn’t want to romanticize the game. I don’t like baseball movies that go into slow motion when the batter hits a home run, to notify me that it’s a pregnant moment. I know that about home runs, especially if they’re hit with two out in the bottom of the ninth to win the game. I resolved not to let my writing go into slow motion—not to nudge the reader with significance—or to claim baseball as a metaphor for life, death, middle age, lost youth or a more innocent America. My premise was that baseball is a job—honorable work—and I wanted to know how that job gets taught and learned. So I went to Jim Leyland and his coaches and I said, “You’re a teacher. I’m a teacher. Tell me: How do you teach\
+hitting? How do you teach pitching? How do you teach fielding? How do you teach baserunning? How do you keep these young men up for such a brutally long schedule?” All of them responded generously and told me in detail how they do what they do. So did the players and all the other men and women who had information I wanted: umpires, scouts, ticket sellers, local boosters. One day I climbed up into the stands behind home plate to look for a scout. Spring training is baseball’s ultimate talent show, and the camps are infested with laconic men who have spent a lifetime appraising talent. I spotted an empty seat next to a weathered man in his sixties who was using a stopwatch and taking notes. When the inning was over I asked him what he was timing. He said he was Nick Kamzic, Northern Scouting Coordinator of the California Angels, and he was timing runners on the base paths. I asked him what kind of information he was looking for. “Well, it takes a right-handed batter 4.3 seconds to reach first base,” he said, “and a left-handed batter 4.1 or 4.2 seconds. Naturally that varies a little—you’ve got to take the human element into consideration.” “What do those numbers tell you?” I asked. “Well, of course the average double play takes 4.3 seconds,” he said. He said it as if it was common knowledge. I had never given any thought to the elapsed time of a double play. “So that means . . .” “If you see a player who gets to first base in less than 4.3 seconds you’re interested in him.” As a fact that’s self-sufficient. There’s no need to add a sentence pointing out that 4.3 seconds is remarkably little time to execute a play that involves one batted ball, two thrown balls and three infielders. Given 4.3 seconds, readers can do their own marveling. They will also enjoy being allowed to think for themselves. The reader plays a major
+
+role in the act of writing and must be given room to play it. Don’t annoy your readers by over-explaining—by telling them something they already know or can figure out. Try not to use words like “surprisingly,” “predictably” and “of course,” which put a value on a fact before the reader encounters the fact. Trust your material. GO WITH YOUR INTERESTS. There’s no subject you don’t have permission to write about. Students often avoid subjects close to their heart—skateboarding, cheerleading, rock music, cars—because they assume that their teachers will regard those topics as “stupid.” No area of life is stupid to someone who takes it seriously. If you follow your affections you will write well and will engage your readers. I’ve read elegant books on fishing and poker, billiards and rodeos, mountain climbing and giant sea turtles and many other subjects I didn’t think I was interested in. Write about your hobbies: cooking, gardening, photography, knitting, antiques, jogging, sailing, scuba diving, tropical birds, tropical fish. Write about your work: teaching, nursing, running a business, running a store. Write about a field you enjoyed in college and always meant to get back to: history, biography, art, archaeology. No subject is too specialized or too quirky if you make an honest connection with it when you write about it.
+
+## Self-test
+
+::: {.callout-note collapse="true"}
+
+## What are Zinsser's two questions to ask of every sentence?
+
+"What am I trying to say?" and "Have I said it?"
+:::
+
+::: {.callout-note collapse="true"}
+
+## What's the "bracket exercise," and what's it for?
+
+Put brackets around every part of a sentence not doing useful work (hedges, inflated words, padding), then read the sentence without the bracketed parts to see if it still holds. It trains you to notice your own clutter.
+:::
+
+::: {.callout-note collapse="true"}
+
+## What are the three unities that must stay consistent within a piece?
+
+Pronoun, principal tense, and mood.
+:::
+
+::: {.callout-note collapse="true"}
+
+## What's the two-step arc underlying the whole book?
+
+Strip the writing down to its clean components first; only then rebuild it with your own style and personality.
+:::
+
+::: {.callout-note collapse="true"}
+
+## Per the "ask before you start" checklist, why does "what one point do I want to make" matter more than the voice questions?
+
+It's the only question about scope rather than tone — it decides whether the piece has a reason to exist, not just whether it holds together internally.
+:::
+
+## Related
+
+- [What is good book writing](../what-is-good-book-writing.qmd) — the broader synthesis (Zinsser + Newport + pyramid principle) this note feeds into
+- [Strunk](../strunk.qmd) — the writing-mentor persona built partly from these principles
+- [Writing as solving a problem](../writing-as-solving-a-problem.qmd) — where this slots into the full process (Pólya's four phases, mapped onto Strunk's four modes)

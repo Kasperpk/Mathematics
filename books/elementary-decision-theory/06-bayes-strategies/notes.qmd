@@ -2,6 +2,7 @@
 title: "The computation of Bayes strategies"
 subtitle: "Notes on chapter 6 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 ## A posteri probability and the no-data problem {#sec-a-posteri-probability-and-the-no-data-problem}

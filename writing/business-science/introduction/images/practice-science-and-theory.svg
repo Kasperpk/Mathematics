@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="15.2 -377.2 469.0 402.5" width="469" height="402">
+<rect x="15.2" y="-377.2" width="469.0" height="402.5" fill="#ffffff"/>
+<ellipse cx="232.2" cy="-246.7" rx="122.0" ry="114.5" fill="none" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<ellipse cx="346.2" cy="-152.2" rx="122.0" ry="114.5" fill="none" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<text x="346.5" y="-147.7" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Practice</text>
+<ellipse cx="153.2" cy="-105.2" rx="122.0" ry="114.5" fill="none" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<text x="210.2" y="-277.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">Science</text>
+<text x="106.2" y="-91.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">Theory</text>
+</svg>

@@ -2,6 +2,7 @@
 title: "Introduction to probability and random variables"
 subtitle: "Notes on chapter 3 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 #decision-theory #chapter-3\

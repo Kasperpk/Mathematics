@@ -8,6 +8,7 @@ To start a new chapter:
   1. Copy this file to books/<book>/<NN-chapter>/notes.qmd
   2. Add the page to the sidebar in _quarto.yml
   3. Add a row to the book's index.qmd
+  4. Put it in the review queue:  python tools/review.py add books/<book>/<NN-chapter>/notes.qmd
 
 Nothing is written down as known until it is checked.
 A step that is not yet justified is marked **Gap.** rather than glossed over.
@@ -57,6 +58,10 @@ Code that runs when the page is built:
 import matplotlib.pyplot as plt
 plt.plot([0, 1, 2], [0, 1, 4])
 ```
+
+## Why each hypothesis is needed
+
+For every hypothesis of @prp-name: a counterexample when it is dropped.
 
 ## Open questions
 

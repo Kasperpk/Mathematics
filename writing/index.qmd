@@ -1,0 +1,24 @@
+---
+title: "Writing"
+subtitle: "My own manuscripts and drafts"
+number-sections: false
+toc: false
+listing:
+  id: pages
+  contents: "*/index.qmd"
+  type: table
+  fields: [title, description]
+  field-display-names:
+    title: "Manuscript"
+    description: "Contents"
+  sort: "title"
+  sort-ui: false
+  filter-ui: false
+---
+
+## Manuscripts
+
+Things I am writing, as opposed to notes on what I am learning. They are not part of the review queue.
+
+::: {#pages}
+:::

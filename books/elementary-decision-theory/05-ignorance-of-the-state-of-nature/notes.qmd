@@ -2,6 +2,7 @@
 title: "Uncertainty due to ignorance of the state of nature"
 subtitle: "Notes on chapter 5 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 ## Uncertainty due to ignorance of states of nature {#sec-uncertainty-due-to-ignorance-of-states-of-nature}

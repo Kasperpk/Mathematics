@@ -1,0 +1,20 @@
+---
+title: "Outline"
+number-sections: false
+---
+
+This book is about understanding the connection between logical thinking, problem solving and learning and how to built a problem solving process. It's about getting those things put together to transform my ability to solve problems. 
+
+* Logic: What it means, how it can be used to analyze and create arguments, create chain-of-thought, solve problems of all sorts. Backward and forwards work
+* Thinking: qualities of critical thinking and thinking in general that supports problem solving such as open-mind, persistence and going from different angles, hopeful and positive mindset, 
+* Putting it together to form problem solving processes and frameworks. Mind maps, questions to ask, understanding, devising a plan, carrying out, looking back. 
+* Learning and also how to make work poetic
+* Decision problems
+* Applying some logic and problem solving for real problems
+
+* Productioniolazing and automation
+* Knowledge graphs and systems thinking
+* AI in data engineering
+Docker container -> install it and you can use it to deploy solutions as well.
+
+that as data and automation accumulate, more of a business's day-to-day "decisions" are really engineers' past decisions running on autopilot.

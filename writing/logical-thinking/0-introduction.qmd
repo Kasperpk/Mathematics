@@ -1,0 +1,10 @@
+---
+title: "Introduction"
+number-sections: false
+---
+
+There is a connection between studying logic, thinking clearly and solving problems. In fact logic is about un-muddying our thinking. Logic helps us to untangle as it exercise the ability deconstruct arguments of various forms. It helps us look critically at the mental chatter allowing us to communicate more clearly both verbally and in writing. 
+
+We can also see how this is connected with problem solving. Solving problems requires us to build some sort of logical chain-of-thought either working forwards or backwards. 
+
+That is how the topics here are connected and we are going to look into the ways in which we can make them all connect. Let's first begin with logic.

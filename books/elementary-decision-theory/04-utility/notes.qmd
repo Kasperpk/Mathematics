@@ -1,6 +1,7 @@
 ---
 title: "Utility and descriptive statistics"
 subtitle: "Notes on chapter 4 of Chernoff and Moses, *Elementary Decision Theory*"
+review: []
 ---
 
 Source: @chernoff1959, chapter 4. Worked problems for this chapter are in the [exercises](exercises.ipynb).

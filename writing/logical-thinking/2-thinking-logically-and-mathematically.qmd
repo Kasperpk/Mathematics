@@ -1,0 +1,20 @@
+---
+title: "Thinking logically and mathematically"
+number-sections: false
+---
+
+Mathematics has a way of solving problems which trains the way of augmenting of formal logic. This way of thinking is scientific working both forwards and backwards by trying to reach well reasoned conclusions for certain claims. In that sense a mathematical proof or solution is by definition an argument. 
+
+This induces clarity of thinking, something that can be used not only when solving mathematical problems, but for everyday practicalities. For example how would you argue what for your opinions or what you decide to, say and think. Putting these things under critical view is what this type of scientific and logic structure asks you to do. 
+
+Dan Pontefact the author of *Open to think* explain how we in many cases tend to rush thinking. Similarly Adam Grant the author of *Think again* suggest slowing down and take our time to think and that is what the procedures of formal logic asks one to do. It makes us deliberately find good reasons for doing and believing the things we do. 
+
+Taking our time to build a logical-chain-of-thought reasoning is useful and might also improve our intuition over time.
+
+Let's take an example. You are living in the suburbs of a larger city and everyday you are commuting to work in the city. You have multiple choices of how to do your commute. You can bike, take the bus or the car. 
+
+## Don't be afraid to ask questions
+
+Many great scientist had a certain curiosity and sense of wonder. They ask questions no one else never thought of, like "why does an apple fall from a tree?" (Isaac Newton). This type of curious, wonder and imagination is typically what causes some more interesting questions to pop up. This can then inspire a more purposeful, logical thinking in order to *understand* like when Newton turned that observation into mathematical laws about gravity and contributed to the knowledge base of what we understand, particularly in science of physics. Another great mind Einstein was known for having a great imagination.
+
+To their contemporaries these people might have seem "dumb" or wasting their time thinking about such matters. However we should not be afraid to ask questions, even if they seem dumb. Every breakthrough in mathematics, science and life stem from questions which you may even yourself think are to dumb to ask. 

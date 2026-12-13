@@ -1,0 +1,18 @@
+---
+title: "Sources"
+number-sections: false
+---
+
+order_242. _Edsel Pacer 1958._ Photograph. 2010. Wikimedia Commons. [https://commons.wikimedia.org/wiki/File:Edsel_Pacer_1958_(4922383186).jpg](https://commons.wikimedia.org/wiki/File:Edsel_Pacer_1958_\(4922383186\).jpg). Licensed under CC BY-SA 2.0.
+
+Barron, James. "To Ford, a disaster. To Edsel owners, love." _New York Times_, August 1, 2007, B3(L). _Gale In Context: High School_ (accessed September 27, 2025). https://link-gale-com.bib751.bibbaser.dk/apps/doc/A167010516/SUIC?u=45aarkomm&sid=bookmark-SUIC&xid=9e12fd96.
+
+MLOps: from model-centric to data-centric AI. https://www.deeplearning.ai/wp-content/uploads/2021/06/MLOps-From-Model-centric-to-Data-centric-AI.pdf.
+
+Visual Paradigm. (2023, March 30). _Understanding the Architecture Content Framework in TOGAF: A comprehensive overview_. Retrieved from [https://guides.visual-paradigm.com/understanding-the-architecture-content-framework-in-togaf-a-comprehensive-overview/](https://guides.visual-paradigm.com/understanding-the-architecture-content-framework-in-togaf-a-comprehensive-overview/?utm_source=chatgpt.com) [Visual Paradigm Guides](https://guides.visual-paradigm.com/understanding-the-architecture-content-framework-in-togaf-a-comprehensive-overview/?utm_source=chatgpt.com)
+
+Boston Consulting Group. 2017. “Data-Driven Transformation: Accelerate at Scale Now.” May 23, 2017. [https://www.bcg.com/publications/2017/digital-transformation-transformation-data-driven-transformation](https://www.bcg.com/publications/2017/digital-transformation-transformation-data-driven-transformation?utm_source=chatgpt.com)
+
+Johnny Grow. _“How to Create a Company Data Driven Operating Model.”_ JohnnyGrow.com. Accessed January 16, 2026. [https://johnnygrow.com/bi/data-driven-operating-model/](https://johnnygrow.com/bi/data-driven-operating-model/?utm_source=chatgpt.com).
+
+GeeksforGeeks. 2025. “SQL Commands | DDL, DQL, DML, DCL and TCL Commands.” _GeeksforGeeks_, November 12, 2025. [https://www.geeksforgeeks.org/sql/sql-ddl-dql-dml-dcl-tcl-commands/](https://www.geeksforgeeks.org/sql/sql-ddl-dql-dml-dcl-tcl-commands/?utm_source=chatgpt.com).

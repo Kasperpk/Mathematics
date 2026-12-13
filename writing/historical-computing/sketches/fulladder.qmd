@@ -1,0 +1,23 @@
+---
+title: "Fulladder"
+number-sections: false
+---
+
+There are multiple ways to implement this chip. The most important part is to XOR the output from the XOR(a,b) with the C input and then OR the outputs of AND(a,b) and AND(XOR(a,b), c). This can be done using two of the previously constructed HalfAdders as well as one OR gate. Then you have the input/output relationship that is desired. 
+
+![](images/fulladder-circuit.png)
+
+```
+CHIP FullAdder {
+IN a, b, c;  // 1-bit inputs
+    OUT 
+    sum,     // Right bit of a + b + c 
+    carry;   // Left bit of a + b + c
+PARTS:
+	Xor(a = a, b = b, out = absum);
+	Xor(a = absum, b = c, out = sum);
+	And(a= absum, b= c, out= carry1);
+	And(a= a, b= b, out = abcarry);
+	Or(a= carry1, b= abcarry, out = carry);    
+}
+```

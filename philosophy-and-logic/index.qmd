@@ -1,0 +1,22 @@
+---
+title: "Philosophy and logic"
+subtitle: "Subjects I am building up"
+number-sections: false
+toc: false
+listing:
+  id: pages
+  contents: "*/index.qmd"
+  type: table
+  fields: [title, description]
+  field-display-names:
+    title: "Subject"
+    description: "Contents"
+  sort: "title"
+  sort-ui: false
+  filter-ui: false
+---
+
+## Subjects
+
+::: {#pages}
+:::

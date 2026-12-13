@@ -42,7 +42,7 @@ Properties preserved under continuous deformations.
 - Algebraic topology
 - Applications in physics
 
-### [07-Probability and Statistics](../subjects/probability-and-statistics.qmd)
+### [07-Probability and Statistics](./07-probability-and-statistics/)
 Quantifying uncertainty and analyzing data.
 - Probability theory
 - Statistical inference

@@ -1,0 +1,10 @@
+---
+title: "The Global Expansion of Capital Markets (1870-1914)"
+number-sections: false
+---
+
+The period from 1870 to 1914—often called the first era of globalization—saw unprecedented international capital flows. Obstfeld and Taylor (2004) document how British investors financed American railroads, Argentine agriculture, and Indian infrastructure in what became the first truly global capital market. By 1914, Britain had approximately 40% of its national wealth invested overseas.
+
+Stock exchanges proliferated globally during this period. New York's Wall Street emerged as a significant financial center after the Civil War, while exchanges in Paris, Berlin, Vienna, and as far afield as Bombay, Shanghai, and Johannesburg facilitated local and international investment. Michie (2006) notes that these exchanges increasingly standardized their practices, creating a more interconnected global investment landscape.
+
+The gold standard provided a stable monetary framework for this international investment system. According to Eichengreen (1996), the predictability of exchange rates under the gold standard reduced currency risk for international investors, facilitating cross-border capital flows at unprecedented levels.

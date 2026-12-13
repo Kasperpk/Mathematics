@@ -1,0 +1,100 @@
+---
+title: "Arithmetic and logic unit"
+number-sections: false
+---
+
+The arithmetic and logic unit can be built from previously built units. The ALU takes a few inputs as it works on the two inputs depending on the operation that is currently being performed. Below is the API. 
+
+```
+CHIP ALU {
+    IN  
+        x[16], y[16],  // 16-bit inputs        
+        zx, // zero the x input?
+        nx, // negate the x input?
+        zy, // zero the y input?
+        ny, // negate the y input?
+        f,  // compute (out = x + y) or (out = x & y)?
+        no; // negate the out output?
+    OUT 
+        out[16], // 16-bit output
+        zr,      // if (out == 0) equals 1, else 0
+        ng;      // if (out < 0)  equals 1, else 0
+```
+
+1. **Interpret each control bit precisely**:
+- What happens when `zx = 1`? What _should_ happen to `x`?
+    When zx is 1, then the x input is zeroed. 
+- What does `nx` do after that?
+    It negate the input if set to 1. 
+- What’s the _minimal circuit_ that could implement `zx` and `nx` together?
+    We first need to select between two inputs x and the sequence of 16 0's that represent 0. This can exactly be done using a Multiplexer we have been building in previous units. After this another multiplexer needs to select between that and a Not16() that operates on the output of the first Multiplexer. Therefore we get the first three lines as
+
+```
+Mux16(a=x[0..15], b=false, sel=zx, out=ZeroOrNotX)
+Not16(in=ZeroOrNotX, out=NegatedX)
+Mux16(a=ZeroOrNotX, b=NegatedX, sel=nx, out=ZeroOrNegXOrX)
+```
+
+At this point our CHIP is cascading through our chips early constructed like *Mux16* and *NOT16* and will output at the final Mux16 x according to the input bits set by the instruction code. The same can be done for y input
+
+- Can you build the same logic for `y` (`zy`, `ny`)?
+
+```
+Mux16(a=y[0..15], b=false, sel=zy, out=ZeroOrNotY)
+Not16(in=ZeroOrNotY, out=NegatedY)
+Mux16(a=ZeroOrNotY, b=NegatedY, sel=ny, out=ZeroOrNegYOrY)
+```
+
+2. **Functional control: `f`**
+
+- What logic operation corresponds to `f = 0` and `f = 1`?
+    f = 0 (addition) f = 1 (bitwise AND)
+- How would you **switch** between AND and ADD based on `f`?
+    Using a another multiplexer i will calculate both results and use that f selector bit to choose between them
+
+```
+Add16(a=x[0..15], b=y[0..15], out=xplusy)
+And16(a=x[0..15], b=y[0..15], out=xandy)
+Mux16(a=xandy, b=xplusy, sel=f, out=plusorand)
+```
+
+- In low-level terms, how can a MUX help you do this?
+It can help because this chip has a exactly a selector bit that works on each bit and chooses the 16 bits corresponding to Add16 or And16. 
+
+3. **Output negation: `no`**
+
+- What’s the last step that happens to the output?
+    The last step that happen is that the output of the previous mux can be negated thus we need a output from a Not16 to work on that output and a multiplexer to select between them.
+
+```
+Not(a=plusorand, out=negatedOutput)
+Mux16(a=plusorand, b=negatedOutput, sel=no, out=out, out[15]=ng, out[0..7]=firstHalfOut, out[8..15]=secondHalfOut);
+```
+
+- What primitive gate would you use for this?
+Not16 and Mux16
+
+4. **Status outputs: `zr`, `ng`**
+- How do you **detect** if a 16-bit output is zero using logic gates?
+    If all bit's are 0. Thus if and Or16 between the output and a sequence of 0s is 0, then the final_out would have been 0. 
+
+```
+b0 → \
+b1 →  \
+b2 →   → OR8Way → o1
+b3 →  /
+b4 → /
+
+Or8Way(in=out[0..7], out=or1)
+Or8Way(in=out[8..15], out=or2)
+Or(a=or1, b=or2, out=anySet)
+Not(in=anySet, out=zr)
+```
+
+- How do you determine if a number is negative in two’s complement?
+	If the most significant bit has been set to 1, then it represents a negative number in hardware. Therefore you can check against a 16 bit input where the most significant bit has been set. 
+
+```
+And(a=final_out[15], b=1 out=ng)
+```
+I struggled with the flags. Apparantly you are allowed to make multiple output wirings which i didn't catch without help from previous implementation, but i did get all the other things and that you can use two Or8Ways on the output and Not that to get the zr 

@@ -2,6 +2,7 @@
 title: "Testing hypotheses"
 subtitle: "Notes on chapter 9 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 When we have a two-action problem such as the butler's trial (acquit / convict), buy/sell a stock, text/not-text, approach/not-approach and Mr. Good's fibres (accept / reject) we can consider it to be hypothesis testing. In each, one action is right for some states of nature and the other action for the rest.

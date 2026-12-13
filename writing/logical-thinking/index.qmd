@@ -1,0 +1,16 @@
+---
+title: "Logical thinking, problem solving and learning"
+description: "7 pages, about 5,200 words."
+number-sections: false
+toc: false
+---
+
+Draft manuscript, brought over from the Obsidian vault *Book writing* as written.
+
+- [Introduction](0-introduction.qmd)
+- [Logic](1-logic.qmd)
+- [Thinking logically and mathematically](2-thinking-logically-and-mathematically.qmd)
+- [Learning](3-learning.qmd)
+- [Applied thinking solving real business problems](4-applied-thinking-solving-real-business-pro.qmd)
+- [Outline](outline.qmd)
+- [Statistics](statistics.qmd)

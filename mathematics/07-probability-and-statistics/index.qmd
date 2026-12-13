@@ -1,0 +1,45 @@
+---
+title: "Probability theory"
+description: "Probability distributions, their basic properties, and expectation."
+number-sections: false
+---
+
+This is the page to open first when coming back to the subject. The main results are on one page, each linked to where it is worked out, and below them is the place to take the ideas further.
+
+## Main results
+
+| Idea | Statement | Where |
+|---|---|---|
+| Probability distribution | $P$ assigns to each set $A$ of outcomes its long-run frequency $P\{A\}$. | [EDT 4, definition](../../books/elementary-decision-theory/04-utility/notes.qmd#def-prob-dist) |
+| Subset, union, nonoverlapping | The set language the properties are stated in. | [EDT 4, definitions](../../books/elementary-decision-theory/04-utility/notes.qmd#def-subset) |
+| Basic properties | $0 \le P\{A\} \le 1$; $P\{k\} = 1$; complements sum to 1; nonoverlapping sets add; subsets are no more likely. | [EDT 4, proposition](../../books/elementary-decision-theory/04-utility/notes.qmd#prp-properties) |
+| Expectation | $E(X) = p_1x_1 + p_2x_2 + \dots$ | [EDT 4, definition](../../books/elementary-decision-theory/04-utility/notes.qmd#def-expectation) |
+
+: {tbl-colwidths="[24,50,26]"}
+
+EDT is [*Elementary Decision Theory*](../../books/elementary-decision-theory/index.qmd).
+
+## My own development
+
+Where I take the ideas from the books further, in my own words: a result restated more generally, a proof the book skipped, a connection between two books.
+
+Short pieces go directly under this heading. A longer piece gets its own page in this folder (`mathematics/07-probability-and-statistics/`), linked from here and added to the sidebar in `_quarto.yml`.
+
+## Chapters to draw on
+
+Notes that belong to this subject but are not yet summarised in the table above.
+
+- [EDT 2 Data processing](../../books/elementary-decision-theory/02-data-processing/notes.qmd)
+- [EDT 3 Introduction to probability and random variables](../../books/elementary-decision-theory/03-probability-and-random-variables/notes.qmd)
+- [EDT 6 The computation of Bayes strategies](../../books/elementary-decision-theory/06-bayes-strategies/notes.qmd): conditional and a posteriori probability
+- [EDT 7 Introduction to classical statistics](../../books/elementary-decision-theory/07-classical-statistics/notes.qmd)
+- [EDT 9 Testing hypotheses](../../books/elementary-decision-theory/09-testing-hypotheses/notes.qmd)
+- [EDT 10 Estimation and confidence intervals](../../books/elementary-decision-theory/10-estimation-and-confidence-intervals/notes.qmd)
+
+## Connections
+
+Expected utility is an expectation in the sense above; see [Decision making](../../philosophy-and-logic/decision-making/index.qmd).
+
+## Open questions
+
+What I do not yet understand goes here.

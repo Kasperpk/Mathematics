@@ -1,0 +1,825 @@
+---
+title: "All-purpose computing systems"
+number-sections: false
+---
+
+### Introduction
+
+Measuring our world and developing ever more sophisticated methods for doing so have been fundamental for the advancement of the average life of human beings. One such important tool has to do with computing starting from primitive ways of counting using pebbles and tally marks. Primitive ways of counting over the years turned into sophisticated mathematics and the serious discplines that has spun of it, such as physics and statistics. Computing have become even more sophisticated as advancement now have introduced digital devices that electronically perform calcuations and make operations at an impressive pace. David A. Patterson and John L. Hennesy begin their introductory chapter on computer organization by citing a 1911 book on introductory mathematics by Alfred North Whitehead. He writes "Civilization advances by extending the number of important operations which we can perform without thinking about them" (Page 3, David A. Patterson & John L. Hennesy). Alfred's book predates a time before digital computing but perhaps can help us understand the great motivation and importance that this technology have had. In many ways the computer have extended the number of operations that can be performed without thinking about them. The first computational machines were primitive and had mechanical elements that made them large, heavy and suseptical to weardown, but nonetheless they performed calculations often with greater precision and speed than seen before. The truth now is that computers are everywhere embedded into everyday life in our pockets, cars, on our armwrists. Personal computers are found in households, businesses to entertain and accomplish professional tasks. It also used in science to do research and develop new understanding of our world. Special purpose computers such as servers host websites, databases and allow large scale computation and storage that support the *world wide web* and the many special applicatons that require scaleable storage and compute. It's fair to argue that digital devices including computers have created what may be called another industrial revolution called the *information age*. The digital personal computer is no longer only a machine doing calculations with precision and speed, it's a system that continious to develop and with it's many input and output devices have enabled numerous amounts of reasons for engagements such as communicating over distance, searching up information, education and entertainment. It has become an all-purpose platform to host whatever programmers are creative enough to imagine. 
+
+If you read these paragraphs you most likely have alot of experience with these tools yourself and work with them professional or personally. Engaging with computers for the most people mean turning it on, running a few programs, clicking around and then shutting it down again at the end of the work day. This may be satisfactory for the majority of people and enough to accomplish their jobs. Other people are professionals for whom the majority of the value they produce is through this tool. "In this respect the programmer does not differ from any other craftsman: unless he loves his tools it is highly improbable that he will ever create something of superior quality" this phrase here is from Edsger W. Dijkstra meditations on advanced programming from  1962. Perhaps not everyone is a serious programmer like Edsger, an important figure in computer science i am going to return to, but even with a semi-technical role or standard office job you are left with a good five plus hours everday with this machine as it has become so embedded into work systems and our personal life. I believe Edsger's message is very important. To really produce the best work you can, you need to enjoy the tools you have and for my point of view that means understanding it's ins and outs. Professional drivers i bet it would enjoy and perform better if they understand the car mechanics. A chef would likely perform better if she had a deep understanding of tools such as kitchen appliances and what happens when you mix certain flavors and foods. Understanding digital computers requires more than merely engaging with the easy interfaces we are so used to. In the coming pages we're going to embark on a voyage of breaking down computing systems into it's elements one layer of abstraction at a time. 
+
+**Elements of computing systems**\
+The embedded versions of computers such as those in physical products such as cars, phones, watches and our homes, are special designed for the specific purpose of that device. While they share much of the same elements and structure, this book is about the all-purpose computer. Zooming out all computers are built of some hardware and software hiearchies but within those there can be multiple design choices and that's where embedded systems differ from all-purpose ones. The all-purpose computer is indeed a complex artifact that requires thoughtful engineering. There are many historical cites that prove that humans have formed these complex artifacts long before digital computing. To build large buildings, design big cities, develop large scale manufacturing involves handling complexity. The field of engineering and architecture study these designs and have accumulated a set of principles that we may also come learn as we study digital computers. We will see that the way computers are designed is not just a random assemble of some electronic components. It follows elegang design principles such as creating modular components and hiearchial structures making the common case fast. By divide and conquer, the investigation will isolate one *abstraction* layer at a time. At the very bottom of things the computer is a physical device and so physics and computer science meet, at the lowest level of abstraction in computer systems. There are many brilliant ideas found in each layer and it's gonna be fascinating as we make our way towards the very well known interface of the screen, keyboard, and mouse that we have come so accumsted to. Along the way we may learn a thing or two, for example how high-level programs translate into machine instructions and how instructions are executed by the system. We may learn what features to look for in computers to achieve the best performance and in general how to engage more sophisticated with the machine. That is in essence the major goal, to make one more sophisticated and pull away the curtain that makes computers seem like magical objects.  
+
+The levels of abstractions may be presented as shown in figure 1. It's inspired by the figure from Harris and Harris book *Digital design and computing systems*. The software elements beginning with systems software such as compilers and operation systems exists at the intersection between hardware and software. With each element in the system, such as the operating systems there will be subsytem and this is where this book will at times refer to other material because entire books have been written about these topics. 
+
+![](images/layers-of-abstractions.svg){fig-alt="Sketch"}
+Figure 1. Layers of abstraction in modern computing systems
+
+The approach here will be buttom up. Conversely one could have considers a top down approach, thinking about the market needs and demands then designing a blueprint followed up by detailed physical design. In either case one could arrive at the chipsets we have built so far. These two approaches reflects something that I believe are often involved with inventions of almost any physical product. One angle is the technological push and scientific discoveries allowing us to arrive at a product like a computer. The alternative view is to look from a market perspective and what it is the user wants to achieve. When apple launched its iPhone, most people didn't necessarily knew they would have a desire for such a device. It created a demand, the technology was pushed bottom-up into the market. In the aftermath, people have begun demanding more from these devices leading to a market pull, a top-down set of new needs for hardware designers to meet. This is true with computers themselves as demand for new applications have pushed engineers to develop new and better starting with inventions all the way down to the smallest devices.
+
+#### Physics behind digital device
+
+Although it can seem like it, computers are not magic. To realize this we have to go to the bottom layer of abstraction which is a introduction to *physics* and particularly the natural force *electricity*. To fully grasp this force we need to center in on an individual atom consisting of a central core, the nucleus that holds protons and neutrons. Circling around the nucleus we observe a third particle, the electron. These particles can be charged, in fact the protons and electrons are said to be charged, where electrons have a negative charge and protons are positively charged. 
+
+FIgure 1.1. “Rutherford's model for a carbon atom", before 1960. Public Domain image via Wikimedia Commons.
+
+All matter consists of atoms, and the differences between materials stem from the unique ways their atoms are composed and arranged. Wood, copper, and stone, for example, can be distinguished at the atomic level because each has its own specific combination of protons, neutrons, and electrons. A carbon atom, for instance, contains 6 protons and 6 neutrons in its nucleus, with 6 electrons orbiting around it. Carbon is considered an _element_ because it is made up entirely of carbon atoms. In contrast, some substances, such as water, are _compounds_ or molecules — they contain more than one type of atom, in this case hydrogen and oxygen.
+
+One interesting property of certain materials, like copper, is that they have a single free electron in their outermost shell. These free electrons can move easily from one atom to another, which makes such materials good conductors of electricity. Metals are typically excellent conductors, while materials like plastic, rubber, and wood are _insulators_, meaning they do not allow electrons to move freely. This is why copper is commonly used to make electrical wires, while rubber is used as an insulating coating to keep us safe from electric shocks.
+
+You may have experienced a small snap when touching a metal door handle or noticed that a balloon can stick to your hair or a wall. This is caused by the buildup of _static electricity_. Friction — for example, between a balloon and your hair — transfers some electrons from one object to another. Because opposite charges attract, your hair is pulled toward the balloon, and the balloon can cling to surfaces without falling. In this case, the electric attraction is stronger than the pull of gravity.
+
+The electricity that powers our devices, however, is not static but _electric current_ — a continuous flow of electrons generated by sources such as batteries or power plants. The amount of power produced is typically measured in _kilowatts_ and reflects the rate at which electrical energy flows from the positive to the negative terminal.
+
+When you plug a vacuum cleaner into a wall socket, the plug’s two pins connect to wires that allow electricity to flow in from the supply and then back out again, driven by the potential difference maintained at the power source. It’s a process so routine that we often forget how remarkable it truly is — a constant, invisible stream of charged particles powering the modern world. The computer is similar electronic and powered by electricity and does so very sophisticatedly as we will study in the chapters to come. As i was writing this part of the book I decided to get my hands on some electronics. So I got a breadboard, some wires, a battery, LEDs and a multimeter. I built perhaps the most basic circuit one can imagine. Figure 1.2 shows a circuit consisting of a power source (9 volt battery), two wires connected to the positive and negative terminals of the battery. These wires were inserted to the breadboard. Additionally the circuit includes a resistor, which prevents the voltage running into the LED to be to high which can damage it. It is connected to the same column as the wire going from the negative terminal of the battery. The other leg is connected to where the is LED are placed. Finally the red LED is placed with one leg in the positive terminal and the other in the middle of the breadboard. In this circuit current flows from the positive terminal of the battery, through the resistor, then through the LED, and finally back to the negative terminal of the battery. All of this is very much hidden from the human eye, only the lighting up LED tells us that something goes on here. This intangible nature of electricity can create the illusion of magic, if one is not familiar with the physical laws of electricity. That is exactly the reason our journey begins here at physics and electricity a force which every digital computers and any electronic device in general relies upon.
+
+![](images/electronic-circuit.png)
+Figure 1.2: Electronic circuit to light up LED. 
+
+ Electronics can be viewed as the engine of computing systems and if you would have to built a computer youself you would have to get your hands on some of these components such as wires, transistors, capacitors and printing boards to solder everything together. A breadboard and some basic experimentation of circuit design provides good hands on experience, but to built real computers, were relying on the produce of many brilliant electrical engineers and modern manufacturing facilities. Electrical engineers use schematics with universal symbols in order to design circuits. For example the electronic circuit from figure 1.2, may be sketched out as shown in figure 1.3
+
+![](images/schematic-diagram-electronic-circuit.svg){fig-alt="Sketch"}
+Figure 1.3 Basic electronic circuit schematic design based on the electronic circuit in figure 1.2
+ 
+ I want to conclude this introductory section with perhaps a bit of inspiration. In 1959 the popular American physicists Richard P. Feynman gave a talk to the American Physical Society which was called *"There's Plenty of Room at the Bottom: An Invitation to Enter a New Field of Physics*". In this talk Richard said "Computing machines are very large; they fill rooms" and they did back in 1959. He questioned "Why can't we make them very small, make them of little wires, little elements" acknowledging the interesting possibilities of computers that is revealed to those studying it's logical theory. As we shall see his talk about the minituriazation of computers may have inspired the next generation of computers, but what i really want to highlight is the questioning of status quo and observant attitude that shines through when reading the transcript of Richard's talk. Discoveries and breakthroughs are often seen by those who look, and to do so with a curious and playful attention. Like when Newton observed a falling apple and put down mathematical laws to explain the phenomenon *gravity*. Similarly, haven't it been for Benjamin Franklins and his famous kite experiment, i may never have been able to write this message on a electronic keyboard and Richard may never had included any words of computers in his 1959 talk, almost 200 years after Benjamin's experiments. Benjamin Franklin was interested in electricity and particularly he observed that thunderclouds carry electrical charge. His ideas was met with skepticism and even ridicule. History is full of moments where what seemed trivial, pointless or without purpose to their peers at the time became a seed of transformative change sometimes years or decades down the line. The inventors and scientists from Benjamin Franklin to Richard Feynman, shared a relentless desire to understand the world around them. Their risks, failures, and persistence brought about the tools and knowledge we now rely on every day. There are great things to learn from these stories and above all to keep curiosity, experimentation and play as part of our lives even if it is met with skepticism or ridicule - it could end up changing the lives of generations to come.
+
+### From physics to devices
+
+As electricity began to get widespread recognition in the mid to late 18th century, on the back end of discoveries of pioneers like Benjamin Franklin. A rigorous scientific effort began to study it in greater depth and in 1800, Alessandro Volta created the _voltaic pile_, one of the first true batteries. Later, James Clerk Maxwell formulated the mathematical link between electricity and magnetism, and Georg Ohm described the precise relationships between voltage, current, and resistance in electrical circuits. By the late 19th century, electricity had shifted from a scientific curiosity to an essential force in modern life. Electric light bulbs, radios, telegraphs, and motors revolutionized industry and transformed everyday living.\
+Amid this progress, a few key observations hinted at entirely new possibilities. In 1886, philosopher and logician Charles Sanders Peirce wrote to his former student Allan Marquand, noting that “logical operations could be carried out by electrical switching circuits.” In that letter, Peirce even sketched a design for a machine built from “16 electromagnetic elements” capable of executing logical processes.
+
+![](images/charles-pierce-sketch-of-logic-machine.png)
+Figure 1.4 Charles Sanders Pierce sketch of logic machine in his letter to former student Allan Marquand. 
+
+Decades later, Peirce’s insight would help inspire a 21-year-old MIT student named Claude Shannon. In 1937, Shannon completed his groundbreaking master’s thesis, _Symbolic Analysis of Relay and Switching Circuits_. At the time, computing was still largely analog or manual — laborious and prone to human error, especially when looking up large calculation tables or performing complex computations by hand. Shannon showed that electronic circuits could be systematically designed to carry out **Boolean logic** — the algebra of true and false — using relays as mechanical switches. In his framework, “true” and “false” could be represented by high and low voltages, allowing circuits to execute logical operations. His thesis demonstrated how such designs could even perform arithmetic tasks like addition, subtraction, and multiplication. This  connection between electronic circuits and mathematical logic is the idea of which our digital computers rely. That Shannon was the only one to make that connection back then is likely not the case but his master thesis has been considered the most important of the century marking a turning point for digital computing.
+
+### The switch that changed the world
+
+ The LED that lights up in figure 1.2 in essence represent one bit of digital information, an electronic signal that is either on of off. In order to produce the kind of logic that Claude Shannon's presented in his master thesis, the electronic systems needs a mechanisms for switching on and off the electrical signals. Shannon used a mechanical mechanisms called a relay and this device has since have gone through different eras. The relay was originally designed for telegraphs, where it was mechanically flipping the magnetic arm in order to represent a dot or a dash, signs known from morse code. When the sending telegrapher pinned down the arm of the handle, electric current began to flow towards the receiving end cause a magnetic switch to flip up by the use of electromagnetic force. Now this device while revolutionary, ran into a few problems among them, those discussed by Richard Feynman in his 1959 talk. A single bit of information leaves a lot to be desired and to really put digital systems to work a lot of switches are needed to perform operations like arithmetic. The relay is sizeable in nature and had to effect that any useful computer had to be as well. Perhaps more challenging was that these electromechanical mechanisms broke down quite often as the metal broke. Speed of operations were also limited because for a mechanical arm to finish it's move just takes time. If digital computers really had to unleash it's potential something more durable had to be invented.  A new device was getting popular in electronic circuits perhaps did not do much to the size, but instead in speed and reliability. This was the vacuum tube and it was already being used in devices such as radio design to amplify both telephone and radio signals. The ENIAC computer took advantage of this technology and in its entirety used more than 17.000 vacuum tubes.
+
+Figure 1.5. “Classic shot of the ENIAC", 1946. Public Domain image via Wikimedia Commons.
+
+The vacuum tube as may be obvious from the shot of ENIAC from 1946 didn't tackle the size problem as Feynman would put it.  Then In the 1950's a team of physicists at bell labs experimented with semiconductors and found a design that would be named the transistor. A much smaller, much more durable and less power consuming design and is arguably one of the most important electrical engineering inventions in computer electronics. The transistor consists of a base, emitter and collector and a small voltage applied to the base, letting current flow from the emitter to collector. 
+
+![](images/emitter-base-and-collector.png)
+
+Figure 1.6 transistor of the type BJT (NPN)
+
+The bipolar-junction transistor shown in figure 1.6 is still used today in electronic devices, but the more modern MOSFET types PMOS and NMOS have advanced the device to be more power efficient. The miniaturization that Feynman called for has happened in front of our eyes the past many decades as the pace of innovation have followed to a large extend the predictions made In 1965 by Gordon E. Moore in his influential paper “Cramming more components onto integrated circuits”. This innovation has come from different angles such as manufacturing with extreme ultraviolet lithography that has allowed transistors to shrink. More recently IBM has introduced a 2 nanometer chip which stands in contrast to the 20 micrometer chips of 1968. Today’s microprocessors operate at an entirely different scale, where billions of digital signals are processed every seconds as you watch a movie, play a videogame or work with large computational problems. For example, a standard 1080p movie file is about 16 gigabytes, or 128 billion bits. Modern processors, like those in your smartphone or laptop, contain tens of billions of transistors. The Apple A16 Bionic chip, for instance, packs over 16 billion transistors—each smaller than a single virus. Again by taking a tour down memory lane the history reveals how new discoveries are built on the ones that came before it. From the relays that switched and performed logic in the first electronic circuits, to the miniaturization lead by the bell labs discover of transistors. In the next section, we're going to unfold an interesting area of mathematics called logic which together with our physical device may give us the same idea that Shannon presented in his master thesis. 
+
+### Boolean logic
+
+Earlier i introduced Charles Pierce, as logician and mathematician he was interested in logic, such as how humans reasoned, make inferences and come to conclusions. The idea of expressing these cognitive processes mathematically, was popularized by George Boole's and his important works "The Mathematical Analysis of Logic" from 1847 and "An investigation of the Laws of Thought" from 1854. Working as a professor in mathematics at Queen's College in ireland, Boole contributed with a very novel branch of algreba called **boolean algreba**. Boole worked on the idea that human reasoning could be broken down into logical statements that evaluate to either **true** or **false**. Logic had been studied long before Boole's tried to analyze mathematically and the result was that people now had tools to judge the truth of vague sentences and messages that logic through natural language convey. Politics and media indeed seem to misuse logic and our natural biological instincts may also be subject to sets of cognitive biases and fallacies. Therefore boolean logic gave an scientific approach to break down logical reasoning. To introduce what that could look like, consider an innocent decision "*should i go to work or not today*?" What kind of variables may be helping the decision maker take this decison? It could be the weekend and for most people that means no work. It could be holidays or you may even have flu symptoms. These three variables may be an oversimplication and many logical statements are more complex than that. In any case let's work with this example because it serves as a good example of Boole's contributions. Boole invented a few symbols to represent conditions that are involved in scenarios like the go to work or not example. The fundamental Boolean operators are the AND, NOT and OR, which allowed him to write statement such as.
+$$
+GoTo Work = NOT (Is Weekend \space OR \space Is Holiday \space OR \space Is Sick)
+$$
+The statement inside the parenthesis will evaluate to true if one of the three conditions are present. If none of them are present the statement evaluates to false, thus to answer the question, should i go to work requires inverting the outcome of this statement. Boole also invented formal boolean algebraic notation, where ∧ is the symbol for *conjunction* AND, ∨ is the symbol for *disjunction* OR and ¬ is the symbol for the negation operator NOT. Thus if we let GoToWork equal to g, IsWeekend = x, IsHoliday = y and IsSIck = z, we can write the more compact form. 
+$$
+g = ¬ (x ∨ y ∨ z)
+$$
+Another useful tool when working with boolean logic is summarizing the inputs and outputs in truth tables. Table 1.1 shows the truth table for the decision problem in the boolean statement above. The truth table is a tool that is going to be used quite extensively moving forward and something that help computer architects implement actual circuits that perform certain behaviors. 
+
+| IsWeekend(x) | IsHoliday(y) | IsSick(z) | GoToWork(g) |
+| ------------ | ------------ | --------- | ----------- |
+| 0            | 0            | 0         | 1           |
+| 1            | 0            | 0         | 0           |
+| 0            | 1            | 0         | 0           |
+| 0            | 0            | 1         | 0           |
+| 1            | 1            | 0         | 0           |
+| 0            | 1            | 1         | 0           |
+| 1            | 0            | 1         | 0           |
+| 1            | 1            | 1         | 0           |
+
+Table 1.1 Truth table for imaginary problem of going to work of not
+
+This problem is trivial and not something you would create an entirely new field of mathematics to solve but, as we shall see in the following examples there is true power in boolean logic. Modleing our cognitive processes is one of them. But why is it that digital system designers find this philosophical branch of mathematics so useful? Notice the truth table above. It only contains two discrete values 1 and 0, true or false. If you remember the LED in the electronic circuit in figure 1.2 it had two discrete states, on or off not much different than 1 or 0, true or false. That is exactly the connection and the realization that Shannon contributed to make widespread in his master thesis. As an example consider a car with an embedded computer. Most of these cars have mechanism to warn the driver if the seatbelt is not fastened when the car is turned on. To implement this a sensor built into the car that emits a positive electric signal, when the the car is turned on and similar sensor is built in to the buckle housing of the seatbelt. These signals are inputs to an AND logic gate, implemented with transistors and if not evaluating to true, either presents a warning symbol on the display, make a sound or both. 
+
+**Boolean logic: modeling priority, the basis of control**\
+Before studying boolean logic in digital systems, let me try to convince you how versatile boolean logic is even with just a few operators. The real-world is full of scenario that involve prioritization. Suppose you're shopping for a drink, and your preference is in the following order peach (P), chocolate (C), strawberry (S), and finally vanilla (V). If your first choice isn’t available,\
+you’ll move down to the next item on list. Boolean algebra expresses this hierarchy through equations like:
+
+$$
+Y_P = P
+$$
+$$
+Y_C = \overline P\space ∨  \space C
+$$
+$$
+Y_S = \overline P \space ∨  \space \overline C \space ∨ \space S
+$$
+$$
+Y_V = \overline P \space ∨ \space \overline  C \space ∨ \space \overline S \space ∨  \space V
+$$
+
+These equations are actually not completely exhaustive, but the truth table here beneath shows you the entire 16 combinations. Notice there is only one single scenario where the vanilla drink will be the output while there are eight possible ways that the peach drink is chosen. 
+
+| P   | C   | S   | V   | YP  | YC  | YS  | YV  |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1   | 1   | 1   | 1   | 1   | 0   | 0   | 0   |
+| 1   | 1   | 1   | 0   | 1   | 0   | 0   | 0   |
+| 1   | 1   | 0   | 1   | 1   | 0   | 0   | 0   |
+| 1   | 1   | 0   | 0   | 1   | 0   | 0   | 0   |
+| 1   | 0   | 1   | 1   | 1   | 0   | 0   | 0   |
+| 1   | 0   | 1   | 0   | 1   | 0   | 0   | 0   |
+| 1   | 0   | 0   | 1   | 1   | 0   | 0   | 0   |
+| 1   | 0   | 0   | 0   | 1   | 0   | 0   | 0   |
+| 0   | 1   | 1   | 1   | 0   | 1   | 0   | 0   |
+| 0   | 1   | 1   | 0   | 0   | 1   | 0   | 0   |
+| 0   | 1   | 0   | 1   | 0   | 1   | 0   | 0   |
+| 0   | 1   | 0   | 0   | 0   | 1   | 0   | 0   |
+| 0   | 0   | 1   | 1   | 0   | 0   | 1   | 0   |
+| 0   | 0   | 1   | 0   | 0   | 0   | 1   | 0   |
+| 0   | 0   | 0   | 1   | 0   | 0   | 0   | 1   |
+
+Table 1.2. Truth table for prioritization problem with four inputs and sixteen outputs
+
+Once you play around with boolean logic for some time it becomes evident how profound George Boole's ideas are and why it was such an great contributions to the world of science. Expressing cognitive processes mathematically is useful in it's own right, but what's more important for our goal here is what people like Charles Pierce later Claude Shannon used it for in the world of electronics. Shannon inspired by Charles Pierce's study recognized that computational problems with binary numbers could be cracked with boolean logic. This must have been a exciting *aha* moment at the time and perhaps may be for the reader as it was for me. Before building electronic adders i will first inspect how the written logic gates AND, OR and NOT may be designed in electronic versions. Figure 1.7 shows the simplest logic operator that we can construct, the NOT operator. The implementation sketch uses an MOSFET or complementary metal oxide semiconductor, the more modern version of the BJT type transistor shown earlier. This operator works on only one input and inverts it from true to false and vice versa. The input is connected to an NMOS at the bottom and an PMOS transistor at the top, shown with that little open dot. The NMOS transistor behaves according to standard logic, when high voltage is applied the circuit is closed and current is allowed to pass from each terminal, towards the output. The PMOS transistor is designed to work in the opposite way, such that when high voltage is applied, the circuit is open thus no current runs from terminal to terminal. If high voltage is applied to the NMOS transistor, the circuits becomes closed and since it is connected to ground or 0 volt, the output flows towards that direction and the output loses any voltage. If low voltage is applyied to the input, the NMOS transistor circuit opens as is standard logic, but the PMOS closes and by design it is connected to high voltage running from the top at V<sub>dd</sub> and the high voltage signal propagate to the output signal.
+
+![](images/not-gate-transistor.png)
+Figure 1.7 NOT operator implementation using transistor devices. 
+
+The NOT gate is one of the operators that Boole introduced and by using electronic components, the physics foundation it's similarly possible to build an entire set of elementary logic gates, the building blocks of our computing system. Before moving on i want to pause for a moment and reflect. Studying the layers of abstraction so far reveals an interesting insight. The development of the modern computer is an attribute of many great minds. I've mentioned a few such as Benjamin Franklin, George Boole, James Clerk Maxwell, Charlies Pierce, Claude Shannon and in that process i am sure left out many important people. It's quite possible that no single person could have come up with the design of a computer by themselves. It's a product of brilliant insights from interdisciplinary fields like physics, mathematics and logic inspired by the work of those before them and from close collaboration, eventually leading up to the conclusions made in Shannon's important 1937 thesis. I believe this piece of history is an important reminder to share our great ideas and engage in stimulating conversations about the things that could move our field. If we don't voice our ideas and collaborate on important problems, the world will miss out on the possibility of possible breakthroughs now or later down the road. Richard Feynman's talk that asked "How can we make devices smaller?", questioned the status quo. Benjamin Franklins ridiculed experiments were so radical that no one understood him. In the end these people are the ones that have created advancement and where brave enough to do it when no one else believes in their ideas. With this reflection, the next section will as promised introduce the elementary building blocks of digital computing systems the rests on top of the ideas of Boolean logic.   
+
+### From Boolean logic to digital systems
+
+Figure 1.7 should convince us that it is indeed possible to perform logic with electronic circuits with the use transistors. We could imagine designing AND and OR operators in similar fashions, by using some more transistors and wiring them in in sequence or parallel to obtain the desired input/output relationship. The abstract layer of *logic circuits*, is going to take the implementation using physical transistor devices and other electronic components as given. At this level, we don't focus on how the implementation works, but instead work with the interface that describes *what* the component does. Sketches as in figure 1.7 of electronic circuits are switched out with universal symbols of logic gates. These are the building blocks that computer engineers work with. Figure 1.8 shows the universal symbols and truth tables of the most elementary logic gates and as you may notice these have been extended with a few beyond the primary operators AND, OR and NOT.
+
+Figure 1.8 Truth tables and symbols for common logic gates\
+The NOR, NAND, XOR gates can be built from the primitive gates and so these are the first **combinational units** introduced. These gates are going to be important in the design of more sophisticated units such as those Claude Shannon produced in his master thesis, those which could perform arithmetic on binary numbers. In order to really understand how this is going to be possible it's useful to become acquainted with number systems and particularly the binary number system.
+
+#### The decimal and binary number system
+
+Our study of number systems begins with the familiar decimal system. Developed over centuries this systems has some quite elegant structures that we take for granted. One of the ideas is that of positional value and the invention of the zero. Each position to the left increases the value of that digit by a factor of 10. 
+
+![](images/decimal-number-system.svg){fig-alt="Sketch"}
+This system allows the representation of any abstract number using a fairly limited set of symbols 0-9. Out of curiosity i studied some of the history of numbers and it is no coincidence that, the decimal system ended up being the universally accepted base. It's what makes the most sense for our mental world, perhaps because we have 10 fingers. The important realization is that any base could be chosen to construct a similar number system, the same rules apply. The binary number system is just as suitable particularly for digital devices, since there is a one-to-one mapping between number of digits and electronic signal, just like the base 10 is very fitting for people with 10 fingers. In a binary number system or base-two the value does not increase by a factor of 10, but instead by 2.   
+
+![](images/binary-number-system.svg){fig-alt="Sketch"}
+Shown here is the number 11 in binary and the conversion to decimal is straight forward, by summing up the digits multiplied by their positional factor 2<sup>i</sup>. A single bit would not happen to represent more than 0 and 1, just as a single decimal digit only can represent numbers 0 to 9. Instead sequencing bits, allows representations of for example the number 11. In general we can represent 2<sup>k-1</sup> numbers, where k is the number of bits available. 8 bits in sequence is typically called a *byte* and allows the representation up until the number 255. In practice half of the representations are reserved for negative numbers making room for the range of numbers from -128 to 127. It's clear that binary numbers takes up more space given that number of digits are limited to only two distinct values, however it's not really problematic in modern digital devices. Holding up to 64-bit words in sequence means that the largest number that can be represented is something like 2<sup>64-1</sup>/2.  A number so large i will not write it here. The evolution of transistors and nanoscale computing that Richard Feynman called for has meant that the space problem to represent large numbers also called overflow is largely nonexistent.  
+
+**Converting from decimal to binary**\
+To convert from decimal to binary the following algortihm can be used. 
+
+1) Find the power of 2, that comes closest to the decimal number.
+2) Write a 1 in the position that corresponds to that positional value 
+3) Subtract that from the orginal number and proceed again, finding the largest power of 2 that goes into the remaining. 
+4) Write out the final answer
+
+The background information on number systems are going to be helpful in the next section as we study some digital building blocks which essentially takes us from the elementary set of logic gates to to more sophisticated modules.
+
+## Digital building blocks
+
+Now it's time to move into the abstraction of digital building blocks. In this phase were first of all not interested in hardware implementations, our logic gates could be implemented using transistors, relays or vacuum tubes for that matter. At the same time we expect to have a set of elementary logic gates to work with and as hardware designers we typically work in some software that provides us these building blocks and ways of simulating the behavior of the entire system that is built. In this section we'll finally cover how our basic building blocks becomes arithmetic and logic units, then how we can create important units for decoding and selecting and finally the components that can memorize bits. 
+
+#### Doing arithmetic with logic gates 
+
+The introduction on number systems made the important observation that any base could be used in place of the familar decimal or base ten. This have the important implication that there is nothing holding us back from using the same rules when it comes to do operations such as adding, subtracting, multiplying and dividing on decimal numbers. Adding two numbers may be solved using the following algorithm earned in elementary school. Start by stacking the numbers and from the rightmost bits or least significant bits (LSB), add the stacked pairs and carry any quantity above nine to the sum next pair of numbers. We do this until we reach the two most significant bits (MSB). 
+
+![](images/decimal-addition.svg){fig-alt="Sketch"}
+
+Here is an example of simple decimal arithmetic, where the concept of carrying over the amount of 1's that the digit over digit addition exceeds 10 to the next position. So as shown above, 8+5 = 13, 3 is kept and 1 is carried over.  It makes sense because if we isolate the calculation at 83 + 56, we can see that we would indeed need be moving the quantity  into the hundreds. 
+
+The binary system is no different, other than the symbols are fewer and the width of the numbers are greater. 
+
+![](images/binary-addition.svg){fig-alt="Sketch"}
+Maybe we're getting close to the *aha* moment that i spoke about earlier. If not yet let's then consider the truth table in table 1.3. Because the inputs/outputs of this arithmetic algorithm always does the same output for the same inputs, there is no reason we couldn't use the truth table. The truth table shows the four possible outcomes of adding two bits, without considering the carry just yet. The rules of the game are that the sum part can only be on if a or b are *exclusively* 1, otherwise it would result in carrying over the bit to the next position. The carry output on the other hand is 1 when both inputs are both 1. The revelation here is that these pattern of inputs/outputs follow exactly that modeled by the XOR gate and the AND gate. Therefore the simplest implementation of binary addition is to use the fundamental building blocks constructed previously. 
+
+| a   | b   | sum | carry |
+| --- | --- | --- | ----- |
+| 0   | 0   | 0   | 0     |
+| 1   | 0   | 1   | 0     |
+| 0   | 1   | 1   | 0     |
+| 1   | 1   | 0   | 1     |
+
+Table 1.3 truth table for single bit binary addition
+
+This logic is very simple to implement using the elementary building blocks introduced previously.\
+This circuit has a particular name, the *halfadder* and represents the first of a hiearchy of arithmetic units. 
+
+![](images/halfadder.png)
+Figure 1.9 Logic diagram for the halfadder
+
+You may have noticed that there are some cases that was not handled in table 1.3 and that is because we started with the simplest case which only holds for the very first addition of digits, where no carry input from the previous calculation is considered. This simplification is removed now and table 1.4 shows the truth table for the entire problem. The second pair of digits may also need to handle a carry from the previous addition and thus there are three inputs into the binary addition, a, b and a *carry*. 
+
+| a   | b   | c   | sum | carry |
+| --- | --- | --- | --- | ----- |
+| 0   | 0   | 0   | 0   | 0     |
+| 1   | 0   | 0   | 1   | 0     |
+| 0   | 1   | 0   | 1   | 0     |
+| 0   | 0   | 1   | 1   | 0     |
+| 1   | 1   | 0   | 0   | 1     |
+| 1   | 0   | 1   | 0   | 1     |
+| 0   | 1   | 1   | 0   | 1     |
+| 1   | 1   | 1   | 1   | 1     |
+
+Table 1.4 Truth table for multibit binary addition
+
+![](images/fulladder-circuit.png)
+Figure 1.10 Logic diagram for the fulladder\
+This logic diagram is called the *fulladder* and you may be able to convince yourself again that this can be built from the elementary logic gates. The final part of the hiearchy of adders is the multibit adder or *ripple-carry-adder*. By sequencing *n* number of full adders, it's possible to add up any number of bits. 
+
+![](images/ripple-carry-adder.png)
+Figure 1.11 Logic diagram for the ripple-carry-adder
+
+#### Logic and comparison
+
+Consider the combinational logic in the figure 1.12. The capability here is to compare two inputs a and b of *n* bits, bit by bit. This is called a bitwise AND operation and can be used to various things such as checking if certain bits are set or zeroing a input. 
+
+![](images/bitwise-and-operation.png)
+Figure 1.12 combinational logic for bitwise AND\
+A comparitor can be implemented for example by using XNOR gates. Figure 1.13 shows a 4-bit comparitor, that can be extended to compare any *n* number of bits. 
+
+![](images/4-bit-comparitor.png)
+Figure 1.13 Combinational logic for comparetor functionality
+
+#### Multiplexers and decoders
+
+Before building larger archictetural units, a set of chips called multiplexers and decoders needs to be introduced. The functionality of these are going to be apparent in the next layer of abstraction, but for now you just have to trust me on that. A multiplexer offers a mechanisms for *selection*. The simplest multiplexer is a 2-to-1, which means one of two data inputs gets propagated to the output terminal. In general a multiplexer is constructed to take *n* number of inputs and *log(2)n* selector bits. A truth table for a 2-1 multiplexer is shown in table 8 and in this case when the selector bit is 0, the D<sub>0</sub> is outputtet, and vice versa. 
+
+![](images/truth-table-3-8-decoder.png)
+Table 1.5. Truth table for 2-to-1 multiplexor\
+Take a look at the following diagram and trace the input from a and b to the output and confirm that it is the case that the selector bit *s* controls the output such that when on, the a is output is propogated and when off the b output is propogated. 
+
+![](images/2-1-multiplexer.png)
+Figure 1.14 Combinational logic for 2-1 multiplexer
+
+As with other combinational units, this one can be boxed in and serve as an interface for the hardware designer. 
+
+![](images/2-to-1-multiplexer.png)
+Figure 1.15 2-to-1 multiplexer module
+
+Decoders work by recieving *n* inputs and outputting a signal to one outputs. For example the 2-to-4 decoder takes two inputs and selects among four outputs. A 3-to-8 decoder does the same but instead with 3 input bits have the possibility of choosing between eight output lines. 
+
+![](images/3-8-decoder.png)
+
+Figure 1.16. Combinational logic 3-8 decoder as module
+
+Why is this so useful? There are many uses of this functionality and it will become more evident later. But for starters this may be a mechanism for selecting a single address in memory or to decode the opcode of an instruction. This combinational logic is one of the modules that enable versatility in computers as the same chip can be used for a range of tasks by letting a chip like a decoder control the setting of it. 
+
+#### Arithmetic and logic unit
+
+Slowly but surely are we approaching a state in which have enough units to model out some of the major components inside the machine. The arithmetic and logic unit or ALU, is a centerpiece in any digital computer, the part of the CPU that carries out all arithmetic and logic operations. It's already been demonstrated how adders can be designed and thus these are a part of the ALU chip. The ALU is often drawn like below. It's a module that operates on two input, like what is expected when adding two numbers such as a sequence of 16, 32 or 64 bits. A third input here noted *opcode* controls which operation the ALU performs out of a family of functions. Every ALU has circuitry to perform functions such as, addition, subtraction, Bitwise AND and OR operations. Consider table 1.6, that shows the ALU operations and set of functions bits.  
+
+| *opcode* | *Function* |
+| -------- | ---------- |
+| 00       | A + B      |
+| 01       | A - B      |
+| 10       | A & B      |
+| 11       | A \| B     |
+
+Table 1.6 opcodes for four function ALU
+
+![](images/alu-chip.png)
+Figure 1.17 ALU building block
+
+Since the ALU can perform a variety of functions, we need to control which operation it should perform. Multiplexers enable this feature. For example, a 2:1 multiplexer will choose which function to perform based on 2-input bits. Extending the number of operations requires then to increase the number of bits representing the operations and the multiplexers. Hardware designers have implemented many clever chips in order to perform things like bit shifting and rotating that creates efficient means of performing things like multiplication. Even if functionalities are not implemented directly in hardware it can be extended later using software. For example multiplication of bits may be implemented using low-level bit shifting operations combined with other primitive operations. This extendability is powerful and the decision between implementation in software versus hardware is a trade-off that computer engineers need to address when building computers. 
+
+### Sequential logic
+
+Many of the first computers were hardwired to run a specific program and did not have memory which to store programs. A lot have changed since then and in order to design something that looks like the all-purpose computer we know today, we need to be able to persist bits of data and instructions and switch those bits out to run another program. This is the idea of the stored program. The physical implementation of memory have had many versions throughout history just like the computer itself. Some of the earliest storeage devices i can remember where the floppy disks, CD-ROMs and USB storage. Even before that programs may be stored on something called mercury delay lines, cathode-ray tubes or rotating magnetic disks. The semiconductor invention had similar effect on the memory part of the computer with the introduction of semiconductor dynamic random-access memory (DRAM) integrated circuits in the 1970s. More recently the advent of cloud storage have paved the way for words like *big data* and cloud datawarehouses. Modern computers host memory that forms a hiearchy from the slowest and largest memory, to the smallest and fastest cache memory. Having quick access to data and instruction requires it to be located close to the CPU, which is not possible for large amounts of data, and so therefore engineers have tried to make the best of both worlds by creating a hiearchy to meet all needs. This is quite genious because programs tend to access the same data again and again and so computers have clever algorithms to locate frequently or recently used data in the cache, such that it can quickly be recomputed. Probably you have observed this magic when you have opened up a recently closed browser or something like that. To understand how this memory hierarchy works at the fundamental level, we need to examine the basic building blocks that make memory possible.
+
+**S-R latches and flip-flops**\
+Combinational logic—the gates and circuits we’ve built so far—behaves a bit like a calculator: give it inputs, and almost instantly you get outputs. But computers are more than fancy calculators; they are _machines with memory_. They need to remember yesterday’s inputs to decide today’s outputs. This is where **sequential logic** comes in: circuits whose behavior depends not only on what you feed them now, but also on what they stored before.
+
+Think of it as the difference between looking at a single frame of a movie versus following the story across time. Sequential logic gives circuits that sense of _history_. Without it, computers could never hold onto variables, count, or even step through instructions. In order to develop this temporal ability to maintain state, we must extend our computer architecture with a time dimension. At the heart of this idea is the simplest kind of “memory cell,” a circuit that can store one bit: a **latch**. The most basic example is the **S–R latch**, built from two NOR gates feeding into each other. At first glance, it looks like a tangle, but the cleverness is that its output can _persist_. Once you tell it to “set,” it stays set until you explicitly “reset” it, much like a sticky note that won’t disappear when you look away.  Figure 1.x shows an S-R latch built from two NOR gates.
+
+![](images/s-r-latch.png)
+1.18 S-R latch combinational logic\
+Let's refresh our memory on how a NOR gate behaves. 
+
+| A   | B   | Y   |
+| --- | --- | --- |
+| 0   | 0   | 1   |
+| 1   | 0   | 0   |
+| 0   | 1   | 0   |
+| 1   | 1   | 0   |
+
+Table 1.7 Truth table for NOR gate\
+Now consider the the following scenarios: R is 1 and S is 0. Looking at the top gate, we know that if just any of the inputs are on, then the output will be off. So Q = 0 no matter what, that also goes for S = 1. Let's summarize this
+
+| R   | S   | Q   |
+| --- | --- | --- |
+| 1   | 0   | 0   |
+| 1   | 1   | 0   |
+
+Table 1.8 Partial truth table for S-R latch
+
+Now if S = 1 and R = 0 then the bottom will output off, because S is on and since R is also off, Q will be on. Now if we turn S off will that change Q? Look at the output from the top gate that flows into the bottom gate. At the moment before turning off S, it will output a on signal that flows into the bottom gate, that means even if we turn off S the bottom NOR gate will still be off and consequently both inputs to the top gate be off. Q is persisted! 
+
+| R   | S   | Q               |
+| --- | --- | --------------- |
+| 1   | 0   | 0               |
+| 1   | 1   | 0               |
+| 0   | 1   | 1               |
+| 0   | 0   | Q<sub>t-1</sub> |
+
+Table 1.9 Truth table for S-R latch
+
+t's now possible to walk away from this circuit for months or days, come back and still observe the previous state for the Q value. This is the "magic" of the sequential logic behind digital storage. There are some extra things, that needs to be added to make this a practical memory cell. First there needs to be some mechanisms to control, when the circuit will latch on to an input or not. That's how real memory units work, they have load or enable signal that enables it for writes. Such a load signal is added to the module by using a multiplexer, that chooses between the previous output or the data input and may be considered a single-bit register.  Figure 1.19 shows how the inputs and outputs may be have for arbitrary values of input and load signals over five discrete clock cycles. Notice that the load and input signal needs both to be 1 for the output to emit 1 on the next clock cycle. 
+
+![](images/single-bit-register.svg){fig-alt="Sketch"}
+Figure 1.19 1-bit register that emits the input when load signal is enabled
+
+**Synchronizing program execution**\
+Now there is a challenge in computers, that some data paths are longer than others. That means if we just instruct the CPU to fetch data from to memory registers and compute the sum, then there will be some fraction of seconds where the output will be garbage. For sequential units this may be even worse, because if we have the current instruction writing some data into a register and then it moves on load from that register before data has arrived, chaos will arise. The solution to this problem Is a mechanisms for synchronizing and control the machine such that we allow data and instructions to move before making computations. In figure 1.x reproduced from the elements of computing systems there is quite a good example of how such a clock creates discrete time units that control the state of a 1-bit register. In this figure the load and input signal is set to 1 initially at t<sub>0</sub>. At the next clock cycle t<sub>1</sub>, the data input is loaded into the register. Then for two three clock cycles this register remembers this 1, until it is overwritten in t<sub>4</sub> when the load signal again has been set to 1. there that mechanisms is shown. The *clock* implemented as a oscillator that "alternates continuously between two phases labeled 0-1, *low-high* or *tick-tock*". A master clock is connected to all the subsequent memory units and ultimately propagate signals all the way down to the single-bit units and "ensure that the chip will commit to a new state, and output it, only at the end of the clock cycle." The cycle length is an important parameter for computer designers as it needs to allow for the longest possible path to take place, before progressing in the program. 
+
+**From Bits to Blocks: Building Larger Memory**\
+A single flip-flop stores one bit. How do we scale up from a single flip-flop to a memory system big enough to hold an operating system, a browser, and your latest video stream all at once? The next component that can be constructed now is a *register*. A register is a group of these 1-bit registers that share a common clock and enable signal. The memory closest to the CPU are often implemented as a *register file*, a group of registers that are read and written to control by a multiplexer. There are typically two types of memory used for building large memories with billions of bits needed for modern computing, we arrange them in a highly organized grid or **two-dimensional array**.
+
+- **SRAM (Static RAM):** This is the technology used for CPU register files or caches. It is built directly from flip-flops (typically 6 transistors per bit). It's extremely fast because it doesn't need to be refreshed, but it's expensive.
+- **DRAM (Dynamic RAM):** Main memory, built from cheaper **DRAM** (dynamic RAM), that stores bits using tiny capacitors that slowly leak charge, like a bucket with a pinhole in it. To keep data alive, DRAM must be constantly _refreshed_. This refresh overhead makes it slower, but because the cells are so compact, you can pack gigabytes onto a single module.
+
+Both types are organized into arrays where each row stores a **word** of data (e.g., 64 bits). Each row has a unique **address**. When the CPU needs data from address `0x1000`, a **decoder** circuit takes the address bits, selects the one correct row out of millions, and connects it to the data bus for reading or writing. A small number of address bits can select from a vast amount of memory. With 20 bits you can name a million locations. Figure 1.x shows a sketch of such an array. It takes an *n* bit address input and from that it can select one of 2<sup>n</sup> rows or words in the memory block and either read from it or write data into it via the data bus. 
+
+![](images/ram-array.png)
+Figure 1.20 Memory array building block
+
+To create an example consider tiny 4x3 memory (4 words, 3 bits each). The size of that array would then be twelve.  To select one of `4` words, the address width can be calculated as follows.
+$$
+log_2(4) = 2
+$$
+Thus way may have the following address bits.
+
+| Address | Data |
+| ------- | ---- |
+| 11      | 010  |
+| 10      | 100  |
+| 01      | 110  |
+| 00      | 011  |
+
+Table 1.10 Truth table for S-R latch
+
+To route data on the data bus either to or from the memory array, we need one of the combinational logic units constructed earlier, the decoder. A 2-4 decoder to be more specific. A **2-to-4 decoder** would take the address `01` and activate only the second row, allowing the data `110` to be read or a new value to be written.\
+**Summary**\
+From a simple feedback loop in two logic gates, we get a latch that can store a single bit. By adding a clock for synchronization, we create reliable flip-flops and arranging millions of these into a grid with an address decoder gives us the SRAM that powers ultra-fast CPU caches. A different, more compact design gives us the massive DRAM for main memory and by intelligently managing these different tiers in a hierarchy, a computer provides the illusion of a single, vast, and incredibly fast memory space, making our powerful modern software possible. 
+
+### Architecture and the language of computers
+
+The ALU, memory chips, decoders and multiplexers are the set of building blocks that computers in modern technology share. In this section were going to see how this hardware is controlled as described by the *architecture*, also called the *instruction set architecture* (ISA) of the computer. The instruction set architecture of the machine, is the vocabolary, the language that describes how to "speak" with it. The 8000 intel series first released in 1972 had byte-sized instructions codes, while offering 255 unique encodings, the ISA had 48 nstructions among them integer operations like add and substract, logical operations such as shift, AND, OR aswell as operations to move and jump. These primitive instructions may be combined in any imaginble way and assembled to execute entire programs. Even with the simple instruction set of the first intel 8000s series, an incredible variety of programs could be designed. This is something that can be difficult to accept at first, but the fact that tens of thousands of add, jump, move, load, shift can be executed every second it can lead to very sophisticated results. Moore's law made some ambitious predictions about how rapidly computers would evolve, and opening up a microprocessor years later revels that these predictions wasen't unrealistic. In modern systems instructions are encoded using 64-bits and processors operate at multiple giga-hertz, The processor reach for even high performance through the ideas of multi-core processing and pipelining. The vocabolary of computers have naturally been extended and various dialects have been developed in different architectures such as MIPS, ARM, x86, SPARC, PowerPC and RISC-V. The number one reason for this is that there are different design goals depending on the purpose of the device, Harris and Harris (2012, p. 289)  A mobile device benefits from lower power consumption to increase battery life, something which the ARM processor architecture has proven good at. The RISC-V architecture limits the number of instructions to keep the device as small as possible, hence the name _reduced instruction set computer_. x86 and ARM processors, on the other hand, provide an increased number of instructions, offering more capability but at the cost of additional overhead even for simple operations. Ultimately computer engineers need to decide what to put into the processing unit and  how each word in the vocabolary should look like, which as we now know must be a sequence of 0's and 1's, the only input that this digital artifact will accept. Each application running on a computer uses the same chosen architecture, since it “eventually compiles into a series of simple instructions such as add, subtract, and jump” (Harris & Harris, 2012, p. 289). These machine instructions are the fundamental units of execution for a processor and consists of two primary components:
+
+1. **Operation Code (Opcode)**: Specifies the operation to be performed
+2. **Operands**: Specify the data to be operated upon
+
+Consider a 32-bit instruction format where:
+
+- The first 8 bits (bits 31-24) represent the opcode
+- The remaining 24 bits contain operand information
+
+For example, a 32-bit ADD instruction might be structured as:\
+11110101    0110           0111           1011        000000000000
+
+In this example:
+
+- `11110101` is the opcode for addition
+- `0110` specifies the first source register 
+- `0111` specifies the second source register 
+- `1011` specifies the destination register
+- The remaining 12 bits are unused in this instruction format
+
+Operands can originate from three primary sources:
+
+1. **Registers**: Fast, on-CPU storage locations (e.g., r1, r2)
+2. **Memory**: Addresses pointing to data in RAM
+3. **Immediate Values**: Constants embedded within the instruction itself
+
+**Symbolic versions of machine language**\
+To acknowledge that the machine instruction like the 32-bit version above is an add instruction is not readily obvious, unless you have tons of experience reading and writing machine code. It must have scared some people away from programming in the early days and frustrated the many who decided to stick through it. As a response the programming community invented the much more digestible symbolic version called assembly. First written by hand, it mapped each instruction to a simple readable format looking like natural language. Later as programs were written in text editors special software called assembler, did the translation. While introducing some overhead as each program had to go through this assembly translation, it created much better conditions fpr any programmer. To get a feel for how assembly works, let's look at some simple instructions look like in assembly. The addition instruction introduced above consisting of 32-bits 11110101 0110 0111 1011 000000000000, could be expressed in RISC-V assembly as `add s11, s6, s7` which is quite intuitive once you learn the pattern. Add whatever is in registers six and seven and store the result in register eleven. Each instruction has this pattern and has to conform to it, making things as simple as possible. Searching for the MIPS architecture data card will show reveal a sheet that includes all the different instructions available and the assembly format for each. The general instruction format is shown at the bottom of the page. replicated here in figure 2.1. There are three general formats beginning with an opcode followed by operands which may be registers, memory address pointer, immediate values or whole addresses. 
+
+![](images/basic-instruction-formats.svg){fig-alt="Sketch"}
+Figure 2.1 MIPS architecture instruction formats R, I and J.
+
+Programming nowadays is almost exclusively done in the high-level languages like java, python, c or c++. These versions allow even closer resemblances to the real thing. For example expression addition can be done using algebraic symbols leaving us even more room for creative thinking than to learn an new syntactic way of adding two numbers. It also hand over a lot of details to the software hierarchy, something that will be studied later in the section on compilers. Consider the high-level python code in code example 1.1
+
+Code example 1.1 python code for adding two variables
+
+```
+python
+
+x = y + z
+```
+
+This high level program expresses a simple add instruction add instruction, which can be assembled using the add, rs, rt format. Now code example 1.2, shows how high-level programming easily can extend this with a subtraction term while keeping everyone in one line of code.
+
+Code example 1.2 python code for adding and subtracting variables
+
+```
+python
+
+x = y + z - u
+```
+At the machine level given it's vocabulary it would have have to work twice as much because it can by design only work two operands at the time. First it  adds y and z, then subtracting u from the result of the previous addition This is reflected in assembly which more closely maps to how the machine will execute the above program.
+
+Code example 1.3 assembly instructions for code example 1.2
+
+```
+assembly
+
+add t, y, z
+sub x, t, u
+```
+Some other common operations are the logic operations, that chips were built for in the earlier sections. These operations are performed bitwise on registers one and two and stored in some third register. In assembly these instructions look as follows. 
+
+Code example 1.3 assembly instrucions for common logic operations
+
+```
+assembly
+
+and r3,r1,r2
+or  r4,r1,r2
+xor r5,r1,r2
+not r6,r1,r2
+```
+The output of an AND operation on two 16-bit data values would for example produce the following results
+
+| Byte                 | 0         | 1         |
+| -------------------- | --------- | --------- |
+| source register 1    | 1100 1010 | 1000 0010 |
+| source register 2    | 0101 0010 | 1111 1111 |
+| destination register | 0100 0010 | 1000 0010 |
+
+Table 2.1 examples of binary addresses for source and destination registers
+
+Bitshifting is another common operation, and that is because it can offer support for implementing efficient algortihms for things like multiplication. A program like the one in code example 1.4, may use these bitshifting operations with the mnemomic SLL. 
+
+Code example 1.4 simple addition program of two constants in python
+
+```
+python
+
+x = 10 * 15
+```
+Because of the base-two characteristic of the binary number system It turns out that shifting bit's one time to the left doubles the value of the number. Shifting the number three times increases the number by a factor of eight, thus the following assembly instructions may be generated on the backend of the high-level code in code example 1.4
+
+Code example 1.5 assembly instructions generated from code example 1.4
+
+```
+assembly 
+
+# Load immediate value 15 into register r1
+ADD     r1,zero,15      # r1 = 15
+    
+# Compute 15 << 3 (15 * 8 = 120)
+SLL     r2, r1, 3   # r2 = r1 << 3 = 15 * 8 = 120
+    
+# Compute 15 << 1 (15 * 2 = 30)
+SLL     r3, r1, 1   # r3 = r1 << 1 = 15 * 2 = 30
+    
+# Add the results: 120 + 30 = 150
+ADD     r4, r2, r3  # r4 = r2 + r3 = 120 + 30 = 150
+    
+# Store result in memory location for variable x
+STORE   r4, x       # x = 150
+```
+We have now seen how instructions are represented at the machine level as sequences of 0s and 1s. The symbolic version of assembly allows us to read and write machine-level operations in a more human-readable format, but one that still retain the details of the machine instructions. Overall this helps us understand how programs translate and in fact in some cases may help choose the most efficient expressions of a program. The instruction set architecture is a useful abstraction that expressed the vocabolary of the machine, what operations it offer the programmer and how to command it at the lowest level. In the next section we will see how engineers put together digital building blocks into the *microarchitecture* that physically implements the ISA. 
+
+### Microarchitecture
+
+ Now we have seen what kind of instructions typically are available from the programmers perspective, the next layer of study  involves figuring out how to implement this instruction set. In the mid 1930s an English mathematician and scientist Alan Turing described an abstract machine, a machine that could run any algorithm, he called it the "a-machine", but has later been known as the Turning machine. Most computers at that time were either hardwired specialized compute or multi-purpose but very slow electromechanical machines. His design had central processing unit and memory that would store data and instructions. The instructions would then be executed sequentially and could swapped out to execute another program without much hassle. The Turing machine remained an abstract idea until the brilliant mathematician John Von Neumann, came up with a practical design for implementing it. Von Neumann came up with this design just after the world war ll and was used for the EDVAC computer. It can implement some of the the ISA's used for all-purpose computing described above using three core elements, the central processing unit, memory and input/output devices. Figure 3.1 shows the general scheme of this architecture.
+
+ ![](images/von-neumann-archtiecture.svg){fig-alt="Sketch"}
+Figure 3.1 Scheme of the *Von Neumann Architecture*
+
+In general *microarchitectures* specifies how an ISA will be bought about. An all-purpose computer had a much larger market and the Von Neumann microarchitecture became the standard for this type, starting with his EDVAC shortly after the world war. It have remained in that position since then all the while each of the components have changed dramatically demonstrated by our ability to now put one in our pockets. Even though turing never got to implement it himself, his idea alone was enough to give him special status in academic and scentific circles. I think it's worthwhile to halt here for abit and contemplate on that. Turing is not the only one of such examples. Remember Charles Babbage? He came up with the idea for what he called a difference engine and later the analytical engine, what is considered precedessor to computers. His ideas was also not implemented during his active career in the mid 1900th century. Although it would most surely would have pleased both Turing and Babbage to built their machines themselves, these two examples goes to show that ideas are worth exploring and more importantly share even it may not be you that materialize it.
+
+**Running an instruction on the Von Neumann model**\
+Harris and Harris (2012) produce several examples of how the Von Neumann architecture may perform instructions as defined by the ISA, using the MIPS architecture as an example. The execution of a program or algorithm runs through several phases, controlled by the oscillating clock mentioned in the section on sequential logic. This phasing is also referred to as the *pipeline* of running instructions and can be expressed using the model of a **finite state machine**. A finite state machine shows how a process like executing a program progress, dividing it into well defined stages using arrows to show the relationship between them. 
+
+![](images/finite-state-machine-for-running-instructions.svg){fig-alt="Sketch"}
+Figure 3.2. a finite state machine representation of instruction execution.\
+The first phase, called the *fetch* phase involves loading in the next instruction to be run into the special purpose register called the program counter or PC. 
+
+![](images/fetch.svg){fig-alt="Sketch"}
+Figure 3.3 Instruction fetch
+
+Figure 3.3 shows the instruction fetch stage, where on the clock rise, the address in the program counter fetches the instruction, here in some dedicated instruction memory segment. Once that is done, depending on the instruction, some bits may routed to be decoded by the control unit that set signals based on the operands of the instruction. Other bits may be directly supplied to the ALU or other units for example constant values. For example the load instruction that load some data to one of the registers. The data lies at an address that is equal to the base address residing in one of the registers plus some immediate constant value. Figure 3.4 visualize the decode stage, where the bits 26-30 of the instruction is the operands for one of sixteen general purpose registers in the register file. The bits 4-20 is the 16-bit constant value that will be used to calculate the memory address.
+
+![](images/decode-instruction.svg){fig-alt="Sketch"}
+Figure 3.4 Instruction decoding
+
+In stage 2, the operation is performed, for example loading a value into memory, adding two values or checking a branch condition. Figure 3.5 shows this.
+
+![](images/execute-instruction.svg){fig-alt="Sketch"}
+Figure 3.5 Performing instruction
+
+In stage 3, the result of the operation may or may not be written into memory. For example a load instruction will use the operands to calculate the memory address and then load the data value into that address. It may also be that the result is written back to a register such as is the case with a typical add instruction, this happens in the writeback stage. Figure 3.6 shows how the load instruction may may write back the data value located to some general purpose register using another set of bits from the instruction. 
+
+![](images/writeback.svg){fig-alt="Sketch"}
+Figure 3.6 Write-back stage
+
+Notice that througout the stages there are clock signals connected to all of the components. This allows the instruction cycle stages—fetch, decode, execute, and write-back— to be aligned and synchronzied at the rising clock edge (Harris and Harris 2012, 369). At this point the instruction is done executing and the machine can jump back to stage 0 and fetch the next instruction. What has been studied so far is how a single-cycle machine would complete clock cycles using 32-bit instructions. Harris & Harris goes through a series of instructions on this single-cycle microarchitecture and along the process extend it with some needed multiplexers and control signals. What they end up with is reproduced here in figure 3.7
+
+![](images/complete-single-cycle-mips-microarchitecture.png)
+Figure 3.7. Reproduction of Figure 7.11: A complete single-cycle MIPS processor. Source: Harris and Harris 2012, 375.
+
+What is added here is the control signals that the control unit expose to the other components when decoding the instruction opcode. The following signals have been added. 
+
+* RegWrite: Signal if the result should be written to a register
+* RegDst: Multiplex between getting register address from instruction bits 15:11 or 20:16 depending on instruction type  
+* ALUSrc: Multiplex between register or sign immidate as source operand for ALU
+* ALUControl: Control bits for the ALU
+* Branch: Signal would be 1 for operations like beq, that branch if ALU output is zero after subtracting two numbers
+* MemWrite: Write enable signal to data memory
+* MemtoReg: Multiplex between ALU result and data output from data memory
+
+What should be a relief here is that, the units that make up this microarchicture have all been constructed in the previous section combinational or sequential logic. These in turn are built from elementary logic gates, which in turn are built from transistors. Thus we have now a fully working machine built step-by-step without cutting any corners. The single-cycle processor execute an instruction in one single cycle. This design have a few weaknesses as pointed out by Harris & Harris (page 381-382). Particularly they point out that: The clock cycle has to be long enough to support the slowest instruction even if most instructions could be executed much faster. Secondly there needs to be multiple adders (3), one for the ALU and two for the PC logic. Thirdly there single-cycle design had separation between instruction and data memory, something which introduces unnecessary complexity. To deal with these the authors introduce a multicycle microarchitecture, that breaks down instructions into smaller steps. With this design, some instructions can be performed in a small number of steps, while others take longer. Taking a look at their complete multicycle processor design in figure 3.8, there are really only a few differences. First of all the instruction and data memory has been combined, which is seen in all modern microarchitectures. This requires an additional control signal, *IorD* that handled the routing of data inputs and outputs from the two parts of memory. Secondly what noticeable are some intermediate registers, what Harris & Harris calls *nonarchitectural* registers. These hold values temporarily which allows instructions to be executed in multiple steps. Thirdly because there now is only a single adder, there has been added a multiplexer that also enables the ALU to handle PC logic. The logic for the PC is as follows: If there is no branch instruction, or if the branch is not taken, the PC needs to be incremented by a constant 4 since each instruction is 32-bits store in byte sized groupings such that first instruction for example is stored in memory addresses 0 to 4.   
+
+![](images/complete-multi-cycle-mips-microachitecture.png)
+Figure 3.8 reproduction of figure 7.27 a complete multicycle MIPS processor Harris & Harris (page 389)
+
+**Other ways of improving microarchitecture**\
+Computer engineers have battled many hours with ways to improve microarchitectures, to run programs faster and using less power. Several clever techniques have been introduced such as *pipelining*, *branch prediction* and *multicore processing*. 
+
+**Pipelining** refers to the idea of letting the same processor run multiple instructions simultaneously. If we think about, once an add instruction for example has been loaded into the instruction register, it will in the next clock cycle run into the control unit and begin interacting with the register file. It no longer uses the memory and therefore the next instruction may be fetched. Once the add instruction is decoded and supplies it's operands to the ALU, and the result is stored in the ALUOut register, then the next instruction can be decoded. This is the idea of simultaneous execution and something that assembly lines in manufacturing companies try to take advantage of. It's like when you're boiling pasta, while listening to your favorite podcast, running the dishwasher and cutting out veggies for a salad. The timing diagram in figure 1.11 shows this exact idea. As soon as the previous instruction is done with stage 1, the next instruction can move into that stage increasing the throughout put by a lot. Although there is extra latency introduced due to additional combinational logic in the form of pipeline register, this 5-stage multipipeline processor still increase the throughout put by a factor of four compared to a single-cycle version. 
+
+![](images/timing-diagram.svg){fig-alt="Sketch"}
+Figure 3.10 timing diagram, reproduction of figure 7.43 Harris & Harris page 402.\
+Obviously there may be problems if the next instruction is dependent on the result of previous instructions. That may be true if you have a program like the code example 1.6.\
+Code example 1.6
+
+```
+x = 5 + b
+y = x + 10
+```
+There general term for this is pipeline *hazards*. Without going into detail this challenge can be solved using *forwarding* or *stalls* thus adding extra complexity to the microarchitecture. Undefined instructions and arithmetic overflow also poses challenges to hardware designers. These two cases are typically handled with **exceptions**. These are some of the details that must be kept in mind when trying to optimize processors or the other elements of a Von Neumann model. 
+
+**Modern microarchitectures** are exceptionally fast and advanced. The 5-stage pipeline is more around 10 to 20 stages in current technology, referred to as *deep pipelines* (Harris & Harris, page 435). It also uses a technique called *branch predictions*, which is making educated guesses whether the branch is taken or not and according to (Harris & Harris page 438) good branch predictors reach accuracies of up to 90%. In the mid 2000s, the microarchitectures begun to introduce *multicore* processing which is essentially multiple processing units on the same chip. This enables execution of multiple programs simultaneously also known as *multithreading*, something which was also possible before using superscalars. It also enables running the same program faster by splitting it up between more cores, however this is much more challenging. Since programs often have many dependencies, there are limits to how much improvement can be achieved by this exercise. Harris & Harris claims that the number of instructions that can be executed simultaneously rarely exceeds 2 or 3 even if you have 5,6,7 or 12 cores available. (Harris & Harris page 443).
+
+This wraps up the microarchitecture and together with the architecture layer provides an abstractions that has allowed us to focus on how combine digital building blocks and arrange them, to run entire programs. The microarchitecture contain important elements like a program counter that holds the next instruction to be executed, a memory unit which holds both data and instructions and a central processing unit with several registers and control mechanisms. In addition we need a arithmetic and logic unit to perform computations and the multiplexers and decoders to route signals throughout the system. The instructions themselves then contain all of the information the systems needs in order to enable the right memory address reads and writes, what ALU operation to perform or whether to branch or not. This entire systems is kept in sync and advanced in a controlled manner by an oscillating clock. Quite impressive. If this still seems confusing don't worry. I advise you to go back to the first pages and remind yourself how findings in physics and mathematical logic made digital computation and logic possible. It's not magic, but the laws of physics and brilliant minds almost can betray us into thinking so. It's quite powerful and elegant how Alan Turing's idea of a machine that with the same hardware can run algorithms to produce anything from a simple calculator and word applications to large enterprise software programs and video streaming applications. Big and complex programs can have millions of lines of code, but in the end made up of the same set of instructions provided by the instruction set architecture that can be fetched, decoded and run by the processor.
+
+## Before programming: Compilers
+
+With the MIPS microarchitecture we have gotten a glimpse into how sequences of instructions that make up programs by moving through states controlled by the clock signal. I've kept it to performing single instructions and to understand how entire programs run, one have to imagine extending the single instruction operation billions of times. Now the next layers of abstractions really do move into the software layer something we peeked at shortly with the introduction of symbolic versions of machine language called assembly langauge. Assemblers are the first pieces of software that allows us to express programs more human friendly but there remain one more bridge to cross before the popular `print("hello world")` can be realized and that is the software piece called a *compiler*. 
+
+Assembly although much more forgiving still require almost a one-to-one correspondance between lines of code and machine instructions. This includes many statements that seems fairly uninteresting to the programmer such as deciding which memory addresses or registers to load and write data to. The idea to an even more abstracted version of machine language began to take form in the 1950s with IBM releasing the FORTRAN language for programming scentific and engineering applications. The problem was that when FORTRAN was released there was no compiler to translate the syntax into executable code. It took a couple of years then came the first compilers having been an extremely important challenge for the computer science community to solve. Engineering compilers is a large complex and the compilers for FORTAN showed suprising sophistication. The compilers that currently operate have thousands or even million lines of code and in that sense is the first grand piece of software that we meet. 
+
+ ## **Learnings from studying compilers**
+
+There are possibly many learnings to discover when it comes to compilers. As mentioned the design of compilers may have been the first really complex piece of software that we meet. For anyone interested in designing software many teachings can be found studying compilers. Programmers of compilers had to write an extensive amount of code and face many challenges that any serious software encounters. For example at some point the amount of code grows so large that cramming everything into one large file becomes impossible to manage. Therefore typical compilers are built from something like fifteen to twenty modules. Each module may hold submodules that separate out specific areas of functionality within the code. These choices are important to any larger software project. Similarly the modules then have to interact something that Andrew W. Appel elaborate on in his book. He writes that
+
+> Some of the interfaces, such as "Abstract Syntax, IR Trees and Assem take the form of data structure and passes it to the semantic analysis phase. Other interfaces are abstract data types; the Translate interface is a set of functions that the semantic analysis phase can call, and the tokens interface takes the form of a function that the parser calls to get the next token of the input program
+
+(p. 5, Andrew W. Appel).\
+He further remarks that "coming to the right abstraction by several iterations of *think-implement-redesign* is a learning experience that should not be missed." Keith D. Cooper the author of engineering a compiler backs up Andrew's clam that the design and implementation of a compiler "is a substantial exercise in software engineering" (p. 4 Keith D. Cooper). Thirdly the actual implementation of code within those modules are tied to other ares of applied computer science. For example in language theory where Keith lists the examples of "text searching, website filtering, word processing and command-language interpreters" (p. 5 Keith D. Cooper) Is applied in artificial intelligence. Implementing these in code testes ones ability design efficient algortihms and using appropiate data structures, a fundamental part of computer science and solving programming challenges in general. Were compilers not implemented efficiently it would be detrimental to performance and so many great ideas have been spawned out of necessity for efficient algorithmic. For exampel some greedy algorithms, heuristic search, graph alogrithms, dynamic programming, finite automata have come to deal with problems "such as dynamic allocation, synchronization, naming, locality, memory hiearchy management and pipeline scheduling" (p. 4, Keith D. Cooper). We are going to return to the topic of algortihms in the next section but for now let's see more closely how compilers are designed.   
+
+### Compiler structure
+
+Compiler designs are as mentioned modular and in general follow design principles separating it into a 
+
+* Front-end (scanning and parsing)
+* Optimization
+* Back-end (code generation)
+
+What Keith calls the front end of the compiler is the process of scanning and parsing the source program to check if it adheres to the finite set of grammatic rules in the language. In the English language for example many sentences are constructed as *"Subject verb Object endmark"* (p. 11, Keith D. Cooper). Keith uses the example sentence "Compilers are engineered objects." The very first step involves scanning this sentence and recognizing the distinct words or tokens and classify them. Are they verbs, nouns or any other part of the speech? This is the job of the scanner, and is also called lexical analysis. In this case lexcial analysis would produce the sequence "(noun, "Compilers), (verb, "are"), "(adjective, "engineered"), (noun, "objects"), (endmark,".")" (p. 11, Keith O. Cooper). 
+
+Once the scanning has been done, a *parser* will check if the syntax follow the rules of the language. Every high level programming language needs to have some grammar. For example does the language have some way of expressing comments? Does it allow for whitespace? In general there will be a set of rules that the parser will be checking. For example a program like the one in code example 1.7, an example of a python function declaration, the parser will recognize the reserved keyword *def*. It recognizes the *def* statement and know that the following token should follow the rules of function declaration, *functionDeclaration(arguments):*. The argument should follow the rules of argument declaration and so on. 
+
+Code example 1.7 Function definition program python
+
+```
+def addNumber(x,y):
+	z = x + y
+	return z
+```
+If the parser meets wrong code like code block 1.7, it will detect it and return and error message to the programmer. 
+
+Code example 1.8 Function definition with illegal syntax
+
+```
+def addNumber{x,y:5):
+	z = x + y
+	return z
+```
+
+#### **Front end: scanning source files**
+
+*Regular expressions* are typically used to generate scanners as these allows for writing expression that matches certain strings that are encountered. *microsyntax* is the word Keith uses to describe the lexical structure of the input programming language. "This microsyntax specifies how to group characters into words and, conversely, how to separate words that run together. In English for example the microsyntax is straightforward. Adjacent alphabetic letters are grouped together, left to right to form a word, a blank space terminates a word, as do most nonalphabetic symbols" (p. 26, Keith D. Cooper). The words that are encountered can then be validated using a dictionary lookup. Programming languages similarly have microsyntax. Identifiers are words that can take any number of characters and some of these are special *keywords* that are reservered. For example *while* and  *static* are keywords in C and Java. *def*, *for*, *return* are similar examples of keywords in Python. One way to diagrammatically show this process is to use transition state diagrams. Figure 4.1 shows such a transition state diagram with three accepting states s<sub>3</sub>, s<sub>5</sub> and s<sub>10</sub>
+
+![](images/transition-state-diagram.png)
+Figure 4.1 Reproduction of transition state diagram recognizer of new, not and while (page 29, Keith O. Cooper)
+
+It could also be expressed mathematically with a formalisms know as *finite automata.* The set of words accepted by a finite automaton, *f* forms a language (p. 34, Keith D. Cooper). This expression is though not quite intuitive for people and it may be useful to instead describe the language using *regular expression language*. For example if there is a rule that *an unsigned integer is either a zero, or a nonzero digit followed by zero or more digits* than a regular expression can be written to match that. [0-9]* where the * sign means zero or more occurrences of a digit between 0 and 9, the digits available in the decimal number system. Regular expressions are typically used to construct efficient scanners that can group a source file into it's lexical elements or tokens. The next phase of the front-end is called *parsing*.
+
+#### **Front end: parsing**
+
+Once the source code is scanned, the next stage is parsing. The parser gets the transformed and scanned source code, that have identified tokens and their catagory (part of speech). It then determines if the program adheres to the grammatic rules of the language. Before a parser can be constructed, there needs to be a formal specification of the source language and a method for determining "membership" (p. 84, Keith D. Cooper). Keith describes how by restricting the source language to a "set of context-free languages, we can ensure that the parser can efficiently answer the membership question." (p. 84, Keith D. Cooper). Assigning membership is question to which many algorithms have been proposed. For example top-down parsing *recursive-descent* and LL(1) parsers, bottom-up or canonical parsers. Context-free grammar *G* is a set of rules that describes how to form valid sentences which is a string of symbols. One way to write this is using the following format
+
+*SheepNoise* -> baa *SheepNoise* | baa\
+The first rule or production reads "SheepNoise can derive the word baa followed by more SheepNoise" (p. 86, Keith). SheepNoise is a syntactic variable here used to represent all set of strings that can be derived from the grammar, also called a *nonterminal symbol*. Rule 1 states that valid strings can be a valid string followed by another valid string represented with the nonterminal symbol. Rule two is recognizing a valid string and so all valid strings in some grammar are derived by zero or more applications of rule 1, followed by rule 2. 
+
+**Parse trees**\
+This SheepNoise grammar is too simple to what CFGs need and instead we use another representation. Keith considers the sentence a + b x c. How could this sentence be parsed? One way to go about this is to use a **tree**. Figure 4.2 shows a tree, a data structure that consist of one or more nodes, organized into a hierarchy. It has one root, the top and each of the other nodes have a unique *parent. 
+
+![](images/parse-tree.svg){fig-alt="Sketch"}
+Figure 4.2 Parse tree for mathematical expression
+
+These parse trees can become increasingly complex, but are capable of expressing the way a parser could interpret a sentence. This top-down approach can be implemented algorithmically using recursive-descend algorithms, an efficient algorithms for languages with grammers that are LL(1). LL(1) means that looking one-word ahead is sufficient to validate the syntax of the sentence. Because very efficient algorithms exists for this type of grammar, it has become popular among many high-level programming languages. 
+
+The first phase or the front-end of compiling involves these two broad steps, scanning and parsing. This has caused compiler designers some challenges already with lexical analysis and context-free-grammar and *recursive-descent* algortihms as efficient solutions to those. Thus we start by scanning the source program, grouping characters into tokens and categorizing them. Following that, tokens are parsed recursively from left to right, top to bottom making sure it fulfills the contract of the grammar of the programming language. 
+
+#### **Practical view for programmers**
+
+Compilers look at your program to make sense of it, hence scanning and parsing. If it can will continue the process of optimizing the code, and then generate intermediate versions of it. Randal E. Bryant and David R. O'Hallaron have dedicated one chapter to *linking* in their work *Computer Systems, A Programmer's Perspective*. It offers a similar but perhaps more practical view for programmers on what compiling entails more so than designing one from the ground up as described by Keith. I want to make this transition because studying the design of compilers quickly becomes very technical and deroutes us away from the agenda. While linking is really what happens at the final stage of manipulating source code files into fully executeable, Randal and David describes the intermediate steps in ways that offers several insights that are relevant to the programmer. With focus on the C programming language they show how the source program starting from the .c extension gets compiled into  .i -> .s -> .o versions. 
+
+To compile a C source file a compiler driver such as the GNU is needed. This driver invokes the language preprocessor, compiler, assembler, and linker. As an example the following commands can be passed to the command line interface if the GNU is installed and a C program has been written in the current directory.
+
+Code example 1.9 compiling a C program
+
+```
+gcc -o FirstCProgram FirstCProgram.c
+```
+
+The C program in FirstCProgram contains the following source code in code example 1.10. It simply defines a function *main* and prints the string "Hello World!" and a rounded up version of the number 1.4. The program can be loaded into memory and executed with the ./Program command. This command for the FirstCProgram and it's output is shown in the code example 1.11.   
+
+Code example 1.10 simple C program
+
+```
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    printf("Hello World!\n");
+    printf("%f", ceil(1.4));
+    return 0;
+}
+```
+
+Running the command ./FirstCProgram, invokes the operation systems *loader* function that copies the code and data into memory and transfers control to the beginning of the program.
+
+Code example 1.11 Loading and running C program from memory
+
+```
+./FirstCProgram
+
+Hello World!
+2.000000
+```
+
+This program is not particularly useful, but what is interesting is to inspect the compilation process and the GCC compiler collection offers ways to inspect the intermediate files. Code example 1.12 shows a command to save intermediate file versions.
+
+Code example 1.12 Saving intermediate files of a C program.
+
+```
+gcc -Wall -save-temps FirstCProgram.c -o FirstCProgram
+```
+The first version being the .i file, is not particularly interesting. It's a preprocessed file that contains a long series of commands ending with the lines of code as they were written in C. 
+
+The .s file is more interesting. It contains the assembly version of the high-level program. Inspecting the assembly code reveals that even a simple program written with four lines of code in C requires many low level operations. In all it's extended to something like seventy lines of code as shown in code example 1.13. The interesting thing is that one can see that a program like this is expressed using familiar low-level operations like move, subtract and add operations. There are also some other operations that i haven't covered specifically like push, leaq but all of them are part of the instruction set architecture of the hardware. 
+
+Code example 1.13: Assembly version of C program
+
+```
+	.file	"FirstCProgram.c"
+	.text
+	.def	printf;	.scl	3;	.type	32;	.endef
+	.seh_proc	printf
+printf:
+	pushq	%rbp
+	.seh_pushreg	%rbp
+	pushq	%rbx
+	.seh_pushreg	%rbx
+	subq	$56, %rsp
+	.seh_stackalloc	56
+	leaq	48(%rsp), %rbp
+	.seh_setframe	%rbp, 48
+	.seh_endprologue
+	movq	%rcx, 32(%rbp)
+	movq	%rdx, 40(%rbp)
+	movq	%r8, 48(%rbp)
+	movq	%r9, 56(%rbp)
+	leaq	40(%rbp), %rax
+	movq	%rax, -16(%rbp)
+	movq	-16(%rbp), %rbx
+	movl	$1, %ecx
+	movq	__imp___acrt_iob_func(%rip), %rax
+	call	*%rax
+	movq	%rbx, %r8
+	movq	32(%rbp), %rdx
+	movq	%rax, %rcx
+	call	__mingw_vfprintf
+	movl	%eax, -4(%rbp)
+	movl	-4(%rbp), %eax
+	addq	$56, %rsp
+	popq	%rbx
+	popq	%rbp
+	ret
+	.seh_endproc
+	.def	__main;	.scl	2;	.type	32;	.endef
+	.section .rdata,"dr"
+.LC0:
+	.ascii "Hello World!\12\0"
+.LC2:
+	.ascii "%f\0"
+	.text
+	.globl	main
+	.def	main;	.scl	2;	.type	32;	.endef
+	.seh_proc	main
+main:
+	pushq	%rbp
+	.seh_pushreg	%rbp
+	movq	%rsp, %rbp
+	.seh_setframe	%rbp, 0
+	subq	$32, %rsp
+	.seh_stackalloc	32
+	.seh_endprologue
+	call	__main
+	leaq	.LC0(%rip), %rcx
+	call	printf
+	movq	.LC1(%rip), %rax
+	movq	%rax, %rdx
+	movq	%rdx, %xmm0
+	movapd	%xmm0, %xmm1
+	movq	%rax, %rdx
+	leaq	.LC2(%rip), %rcx
+	call	printf
+	movl	$0, %eax
+	addq	$32, %rsp
+	popq	%rbp
+	ret
+	.seh_endproc
+	.section .rdata,"dr"
+	.align 8
+.LC1:
+	.long	0
+	.long	1073741824
+	.ident	"GCC: (tdm64-1) 10.3.0"
+	.def	__mingw_vfprintf;	.scl	2;	.type	32;	.endef
+```
+
+Notice that the C program contained the function ceil() and that it imports the includes the math.h file at the top of code. What the compiler needs to do is combine these files into the source code, known as linking. In this case a math module contains functions like rounding a fractional number. Each of the files are compiled separately to .o files or *relocatable object files* before they get linked into a fully executable object file, shown here in figure 4.3
+
+![](images/static-linking.svg){fig-alt="Sketch"}
+Figure 4.3 Static linking: The linker combines two relocatable object files to form an executable object file prog 
+
+A **static library** like the math library is a package of related mathematical object modules. This package can be supplied to the linker and the linker can copy the modules that are referenced in the source code. This idea is quite elegant as otherwise the compiler would need to recognize all functions. Instead application programmers can import the modules into their program and the linker ensures that the object files are combined. Randal and David goes on to spend time on two important aspects of what compilers are responsible for handling that is *symbol tables* and *relocation*. 
+
+High-level programmers use symbols such as identifiers for defining functions and variables. those which the scanner is responsible for identifying. These symbols have to be tracked and allocated to specific parts of memory, such that at runtime the program will reference those memory addresses. This is done by the symbol table, which is generated at the assembler step.  
+
+Randal and David explains that there are tree types of symbols. 
+
+1) The global symbols that are defined in some module *m*, and can be reference by other modules. 
+2) Global symbols that are refenced by module *m* but defined by some other module.
+3) Local symbols that are defined and referenced exclusively by module *m*. These corresponds to static variables and functions. 
+Symbol tables are contained in a special section called the .symtab of the .o file that the assembler generates. This symbol table contains array of entries for each symbol specifying it's name, type, address, size, section and whether it's a reserved keyword or not. The address value is the offset from beginning of the section where the object is defined. 
+
+The linker ensures that each symbol has a unique reference point. The local variables are quite straightforward as it is ensured that each has a single definition within the local module. Global symbols can be more tricky because the linker needs to make sure for example no duplicates exists of global variables and functions across shared modules. In general there are the following rules. 
+
+**Relocation**\
+Once the symbol table has been resolved and handled, each symbol reference has exactly one symbol table entry in one of its input object modules. At this point the linker knowns the exact size of the code and data sections in its input object modules. It can now perform relocation. (p. 725, Randal E. Bryant and David R. O'Hallaron) This entails
+
+1) Relocating sections and symbol definitions
+2) Relocating symbol references within sections.
+
+![](images/relocation.svg){fig-alt="Sketch"}
+Figure 4.4 Merging sections and symbol definitions of multiple relocatable object files into a fully linked executable object file.
+
+It merges the sections into an combined section. To relocate symbols it means providing an actual run-time address to the entries in the symbol table. These are relocated by creating relocation entries. These are placed in the object relocation file sections .rel.text and .rel.data. These operations require efficient algorithms as hinted to by Keith in his introduction to compiler design. 
+
+Now when the program is loaded into memory it will have a structure like the shown in figure 4.5. This is how the programs data is divided into different segments, and the code itself is in another part of the memory. 
+
+![](images/memory-layout.svg){fig-alt="Sketch"}
+Figure 4.5 Memory layout 
+
+Harris & Harris have a similar model showing a Linux x86-64 run-time memory on page 734 in their book. I hope it's becoming obvious how there are several insights to pick up in this abstraction that intersects high-level programs and the hardware platform. It has been shown how multiple files can be combined  with shared or static libraries. We've been educated in ways that can help us avoid programming errors and understand why for example it's not possible to define multiple global variables or functions with the same name as these are variables and functions gets allocated to unique memory addresses at compiling, they have to be unique. On the other hand local variables that only exists within the module are handled at runtime by the stack and so does not have the same requirement. I hope this section have left you with an impression for how the high-level program abstraction is broken down and how it reaches the machine version, not with the use of magic, but complex software broken into separate modules following best practice software engineering principles. Reading Keith's work makes it apparent that the design of compilers have been an important problem to solve for computer scientist and programmers, starting in the mid 1950s. Today many techniques have been developed  some of which Keith spends time on starting with a chapter on *context-sensitive analysis*. I will leave it to the reader to read up on further details if interested in what algorithms and techniques more specifically are used for writing compilers. 
+
+**From systems software to programming**\
+We've come to understand now that programs are ultimately commands encoded as 0s and 1s running through the machine as high and low voltages. The previous section studied the systems software, the intersection between hardware and software with the two important software systems: the operating systems and the compiler. These two are crucial and virtually involved in every process that runs on the computer. If the operating system or the compiler were to be inefficient in using hardware ressources the use of computers would be limited and therefore these have inspired many important design principles. Many brilliant people have worked on these important challenges and developed very efficient *algorithms* in these programs. Due to the work of systems software, programmers on modern computing systems have the luxury of writing in the most abstract form, the high-level language. The high-level language is far removed from the hard work that even simple programs require and let's the programmer express her ideas very similar to how the real thing looks. Mathematical problems may be expressed using familiar algebraic notation such as x = 3 + 5 or writing control structures like if x > 5, then do something else do something. The programmer is reliefed of not having to focus to much on the lower levels of abstractions and having to "think" like the computer. As we have now built up our understanding from the ground layer, it's time to see how we can interact with everything built so far. 
+
+### High-level programming
+
+With the intermediate layer of compiling covered we now have all the tools to write programs in what's called high-level programming. As programmers we want to become fluently in the vocabulary of the machine, but from our high-level version. We want to understand it's limits and possibilities and how to express our ideas to materialize them using the amazing digital artifact we are sitting in front of. Let me perhaps first present programming from a philosophical angle first. The idea of coding is not a novel concept however we use it almost synonymously now with the practice of writing instructions for machine. It has roots in something much more fundamental. Charles Petzold's opens up his popular book *Code: The hidden language of computers* with a story of two neighbor boys that live across each other. They want to communicate even when they are in their separate homes. At daytime they do so easily using signs and gestures, no problem. But once dawn sets the communication line is interrupted as day turns to night. In all their brightness they find two flashlights by which they send messages through combining light/no light sequences a code language called *morse code*. 
+
+![](images/men-practicing-morse-code.png)
+Figure 5.1 Austin C. Lescarboura, Black-and-White Image of Several Men Wearing Early 20th Century Headphones, Learning Morse Code Together, January 1, 1922, derived from Radio for Everybody (1922)
+
+Figure 5.1 is a photo of a group of men that work on encoding and decoding morse code signals. The person to the right is the one that seems to be reading either morse codes or a piece of text and pressing his finger down on an mechanical arm connected to a telegraph. The rest are all writing on a paper sheet the letters that corresponds to the dots and dashes they receive through the wired signal to their headphones. Programming more or less is equated with writing software for digital devices, but really it's an idea that predates the digital age. It has been shown that mathematicians of Ismal in the 10th century used *algorithms* to decipher encrypted messages. More recent examples dates back to 1804, when Joseph-Marie Jacquard introduced the Jacquard loom, a mechanical weaving system controlled by punch cards. Each card contained a sequence of holes that determined the patterns woven into fabric. By stepping on a treadle, a weaver could advance the cards, automating the design process. At the time this was a revolutionary concept and it's quite reasonable to think that it inspired later developments in computing. In 1843, Ada Lovelace, a visionary mathematician, expanded on this idea. In her notes on Charles Babbage’s Analytical Engine, she described a method to encode a sequence of operations using the same punch card technology of the Jackquard loom. Ada even devised an algorithm to generate Bernoulli numbers, widely considered the first computer program. By the early 20th century, punch-card technology was adopted by early computing machines, notably by companies that would later form IBM in 1924. These machines, first used for government and defense applications, relied on decks of punched cards to store programs. Each card encoded instructions, processed in sequence by feeding them into a mechanical reader. However, this system presented major challenges: programmers had to manually punch each instruction into cards, store them under precise conditions, and transport them carefully. A single misstep dropping a deck or exposing it to moisture could render hours of work useless. What I am trying to say here is that coding, even though nowadays almost synonymous with writing computer programs, it is something much more general. It’s about establishing communication, like the two neighbor boys that uses flashlights to send signals. Expressions in high-level language happens to be the line of communication with the device, the all-purpose computer we have been uncovering layer by layer. It's not magic and our programs have the follow the rules of the game. The syntax of the written program has to follow the syntax and the grammatic rules of our chosen high-level languages such that it can be compiled into instructions that are “understood” and the machine happily oblige to perform. By rounding off this section with high-level programming we've completed the mission of covering the full picture of modern computing systems. But the journey has just begun. The ambition of the next chapter is to introduce programming, to look at how high-level programs make use of hardware, how programming can solve problems, presenting some classical computer science problems and introduce general software design principles. This purpose of this book is not to explore every aspect of programming, because the topic is vast. Instead my hope is to equip the reader with some good fundamentals and to then go an explore finding and solving problems with programming oneself. 
+
+### Biblography
+
+Introduction to Environmental Physics: Planet Earth, Life and Climate
+
+Peirce, C.S., 1886. Letter to Allan Marquand, 30 December 1886. In: _Writings of Charles Sanders Peirce_, Vol. 5, pp. 420–423. Available via UTM Encyclopaedia of Philosophy [Wikipedia+6iep.utm.edu+6Wikipedia+6](https://iep.utm.edu/peir-log/?utm_source=chatgpt.com).
+
+Shannon, C.E., 1937. _A Symbolic Analysis of Relay and Switching Circuits_. Master’s thesis, Massachusetts Institute of Technology. Published 1938. Establishes Boolean algebra applied to relay logic. Available via MIT DSpace
+
+MIT Alumni Association. “Claude Shannon: Digital Pioneer’s Work Still Reverberates.” _MIT Alumni: The Slice_, August 15, 2011. [https://alum.mit.edu/slice/claude-shannon-digital-pioneers-work-still-reverberates](https://alum.mit.edu/slice/claude-shannon-digital-pioneers-work-still-reverberates).\
+Nisan, Noam, and Shimon Schocken. _The Elements of Computing Systems: Building a Modern Computer from First Principles_. 2nd ed. Cambridge, MA: MIT Press, 2021.
+
+Kapooht. 2006. _Von Neumann Architecture.svg_. SVG file. Wikimedia Commons. Licensed under CC BY-SA 3.0. Last modified December 9, 2006. https://commons.wikimedia.org/wiki/File:Von_Neumann_Architecture.svg.
+
+Bryant, Randal E., and David R. O’Hallaron. _Computer Systems: A Programmer’s Perspective_. 3rd ed. Upper Saddle River, NJ: Pearson, 2016.
+
+ Appel, Andrew W. _Modern Compiler Implementation in C_. Cambridge: Cambridge University Press, 1998.
+    
+Cooper, Keith D., and Linda Torczon. _Engineering a Compiler_. 2nd ed. San Francisco: Morgan Kaufmann, 2011.
+    
+Brinch Hansen, Per. _My Life with Computer Science: Selected Memoirs_. Accessed September 6, 2025. [http://brinch-hansen.net/](http://brinch-hansen.net/).
+
+David A. Patterson and John L. Hennessy, “MIPS Reference Data (Green Card),” in _Computer Organization and Design: The Hardware/Software Interface_, 5th ed. (Elsevier/Morgan Kaufmann, 2014), PDF,
+
+Petzold, C. (2000). Code: The hidden language of computer hardware and software. Microsoft Press
+
+Core Dumped. How the Clock Controls the Program Flow of a Computer. YouTube video, 13:42. December 22, 2023. https://www.youtube.com/watch?v=PVNAPWUxZ0g.
+
+Althoff, Cory. 2021. _The Self-Taught Computer Scientist : The Beginner's Guide to Data Structures and Algorithms_. Newark: John Wiley & Sons, Incorporated. 

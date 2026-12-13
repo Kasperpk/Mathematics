@@ -1,0 +1,130 @@
+---
+title: "Dealing with uncertainty"
+number-sections: false
+---
+
+In the previous section decision theory and decision models were introduced. We one source of uncertainty, randomness which was described by exact statistical properties. However many practical decisions in business and life have uncertainty which is due to *ignorance*. In the dynamic and complex environments such as those business decisions described in the previous section we are not so lucky to know the exact likelihood of the different possible states of nature. So how does decision theory deal with this kind of uncertainty? 
+
+This might best be understood with an example. In this example we will look at a decision which many might face on a regular basis; whether to go to work by car or by bus. So we define the two actions 
+
+$a_1$ : take the bus\
+$a_2$ : take the car. 
+
+We assume in this problem that the decision maker's only interest in the time it takes to get from A to B. That is the utility of the transportation form is related to the time it takes to get from home to the office. In reality there are likely other types of factors such as comfort or costs. However the uncertainty under this assumption means we are uncertain about the following three states of nature. 
+
+$\theta_1$ : The car is faster than the bus\
+$\theta_2$ : The bus is faster than the car\
+$\theta_3$ : The bus and the car is equally fast
+
+The decision maker has defined the following utilities. In this case they are all negative assuming that the decision maker rather not have to commute at all. 
+
+| $U(\theta, a)$ | $a_1$ | $a_2$ |
+| -------------- | ----- | ----- |
+| $\theta_1$     | $-5$  | $-1$  |
+| $\theta_2$     | $-1$  | $-6$  |
+| $\theta_3$     | $-2$  | $-2$  |
+
+For example taking the bus when the car would be faster yields a loss of utility at -5. Similarly taking the car when the bus is faster yields a loss of utility at -6. If the car and the bus would be equally fast the utility is -2 regardless. From experience the decision maker have observed all three states of nature and so he is not certain from day to day which will turn out to be true. Therefore the person end up sometimes sitting in the car wishing he took the bus or sitting in the bus wishing he took the car. One cautious way to solve the decision problem is to look at the worst that can happen. Taking the bus can at most cost 5 while taking the car can cost 6 utility, so the bus limits the damage. Decision theorists call this the *minimax* rule. It is deliberately conservative and pessimistic since it only asks how bad things can get and ignores how likely that is. We call such a rule for what decision to take a *strategy*. In this problem we can also see that none of the strategies of always taking the car or always taking the bus is strictly dominated. That is one is not better than the other across all states of the world. 
+
+Instead of using very unsophisticated and likely unreasonable strategies like the minimax rule, the decision problem can be solved more skillfully and scientifically by using Bayesian thinking. First of all the person if the person can make some estimate about the distribution of the states of nature the solution can be improved. We call these probabilities the *a prior* probabilities. For example the decision maker might have observed from experience that in general the car is faster roughly 45% of the time, while the bus is faster 35% of the time and both are roughly equal 20% of the time. This allows us to calculate the average weighted loss of utility for each action. 
+
+$U(\theta, a_1) = 0.45 \times -5 + 0.35 \times -1 + 0.2 \times -2 = -3$\
+$U(\theta, a_1) = 0.45 \times -1 + 0.35 \times -6 + 0.2 \times -2 = 2.95$ 
+
+From this perspective the strategy of always taking the car $a_2$ seems like the most optimal one. This obviously relies on the estimates and assumptions about the priors of the decision maker. The choice of prior is something which can be improved by collecting data in various forms. But we don't have to stop here at this point. To improve our estimate we can layer information and this is the key idea behind Bayesian though as we update the *a prior* to the *a posterior* probabilities. I will return to this but let's first understand more in-depth how information is used in decision making.  
+
+When scientists work on forming and testing theories or reveal new facts they are essentially trying to explain how the world works and what the true state of nature is. In inductive sciences this means carefully designing experiments such that the data from them can be useful in terms of indicating the true state of nature. We can for example look at the studies designed and conducted by Daniel Kahneman and Amos Tversky starting in 1969. The famous "*Linda*" experiment helped us understand how people use stereotypes They gave participants a description of a fictional woman:
+
+> _"Linda is 31 years old, single, outspoken, and very bright. She majored in philosophy. As a student, she was deeply concerned with issues of discrimination and social justice, and also participated in anti-nuclear demonstrations."_
+
+They then asked participants which baseline scenario was more probable:
+
+1. Linda is a bank teller.
+2. Linda is a bank teller and is active in the feminist movement.
+
+The result was that roughly 85% of participants chose Option 2. This experiment helps indicate how humans intuition routinely trumps basic mathematical logic. This is true because there is obviously less probability of two events occurring together (being a bank teller _and_ a feminist) as opposed to the probability of either one occurring alone. By cleverly designing a frame and narrative they were able to help us understand how the human mind actually works. We can learn a lot from these experiments. It provides a window into the human psychology which has developed a quite sophisticated system for detecting patterns and acting on the impulses and stimuli we receive. Kahneman named this *system 1 thinking*. Our intuition can be very effective and helps us deal with the complex environment we find ourselves in and where we sometimes have to act quickly and decisively. However the experiments also shows how this system of thinking can fool us and how designing experiments as the crux of scientific progress is exactly what we need to solve decision problems. Inspired by scientist and their way of designing experiments the scientific way of dealing with uncertainty is to design experiments that generate data and information which can reveal or indicate what the state of nature is. This is the key behind dealing with uncertainty and *the role of the information in decision making*. 
+
+A key difference between practical decision problems and science is that it is always very important that scientific claims are in fact true. It would be very costly for society and for the reputation of the scientist if their claims were proven false. In order to guard against this they are particularly careful in how they design their study and must be very transparent and critical of how they generate, collecting and analyze data.
+
+When it comes to practical decision problems there sometimes is not time or the resources needed for scientific standards. We can benefit from combining intuition particularly of those with deep domain expertise with the scientific way of revealing the true state of nature. 
+
+Now with this knowledge how can we that can help us reveal what the true state of nature is?\
+The decision maker can use the rational and reasoning brain together with experience. For example it might be that the person has observed that on days where there is a lot of traffic, the bus usually is able to get around faster. This could be because it has it's own priority lane. On days with less traffic the car usually gets there faster since it rides without unnecessary stops and with greater speed. In order to progress with this thought and to follow through with the scientific way of solving problems the decision maker has to make some assumptions about the conditional probabilities of observing the high and low traffic under different states of nature. 
+
+So let's assume that the decision maker have made the following observations. With $z_1$ : High traffic and $z_2$ : Low traffic
+
+| $P(z \mid \theta)$ | $z_1$          | $z_2$          |
+| ------------------ | -------------- | -------------- |
+| $\theta_1$         | $\frac 2 {10}$ | $\frac 8 {10}$ |
+| $\theta_2$         | $\frac 6 {10}$ | $\frac 4 {10}$ |
+| $\theta_3$         | $\frac 5 {10}$ | $\frac 5 {10}$ |
+
+This table of conditional probabilities tells us how often each observation shows up *given* the true state of nature, not how likely each state is given the observation. It is tempting to read it as *"if we observe high traffic $z_1$ then is 20% chance of the car being faster than the bus"*, but that is a different number and we get to it when we reach Bayes' theorem. In general we can read it as if the true state of nature is that there is that the car is faster than the bus $\theta_1$. Then there is 20% chance of observing $z_1$ and 80% chance of observing $z_2$. 
+
+What we can do is create a *strategy* a rule for what action to take. With observations introduced the number of strategies have increased and in general we if we have $m$ actions and $n$ observations there will be $m^n$ strategies. In this case $2^2 = 4$. Just by introducing a single new strategy or observation that number would increase to 8. 
+
+Let's choose some strategy we call $s_1$ which chooses $a_1$ if we observe $z_1$ and $a_2$ if we observe $z_2$. For this strategy we can calculate the expected loss in each state of nature. This would yield a loss of -6. So the expected loss is -2.5. We can summarize it for all the possible states of nature as follows. To progress from here on the decision problem we calculate the average loss of this strategy for each state of nature. We weigh the loss of each action by the action probability given the strategy, see equation 1.1. 
+
+Equation 1.1 Average loss of a strategy
+$$L(\theta, s) = \sum_k P(z_k \mid \theta) \ l(\theta, s(z_k))$$
+$L(\theta_1, s_1) = 0.2 \times -5 + 0.8 \times -1 = -1.8$\
+$L(\theta_2, s_1) = 0.6 \times -1 + 0.4 \times -6 = -3$\
+$L(\theta_3, s_1) = 0.5 \times -2 + 0.5 \times -2 = -2$ 
+
+$s_1$ seems like a reasonable strategy which in words can be described as if we observe the traffic is high then the bus seems to be a good strategy and if traffic is low the car seems to be the best choice of transportation. We can also think of other strategies. A contrarian strategy would be $s_2 = (a_2, a_1)$. We can calculate the average loss for each state of nature as follows.
+
+$L(\theta_1, s_2) = 0.2 \times -1 + 0.8 \times -5 = -6.53$\
+$L(\theta_2, s_2) = 0.6 \times -6 + 0.4 \times -1 = 4$\
+$L(\theta_3, s_2) = 0.5 \times -2 + 0.5 \times -2 = -2$ 
+
+In addition to these two strategies we also have the ones which picks $a_1$ or $a_2$ no matter what. In essence these are the strategies that don't even look at the data. 
+
+$L(\theta_3, s_3) = 1 \times -5 + 0 \times -1 = -5$\
+$L(\theta_2, s_3) = 1 \times -1 + 0 \times -6 = -1$\
+$L(\theta_3, s_3) = 1 \times -2 + 0 \times -2 = -2$ 
+
+$L(\theta_3, s_4) = 0 \times -5 + 1 \times -1 = -1$\
+$L(\theta_2, s_4) = 0 \times -1 + 1 \times -6 = -6$\
+$L(\theta_3, s_4) = 0 \times -2 + 1 \times -2 = -2$ 
+
+But how can we solve this problem? How do we choose a strategy? The minimax strategy we considered earlier simply looked at which action leaves the lowest risk which in this case is the greedy action of always taking the bus. This is equivalent to choosing $s_3$. We can also filter out options such as $s_2$ or $s_4$. This is clear because we can see that $s_1$ is better than or equally good in all states of nature when compared to $s_2$. When this is the case we say that $s_1$ *dominates* $s_2$ because no matter what the state of the world is, the average loss of utility is lower. Similarly $s_3$ is better than or equal to $s_4$ in all states of nature. 
+
+By doing this comparison we can or should reduce available strategies to the ones which are *admissible*, that is they are not dominated. The problem we have right now is that we have both $s_3$ and $s_1$ which are both admissible. It might seem that $s_1$ is better because the risk seems to be more evenly spread out. However if don't know or have some idea about the general frequency distribution of the states of nature is is hard to pick. Because say traffic in general is very low 
+
+The conservative (minimize loss) or optimistic (maximize gain) are not really by themselves reasonable. Instead we would like some more sophisticated way of evaluating strategies. In turns out that we can use Bayesian thinking which asks us to make assumptions about our *priors* in regards to the states of nature. We have a hard time choosing because we don't know if traffic in general is low, medium or high. We just have observed that it in general depends on the day of the week. Deciding on a *prior* is an important decision in of itself and should be based on the best available information. The reason this can help us is that it allows us to calculate the average loss of utility for the strategies and more directly compare two admissible strategies. Let's work with the hypothesis that traffic in general is high, medium and low with equal probability so that the the prior $w$ is $w = \frac 1 3$.
+
+For the two remaining admissible strategies we then calculate the average loss of utility as follows. 
+
+$s_1$:  $\frac 1 3 \times -2,5 + \frac 1 3 \times -3 + \frac 1 3 \times -1.8 = -0.833 -1 - 0.6 = -2.433$ 
+
+$s_3$ : $\frac 1 3 \times -1 + \frac 1 3 \times -3 + \frac 1 3 \times -5 = -0.33 - 1 - 1.66 = -2.99$ 
+
+With this assumption we get a clear answer to the decision problem which is to choose according to the rules of $s_1$. Thus we jump on the bus early on in the week and take the car Thursday and Friday. What if we instead had the prior belief that traffic in general is distributed with the weights $\frac 3 5, \frac 1 5, \frac 1 5$ then it means we believe that around half of the days have heavy traffic and the other half are evenly distributed among medium and low traffic. 
+
+$s_1: \frac 3 5 \times -2.5 + \frac 1 5 \times -3 + \frac 1 5 \times -1.8 = -1.5 - 0.6 - 0.36 = -2.46$
+
+$s_3: \frac 3 5 \times -1 + \frac 1 5 \times -3 + \frac 1 5 \times -5 = -0.6 - 0.6 - 1 = -2.2$ 
+
+In this case $s_3$ of always taking the bus is actually preferable because it's much more likely to be high traffic than medium and low. So we have solutions to the problem here finally. What we have to ask ourselves after making such conclusion is whether the assumptions are realistic. Is this model reasonable enough such that we can make a decision on it? Or is it rather poor so that it would have consequences following it. How high quality is the data we collect. Is it fit for purpose and does it actually tell us something about the true state of nature? What other data could we collect which might be more informative? Could we install cameras instead along the road or invest a whole new action such as finding a bike route?
+
+These are the challenges of decision problems.
+
+The formal definition of the problem required me to take some assumptions and make a *model* for the problem. We assumed the a set of states of nature, a set of possible actions and the outcomes of corresponding with the actions and states of nature. From those few assumptions we could make a choice based for example on the conservative minmax loss or take the action with highest possible utility. However the rules of pessimistic or optimistic might let you to believe that playing the lottery is wise or to never take any chances. 
+
+ In the opening section i introduced the idea of how *information* can be a key ingredient to achieving higher utility or in other words make better decisions. When we study decisions scientifically we can see exactly how this happens. 
+ 
+ 
+ This means designing experiments and collect data which focus on learning about the true state of the world. Based on these we can develop reasonable *a priori* probabilities and update those prior belief continuously with new information. We call this updated belief the *a posterior* probability. This idea is really the cornerstone of understanding how information impacts decision making. Equation 1.3 shows the calculations. 
+
+Equation 1.3 Bayes' Theorem for belief revision
+$$P(\theta_{j} \mid z_{k}) = \frac{P(z_{k} \mid \theta_{j}) \times P(\theta_{j})}{P(z_{k})}$$
+Where:
+
+- $P(\theta_j \mid z_k)$ (The Posterior Probability): The updated probability of the state of nature $\theta_{j}$ _after_ observing the data $z_{k}$. 
+- $P(\theta_j)$ (The Prior Probability): The agent's baseline belief about the state of nature _before_ receiving the new data (derived from historical odds, past experiences, or baseline models).
+- $P(z_k \mid \theta_j)$ (The Likelihood): The probability that this specific data signal $z_{k}$ would appear, assuming that $\theta_{j}$ is the true state of nature. This is exactly a row of the likelihood table from the traffic example, and it measures the _reliability_ or _noise_ of your data source.
+- $P(z_k)$ (The Marginal Likelihood): The total probability of observing the signal $z_{k}$ across all possible states, serving as a normalizing constant.
+
+We used the posterior to find the best action which we call the Bayes action and the loss of that action might be called the Bayes risk. So in sum this gives an idea of how a decision agent can reduce uncertainty. By creating for himself experiments and observations that generate data that can indicate the true state of nature and update beliefs allows for making a choice which is more optimal in terms of utility. By having the memory of our brain or storing data digitally the posterior from today can become the prior for tomorrow. We might also call this learning. By for example educating yourself a bit on nutrition, it may change your belief on what should be on your plate for lunch. You might put a higher probability that clean proteins and vegetables should be on your plate to get the best utility. Our brains are doing all this mathematics in our head trying to understand the world as it is and the causes and effects of certain behaviors. Purposeful information can be a serious asset in these situations which we find ourselves in very frequently. 
+
+This way of thinking and building reasoning is very much like science. For example when light was first discovered we thought about it in one way, but as new information came along new beliefs formed as experiments by scientist revealed new things which moved our understanding supposedly towards the true state of nature. Sometimes these findings are breakthroughs and can be called new *paradigms*. The priors are what we currently believe to be true and through a scientific process of testing our current beliefs by making new experiments and seeking new information we can generate or collect data which might support existing beliefs or change the way we think and therefore behave. 

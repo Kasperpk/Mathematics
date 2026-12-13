@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-454.2 -334.9 381.0 277.2" width="381" height="277">
+<rect x="-454.2" y="-334.9" width="381.0" height="277.2" fill="#ffffff"/>
+<rect x="-346.0" y="-318.9" width="152.0" height="109.0" rx="8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text x="-270.0" y="-272.4" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Data</text>
+<text x="-270.0" y="-247.4" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">governance</text>
+<rect x="-253.2" y="-187.7" width="164.0" height="114.0" rx="8" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text x="-171.2" y="-151.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Data quality</text>
+<text x="-171.2" y="-126.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">and metadata</text>
+<text x="-171.2" y="-101.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">management</text>
+<rect x="-438.2" y="-182.7" width="152.0" height="109.0" rx="8" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" opacity="1.0"/>
+<text x="-362.2" y="-136.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">Data lifecycle</text>
+<text x="-362.2" y="-111.2" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="middle" opacity="1.0">management</text>
+</svg>

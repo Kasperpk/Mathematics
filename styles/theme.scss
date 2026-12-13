@@ -9,6 +9,9 @@ $body-color: #22262b;
 $link-color: #7a2e2e;
 $headings-font-weight: 600;
 $code-color: #3d4852;
+$navbar-bg: #f6f3ec;
+$navbar-fg: #22262b;
+$navbar-hl: #7a2e2e;
 
 /*-- scss:rules --*/
 h1.title { font-weight: 600; letter-spacing: -0.01em; }
@@ -36,3 +39,11 @@ blockquote { border-left: 2px solid #d9d6cf; color: #444a51; font-style: italic;
 
 .sidebar, .sidebar-title, #quarto-margin-sidebar { font-family: $font-family-serif; }
 .table { font-size: 0.95em; }
+
+// Review queue
+.review-table td { vertical-align: middle; }
+.review-table tr.review-due td { background: #fbf1ee; }
+.review-table tr.review-due .review-when { color: #7a2e2e; font-weight: 600; }
+.review-note { display: block; color: #7b8188; font-size: 0.85em; font-style: italic; }
+.review-copy { white-space: nowrap; }
+.navbar { border-bottom: 1px solid #d9d6cf; font-family: $font-family-serif; }

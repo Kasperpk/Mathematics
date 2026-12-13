@@ -1,0 +1,15 @@
+---
+title: "Value"
+number-sections: false
+---
+
+How does one achieve this? This is something that Mark Howard dicusses in his book *The most important thing*. He starts by laying out a playing field in which the investor finds himself. He starts by explaining that investing is a zero-sum game. That means the sum of investors cannot get better returns that the entire market. That also means if someone beats the general market, someone else have to underperform. In a market where millions of professionals and highly-skilled people try to figure out which businesses to invest in, he tries to instill abit of a reality check into the reader. This is the basis of the theory of efficient market. However as he also acknowledge things such as Yahoo priced at $237 in january 2000 and April 2021 it was trading at $11 must indicate that security prices are not priced to perfection. In fact his take on efficient markets is that it is correct that markets react to new information quickly, but not always in the right way. Mispricings are happening and this ineffiency allows some to lose and others to win. 
+
+> But in order to win in the long run, one has to have a different approach than the average investor, because with the same information and the same analysis it's very hard to not achieve the same results. 
+
+This requires something that Mark calls **second-level-thinking**. It's a deep and involved thinking, similarly to the critical thinking i have read about before. You step back and asks questions, like if i can see this is a great company why can't everyone else? Do i have an circle of competence here that allows me to have more insights? 
+
+*(Not carried over: The intelligent investor)*\
+This makes investing detective work and a art. Something which i find fascinating. I like to make my philosophy a mix of idea from Peter Lynch, Warren Buffet, Mark Howard, Charlie and begin to develop my own ideas. 
+
+> have to live with your eyes open. You must be aware of what's taking place in the world and of what results those events lead to. Only in this way can you put the lessons to work when similar circumstances appear again - Mark Howard

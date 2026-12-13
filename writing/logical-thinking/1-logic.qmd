@@ -1,0 +1,178 @@
+---
+title: "Logic"
+number-sections: false
+---
+
+The tale "A Scandal in Bohemia" is one of Arthur Conan Doyle's many classics about the detective Sherlock Holmes. This mystery begins with Holmes receiving a letter without the usual date, signature and address related to it. His longstanding partner Dr. Watson asks him "What do you think it means?" Holmes ask Dr. Watson to hold the letter up against the light. This reveals some letters that are weaved into the material. The letters G and E. Holmes suspect that the G stands for Gesellschafts which is the German word for Corporation. The letter E stands for Egeria a city close to Bohemia in Germany which is known for it's paper production. It turns out that correctly enough the sender is from Bohemia in Germany perhaps not so surprising given the usual plot in these tales. The tales of Sherlock Holmes are quite fascinating and shows the use of logic in the best possible way. Detectives are the ultimate users of logic as they observe with unusual attention to details follow traces of any hints. They explore and induce logically on what follows what. It's not only mechanical and obvious for example to get the idea to pick up the letter hold it against the light requires imagination. So does trying different words for which the letters could stand for in order to complete the picture. That's right finding things out is an creative endeavor something we may rarely put in connection with fact finding. 
+
+## Arguments
+
+The focus of study in logic is *arguments*. 
+
+Arguments serve many functions. Some are used to persuade, others to justify, and still others to clarify understanding. 
+
+* A salesperson may construct arguments to influence decisions and bring about an effect in the world through convincing or persuading. That might not necessarily mean the argument is giving good reasons, but instead the purpose might be to convince. 
+* A person might use an argument to *justify* some decision they have. You might have a friend that thinks about buying a car. Then you might say - "you can buy a Mustang because x,y,z". In that sense you are trying to justify the decisions with good reasons. 
+* A scientist constructs arguments to support a theory. 
+* A philosopher may use arguments to explore conceptual possibilities. 
+* A mathematical proof might help explain how axioms and mathematical things ties together. 
+
+Therefore i might ask. 
+
+1. Does this person try to change someone's mind? If so the purpose might be convincing
+2. If the arguer is trying to give some kind of reason to believe something - then the purpose is justification. 
+
+Arguments are connected to reasoning. It's the basis for how i form judgements, base decisions and opinions. If i can form good arguments myself i can be better at finding good reasons for the things i do and what i believe. I can also better solve problems and think clearly about things. Additionally i can better think critically on the arguments i encounter during my work and everyday life as i go about it. 
+
+The study of logic centers on reasoning, in other words also what follows from what. We are interested in chains of thought—whether written, spoken, or internal—that form sequences of statements in which some are offered as reasons for another. This structure is what we call an **argument**.
+
+To understand arguments clearly, it helps to distinguish what they are not. In everyday language, arguments are often associated with disagreement or conflict. Anthony Weston, in _A Rulebook for Arguments_, notes that arguments are sometimes seen as unpleasant verbal battles with little constructive value. In logic, however, an argument has a very different meaning. It is, as Weston defines it, “a set of reasons or evidence (premises) in support of a conclusion.”
+
+In this sense, arguments are not acts of aggression but tools of understanding. They allow us to justify claims, explain reasoning, and clarify disagreements. When discussions devolve into repetition or hostility, they cease to function as arguments in the logical sense and instead become unproductive exchanges.
+
+It is also important to distinguish arguments from other uses of language. Not every collection of sentences forms an argument. For example:
+
+- Expressive statements: “I am hungry.”
+- Commands: “Answer the phone!”
+- Questions: “How are you?”
+    
+These are meaningful uses of language, but they are not arguments because they are not attempts to support a conclusion with reasons. The first step in studying logic, therefore, is learning to recognize arguments in speech, writing, and thought.
+
+Particularly he describes how there is a *conjecture* or general accepted opinion that AI will have *some* role in the world of mathematics where the word some can range from very little to very much. He then goes on to argue that there is not much scientific evidence yet for the strength of this some. He then goes on to have a working hypothesis or assumption, something we can do in logic to think about the consequences. 
+
+## Identifying Arguments
+
+To reiterate, an argument is a set of statements in which one or more premises are offered in support of a conclusion. Consider the following simple example (from Magnus, Button, Trueman, and Zach):
+
+> Either the butler or the gardener did it.  
+> The butler didn’t do it.  
+> ∴ The gardener did it.
+
+This form is especially clear because the structure is explicit. In natural language, however, arguments are often presented less directly:
+
+> The gardener did it. After all, it was either the butler or the gardener, and the butler didn’t do it.
+
+Both passages express the same argument. The logical structure remains constant even when the linguistic form changes. Learning to recognize this underlying structure is one of the central skills of logic. 
+
+In everyday life arguments are typically more complex. It can be more difficult to identify arguments and we would have to do more detective work. I will have to look at a passage such as a sentence, a verbal proposition or a chain of thoughts. I will have to declutter, simplify and separate out the parts. This helps untangle the argument so it comes into the form of “a set of reasons or evidence (premises) in support of a conclusion.” 
+
+The premises are intended to provide some kind of reason to support the conclusion. 
+
+This is how i can identify arguments. A helpful tool for identifying arguments is the use of **indicator words** that signal premises or conclusions.
+
+| Premises            | Conclusions        |
+| ------------------- | ------------------ |
+| Since               | So                 |
+| Because             | Therefore          |
+| Given that          | Hence              |
+| For the reason that | Thus               |
+| As indicated by     | Accordingly        |
+| As shown by         | Consequently       |
+| Yet                 | Which means that   |
+| ..                  | Which implies that |
+|                     | Obviously          |
+
+These indicators are not foolproof, but they often provide useful clues when analyzing real-world reasoning.
+
+## Deductive and Inductive Arguments
+
+One of the most important distinctions in logic is between **deductive** and **inductive** arguments.\
+A deductive argument aims at certainty. If the premises are true and the reasoning is valid, the conclusion must also be true. Deductive reasoning is central to mathematics and formal logic because it preserves truth through structure alone.
+
+Inductive arguments, by contrast, aim at probability rather than certainty. They support conclusions that are likely but not guaranteed. Much of scientific reasoning is inductive: researchers gather observations and infer general patterns or theories from limited evidence.
+
+For example:
+
+- Most social workers are politically left-leaning.
+- M is a social worker.
+- ∴ M is probably left-leaning.
+
+This conclusion is not guaranteed, but it is supported to some degree by the premises. Inductive reasoning allows us to form expectations and revise them when new evidence emerges.
+
+This flexibility is central to rational inquiry. When additional evidence appears, we often adjust our beliefs accordingly. Logical thinking therefore involves not only drawing conclusions but also revising them when warranted.
+
+This seems reasonable given the available evidence. But suppose we learn that M strongly opposes tax increases. If most people who oppose tax increases are right-leaning, this new evidence challenges our earlier conclusion. If we further strengthened the premise to something universal (e.g., “All people who oppose tax increases are right-leaning”), we would move closer to a deductive inference that contradicts our original belief.
+
+The key lesson is flexibility. Logical and critical thinkers adjust conclusions when new evidence emerges.
+
+Inductive reasoning is also central to everyday thinking. I like to imagine the mindset of a detective like Sherlock Holmes: attentive, creative, and skeptical. Holmes demonstrates how powerful careful observation and disciplined reasoning can be.
+
+If an argument is valid—meaning the conclusion logically follows from the premises—then it may give you a reason to believe the conclusion. Notice the cautious wording: _may give you a reason_. In general, if the premises are true and the reasoning is strong, you have grounds for accepting the conclusion. But good logic also requires intellectual humility: avoid jumping to conclusions, remain skeptical, and stay flexible in your beliefs.
+
+Consider instead Weston's example of how Sherlock Holmes had to explain one of his deductions in "The Adventure of Silver Blaze" on page 22 in his book.\
+"A dog was kept in the stables, and yet, though someone had been in and had fetched out a horse, the dog had not barked.... Obviously the .. visitor was someone whom the dog knew well." (p. 22). 
+
+Detective's are incredible good at constructing arguments from very nuanced details that many will miss and reading Sherlock Holmes is always an incredible master class in reasoning and forming logical arguments from observations.\
+Holmes are working with two premises here namely that the dog had not barked at the visitor and that dogs pressumably barks at strangers. This is perhaps a controverial statement since some dogs may not bark at strangers, however Holmes often have to work with these assumptions in order to make some inductive inferences. If these two premises are true then it does seem like a reasonably strong argument to conclude that the visitor was familiar with the dog. 
+
+## The valid argument
+
+The simple argument introduced consist of three sentences in total, two simple premises and a conclusion. The philosophical debate is then whether the conclusion is logically following from the premises. The most important feature about arguments for students of logic is whether arguments are **valid**. Disregarding the content for a while the validity depends solely on whether the conclusion is a consequence of the premises. We shall see later what that more precisely means, but for now we understand it as when "*it is not the case that the conclusion could be false when the premises are true*". 
+
+A consequence of that also means one could write a perfectly valid sentence that is gibberish such as
+
+Fettucine is a pasta\
+Pasta grows on trees\
+therefore.. Fettucine grows on trees. 
+
+Given the premises that fettucine is a pasta and that pasta grows on trees the conclusion is perfectly valid. 
+
+- An argument is valid if and only if the conclusion is a consequence of the premises.
+- An argument is invalid if and only if it is not valid (i.e., it has a counterexample). (p. 10)
+
+As the above example shows, logical validity does not hold sentences accountable for the context and thus in that way it differs from **soundness**. Consider for example the hypothetical argument that
+
+Banjos are either **animals** or **kitchen appliances**.\
+Banjos are **not** kitchen appliances.\
+∴ Banjos are **animals**.
+
+This argument is perfectly **valid**, even though the conclusion is obviously false. Its validity comes entirely from the **form** of the argument, not from the actual content. The conclusion follows from the premises, and the structure itself is a classically valid pattern:
+
+- A is either X or Y.
+- A is not Y.
+- ∴ A is X.
+    
+The truth of the statements doesn’t matter — the _logical form_ guarantees the conclusion if the premises are true. Statements here can be about anything, mathematics, physics, data and analytics, personal decision makings and so on.
+
+Now consider an argument whose conclusion _happens to be true_, but whose **form is invalid**:\
+Copenhagen is in Denmark.\
+Tokyo is in Japan.\
+∴ Rome is in Italy.
+
+Even though the conclusion is true, the argument is _not valid_. The premises give no information that would force the conclusion to follow. We can imagine a counterexample: if Rome suddenly became an independent city-state, the conclusion would become false while the premises would remain true. That shows the inference is invalid.
+
+This illustrates the key point:
+
+> **Validity is not about whether the statements are actually true, but about whether it is _possible_ for all the premises to be true while the conclusion is false.**
+
+If such a situation is possible, the argument is **invalid**. If no such situation is possible, the argument is **valid**—regardless of how bizarre or false the content might be.
+
+This can seem unsettling at first just because of how absurd the argument above sounds. However there may be some soundness to it after all. Things in the world can change and our understanding of it certainty does. When we abstract those details away we can stay focused on **structures** of arguments instead of content. Obviously when it comes to making scientific claims, engaging in political debates or everyday conversations in general we are not only interested in the validity, in the sense of the word that logicians use. At that level of abstraction **soundness** is just as important because a **sound** argument is one that is both valid and where the premises are indeed true. That's why we try to built sound arguments and this requires work to establish quality premises. By applying skepticisms and critical thinking we aren't jumping to conclusions to fast. We take a step back and are "open to think" acknowleding also that in many cases we can only "perhaps" belive the conclusion if the premises are obviously true or there is good reason to believe them. Very rarely can we say something with certainty and instead we are approximating and hypothesising. For example many sciences live with this truth, that what we know now is only approximations and we try to find evidence in support of or against it to develop the science. In everyday life we are also often relying on best guesses and our arguments are only as good as the premises. Using critical thinking the argument about pasta will be denied as the second premis is obviously wrong, pasta don't grow on trees after all. 
+
+Logic provides an intellectual tool to better reason and understand flaws or strengths in ones own or others reasoning. For example when Barack Obama in 2008 was running for candidate there was discussion as to whether we would see the "Bradley effect" his wife Michelle Obama argumented in an interview that 
+
+Barack Obama is the Democratic nominee.\
+If there’s going to be a Bradley effect, then Barack wouldn’t be the nominee because the effect would have shown up in the primaries.\
+∴ There isn’t going to be a Bradley effect.
+
+What we have here is a valid argument where the of the consequent of an conditional is proven false, therefore the antedecant must also be false, a completely valid conclusion. Once you are able to identify this, you can see that the argument now centers around whether or not the "Bradley effect" had shown up in the primaries or not. To disprove the conclusion you would have to dismiss that premise and say that the effect would not appear in the primaries but in the final election. 
+
+## Towards formal logical analysis
+
+In the chapters that follow, we will study **formal logic**, which analyzes arguments using symbolic systems. Formal logic introduces precise notions such as:
+
+- Joint possibility and impossibility
+- Necessary and contingent truths
+- Logical equivalence
+    
+For example:
+
+1. The car is blue.
+2. The car is blue or not blue.
+3. The car is both entirely blue and entirely red.
+
+The first statement is **contingent**—it may be true or false depending on the world. The second is a **necessary truth**, true in all circumstances. The third is **necessarily false**, assuming a single-colored car.
+
+These distinctions illustrate the increasing precision that formal methods bring to the study of reasoning.
+
+In the next chapter, we begin this transition by introducing propositional logic, the first fully formal system we will explore.

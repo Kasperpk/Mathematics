@@ -2,6 +2,7 @@
 title: "Estimation and confidence intervals"
 subtitle: "Notes on chapter 10 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 ## Introduction {#sec-introduction}

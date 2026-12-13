@@ -1,0 +1,23 @@
+---
+title: "Historical computing and using modern tools"
+description: "13 pages, about 28,500 words."
+number-sections: false
+toc: false
+---
+
+Draft manuscript, brought over from the Obsidian vault *Book writing* as written.
+
+- [Introduction](00-introduction.qmd)
+- [Historical computation](01-historical-computation.qmd)
+- [All-purpose computing systems](02-all-purpose-computing-systems.qmd)
+- [Computer science and solving problems with computers](03-computer-science-and-solving-problems-wit.qmd)
+- [Applied computer science](04-applied-computer-science.qmd)
+- [Using AI](05-using-ai.qmd)
+- **Sketches**
+  - [Arithmetic and logic unit](sketches/arithmetic-and-logic-unit.qmd)
+  - [Assembly output from simple program](sketches/assembly-output-from-simple-program.qmd)
+  - [Fulladder](sketches/fulladder.qmd)
+  - [Halfadder](sketches/halfadder.qmd)
+  - [Incrementer](sketches/incrementer.qmd)
+  - [Multibit adder](sketches/multibit-adder.qmd)
+  - [Sources](sketches/sources.qmd)

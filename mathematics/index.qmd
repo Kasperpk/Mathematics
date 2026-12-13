@@ -1,0 +1,29 @@
+---
+title: "Mathematics"
+subtitle: "Subjects I am building up"
+number-sections: false
+toc: false
+listing:
+  id: pages
+  contents: "*/index.qmd"
+  type: table
+  fields: [title, description]
+  field-display-names:
+    title: "Subject"
+    description: "Contents"
+  sort: "title"
+  sort-ui: false
+  filter-ui: false
+---
+
+## Subjects
+
+A subject appears here once it has a page of its own. The full plan of topics is in `mathematics/README.md`.
+
+::: {#pages}
+:::
+
+## Practice
+
+- [Trigonometry](05-geometry/euclidean-geometry/Trigonometry.ipynb)
+- [Problem solving, 25 May](09-problem-solving/problem_solving_25_05.ipynb)

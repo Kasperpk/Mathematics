@@ -1,0 +1,15 @@
+---
+title: "Sources"
+number-sections: false
+---
+
+[Von Neumann Architecture - Computerphile](https://www.youtube.com/watch?v=Ml3-kVYLNr8)[Alan Turing - Wikipedia](https://en.wikipedia.org/wiki/Alan_Turing)\
+[Turing machine - Wikipedia](https://en.wikipedia.org/wiki/Turing_machine)\
+[DASK - Wikipedia](https://en.wikipedia.org/wiki/DASK)\
+[Regnecentralen - Wikipedia](https://en.wikipedia.org/wiki/Regnecentralen)\
+[Per Brinch Hansen - Wikipedia](https://en.wikipedia.org/wiki/Per_Brinch_Hansen)\
+[Alan Turing Institute - Wikipedia](https://en.wikipedia.org/wiki/Alan_Turing_Institute)\
+[BBC Micro - Wikipedia](https://en.wikipedia.org/wiki/BBC_Micro)\
+[Microarchitecture - ScienceDirect](https://www.sciencedirect.com/science/article/abs/pii/B9780128200643000076)
+
+Harris, David Money, and Sarah L. Harris. 2012. _Digital Design and Computer Architecture_. 2nd ed. Waltham, MA: Morgan Kaufmann.

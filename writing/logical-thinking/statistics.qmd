@@ -1,0 +1,6 @@
+---
+title: "Statistics"
+number-sections: false
+---
+
+Data is often a byproduct of operations and processes in organizations. Even if it's a byproduct it may be a valueable one, one that offer inputs to all sorts of mathematical and statistical exercises. 

@@ -2,6 +2,7 @@
 title: "Introduction to classical statistics"
 subtitle: "Notes on chapter 7 of Chernoff and Moses, *Elementary Decision Theory*"
 number-sections: false
+review: []
 ---
 
 ## Hypothesis example 1 {#sec-hypothesis-example-1}

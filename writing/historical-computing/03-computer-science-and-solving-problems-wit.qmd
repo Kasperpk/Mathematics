@@ -1,0 +1,310 @@
+---
+title: "Computer science and solving problems with computers"
+number-sections: false
+---
+
+The topics of computer science is quite broad. It ranges from understanding computer architectures and digital design something which we have studied so far. We also dipped our toes in the development of software particularly the core system that runs every computer, the operating system. Moving forward we are going to dive further into the topic of software development another core part of computer science. Computer science also encompasses topics like theory of computation, networking and the internet as well as databases which are all important areas. 
+
+As we move toward the final abstract layers in the computing system i want to begin with some motivation. It's quite reasonable to assume that designing the very first computers must have been quite the challenge. When you for example see pictures of the ENIAC or the Bombe machine which the famous scientist Alan Turing worked with you realize how many parts even these early computers were made of filling up entire rooms. When finally assembled these systems would often break down and with a user interface leaving a lot to be desired for the people having to debug the problem. When things were finally up and running the computational speeds were modest particularly viewed from our current technological standpoint. But interestingly enough engineers and scientists kept working with these machines. What was it that kept companies and governments funding these projects? It's hard to think that it would have been for the fun of it. We may remember that the ENIAC and the Bombe machine were developed around world war ll and both of them were actually used during the war. The ENIAC for example was programmed to solve differential equations for artillery trajectories, a complex task that was a secret project for the U.S. Army. The Bombe machine was designed to decrypt messages from the famous German "Enigma" machine. The seriousness and importance behind these two efforts may be the reason for the sustained effort. But as we know the field kept developing investment kept coming even in the post-war period. The war had shown promise of digital computers and that might have been the clue needed because applications spread into science but we also saw an influx of new types of software that could help businesses with systems for banking or airline industries. The next generation of computers were more powerful and some of the major obstacles were removed during this period that led programming to become a serious professional discipline. For example the high-level programming languages were invented along with the important input/output devices. It's perhaps here that we can throw it back to Alan North Whitehead that helped introduce computing systems. Using his words "*civilization advances by extending the number of important operations which we can perform without thinking about them*". Applying programming to designing software have in many ways advanced civilization in the way Alan described. The computing systems of modern technology continues to solve increasingly sophistication problems some of which now exhibit characteristics of what is considered higher level of intelligence some may say *artificial intelligence*. 
+
+These stories may motivate and inspire us to express ourselves through programming. This is really the most important thing, something i will elaborate on in what's coming up. Once we come from this place of playful curiosity and wanting to express ourselves while solving important problems then we may start thinking about writing code. 
+
+**Fundamentals of programming**\
+Software or applications development is the highest-level of abstractions in computing systems. We might put what we have learned so far into a mental model like the one Jeremy Walker the CEO and co-founder of the learning platform *Excercism*. I was listening to one of his videos as he explained the mental model of a man called Jiki living inside his computer. This man was able to *interpret* the instructions he gave and turn it into the binary 0's and 1's that the computer can understand. So even though we know have been through everything from the building blocks of making digital logic gates and putting them together to from entire digital systems we might now just see this as there is a man called Jiki who do all the work. It's then the job of the programmer to provide Jiki with the right instructions. Jiki understands a language similarly to a natural language like English, Spanish or Swedish, however instead it might be C#, Python or Fortran. We want to express ourselves with fluency and the way we learn that is how we learn to speak natural languages. We should start with something we want to express, that is *meaning*. That is the motivation to build our understanding and from there develop our vocabulary, identify patterns and structures of the gramma. Most languages have constructs to express ourselves such as what we see, hear, feel and think. We can also explain and teach stuff through our language which is useful. In programming we can start from concepts and ideas and from there produce the words the make up a program. Like natural languages, programming languages also look differently but all of them are designed to interact with the same pieces of hardware and the operations and instructions which can be performed by them. For example every language should support things like: 
+
+* Variable assignment that is holding pieces of information that can be accessed again
+* Function definitions which define isolated tasks that can be called at any time in a program with different parameters
+* Arithmetic and logic operations
+* Branching and loops that means programs can go in different directions depending on the input and jumping back to run the same code with new inputs
+* Comments which allows us to make important notes to ourselves and others about the program
+
+Syntax is important but with the right motivation to express ourselves and with the mental model of programming and how that can transform ideas into reality syntax will come through practice.
+
+## Making productive use of the hardware
+
+In the sections on the instruction set architecture we visited the family of operations that the hardware platforms hosts. We will now revisit them but from higher levels of abstractions, because it's these instructions that ultimately determine what's available to the programmer. A high-level program essentially is a text file with sequences of lines that contain statements that hopefully adhere to the rules of the programming language chosen. Each statement can combine different lexical elements or tokens which are groups of characters that belong together. Each of those have their own type which allows the compiler to recognize the meaning of the program and thereby how it should handle code generation. Shortly we will see some code examples where all of the different types of tokens will be introduced. In the following examples i am going to show directly how hardware operations may come to life with high-level languages. That also means i had to chose some specific languages to make the examples real. It's important to remember that, that does not mean i consider some language better than others. I chose two language that's currently among the most popular ones but neither are static in their vocabulary and use. 
+
+Let’s examine a simple C program and identify the low-level components and lexical elements that appear in it. In this small example (code example 1.14), three variables—_a_, _b_, and _c_—are declared and assigned values. The first two variables receive integer literals, which are primitive data types in C. The third variable, _c_, is assigned the result of the arithmetic expression _a + b_. Finally, the program calls a standard library function to print the result.
+
+Before looking at the body of the program, notice that the first line is a special construct in C: a **preprocessing directive**. The `#include <stdio.h>` directive instructs the preprocessor to retrieve the system header file _stdio.h_ and make its declarations (such as `printf`) available to the compiler.
+
+On the next line, the keyword `int` appears. This is a **reserved keyword token**, and in this context it specifies the return type of the function being defined. Immediately following it is the identifier `main`, which is the name of the program’s entry-point function. Identifiers are lexical elements introduced by the programmer to name functions, variables, types, and other entities in a C program.
+
+The curly braces `{` and `}` that follow delimit the body of the function. Inside this block, three variables are declared. Each declaration combines a reserved keyword (`int`) with an identifier (`a`, `b`, or `c`). The assignment statements also introduce two additional types of lexical elements: **operators** (such as the assignment operator "=" and the arithmetic operator "+") and **literals** (in this case, the numeric literals `15` and `20`).
+
+Notice that the definition of `c` uses an expression composed of two identifiers (`a` and `b`) combined with an operator.
+
+The final statement inside the function body contains the identifier `printf`, which refers to a function provided by the standard library—hence the need for the earlier `#include` directive. The argument passed to `printf` includes a **string literal**, another form of literal token used to represent fixed text data in C.
+
+code example 1.14 simple assignment and arithmetic program
+
+```
+C
+
+#include <stdio.h>
+int main() {
+    int a = 15;
+    int b = 20;
+    int c = a + b;
+    printf("The variable c is %d\n", c);
+}
+```
+
+Returning to the hardware connection, it's clear that the ALU has to perform at least one computation in this program using the *add* instruction. To get an understanding of what low-level operations the compiler has translated this program into, it's possible write the following in the command line to generate both an executable file but also an assembler file (.s). Here i use the GNU compiler collection software to view the intermediate files.
+
+code example 1.15 compiling the program
+
+```
+gcc -S program.c -o program.s
+```
+Inspecting the .s file reveals the entire set of assembly instructions. The complete assembler file contains lines that involve metadata, debugging and linking which does not have a lot to do with the code itself. The core part of the program are found in the .main section of the file. Code example 1.16 shows exactly what instructions of the instructions set architecture bring this program to life. The family of functions used here are the move or data transfer instructions, add and call instructions something we all know are supported by the hardware. 
+
+code example 1.16 relevant assembly lines from .s file
+
+```
+movl    $15, -4(%rbp)     ; a = 15
+movl    $20, -8(%rbp)     ; b = 20
+movl    -4(%rbp), %edx    ; load a
+movl    -8(%rbp), %eax    ; load b
+addl    %edx, %eax        ; c = a + b
+movl    %eax, -12(%rbp)   ; store c
+movl    -12(%rbp), %eax   ; prepare c
+movl    %eax, %edx
+leaq    .LC0(%rip), %rcx  ; format string
+call    printf            ; print result
+```
+
+Programs do not have to be linear and this is typically expressed using some version of if-else statements, functions calls or loops. In this code example 1.17 is shown the if, else if, else ladder of decision making that can be put into programs. This program defines a variable speed and initialize it to 50. Then the programs print out three possible statements after comparing this variable to some speed limit. 
+
+code example 1.17 control structures
+
+```
+C
+
+#include <stdio.h>
+int main() {
+    int speed = 50;
+    
+    if (speed < 80) {
+        printf("The current speed is below the speed limit");
+    }
+    else if (speed == 80) {
+        printf("The speed is on the limit");
+    }
+    else 
+        printf("The current speed is above the limit");
+    return 0;
+}
+```
+
+Generating the assembly version of the program reveals the use of compare and jump instructions. The most relevant assembly instruction are shown in figures 1.18 to 1.20 giving us a sense of what happens under the covers as this program executes. 
+
+code example 1.18 assembly instructions generated from code example 1.17
+
+```
+movl    $50, -4(%rbp)        ; speed = 50
+
+cmpl    $79, -4(%rbp)        ; compare speed with 79
+jg      .L4                  ; if speed > 79, jump to label L4
+
+leaq    .LC0(%rip), %rcx     ; else branch (speed < 80)
+call    printf
+jmp     .L5                  ; skip the other branches
+```
+
+code example 1.19 assembly instructions generated from code example 1.17
+
+```
+.L4:
+cmpl    $80, -4(%rbp)        ; compare speed with 80
+jne     .L6                  ; if speed != 80, jump to L6
+
+leaq    .LC1(%rip), %rcx     ; speed == 80
+call    printf
+jmp     .L5                  ; skip to end
+
+```
+
+code example 1.20 assembly instructions generated from code example 1.17
+
+```
+.L6:                          ; final else
+leaq    .LC2(%rip), %rcx
+call    printf
+
+```
+
+I mentioned looping and performing tasks repeatedly is one of the most fundamental aspects of programming. Perhaps the most simple loop anyone can think of is one that loops over the numbers 0 through 9 and prints out the number in the console. essentially be anything. Code example 1.21 shows a program that implements such a loop. It's begins by initializing the variable i, often used to indicate some iterator. Then the keyword *for* is used to construct the loop from 0, to 9 incrementing i on each iteration.
+
+code example 1.21 simple for loop 
+
+```
+C
+
+#include <stdio.h>
+
+int main() {
+    int i;
+    for (i = 0; i < 10; i++) {
+        printf("%d\n", i);
+    }
+}
+```
+
+Compiling and loading this program loop into memory produces the expected output, shown in code example 1.22
+
+code example 1.22 output from code example 1.21
+
+```
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+```
+The last instructions i want to go through here is the call and return instructions, that together offers the possibility of creating modular blocks of code that can be called from anywhere in a program. In programming these are called subroutines, functions or methods and can be defined to work on a set of parameters also called arguments. Subroutines can be defined for example in python using the keyword *def* then followed by an appropriately descriptive name, that can then be referenced at some point when needed. For this example i will use python, another high-level language, in this case an object-oriented one. This language is interpreted meaning that it can compile as it runs and there is no need to compile it using for example the GCC library. While this provide overhead it is more than offset by the portability which it offers. In this example i am also going to make use of a third-party library called *math* as this subroutine will calculate the hypotenuse in a right angled triangle. The math library have built-in square root function that i am going to use so that i don't have to implement one myself.  First to find the length of the side, you need to know the length of the two other sides, the base and altitude. These are defined as parameters for the function and need to be passed when the function is called. Inside the function I first find the hypotenuse squared as the sum of base and altitude squared. To do this i use the ** operators which in python lets you take any power of any number. Then I use the variable created and the sqrt() function from the math module to find the square root. Finally I returned the result with the return statement. 
+
+code example 1.23 defining subroutines
+
+```
+import math  
+def hypotenuse(base, altitude):  
+    hypotenuse_squared = base**2 + altitude**2  
+    hypotenuse = math.sqrt(hypotenuse_squared)  
+    return hypotenuse
+```
+
+Now when I call the function from the console, passing in 5 for base and 10 for altitude I get the length of the hypotenuse as 11 followed by a lot of decimals. You could rewrite the function to only return two decimals with the round() function to make the output more concise.
+
+code example 1.24 output from calling subroutine
+
+```
+>>> hypotenuse(5,10)  
+11.180339887498949
+```
+The software engineer principle called don’t repeat yourself (DRY) very much relies on being able to define these modular blocks of code that are used repeatedly. It may also begin to show how we can do a lot of stuff using all these different combinations of arithmetic, logic, branching, looping and subroutines. In addition we can use work that has been done for us such as when importing the math library to interface with a square root function. Finding and implementing these into ones own work is an important part of programming these might need to be installed or sometimes they can be imported directly like the math library because it comes prepacked with the Python installation. In the remaining section of this chapter we're going to explore the concept of programming even further and with Python as the central language. There are many well written books out there that covers the language very well. For example *Python in a Nutshell* by Alex Martelli offers a great resource that can support Python programming learning. Additionally i believe it's helpful to visit official documentation sites both for Python but also for the libraries that you may decide to import. 
+
+## Building software with programs as algorithms and data structures
+
+The small code snippets introduced above are essentially small pieces of software which introduced programming and how it's connected to the previous abstract layers of digital computing systems of current technology. Building entire software applications are larger projects which strings together many more sequences of instructions as complete programs designed to perform some function. For example text editors, email services, web browsers and videogames are all isolated pieces of software backed together as programs. In this section we are going to built on the foundation we have now laid and preparing us for writing more complex software. 
+
+**Programs as algorithms**\
+When we go about our day making coffee or tea in the morning, going to work, making errands, cooking dinner and going to we might not notice it in detail but we are essentially performing small step-by-step instructions. Our cognitive processes are also full of small interactions between neurons and this was perhaps what inspired the computer pioneers when designing digital systems. There is another word for step-by-step instructions namely an *algorithm*. Every program on the computer can be considered an algorithm or combinations of different sub-algorithms that are well-defined **computational problems** which with some set of *inputs* produces some *output*. When we are writing programs it can be useful to think of it as developing an algorithm, a recipe to follow. We can use *flowcharts* to visualize what happens in the program which gives us an overview helping us design the proper algorithm for the job. For example here is a flowchart sketch of some program that starts from 0 and counts up until 10. Typically there is some initialization on some variables that the program has to work on, then some conditions such as if, elif and else conditions and some flow control structures such as loops and other statements that control the program. 
+
+![](images/flowchart-program-1.svg){fig-alt="Sketch"}
+Figure 5.2 Flowchart of program that counts to 10
+
+It's a useful analogy to understand that this is just as if we were following or creating a recipe in the kitchen. I found this flowchart on a subreddit and perhaps you can recognize this scenario from your own experience. 
+
+![](images/flowchart-cooking-1.png)
+
+What's interesting is just that we meet algorithms all the the time but in programming we are forced to explicitly state them as computers need instructions that describe every step in detail. Programming is exactly about translating some idea and expressing it in ways that can be written as an algorithm. Early on computer programmers were motivated by solving important problems like decrypting messages and perform calculations with precision and speed. The computer science field continues to evolve and as a result the variety of problem that can be solved has become much more vast. In modern computing systems algorithms are everywhere. The internet uses algorithms to decrypt information and route data most efficiently. Search engines use algorithms when one browse the web to return the most relevant pages as quickly as possible. Longstanding problems in business that may have been broken down by hand are getting computerized like logistical challenges, budget and resource allocation problems or financial trading. 
+
+### Data structures and algorithms
+
+The core idea of viewing programs and software as data structures and algorithms is a foundational part of theoretical computer science. It's a toolkit which both enables one to build efficient and powerful software but also solve complex problems systematically. Let me perhaps start with an problem that any computer science student often is introduced to, namely the problem of calculating the sum of an Fibonacci sequence for some integer *n*. The problem is quite abstract but expose one to important tactics and means of which to think algorithmically. The Fibonacci sequence is a numerical sequence where each term is defined as the sum of the two preceding terms. In other words, for some integer _n_,
+
+$$
+F(n)=F(n−1)+F(n−2)
+$$
+Although this problem may seem abstract and purely mathematical, it has real-world origins. In fact, the sequence was first introduced by Leonardo of Pisa, also known as Fibonacci, in the 13th century to model the growth of a population of rabbits under idealized conditions. Since then, the Fibonacci sequence has appeared in many areas of mathematics, computer science, and even nature. What's fitting about this problem is that it can be tackled using different strategies, but also shows that the choice of strategy can have major implications, something that future problems with certainty also have. First of all let's understand the problem. The Fibonacci sequence is for all positive integers and the three first numbers in the sequence are 0,1,1, because the sequence does not go below 0. The fourth element in the sequence is the 1 + 1 = 2, then 1 + 2 = 3 and so on. The sequence quite quickly grows an already for tenth element it is 55 and 144 at the twelfth element. The question is how can we make use of our high-level language to solve such problem?
+
+code example 1.25 recursive solution for Fibonacci sequence
+
+```
+python
+
+def fibonacci(n):
+	if n < 2:
+		return n
+	
+	return fibonacci(n-1) + fibonacci(n-2)
+```
+
+Code example 1.5 shows an solution, one that uses recursive calls to the same function. Python has no problem with this as it can save the frame of the caller on the stack and if you run this algorithm, it will work just fine at least for reasonably low values of *n*. The issue is that once *n* exceeds something like 1000 the stack can no longer hold all the recursive calls and the interpreter throws an error after running for several seconds. What's the problem here? The problem with this recursive solution is that every time *n* grows then we have to make another two recursive calls. For example for something like *n* = 5, the recursive tree in figure 5.3 can be drawn. Already at 5, we see several calls to the same function. fib(2) is called at least three times. That's how we designed this algorithm. We call fib(5), which calls fib(4) and fib(3), fib(4) calls fib(3) and fib(2) and fib(3) calls fib(2) and fib(1) and so on. 
+
+![](images/recursive-tree-for-fibonacci-number.png)
+Figure 5.3 call tree for recursive algorithm for Fibonacci sequence 
+
+How are we going to solve this problem? The answer is *dynamic programming*. Dynamic programming is a programming paradigm which is useful for many general problems such as those using recursion. While some other paradigms like the *greedy* and *divide-and-conquer* works well for some particular problems, dynamic program does well on several occasions. The idea is to use something called *memoization.* There is no reason to calculate the same result twice, it would be much more efficient to store the results and then return that. The code example 1.26 shows the solution using dynamic programming. Running this code, shows that it now takes a split second to solve something like Fibonacci(1000). 
+
+code example 1.26 recursive solution for Fibonacci sequence with memoization
+
+```
+python
+
+def fibonacci(n, memo=None):
+    if memo is None:
+        memo = {}
+                
+    if n < 2:
+        return n
+    if n in memo:
+        return memo[n]
+    
+    memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo)
+    return memo[n]
+```
+
+**Multiple roads to travel**\
+One of the reasons that the Fibonacci problem is a great introductory example is that it shows the reality that problems often can be solved in many ways. It also makes it obvious why computer scientist are very interested in the efficiency of solutions. The very first solution we may come up with is rarely the optimal one, but this is still progress. The first solution may be somewhat naive and do not take advantage of possible optimizations. The Fibonacci problem shows that it can have important implications for performance and even whether we can practically solve it. The recursive solution without dynamic programming quickly filled up the stack and so only for very small numbers of n it would work properly. The evaluation of efficiency by computer scientist comes down to counting the number of steps or operations and the memory usage of an algorithm. Computer scientist use asymptotic notation like big O, which typically ignores constant values and other noise that arise from the hardware or programming language of choice. Through tackling many real world applications of programming, computer scientist have developed rich set of efficient solutions for problems like searching, sorting, various optimization problems and statistical exercises.  
+
+## Solving real world problems with algorithms and data structures
+
+Many business problems can be represented such that digital computers can work on them. One such as example can be found in the transportation and logistics industry. Companies within this industry typically have a large number of vehicles and delivery points that are connected. In 1956 one of the first European programmers the Dutch computer scientist Edsger W. Djikstra tried to tackle this problem by recasting this problem programmatically. The problem of finding the shortest path between two points can be represented using a *graph*. Graphs is considered a data structure and very useful for any real world or digital problem that involves objects that are related for example network routers, hierarchies or physical locations. Delivering items timely is the core service of logistic companies and thus finding optimal routes have major impact on their business. This problem is interesting as it introduces several considerations in regards to data structures. Figure 5.3 shows an example graph that contains six nodes. The nodes are connected with edges, where the number of edges refers to the *degree* of that node. This graph is undirected and connected such that you can get from one node to every other node. The graph here also includes weights on the edges which is where Dijkstra's solution comes in handy in order to find the shortest path from any node. 
+
+![](images/weighted-undirected-graph.svg){fig-alt="Sketch"}
+Figure 5.3 Graph showing the shortest path from start node to every other node in a graph
+
+We could imagine the nodes here being drop-off locations in a logistics company and the weights being a measure of distance between these locations. To implement the Dijkstra's algorithm in for example Python we may construct the abstract graph data structures ourselves. To do that we asks ourselves, 
+
+* What kind of information do graphs hold? 
+* What methods or behaviors do they need to have?
+The current paradigm of programming allows this flexibility with object oriented programming languages. We may split up the objects into two classes, a vertex and graph class. The vertex or node holds the key that identifies that node such as 'A', 'B', 'C' or 1,2,3. It also holds which other nodes it is connected to which we can add along with it's potential weight. 
+
+```
+class Vertex:
+    def __init__(self,key):
+        self.key = key
+        self.connections = {}
+
+    def add_adj(self, vertex, weight=0):
+        self.connections[vertex] = weight
+    
+    def get_connections(self):
+        return self.connections.keys()
+    
+    def get_weight(self, vertex):
+        return self.connections[vertex]    
+```
+
+The graph class is initialized using the dictionary data structure to hold the vertices or nodes. That shows how more complex or abstract data structures can built untop of more primitive ones. The graph needs to be able to add vertices and edges between them. Here we can use the vertex method *add_adj* to assign connections. 
+
+```
+class Graph:
+    def __init__(self):
+        self.vertex_dict = {}
+        
+    def add_vertex(self, key):
+        if key not in self.vertex_dict:
+            new_vertex = Vertex(key)
+            self.vertex_dict[key] = new_vertex
+    
+    def get_vertex(self, key):
+        if key in self.vertex_dict:
+            return self.vertex_dict[key]
+        return None
+    
+    def add_edge(self, f,t, weight=0):
+        if f not in self.vertex_dict:
+            self.add_vertex(f)
+        if t not in self.vertex_dict:
+            self.add_vertex(t)
+        self.vertex_dict[f].add_adj(self.vertex_dict[t], weight)
+```
+What other data structures may we use to implement this algorithm? Djikstra used something called a *priority queue*. This is a data structure that can queue and dequeue items from a list and does so in a prioritized way. 

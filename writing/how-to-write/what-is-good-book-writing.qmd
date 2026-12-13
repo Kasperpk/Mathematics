@@ -1,0 +1,101 @@
+---
+title: "What is good book writing"
+number-sections: false
+---
+
+This obsidian vault holds the books i am writing and therefore naturally i try to find out what is good book writing. Zinsser does very well in his book on *writing well* to make the point clear to me. No AI could write as well as him, it's very impressive. The way he can keep my attention is elegant and inspiring. I want to write my books like that. Clarity in thinking and knowing what it is i am trying to say. 
+
+In part 4 of Neuron waves critical thinking, logic and problem solving they devote to communication both verbally and written. Their discussion is something i find to be very useful for my learning on writing well. 
+
+**Streamlining communication and storytelling techniques**\
+Effective whether it is verbal or written is an artform and skill. The first important thing for amazing writing is to **master your topic**. It's probably really underrated and particularly in this day and age with artificial intelligence people can act as experts but the best communication comes from deep understand and mastery of the topic. That's why i should focus on mastery before i focus on writing. 
+
+The second principle is to **understand your audience**. This is true whether it is writing or verbal presentation as well. By understanding and emphasizing with your audience you're able to communicate in a way that resonates with them much deeper. So before you write ensure you know who the audience is.
+
+With verbal communication **eye contact** is important as it helps build trust and signal that you're confident. Fourthly the next tip is to **engage with questions**. This is mostly for verbal presentations but in shorter blog styles it might make sense to also bring questions to the table for discussion in the blog thread. These can be open-ended questions that might produce new insights that was not considered before. 
+
+The fifth is to **embrace storytelling**. This is something i really cherish. When i read Cal Newport he really is a master of this in his books. He almost always use a story to connect his message in a way that really is enjoyable and meaningful to read. It's something that keeps my interest and helps me understand the message as it unfolds line by line. 
+
+Stories helps the listener remember and understand the content and central themes. Engaging and impactful narratives helps readers engage their imagination and our minds paints a vivid picture that is memorable. 
+
+Here is a good example from Cal Newport's book *deep work*. "Ric Furrer is a blacksmith. He specializes in ancient and medieval metalworking practices, which he painstakingly re-creates in his shop, Door Country Forgeworks. "*I do all my work by hand and use tools that multiply my force without limiting my creativity or interaction with the material*".  
+
+Here Cal Newport opens his third chapter *Deep work is meaningful* with a story of Ric Furrer a blacksmith who has chosen a craftmanship approach to his work. 
+
+He continues: "A 2012 PBS documentary provides a glimpse into Furrier's world. We learn that he works in a converted barn in Wisconsin farm country, not far inland from the scenic Sturgeon Bay of Lake Michigan. Furrer often leaves the barn doors open (to vent the heat of the forges, one suspects), his efforts framed by farm fields stretching to the horizon".
+
+Here Newport really paints a vivid picture of this craftsman working in a remote and beautiful scenery far removed from the hectic and pseudo productivity business of the knowledge worker. Furrer is creating Viking swords using a fifteen-hundred year-old technique to smelt the steel. It will take eight hours the narrator says where Furrer is going to hammer the complete shaping.
+
+Newport continues: "As you watch Furrer work, however the sense of labor shifts. It becomes clear that he's not drearily whacking at the metal like a miner with a pickaxe: Every hit, though forceful, is carefully controlled. He peers intently at the metal, through thin-framed intellectual glasses turning it just so for each impact."  "You have to be very gentle with it or you will crack it." Newport continues to explain how Furrer turns the ingot into the final Viking sword describing in detail the process as it unfolds. This again is a engaging storytelling that really helps create this vivid picture of this person. "Todo it it right it is the most complicated thing i know how to make, and it's that challenge that drive me. I don't need a sword but i have to make them" Furrer explains. 
+
+Newport then makes the connection to his topic of deep work. What his says now is that "Ric Furrer is a master craftsman whose work requires him to spent most of his day in a state of depth - even a small slip in concentration can ruin dozen of hours of effort". He then writes that there is a connection here between deep work and meaning as he writes "This connection between deep work and a good life is familiar and widely accepted when considering the world of craftsmen "The satisfaction of manifesting oneself concretely in the world through manual competence have been known to make a man quiet and easy". 
+
+He uses this story to help us understand what craftsmanship is and how it creates meaning so we really have this picture and we can almost experience ourselves how this work would create meaning for us. 
+
+Newport then describes how knowledge work often is much more muddied. "The world of information superhighways and cyber space has left me rather cold and disenchanted" he explains how knowledge workers like me are often struggling to find meaning as the clarity of what we do and "that on our worst days, it can seem that all knowledge work boils down to the same exhausting roil of e-mails and PowerPoint". Those words really resonate with me and help me see why it's so difficult to find meaning sometimes. He continues to write that in addition to lack of clarity there is also "a cacophony of voices attempting to convince knowledge workers to spend more time engaged in shallow activities. We live in a era where anything internet related is understood by default to be innovative and necessary. Depth destroying behaviors such as immediate e-mail responses and an active social media presence are lauded. while avoidance of these trends generate suspicion." Newports goal of the chapter "is to convice you that deep work can generate as much satisfaction in the information economy as it so clearly does in a craft economy". He uses three different perspectives *neurological, psychological and philosophical* and in all of these he uses compelling story telling as well to explain how neurologically deep work (being focused on one thing without distraction) helps us find meaning and happiness. He uses stories here again of people who have testimonies about this. 
+
+He explains "By embracing depth over shallowness you can tap the same veins of meaning that drive craftsmen like Ric Furrer."
+
+Embracing storytelling like Newport does here is a refined process where we need to be creative in finding a story that can represent the topic which is both timely and relevant. It should be an integral part of the content. Therefore i should always have a clear strategic structure for my content such as 
+
+* Defining the problem: Illustrating the current situation to listeners. Talk in a way that resonates with them and bring potential pain points and priority initiatives that they acknowledge. 
+* The relevance: Talk about why the audience should care. The learning potential, the outcomes, the success factors. 
+* Suggest solutions: Present solutions for example Newport presents solutions in work deeply, embrace boredom, quit social media and drain the shallows. These are all his solutions to the main idea of producing deep work. 
+* Pick the best solution: Pick the best solution
+
+The communication i make should be rooted in well-organized thoughts as Zinsser puts it in his writing well work. This is related to logic and making logical reasoning towards a point, uses stories and evidence to build step-by-step. The pyramid principle might help with this clarity. 
+
+**Step 1 - define and sequence the SCQA**:
+
+* Situation: describes the existing scenario presenting key aspects the audience may already be aware of in an organized and easily digestible way. For example "For years the city park has been a favorite spot for locals to unwind". 
+* Complication: Clarify why the situation presents a problem. This is related to defining the problem and relevance in the structure proposed above. For example "Recently, however, littering and vandalism have marred the park's beauty"
+* Question: Is the transition from complication to the next stage - the answer: Pose a question that leads smoothly into the solution phase. Example "What measures can the city council implement to restore and maintain the park's charm?"
+* Answer: Is the point where you provide solutions to the questions you've asked. Not mean to be rhetorical but a platform to highlight main points. For example "The city council can initiate regular clean-ups and enforce stricter penalties for littering and vandalism. By doing so the beauty and tranquility of the park can be restored and maintained". This is where our science and evidence, critical thinking and logical reasoning comes in. By knowing how things work it becomes possible to devise logical reasoned conclusions. 
+
+There can be other orders such as SCAQ, ASCQ, CSAQ, QSCA just as arguments can follow different structures but usually are premises -> conclusions.
+
+**Step 2 - Build the pyramid and show your supporting arguments, making use of issue/logic trees**
+
+As we built arguments it can be useful to draw them kind of like a pyramid we built. Each idea or argument can be further dissected into more specific concepts or evidences adding more layers to your pyramid. Concrete data, evidence, statistical findings, research findings and personal testimonials are helpful in supporting the arguments made adding credibility and making the message more impactful. 
+
+In this way the logic tree or pyramid helps structure thoughts and ideas in a logical, orderly fashion that naturally guides the audience from the broad central thought down to specific details, maintaining their engagement and comprehension throughout me writing. 
+
+![](images/illustraton-of-the-pyramid-approach.png)
+
+For example i also tried to create this argument for data for my own book writing. 
+
+![](images/argument-for-data.svg){fig-alt="Sketch"}
+Zinnser's words on simplicity also resonates very well with this as this exercise helps form the message as clearly as possible as we structure our thoughts and ideas clearly. 
+
+**How to build the narrative - strategies for effective storying**\
+I've seen how Newport uses story telling to unfold his topics, to create vivid picture and engage  my imagination. It helps me understand and remember his central themes and makes the reading experience enjoyable, beautiful and memorable. 
+
+What he is good as is creating a structure that supports and shapes what he wants to say. The pyramid principle above can help structure the idea and thoughts but there are others to. Going from a simple chain of events or arguments to an engaging tale that grabs attention is the primary objective. What most of the great stories that Newport and other great authors use is the **situation-complication-resolution cycle**. It's about crafting an interesting tale around the pyramid or the problem, relevance, solution structure. The idea is to create *vivid pictures* and *immerse my readers* to contemplate and reflect on the content and what it means to them. Include real-world examples, metaphors, validated data and concrete facts. 
+
+Example which is highly related to the Pyramid principle and problem, relevance, solution structure.
+
+Situation: The local community park, once the heart of the neighborhood, has seen a decrease in visitors over the past few years. 
+
+Complication: A survey reveals that the lack of safe, modern play equipment and well-maintained facilities is deterring families from using the park. The absence of park visitors has had a ripple effect on local businesses which rely on the foot traffic. 
+
+Resolution: A proposal is made to secure funding for new play equipment and to hire additional maintenance staff. This investment will not only revitalize the park but also boost local businesses, turning the area back into a thriving community hub. To support this, a series of community meetings and fundraisers are organized to rally the neighborhood around this cause and raise the necessary funds.
+
+The structure might also be called *hook, meat, payoff* or *situation, opportunity, resolution* which again is a way to structure strong communication. Good marketing content also relies on this principles often by having deep understanding of buyers companies can structure their communication to resonate with the buyer and convince them that they are the best option for them when it comes to the buying decision or to motivate them out of inaction/indecision. 
+
+The Power of Narrative Narrative storytelling intertwined with facts is a powerful technique for sharing a vision that leaves your audience not only informed but also inspired. This approach alternates between the reality of "what is" and the potential of "what could be," maintaining a dynamic ebb and flow throughout your presentation that keeps your audience invested and anticipating more. Think of it like a three-act play, where each act has a crucial role: 
+
+Act One—The Setting: Start by reflecting the reality your audience currently experiences, then blend in your vision. This sets the stage for an exciting journey, highlighting the potential for growth and change. 
+
+Act Two—Contrasting Scenes: Having established the present circumstances, introduce contrasting situations. Discuss the implications of today's reality and propose a different outcome resulting from a specific action. Design at least three such instances to truly demonstrate the difference between the current and potential future.
+
+Act Three—The Takeaway: Ideally, your audience walks away energized, ready to take action. They may not recall your exact words, but they'll be guided by the compelling vision you've painted for them, inspiring them to make a difference.
+
+You now hold the keys to crafting compelling narratives that will captivate your audience. Understandably, mastering these structures may seem challenging at first, but remember, every great speaker was once a beginner. The critical distinction between outstanding communicators and the rest is their commitment to continuous learning and practice. You can cultivate the same discipline. When an important message needs conveying, refer back to these structures and choose the one best suited to your topic and your audience. Practice by delivering your narrative to family members or friends, or record yourself and listen back. Even rehearsing in front of a mirror can offer valuable insights into your performance and pinpoint areas for improvement. Your choice of structure will vary based on your context, but what remains constant is the necessity for clear and concise delivery. Strive for simplicity in your communication, enabling your audience to both understand and recall your message. Let your narratives be memorable, applicable, and above all, inspiring.
+
+To summarize:
+
+* Master the topic
+* Understand your audience
+* Clearly articulate and define a structure by using maps of arguments and the problem, relevance, solution structure or some family of that.
+* Create a powerful, impactful and vivid narrative, tale and story that incorporate vivid imagination, evidence, statistical data, research papers, personal testimonials to make the message engaging, understandable and interesting. 
+* Write in a clear, non-muddy, simple way such as suggested by Zinnser. 

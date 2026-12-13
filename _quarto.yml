@@ -1,119 +1,369 @@
 project:
   type: website
   output-dir: _site
-  # Only notes (.qmd) and worked problems (.ipynb) become pages.
-  # README.md, CLAUDE.md and the templates are left out.
+  # Rebuilds review.qmd, the review queue, before every render.
+  pre-render: tools/review.py
+  # Only these become pages. README.md, CLAUDE.md and the templates are left out.
   render:
     - index.qmd
-    - "subjects/**/*.qmd"
-    - "books/**/*.qmd"
-    - "books/**/*.ipynb"
+    - review.qmd
+    - guide.qmd
     - "mathematics/**/*.qmd"
     - "mathematics/**/*.ipynb"
-    - "!mathematics/notes/TEMPLATE.qmd"
+    - "philosophy-and-logic/**/*.qmd"
+    - "books/**/*.qmd"
+    - "books/**/*.ipynb"
+    - "books/**/*.md"
+    - "writing/**/*.qmd"
     - "!**/TEMPLATE.ipynb"
+    - "!**/TEMPLATE.qmd"
 
 website:
   title: "Study notes"
   search:
-    location: sidebar
+    location: navbar
     type: textbox
   page-navigation: true
   back-to-top-navigation: true
+  bread-crumbs: true
+  navbar:
+    left:
+      - text: "Review"
+        href: review.qmd
+      - text: "Mathematics"
+        href: mathematics/index.qmd
+      - text: "Philosophy and logic"
+        href: philosophy-and-logic/index.qmd
+      - text: "Books"
+        href: books/index.qmd
+      - text: "Writing"
+        href: writing/index.qmd
+    right:
+      - text: "Guide"
+        href: guide.qmd
+
+  # One sidebar per area. A page appears in a sidebar only when it is placed here on purpose.
   sidebar:
-    style: floating
-    collapse-level: 1
-    # A page appears here only when it is placed here on purpose.
-    # Notes live under books/. Subjects are summaries that link into the books,
-    # so the same chapter can be reached from more than one subject.
-    contents:
-      - text: "Overview"
-        href: index.qmd
-      - section: "Subjects"
-        contents:
-          - subjects/probability-and-statistics.qmd
-          - subjects/decision-making.qmd
-      - section: "Books"
-        contents:
-          - section: "Elementary Decision Theory"
-            href: books/elementary-decision-theory/index.qmd
-            contents:
-              - section: "1 Introduction"
+    - id: mathematics
+      title: "Mathematics"
+      style: floating
+      collapse-level: 2
+      contents:
+        - text: "Overview"
+          href: mathematics/index.qmd
+        - section: "Subjects"
+          contents:
+            - mathematics/07-probability-and-statistics/index.qmd
+        - section: "Practice"
+          contents:
+            - text: "Trigonometry"
+              href: mathematics/05-geometry/euclidean-geometry/Trigonometry.ipynb
+            - text: "Problem solving, 25 May"
+              href: mathematics/09-problem-solving/problem_solving_25_05.ipynb
+
+    - id: philosophy
+      title: "Philosophy and logic"
+      style: floating
+      collapse-level: 2
+      contents:
+        - text: "Overview"
+          href: philosophy-and-logic/index.qmd
+        - section: "Subjects"
+          contents:
+            - philosophy-and-logic/decision-making/index.qmd
+
+    - id: books
+      title: "Books"
+      style: floating
+      collapse-level: 2
+      contents:
+        - text: "Overview"
+          href: books/index.qmd
+        - section: "Elementary Decision Theory"
+          href: books/elementary-decision-theory/index.qmd
+          contents:
+            - section: "1 Introduction"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/01-introduction/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/01-introduction/exercises.qmd
+            - section: "2 Data processing"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/02-data-processing/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/02-data-processing/exercises.qmd
+            - section: "3 Probability"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/03-probability-and-random-variables/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/03-probability-and-random-variables/exercises.qmd
+            - section: "4 Utility"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/04-utility/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/04-utility/exercises.ipynb
+                - text: "Exercises: first pass"
+                  href: books/elementary-decision-theory/04-utility/exercises-sketches.qmd
+            - section: "5 Ignorance of the state of nature"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/exercises.qmd
+            - section: "6 Bayes strategies"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/06-bayes-strategies/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/06-bayes-strategies/exercises.qmd
+            - section: "7 Classical statistics"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/07-classical-statistics/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/07-classical-statistics/exercises.qmd
+            - section: "8 Models"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/08-models/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/08-models/exercises.qmd
+            - section: "9 Testing hypotheses"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/09-testing-hypotheses/notes.qmd
+                - text: "Exercises"
+                  href: books/elementary-decision-theory/09-testing-hypotheses/exercises.qmd
+            - section: "10 Estimation"
+              contents:
+                - text: "Notes"
+                  href: books/elementary-decision-theory/10-estimation-and-confidence-intervals/notes.qmd
+        - section: "Gelfand, Algebra"
+          contents:
+            - text: "Introduction"
+              href: "books/algebra by gelfand/introduction.md"
+            - text: "Problems and applications"
+              href: "books/algebra by gelfand/problems and applications.ipynb"
+        - section: "Lang, Basic Mathematics"
+          contents:
+            - text: "Addition and subtraction"
+              href: "books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.ipynb"
+            - text: "Multiplication"
+              href: "books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.ipynb"
+        - section: "Mathematical Thinking"
+          contents:
+            - text: "Numbers, sets and functions"
+              href: books/mathematical-thinking/numbers-sets-and-functions.md
+
+    - id: writing
+      title: "Writing"
+      style: floating
+      collapse-level: 1
+      contents:
+        - text: "Overview"
+          href: writing/index.qmd
+        - section: "Building knowledge and data-centric factories"
+          href: writing/data-centric-factories/index.qmd
+          contents:
+            - section: "The value proposition of data"
+              contents:
+              - section: "Introduction"
                 contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/01-introduction/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/01-introduction/exercises.qmd
-              - section: "2 Data processing"
+                - text: "Introduction"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/0-introduction/0-introduction.qmd
+              - section: "The role of information in a decision"
                 contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/02-data-processing/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/02-data-processing/exercises.qmd
-              - section: "3 Probability"
+                - text: "Introduction"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/0-introduction.qmd
+                - text: "Scientific study of decisions"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/1-scientific-study-of-decisions.qmd
+                - text: "Dealing with uncertainty"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/2-dealing-with-uncertainty.qmd
+                - text: "The value of information"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/3-the-value-of-information.qmd
+                - text: "Summary"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/4-summary.qmd
+              - section: "The role of information in a system"
                 contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/03-probability-and-random-variables/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/03-probability-and-random-variables/exercises.qmd
-              - section: "4 Utility"
+                - text: "The role of information in a system"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/2-the-role-of-information-in-a-system/2-the-role-of-information-in-a-system.qmd
+              - section: "How the value of data and information has compounded"
                 contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/04-utility/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/04-utility/exercises.ipynb
-                  - text: "Exercises: first pass"
-                    href: books/elementary-decision-theory/04-utility/exercises-sketches.qmd
-              - section: "5 Ignorance of the state of nature"
+                - text: "How value of data compound"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/3-how-the-value-of-data-and-information-has/3-how-value-of-data-compound.qmd
+              - section: "Summary"
                 contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/exercises.qmd
-              - section: "6 Bayes strategies"
+                - text: "Summary"
+                  href: writing/data-centric-factories/0-the-value-proposition-of-data/4-summary/4-summary.qmd
+            - section: "Running and managing businesses with data"
+              contents:
+              - text: "The data-driven operating model"
+                href: writing/data-centric-factories/1-running-and-managing-businesses-with-data/0-the-data-driven-operating-model.qmd
+              - text: "Finding ways to activate data value"
+                href: writing/data-centric-factories/1-running-and-managing-businesses-with-data/1-finding-ways-to-activate-data-value.qmd
+              - text: "A word on data management"
+                href: writing/data-centric-factories/1-running-and-managing-businesses-with-data/2-a-word-on-data-management.qmd
+              - text: "The right people and culture"
+                href: writing/data-centric-factories/1-running-and-managing-businesses-with-data/3-the-right-people-and-culture.qmd
+              - section: "Sketches"
                 contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/06-bayes-strategies/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/06-bayes-strategies/exercises.qmd
-              - section: "7 Classical statistics"
+                - text: "Enterprise architecture"
+                  href: writing/data-centric-factories/1-running-and-managing-businesses-with-data/sketches/enterprise-architecture.qmd
+              - text: "Sources"
+                href: writing/data-centric-factories/1-running-and-managing-businesses-with-data/sources.qmd
+              - text: "Untitled"
+                href: writing/data-centric-factories/1-running-and-managing-businesses-with-data/untitled.qmd
+            - section: "Manufacturing knowledge and data-centric products"
+              contents:
+              - text: "Data lifecycles"
+                href: writing/data-centric-factories/2-manufacturing-knowledge-and-data-centric-p/1-data-lifecycles.qmd
+              - text: "From single lifecycles to enterprise data factories"
+                href: writing/data-centric-factories/2-manufacturing-knowledge-and-data-centric-p/2-from-single-lifecycles-to-enterprise-data.qmd
+              - text: "Manufacturing knowledge and data centered products"
+                href: writing/data-centric-factories/2-manufacturing-knowledge-and-data-centric-p/3-manufacturing-knowledge-and-data-centered.qmd
+            - section: "What do to now"
+              contents:
+              - text: "Learn about business and data"
+                href: writing/data-centric-factories/3-what-do-to-now/0-learn-about-business-and-data.qmd
+              - text: "More data success stories"
+                href: writing/data-centric-factories/3-what-do-to-now/1-more-data-success-stories.qmd
+              - text: "Time to practice and gain technical knowledge"
+                href: writing/data-centric-factories/3-what-do-to-now/2-time-to-practice-and-gain-technical-knowle.qmd
+              - text: "Conclusions"
+                href: writing/data-centric-factories/3-what-do-to-now/3-conclusions.qmd
+        - section: "Business science"
+          href: writing/business-science/index.qmd
+          contents:
+            - section: "Business disciplines"
+              contents:
+              - text: "Economics"
+                href: writing/business-science/business-disciplines/economics.qmd
+            - section: "Introduction"
+              contents:
+              - text: "The social science lens"
+                href: writing/business-science/introduction/0-the-social-science-lens.qmd
+              - text: "Business as a science"
+                href: writing/business-science/introduction/1-business-as-a-science.qmd
+            - text: "Trust"
+              href: writing/business-science/trust.qmd
+            - text: "Working outline"
+              href: writing/business-science/working-outline.qmd
+        - section: "Historical computing and using modern tools"
+          href: writing/historical-computing/index.qmd
+          contents:
+            - text: "Introduction"
+              href: writing/historical-computing/00-introduction.qmd
+            - text: "Historical computation"
+              href: writing/historical-computing/01-historical-computation.qmd
+            - text: "All-purpose computing systems"
+              href: writing/historical-computing/02-all-purpose-computing-systems.qmd
+            - text: "Computer science and solving problems with computers"
+              href: writing/historical-computing/03-computer-science-and-solving-problems-wit.qmd
+            - text: "Applied computer science"
+              href: writing/historical-computing/04-applied-computer-science.qmd
+            - text: "Using AI"
+              href: writing/historical-computing/05-using-ai.qmd
+            - section: "Sketches"
+              contents:
+              - text: "Arithmetic and logic unit"
+                href: writing/historical-computing/sketches/arithmetic-and-logic-unit.qmd
+              - text: "Assembly output from simple program"
+                href: writing/historical-computing/sketches/assembly-output-from-simple-program.qmd
+              - text: "Fulladder"
+                href: writing/historical-computing/sketches/fulladder.qmd
+              - text: "Halfadder"
+                href: writing/historical-computing/sketches/halfadder.qmd
+              - text: "Incrementer"
+                href: writing/historical-computing/sketches/incrementer.qmd
+              - text: "Multibit adder"
+                href: writing/historical-computing/sketches/multibit-adder.qmd
+              - text: "Sources"
+                href: writing/historical-computing/sketches/sources.qmd
+        - section: "How to write"
+          href: writing/how-to-write/index.qmd
+          contents:
+            - text: "Strunk"
+              href: writing/how-to-write/strunk.qmd
+            - text: "What is good book writing"
+              href: writing/how-to-write/what-is-good-book-writing.qmd
+            - text: "Writing as solving a problem"
+              href: writing/how-to-write/writing-as-solving-a-problem.qmd
+            - section: "Writing well"
+              contents:
+              - section: "Attitudes"
                 contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/07-classical-statistics/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/07-classical-statistics/exercises.qmd
-              - section: "8 Models"
-                contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/08-models/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/08-models/exercises.qmd
-              - section: "9 Testing hypotheses"
-                contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/09-testing-hypotheses/notes.qmd
-                  - text: "Exercises"
-                    href: books/elementary-decision-theory/09-testing-hypotheses/exercises.qmd
-              - section: "10 Estimation"
-                contents:
-                  - text: "Notes"
-                    href: books/elementary-decision-theory/10-estimation-and-confidence-intervals/notes.qmd
-          - section: "Gelfand, Algebra"
-            contents:
-              - text: "Problems and applications"
-                href: "books/algebra by gelfand/problems and applications.ipynb"
-          - section: "Lang, Basic Mathematics"
-            contents:
-              - text: "Addition and subtraction"
-                href: "books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.ipynb"
-              - text: "Multiplication"
-                href: "books/Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.ipynb"
-      - section: "Practice"
-        contents:
-          - text: "Trigonometry"
-            href: mathematics/05-geometry/euclidean-geometry/Trigonometry.ipynb
-          - text: "Problem solving, 25 May"
-            href: mathematics/09-problem-solving/problem_solving_25_05.ipynb
+                - text: "The sound of my voice"
+                  href: writing/how-to-write/writing-well/attitudes/the-sound-of-my-voice.qmd
+              - text: "Principles"
+                href: writing/how-to-write/writing-well/principles.qmd
+        - section: "Logical thinking, problem solving and learning"
+          href: writing/logical-thinking/index.qmd
+          contents:
+            - text: "Introduction"
+              href: writing/logical-thinking/0-introduction.qmd
+            - text: "Logic"
+              href: writing/logical-thinking/1-logic.qmd
+            - text: "Thinking logically and mathematically"
+              href: writing/logical-thinking/2-thinking-logically-and-mathematically.qmd
+            - text: "Learning"
+              href: writing/logical-thinking/3-learning.qmd
+            - text: "Applied thinking solving real business problems"
+              href: writing/logical-thinking/4-applied-thinking-solving-real-business-pro.qmd
+            - text: "Outline"
+              href: writing/logical-thinking/outline.qmd
+            - text: "Statistics"
+              href: writing/logical-thinking/statistics.qmd
+        - section: "Planting seeds"
+          href: writing/planting-seeds/index.qmd
+          contents:
+            - section: "From the impatient to the patient"
+              contents:
+              - text: "The Ancient Roots of Modern Investment"
+                href: writing/planting-seeds/from-the-impatient-to-the-patient/1-the-ancient-roots-of-modern-investment.qmd
+              - text: "Egyptian and Greek Innovations"
+                href: writing/planting-seeds/from-the-impatient-to-the-patient/2-egyptian-and-greek-innovations.qmd
+              - text: "Roman Financial Sophistication"
+                href: writing/planting-seeds/from-the-impatient-to-the-patient/3-roman-financial-sophistication.qmd
+              - text: "Medieval Evolution Islamic Finance and European Innovations"
+                href: writing/planting-seeds/from-the-impatient-to-the-patient/4-medieval-evolution-islamic-finance-and-eur.qmd
+              - text: "The Birth of Modern Investment Markets"
+                href: writing/planting-seeds/from-the-impatient-to-the-patient/5-the-birth-of-modern-investment-markets.qmd
+            - text: "KpInvest"
+              href: writing/planting-seeds/kpinvest.qmd
+            - section: "Planting seeds"
+              contents:
+              - text: "Planting seeds"
+                href: writing/planting-seeds/planting-seeds/planting-seeds.qmd
+              - text: "The seeds in your basket"
+                href: writing/planting-seeds/planting-seeds/the-seeds-in-your-basket.qmd
+            - section: "The rise of modern capitalism and investment markets"
+              contents:
+              - text: "Industrial Revolution and Capital Formation (1700-1850)"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/1-industrial-revolution-and-capital-formatio.qmd
+              - text: "The Corporate Revolution Limited Liability and Mass Investment"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/2-the-corporate-revolution-limited-liability.qmd
+              - text: "The Global Expansion of Capital Markets (1870-1914)"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/3-the-global-expansion-of-capital-markets-18.qmd
+              - text: "Early 20th Century Democratization and Regulation"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/4-early-20th-century-democratization-and-reg.qmd
+              - text: "Post-War Developments Theory and Practice"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/5-post-war-developments-theory-and-practice.qmd
+              - text: "Investment Theory and the Rise of Financial Institutions"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/6-investment-theory-and-the-rise-of-financia.qmd
+              - text: "The Information Revolution and Modern Markets"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/7-the-information-revolution-and-modern-mark.qmd
+              - text: "21st Century Investment Landscape"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/8-21st-century-investment-landscape.qmd
+              - text: "Conclusion Historical Foundations and Modern Practice"
+                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/9-conclusion-historical-foundations-and-mode.qmd
+            - section: "The valuation"
+              contents:
+              - text: "Value"
+                href: writing/planting-seeds/the-valuation/value.qmd
 
 bibliography: references.bib
 

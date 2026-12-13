@@ -1,0 +1,140 @@
+---
+title: "Assembly output from simple program"
+number-sections: false
+---
+
+Example of assembly generated from compiling. 
+
+```
+#include <stdio.h>
+
+int main(void) {
+    printf("Hello World!");
+    return 0;
+}
+
+.file   "FirstCProgram.c"
+.intel_syntax noprefix
+.text
+.section .rdata,"dr"
+.LC0:
+    .ascii "Hello World!\0"
+```
+
+- `.rdata` is the **read-only data** section.
+    
+- `.LC0` is the string literal used as the printf format.
+
+```
+.text
+.p2align 4
+.def printf.constprop.0; .scl 3; .type 32; .endef
+.seh_proc printf.constprop.0
+printf.constprop.0:
+    push    rbx
+    .seh_pushreg    rbx
+    sub     rsp, 48
+    .seh_stackalloc 48
+    .seh_endprologue
+
+```
+
+- Start of the compiler-generated helper **`printf.constprop.0`**  
+    (“constprop” = constant propagation).
+    
+- Saves `rbx` (callee-saved) and allocates **48 bytes** of stack space.  
+    This covers local storage + the Windows 32-byte shadow space requirement.
+
+```
+    mov     ecx, 1
+    lea     rbx, 72[rsp]
+    mov     QWORD PTR 72[rsp], rdx
+    mov     QWORD PTR 80[rsp], r8
+    mov     QWORD PTR 88[rsp], r9
+    mov     QWORD PTR 40[rsp], rbx
+
+```
+
+- `mov ecx,1` prepares **arg0 = 1** for a call to `__acrt_iob_func(1)` → this  
+    returns `stdout` (FILE* 1 = stdout, 0 = stdin, 2 = stderr).
+    
+- The next stores copy any incoming variadic arguments into a temporary  
+    area and then store the **pointer to that area** at `[rsp+40]`.  
+    That forms the `va_list` expected by `vfprintf`.  
+    (Your call has no variadic args, but the code path is generic.)
+
+```
+    call    [QWORD PTR __imp___acrt_iob_func[rip]]
+    mov     r8, rbx
+    lea     rdx, .LC0[rip]
+    mov     rcx, rax
+    call    __mingw_vfprintf
+```
+
+- `__imp___acrt_iob_func` is the **import thunk** for MSVCRT’s  
+    `_acrt_iob_func`; the call returns a `FILE*` in **RAX**.
+    
+- Set up `vfprintf(FILE*, const char* fmt, va_list)`:
+    
+    - `rcx` = FILE* (stdout)
+        
+    - `rdx` = pointer to format string `.LC0`
+        
+    - `r8` = pointer to the `va_list` we built (`rbx`)
+        
+- Call MinGW’s `__mingw_vfprintf`.
+
+```
+    add     rsp, 48
+    pop     rbx
+    ret
+.seh_endproc
+
+```
+
+- Epilogue: restore stack and `rbx`, return.
+> Note: the argument passed into `printf.constprop.0` by `main`  
+> is ignored; the helper always uses `.LC0`. That’s why GCC created  
+> this local specialized function.
+
+```
+.section .text.startup,"x"
+.p2align 4
+.globl  main
+.def main; .scl 2; .type 32; .endef
+.seh_proc main
+main:
+    sub     rsp, 40
+    .seh_stackalloc 40
+    .seh_endprologue
+    call    __main
+    lea     rcx, .LC0[rip]
+    call    printf.constprop.0
+    xor     eax, eax
+    add     rsp, 40
+    ret
+.seh_endproc
+
+```
+
+- `.text.startup` is a section the linker prefers to place early; it often gets  
+    better icache locality for startup code.
+    
+- Stack space: **40 bytes** (32 bytes shadow space + 8 to keep 16-byte alignment).
+    
+- `call __main` is a MinGW initialization stub (runs C runtime setup once).
+    
+- Load address of `.LC0` into `rcx` and call the helper. (That value is ignored by the helper, as noted.)
+    
+- `xor eax,eax` sets **return value** to 0.
+    
+- Restore stack and return.
+
+```
+.ident "GCC: (tdm64-1) 10.3.0"
+.def __mingw_vfprintf; .scl 2; .type 32; .endef
+```
+
+- Compiler identification string.
+    
+- A COFF symbol definition stub for the external `__mingw_vfprintf`.

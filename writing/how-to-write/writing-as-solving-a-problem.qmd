@@ -1,0 +1,78 @@
+---
+title: "Writing as solving a problem"
+number-sections: false
+---
+
+#writing #problem-solving
+
+::: {.callout-note}
+
+## Thesis
+
+"What is good book writing" and "Writing well" aren't two topics — they're answers to different phases of the *same* problem. And you've already built the frame that proves it: [Strunk](strunk.qmd)'s four modes — **Ideation → Structure → Drafting → Polish** — are Pólya's four phases of problem-solving, unlabeled. Zinsser answers the craft-level phases; the SCQA/pyramid material answers the phase in between that Zinsser mostly assumes you've already handled.
+:::
+
+```{mermaid}
+flowchart TD
+    U["1. Understand the problem<br/>(Strunk: Ideation)"]
+    P["2. Devise a plan<br/>(Strunk: Structure)"]
+    C["3. Carry out the plan<br/>(Strunk: Drafting)"]
+    L["4. Look back<br/>(Strunk: Polish)"]
+    U --> P --> C --> L
+```
+
+## 1. Understand the problem — Ideation
+
+*What is the unknown? What are the data?* Two sources, same phase:
+
+- **Master the topic first** — [What is good book writing](what-is-good-book-writing.qmd)'s first rule. Depth precedes voice.
+- **Find the one-sentence claim** and **know the reader** — Zinsser's audience chapter, and Strunk's own Ideation questions: *"What is the one sentence you are trying to say?"* / *"Who is the reader at the end of this paragraph, and what has changed for them?"*
+
+You don't have a plannable piece until both of these are answered — a mastered topic with no single claim is research, not writing; a claim with no grasp of the topic is opinion.
+
+## 2. Devise a plan — Structure
+
+**This is the phase you were missing a name for.** "Figuring out what to say and how to say it" — building a logical chain of thoughts the reader can follow — happens here, and it has two separate parts that are easy to conflate:
+
+| Part of the plan | What it decides | Where it comes from |
+|---|---|---|
+| **The argument's shape** | The logical/narrative order — SCQA (Situation → Complication → Question → Answer), the pyramid principle, Problem → Relevance → Solution, or the three-act "what is / what could be" | [What is good book writing](what-is-good-book-writing.qmd) |
+| **The unities** | Pronoun, tense, mood, attitude toward the material, and how much ground to cover | Zinsser's Unity chapter, in [Writing well — Principles](writing-well/principles.qmd) |
+
+The first decides what order the *ideas* arrive in. The second decides what the *voice* sounds like while they do. Skip the first and the piece has no logic to follow; skip the second and it has logic but no consistent voice carrying it — exactly the failure in Zinsser's Hong Kong example, where the structure (a trip, then a place, then facts) isn't wrong, but the voice breaks partway through.
+
+::: {.callout-note}
+
+## Why can't structure alone carry a piece?
+
+Because SCQA or the pyramid tells you the *sequence* of claims, not who's speaking or in what register while making them. A perfectly ordered argument in a voice that keeps shifting still loses the reader — order and voice are independent failure modes, which is why they're two separate items in the plan, not one.
+:::
+
+## 3. Carry out the plan — Drafting
+
+Write, checking each step as you go rather than after the fact — Strunk's drafting checks (lead test, clutter calls, missing-scene calls) are exactly this. The tool doing the actual stripping is Zinsser's:
+
+1. Ask of every sentence: *what am I trying to say — have I said it?*
+2. Run the bracket exercise on anything that smells like padding.
+3. Check the lead earns the next paragraph.
+
+This is the *first half* of Zinsser's strip-down-then-rebuild arc (see [Writing well — Principles](writing-well/principles.qmd)) — strip first, here. Style comes back later, on purpose.
+
+## 4. Look back — Polish
+
+*Cuts only, sharpen, don't rebuild* — Strunk's own rule for this mode, and it's more precise than it sounds: "don't rebuild" means don't re-open structure at this stage, but it's exactly the phase where Zinsser's rebuild-with-style half of the arc belongs — the voice, personality, and elegance that were deliberately withheld during drafting come back in now, layered onto sentences whose bones are already clean. Also check here: did unity hold end to end? Did the single point actually land, or did the piece drift?
+
+## The four phases, both sources mapped in
+
+| Phase | Strunk's mode | What "What is good book writing" contributes | What "Writing well" contributes |
+|---|---|---|---|
+| Understand | Ideation | Master the topic | Know the reader; find the one point |
+| Plan | Structure | SCQA / pyramid / three-act — the argument's shape | The unities — pronoun, tense, mood |
+| Carry out | Drafting | — | Strip clutter; the two questions; the lead test |
+| Look back | Polish | — | Rebuild style; "be yourself"; unity check |
+
+## Related
+
+- [Principles](writing-well/principles.qmd) — Zinsser's *Writing well*, restructured
+- [What is good book writing](what-is-good-book-writing.qmd) — the SCQA/pyramid/storytelling material
+- [Strunk](strunk.qmd) — the persona whose four modes turn out to already be this

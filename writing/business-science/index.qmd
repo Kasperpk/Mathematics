@@ -1,0 +1,16 @@
+---
+title: "Business science"
+description: "5 pages, about 3,100 words."
+number-sections: false
+toc: false
+---
+
+Draft manuscript, brought over from the Obsidian vault *Book writing* as written.
+
+- **Business disciplines**
+  - [Economics](business-disciplines/economics.qmd)
+- **Introduction**
+  - [The social science lens](introduction/0-the-social-science-lens.qmd)
+  - [Business as a science](introduction/1-business-as-a-science.qmd)
+- [Trust](trust.qmd)
+- [Working outline](working-outline.qmd)

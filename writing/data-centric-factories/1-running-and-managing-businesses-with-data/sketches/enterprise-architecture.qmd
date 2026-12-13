@@ -1,0 +1,54 @@
+---
+title: "Enterprise architecture"
+number-sections: false
+---
+
+## Tools to understand the enterprise
+
+From a decision theoretical standpoint the major compass for working with data comes from the concept of utility. Utility in business lingo is whatever benefits the enterprise. It could be process improvements, new innovations and smarter decisions.  to support and achieve those ambitions. The combination of all of these things we may say make up an enterprise architecture. This is the larger system which we as data professionals are part of. The open group architecture framework or TOGAF proposes a content model, one in which i have adapted as i understand it below.
+
+![](images/togaf-enterprise-architecture-content-adapted.svg){fig-alt="Sketch"}
+**Figure X.X** TOGAF _Content Meta Model_ (adapted from Visual Paradigm, 2023)
+
+This zoomed out or abstract lens of a businesses provides us a way of seeing how every business is constructed in unique ways to form businesses like Coca-Cola, Amazon, Uber or ASML Holding. These are incredible large multinational companies for which there exists a few worldwide made up of thousands of smaller subsystems and there are many more smaller sized firms that could be the same size as subsystems of larger firms.
+
+Why may we want to start from this perspective, rather than go ahead and ingest data in the data warehouse? I am not saying you shouldn't start building, but what can be helpful is to sometimes take a step back and view the business through the systems thinking lens. To some extend we may run and manage these systems with data and we could look to be proactive in finding leverage points at this level. It can help ground our work in actually business strategies and support the vision. 
+
+**The information systems landscape**\
+Most organizations have a myriad of systems some digital, some analog, some are hidden some not. To design our knowledge factory or data architecture it can be an helpful exercise to map some or all of these. This enables one to group information- and knowledge needs and design systems that effectively address them. Stentoft and Haug explains early on in their book how systems mapping is needed in order to understand and optimize business processes. A systems map tries to get a hold of everything. From the IT-systems that is a part of the known IT-landscape, the hidden and often siloed digital shadow-systems to the manual paper-based and analog systems. The IT-landscape include business intelligence systems, ERP systems and various other company specific systems such as EMS and TMS systems. These are the systems that help people perform their work but also the systems that generate, use and produce knowledge and so it's really the state of the current knowledge and data system in the organization. The map can quite easily become a large network with many interconnections which at the end helps in the design phase, because we have a better understanding of where data comes from, where it flows to and how it impacts organizational outcomes. Figure x.x shows how such a systems map may look like. In this case the green colored circles are the known and documented IT-Systems, the red box is the local spreadsheets. The blue buble is the data platform, the data repository for integrating data to produce knowledge products that are served in traditional business intelligence applications or as self-service analytics. 
+
+![](images/systems-map.svg){fig-alt="Sketch"}
+Figure x.x Example of systems map 
+
+There is a lot of work in creating system maps that fully cover the entire spectrum of systems and getting the full picture may be impossible given the resources that would cost. An entire mapping is not necessary go get the benefits and the most appropriate strategy is often to build the map slowly and extend it step-by-step. 
+
+All of the three tools here go hand in hand. For example you can use the business process diagram and BPMN to understand how the data of the enterprise as understood by the EDM flows and is passed along business systems.  
+
+I hope you can see how it makes sense to view the enterprise through the systems thinking lens and how the enterprise architecture, the enterprise data model and the subsystems can be used to describe and think about the enterprise in this way. In the next section we will see how the ideas of using data in business emerged how it created the first generation of the data management discipline. 
+
+## Information needs in and optimization of business processes
+
+The zoomed out view of the enterprise data model is a great way to start our understanding of entire business domains and getting a sense of what is important to measure, track and monitor. A complementary analysis may be to map and diagram the business processes. Delivery of goods and services it requires business activities and processes which we can unpack until we get to the atomic business processes that are the fundamental building blocks of the business. Optimizing the fundamental building blocks of the business is what truly creates results, something which Japanese car manufacturers popularized with the concept of *kaizen*. By studying these we can keep going down to the lowest level of granularity of what happens and identify the actual root causes of some problems that arise on the surface. That is the reason it has been a key business management discipline for decades. Jan Stentoft and Anders Haug provides a couple of definitions of business processes In their book *business process optimisation*. To use the one from Rummler and Brache 1995 "A business process is a series of steps designed to produce a product or service. Most processes ... are cross-functional, spanning the "white space" between the boxes on the organization chart" (Stentoft & Haug, p. 19). They also presents four views on business processes that range from more deterministic view to the dynamic social construct that many knowledge workers are familiar with. In addition to the four views on business processes the authors also include research about work systems. Alter (2013) criticizes the traditional view on business processes and instead incorporate systems thinking in which "human participants and/or machines perform a business process using information, technology, and other resources to produce products and services for internal or external customers" (Stentoft & Haug, p. 28). Whatever perspective we take, the ideas of from business process management are excellent complementary tools for discovering requirements, information needs and datafication of business processes. 
+
+**Diagrams of business processes**\
+Diagramming business processes or systems identifies the activities and behaviors which are performed and also in what order. This diagramming have some nice benefits, among them that it forces one to explain or draw what really happens in the work systems that perform the series of steps to produce products or services. A great tool that is inducive to emphasizing with people partaking in the system. We can also benefit from the fact that issues may become clear as the processes comes under the loop which instigate thinking to improve or redesign how people and processes are accomplishing work. We should not force data and analytics and just because ones title says something with data doesn't mean whatever one do has to do with data and the analytical hammer does not need to be used for every nail. Jan and Anders cover a few examples of diagramming techniques but i will introduce the most universal and what many considers the state-of-the-art when it comes to diagramming business processes. Business process modeling notation (BPMN) arose in order to unify the language and have since 2004 been released in various versions. It contains the following five major elements  
+
+* Flow objects
+* Data
+* Connecting objects
+* Swimlanes
+* Artifacts
+Figure x.x shows how one may apply these elements to model the process of designing some analytical solution. Here i have used a combination of flow objects in the form of a start event (the circle), general tasks (the squares) and a gateway (the tilted square). I've connected these tasks with connection objects using simple sequence objects. 
+
+![](images/bpmn-of-designing-analytical-solutions.png)
+Figure x.x Designing analytical solutions business process diagram using BPMN
+
+Inside each general tasks there will be subprocesses such as preparing and setting up interviews or modeling work systems. The design of a prototype also involves a series of substeps which can be unfolded. In the next section i show an example of using this to model some hypothetical business process that helps understand the user journey. 
+
+The purpose of business process modeling in this book is not to create exhaustive documentation or to optimize workflows for their own sake. Its role is diagnostic. By making work visible, we expose decision points, information handoffs, delays, and uncertainties — precisely the places where data can change outcomes. Once these leverage points are identified, further modeling detail rarely adds proportional value.
+
+Getting to the bottom of things in the operating model of the business produces rare insights into systems and the opportunities for datafication work systems in a way that really do support strategic goals in long-term sustainable ways. The crux is to master the emphasizing phase of design thinking using qualitative research methods like interviews, observations and use the tools of diagramming, mapping and models to create shared understand and space for creativity to flourish. There should be room for emphatic listening and subsequently defining and ideating perhaps in collaborative whiteboard sessions. Sometimes data quality issues emerge for example there may simple not be access to the data, so we need to generate it first or the data that is captured is poor along several dimensions. Many times we just have to be innovative enough because we know systems profit from information and knowledge.  
+
+Diagraming business processes can both help us understand how the business runs and what kind of decisions and information are present or not present at different levels of granularity.
+
+In this process we have to be open to the possibility that the result of such activity does not end up putting some data-centric product in production. Businesses face many trade-offs in resource allocation and if we cannot justify the use of resource from an economic perspective then we should move our attention to other perhaps more critical domains. 

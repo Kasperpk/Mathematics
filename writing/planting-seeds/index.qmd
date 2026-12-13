@@ -1,0 +1,31 @@
+---
+title: "Planting seeds"
+description: "18 pages, about 3,900 words."
+number-sections: false
+toc: false
+---
+
+Draft manuscript, brought over from the Obsidian vault *Book writing* as written.
+
+- **From the impatient to the patient**
+  - [The Ancient Roots of Modern Investment](from-the-impatient-to-the-patient/1-the-ancient-roots-of-modern-investment.qmd)
+  - [Egyptian and Greek Innovations](from-the-impatient-to-the-patient/2-egyptian-and-greek-innovations.qmd)
+  - [Roman Financial Sophistication](from-the-impatient-to-the-patient/3-roman-financial-sophistication.qmd)
+  - [Medieval Evolution Islamic Finance and European Innovations](from-the-impatient-to-the-patient/4-medieval-evolution-islamic-finance-and-eur.qmd)
+  - [The Birth of Modern Investment Markets](from-the-impatient-to-the-patient/5-the-birth-of-modern-investment-markets.qmd)
+- [KpInvest](kpinvest.qmd)
+- **Planting seeds**
+  - [Planting seeds](planting-seeds/planting-seeds.qmd)
+  - [The seeds in your basket](planting-seeds/the-seeds-in-your-basket.qmd)
+- **The rise of modern capitalism and investment markets**
+  - [Industrial Revolution and Capital Formation (1700-1850)](the-rise-of-modern-capitalism-and-investment/1-industrial-revolution-and-capital-formatio.qmd)
+  - [The Corporate Revolution Limited Liability and Mass Investment](the-rise-of-modern-capitalism-and-investment/2-the-corporate-revolution-limited-liability.qmd)
+  - [The Global Expansion of Capital Markets (1870-1914)](the-rise-of-modern-capitalism-and-investment/3-the-global-expansion-of-capital-markets-18.qmd)
+  - [Early 20th Century Democratization and Regulation](the-rise-of-modern-capitalism-and-investment/4-early-20th-century-democratization-and-reg.qmd)
+  - [Post-War Developments Theory and Practice](the-rise-of-modern-capitalism-and-investment/5-post-war-developments-theory-and-practice.qmd)
+  - [Investment Theory and the Rise of Financial Institutions](the-rise-of-modern-capitalism-and-investment/6-investment-theory-and-the-rise-of-financia.qmd)
+  - [The Information Revolution and Modern Markets](the-rise-of-modern-capitalism-and-investment/7-the-information-revolution-and-modern-mark.qmd)
+  - [21st Century Investment Landscape](the-rise-of-modern-capitalism-and-investment/8-21st-century-investment-landscape.qmd)
+  - [Conclusion Historical Foundations and Modern Practice](the-rise-of-modern-capitalism-and-investment/9-conclusion-historical-foundations-and-mode.qmd)
+- **The valuation**
+  - [Value](the-valuation/value.qmd)

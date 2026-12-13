@@ -1,0 +1,112 @@
+---
+title: "Untitled"
+number-sections: false
+---
+
+That's why the most important stocks are those that can be used to adjust behavior at those activities that are really will impact the inflows and outflows. For example having motivated employees is incredible important for the flow of profitability in the long-term which is why employee satisfaction is often an important stock to track. 
+
+## Ways of using data
+
+When working with data and analytics it's common to distinguish between different types of analytics. Some might call it a hierarchy of analytics going from descriptive, diagnostic to predictive and prescriptive. I am not sure i cherish this way of calling it a hierarchy because that suggest something is superior to the other. Descriptive analytics typically refers to looking at the cumulative history of stocks, using that knowledge to make decisions and adjusting behaviors which control inflows/outflows of that stock. Diagnostic analytics dives into the *why* which can be an interesting analysis particularly when we want to explore which levers we can adjust in a scientific way instead of guessing, so it effectively complements the descriptive analysis rather than replaces it. Predictive analytics uses data and scientific methods to make some estimate about how the level of stock would look like in the future or what the outcome will be of some discrete variable. Prescriptive analytics tries to use data to analyze what will happen if we do certain behaviors, that is adjust levers that might be sources of inflow or outflow. Together these four types of using data complements each other rather than forming a hierarchy that replaces one another. 
+
+We now have a better understanding of the role of data in organizations and to reiterate it can provide feedback on important stocks like sales, quality of batches, costs, customer satisfaction, energy consumption, service level and anything we have technology and imagination to collect data about. Whenever you need to remind yourself of this basic idea, think back to the household in the Dutch experiment who reduced their energy consumption substantially. That information can help the system adopt more appropriate behaviors once we understand the flows that impact the stocks. This data can be used to fuel different types of analytics, descriptive, diagnostic, predictive and prescriptive and they all complement each other. 
+
+But how do we actually redeem the potential value of data and integrate information into business and work systems? It's the equivalent to finding out what to monitor (energy consumption), how to monitor it and how to present that information into systems that need it to adjust their behavior. That is the question we will dive into next.
+
+**How to choose what to work on next**\
+To be even more precise about defining the value Anderson discusses how the data collection strategy can be evaluated by calculating the return-on-investment (*ROI*). In some cases there will be data which is obviously urgent, critical and with a hard deadline and should therefore be prioritized first. More often each department will have conflicting views on what is most important and will consider their own needs to be the most urgent and critical. In this scenario estimations of ROI can be a scientific way of building the data foundation. To estimate the ROI is not easy and it relies on making assumptions about the real economic impact that collection the data will have. That means considering how it can improve performance through optimizing operational efficiency, increasing revenue, reducing costs or making new innovations. The cost side also has to be estimated in terms of man-hours and software/hardware cost. 
+
+In our development we want to set aside personal biases and be curiously open to new viewpoints and perspectives. 
+
+We want to make sure we understand things and have the courage to question existing beliefs and paradigms. 
+
+The list of points here below are some of the things that characterize a critical thinker.
+
+1. Drawing conclusions based on solid systematic logical reasoning backed by best available evidence and reasonable assumptions
+2. Understanding one own potential biases, viewpoints and point of view, being honest about one's feelings and developing empathy for oneself
+3. Developing empathy for the opposing or other viewpoints and arguments
+4. Looks for evidence and asks for the credibility and validity of the sources and synthesizing the information from different sources 
+5. Open-mindedness and curiosity with no strong bond to any particular viewpoint and mental flexibility. 
+6. Reading between the lines, looking for what rest behind the surface
+
+**Requirements gathering**\
+The idea of connecting data solutions with well understood requirements is nothing new. This become evident when studying the literature of data warehouse development which we can trace back to the early 1990s.  
+
+The perhaps most cited and well known book for people working in the data industry is the *data warehouse toolkit methodology* by Ralph Kimball. This book was first published in the 1990s and has been considered a industry gem ever since. One of the reasons the book might have enjoyed so much success is that the first step in the methodology is about being oriented towards the business. He suggest a well structured and comprehensive requirements definition phase which should precede any data warehouse implementation. His requirement definition involves close contact with people who *do the work* and uses scientific rigor to make sure the full set of demands are understood. 
+
+Another industry legend is Bill Inmon. He also wrote books in the early data warehouse era with his book *Building a data warehouse* first published in 1992. His work also put weight on the importance of building solutions from well defined requirements. However he reflects upon the difference between software development and data warehouse development. At this time it was common to use traditional waterfall methods for developing software applications. The waterfall approach tries to understand and define the full set of requirements upfront which he argued was not suited for data and analytics development. This discussion follows from a popular line in his book saying “*Give me what I say I want, then I can tell you what I really want*”.
+
+To both Inmon and Kimball it was important to begin at this stage and there ideas still stand strongly to this day reminding us to orient ourselves towards creating data-value. The requirements phase is a good place to start because it's only through *use* the mechanisms discussed in the first part can be activated. 
+
+In more recent work like the *Thinking like a data scientist* Bill Schmarzo introduce the *design thinking* methodology which is a human-centered and iterate approach of emphasizing, defining, ideating, prototyping and testing. Todays data warehouse development Projects this kind of methodology is often supported with project management frameworks like Scrum or Kanban frequently used in data teams. These frameworks help define roles, responsibilities and routines that creates conditions for conducting the phases of design thinking. By adopting these practices use-cases and requirements insights activities can be integrated in ways that are deliberate, formal and structured. 
+
+### Making things new and better
+
+As developers of data products i believe it's also possible to be innovative. George Courus writes about this in his book *The Innovator's Mindset*. First of all he writes "*to create **new** and **better** ways of doing things, we need first to understand who we are creating them for*". This is very much in line with what the chapter has been about so far and why design thinkers put heavy importance on emphasizing and understanding the users. Secondly If we want better things than we currently have we have to reject what is *status quo* and industry standards. To get superior results we have to look in a different direction than what currently is the way of doing it. We want to question popular opinions activating the critical thinker even if it creates some temporary friction. 
+
+Together i believe this offers the perfect combination. One one hand we have the time-tested foundational ideas found in work by Ralph Kimball, Bill Inmon to spent adequate amount of time up-front understanding and defining requirements. On the other we have more contemporary design thinking ideas that helps us understand the entire systems and develop something which is new and better.   
+
+A quick note before i close this chapter i want to point out that this approach have alternatives. For example we might start from the data available. Data exploration might show that there is some latent potential in existing data which we didn't have the imagination to see. Both methods could be used concurrently.
+
+With that said let me sum up the steps laid out in the core approach presented in this chapter. 
+
+1. Talk broadly with people - what is their work about, what happens. Starting with one specific subject area.
+2. Step back. Think about it as a system and agents. 
+3. Talk again. This time more specifically about stocks that are important to monitor and how the agents in the system can use that data, when and where. If the previous phases have yielded ideas, share them. 
+4. Prototype a solution and install it in the system.
+5. Get feedback. 
+6. Adjust.
+7. Document the solution and sort it into logical domains. 
+
+**Governance**
+
+Mary Anne Hopper has been involved in many data governance projects and must conclude that there are multiple challenges that needs to be addresses when it comes to succeeding with data governance. In her chapter *Rethinking data governance* she brings up some of these challenges that if not addresses, causes efforts to remain a academic exercise. A data governance program often introduces quite a lot of changes in procedures, behavior and thinking, something which requires a lot of work on the organization. Such work only really gets accepted and the necessary support if the people involved understand and can see clearly *why* this must happen. That is the business case of the data governance program should make it clear how it aligns with business strategies, such that it is obvious to the persons involved that lack of data governance is problematic and a root cause to some known issues. For example Hopper produces a long list problems stemming from ineffective data efforts she has met in her countless data governance projects. "*It costs too much to make simple change to a table or report*", "*We have to go to IT every time we want a new filter on our reports*", or "*we have no idea what data is available to us for use*". The policies and procedures of an oversighting program can be seen as strategies for addressing some of these concerns by creating consistency, clarity and guidelines. This could be finding ways to enable more self-service through education of users or building it in to the architecture. More examples of inspiration may be found in Mary lists on page 69. The second challenge is to recognize that 
+
+**A framework for putting data to productive use**\
+One the key claims of data management efforts is that it is there to increase the value of data. One of the ways that this shows up is through the development of a data strategy. A data strategy is a continuously evolving document and a deliberate effort to create alignment between the operating and business model and the role of data in these. Laura sums up this point "making decisions in the context of the overall business strategy makes more sense than making these decisions on a project-by-project basis" (Laura, page 80) A data strategy therefore seeks to create unity of direction focusing on the most important business cases. This is an exercise in high-level strategic thinking and exemplifies the diverse set of skills needed when practicing data management. A data strategy investigates and explore various ideas and put those in some order, such as a prioritization matrix. Mary Anne Hopper create such an example on page 55 which by asking some relevant questions and answering them with Yes/No, sort of gives clues to which ideas to further pursue. Below are the tables from page 55 and 56 and in total there are 28 questions. 
+
+| Category                                                                | Idea A | Idea B | Idea C | Idea D |
+| ----------------------------------------------------------------------- | ------ | ------ | ------ | ------ |
+| Strategic alignment                                                     | Yes/No | Yes/No |        |        |
+| Does this support one or more of our organizations strategic objectives |        |        |        |        |
+| Does this have the support of executive management                      |        |        |        |        |
+| Is this a regulatory or compliance issue we must address?               |        |        |        |        |
+| Does this have funding approval?                                        |        |        |        |        |
+| Business impact                                                         |        |        |        |        |
+| Does this provide a quantifiable benefit that outweights cost?          |        |        |        |        |
+| Is there a well-defined business objective?                             |        |        |        |        |
+| Is there cross-functional support?                                      |        |        |        |        |
+| Does this deliver a new capability?                                     |        |        |        |        |
+| Business readiness                                                      |        |        |        |        |
+| Is there an ability and willingness to consume what we deliver?         |        |        |        |        |
+| Are we able to leverage or extend an existing capability?               |        |        |        |        |
+| Do we have the bandwidth to support it?                                 |        |        |        |        |
+
+| Technical achieveability                                   | Idea A | Idea B | Idea C | Idea D |     |
+| ---------------------------------------------------------- | ------ | ------ | ------ | ------ | --- |
+| Can we achieve this with our existing technology?          |        |        |        |        |     |
+| Do we have the skills to implement and maintain it?        |        |        |        |        |     |
+| Do we need to get new training?                            |        |        |        |        |     |
+| Do we have the technical resources available?              |        |        |        |        |     |
+| Data achievability                                         |        |        |        |        |     |
+| Do we need to access many data sources?                    |        |        |        |        |     |
+| Is the data readily available?                             |        |        |        |        |     |
+| Will there be a lot of complex business rules involved?    |        |        |        |        |     |
+| Do we know about data quality issues?                      |        |        |        |        |     |
+| Is there metadata available?                               |        |        |        |        |     |
+| Risk (negative)                                            |        |        |        |        |     |
+| Are there dependencies or impacts on other initiatives?    |        |        |        |        |     |
+| Does executive sponsorship exists?                         |        |        |        |        |     |
+| Do we have the business and technical resources available? |        |        |        |        |     |
+
+**Measuring data governance**\
+The oversighting activities of data governance are there to produce more long-term value with data. A data governance program needs a formal feedback loop which measures the success of this effort. Mary Anne Hopper usually asks her customers "Have you defined objectives?" and their answer is often no. This is a problem. It's difficult to gauge the effectiveness of any initiative if it's not strictly measured. That's for example why putting an electric meter in close proximity is creating more effective behavior to reduce consumption of electric energy. But how can we measure the success of the data governance program? For that we have to return to the why and the business case that justifies use of resources towards data governance. If it's to improve self-service capabilities, it could be to measure the number of users that have access to a shared data platform or follow-up surveys with stakeholders. It could be how much data is used which could be measured both using surveys or tracking usage of compute on various data assets.\
+There can be many objectives that all relate back to the overall goal of data management, to obtain long-term sustainable success with data. 
+
+There is a third major challenge which Hopper introduces. She suggest to make data governance measured since in it's idealized version it's a formal project with clear deliverables and most projects creates change management. , one that is often down prioritized in big project but unfortunately that means the motivation might be lost as a result which means all the investments are lost. I will admit that this is the point where i find that data management as described in frameworks like DAMA introduce a at times to long list of things to keep track of when it comes to data governance, at least unless it's the only discipline you practice. What i do really like  I will say it should revolve around making the work of people in the organization easier, removing some of the questions that arise so they can tackle things head on. We should build a business case for governance that people within the organization can understand and we could track a few key variables such as the time it takes to get new data sources integrated, number of days in handling bugs and so on. It takes time, it's hard work but the payoff is there. 
+
+The problem with viewing analytics as a hierarchy is that we might downgrade certain types which may be viewed less fancy. Anderson addresses this misunderstand and writes that analytically mature companies do not replace or leave reports and dashboards, but instead open up their catalog of analytics to also include that which is considered more sophisticated. Most organizations maybe recognize themselves somewhere on this continuum and it may even be that within the organization there exists teams with varying degrees.  
+
+Many engineers particularly data engineers are not introduced to something like systems thinking in their educational programs or through traditional books on data warehousing.
+
+Once all these elements starts to interact, emergent properties begin to form. The company begins to get a reputation and brand, accumulated knowledge and gather experience and expertise. 

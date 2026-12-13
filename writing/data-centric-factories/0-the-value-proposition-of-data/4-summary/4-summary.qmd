@@ -1,0 +1,20 @@
+---
+title: "Summary"
+number-sections: false
+---
+
+We face an substantial amount of decisions in a regular day and many of these are decisions have to be made under uncertainty. Many people perhaps Intuitively understand how they can use information and the saying that "*what gets measured gets managed*". They have perhaps managed their work or parts of their personal life they have been through personal budgets, tracking their activity levels, calories etc. This chapter aimed to understand exactly the exact mechanism with which this information and data creates value. Understanding the *why* at a deeper level is to me the foundation which helps truly appreciate our work as data professionals, keep motivation high and guiding how to add meaningful value.  
+
+Through our scientific study of decisions we have found that information can reduce the gap between the utility we would gain if we had perfect information and what our current level of information provides. This happens when we have access to new information that can update our beliefs about the true state of nature. In other words when we become aware of what truly will bring 
+
+We use this mechanism all the time when we look at restaurant reviews or ask a friend about an experience with a product which we are deciding whether to buy or not. 
+
+Information has the ability to increase the *utility* of decisions made by agents or collections of decision agents. By 
+
+Another mechanism with which information creates value is that it can help systems learn over time. Monitoring important metrics of the system and displaying it allows feedback loops to play it's part in improving the overall functioning of the system over time by guiding behaviors towards more productive ones.
+
+In addition to the mechanisms that describe the value proposition of data there are some variables which compound the value of data and of building knowledge and data-centric factories. The first one is that technology is simply getting more powerful. The ways in which raw data material can be generated, stored and activated continuously expands and recently it has created a range of new opportunities. Secondly the accumulation of data over time and from different sources creates a multiplier effect that increases the value of individual pieces. 
+
+Together these arguments help understand and justify the investments that management teams are making in digital infrastructure and data systems that becomes the basis for leveraging this "*new oil*" as it has been called. 
+
+It also helps data professionals hone in on the fundamental existence of their job function. There is technical expertise needed to built the data foundation and use technologies that compounds the value of data. Some professionals focus purely on this aspect. However the Dutch experiment and understanding the role of information helps us form our own opinions of what matters. We can use these ideas to make sure we understand the whole system and design solutions where data is fit for purpose and reachable by *agents*. The report that is never opened, the data that sits comfortably in our data warehouse without being used or the alert sent to an inbox no one opens is equivalent to the electric meter in the basement. Instead we should make sure to create natural feedback loops where the friction is low just as we were installing electric meters in the front hall. 

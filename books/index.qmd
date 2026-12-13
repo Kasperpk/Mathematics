@@ -1,0 +1,28 @@
+---
+title: "Books"
+subtitle: "Notes and exercises, chapter by chapter"
+number-sections: false
+toc: false
+listing:
+  id: pages
+  contents: "*/index.qmd"
+  type: table
+  fields: [title, description]
+  field-display-names:
+    title: "Book"
+    description: "Contents"
+  sort: "title"
+  sort-ui: false
+  filter-ui: false
+---
+
+## Books with a page of their own
+
+::: {#pages}
+:::
+
+## Other books
+
+- Gelfand, *Algebra*: [introduction](algebra by gelfand/introduction.md), [problems and applications](algebra by gelfand/problems and applications.ipynb)
+- Lang, *Basic Mathematics*: [addition and subtraction](Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_addition_subtraction.ipynb), [multiplication](Basic mathematics by Serge Lang/01-numbers/exercises/rules_on_multiplication.ipynb)
+- *Mathematical Thinking*: [numbers, sets and functions](mathematical-thinking/numbers-sets-and-functions.md)

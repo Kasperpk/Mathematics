@@ -1,0 +1,16 @@
+---
+title: "How to write"
+description: "5 pages, about 10,400 words."
+number-sections: false
+toc: false
+---
+
+Draft manuscript, brought over from the Obsidian vault *Book writing* as written.
+
+- [Strunk](strunk.qmd)
+- [What is good book writing](what-is-good-book-writing.qmd)
+- [Writing as solving a problem](writing-as-solving-a-problem.qmd)
+- **Writing well**
+  - **Attitudes**
+    - [The sound of my voice](writing-well/attitudes/the-sound-of-my-voice.qmd)
+  - [Principles](writing-well/principles.qmd)

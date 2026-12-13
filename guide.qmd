@@ -1,0 +1,66 @@
+---
+title: "Guide"
+subtitle: "How this notebook works and how to add to it"
+number-sections: false
+---
+
+## Opening it
+
+In a terminal, from the repository folder:
+
+```
+quarto preview
+```
+
+A browser tab opens and refreshes each time a file is saved. Leave it running while working.
+
+## Where things go
+
+| Kind of thing | Folder | Rule |
+|---|---|---|
+| Notes on a book | `books/<book>/<chapter>/` | A book has exactly one home. `notes.qmd` holds the notes, `exercises.qmd` or `exercises.ipynb` the worked problems. |
+| A subject | `<discipline>/<subject>/` | Subjects sit inside their discipline, for example `mathematics/07-probability-and-statistics/`. The subject page summarises the main results by linking into the books, and is where I develop the ideas further myself. |
+| My own writing | `writing/<manuscript>/` | Drafts and manuscripts. Not part of the review queue. |
+
+The question that decides between the first two: *is this what the book says, or what I make of it?* What the book says goes under the book. What I make of it goes under the subject.
+
+A folder is created only when there is something to put in it, and a page appears in a sidebar only when it is placed there in `_quarto.yml`.
+
+## Taking notes on a chapter
+
+1. Copy `books/_template/notes.qmd` to `books/<book>/<chapter>/notes.qmd`.
+2. Write the notes as numbered blocks: definitions, results, examples. The template shows each pattern.
+3. End with a section called *Recall questions*: five to ten questions with the answers folded away.
+4. Add the page to the sidebar in `_quarto.yml` and a row to the book's `index.qmd`.
+5. Put it in the review queue: `python tools/review.py add books/<book>/<chapter>/notes.qmd`
+
+## Restudying
+
+1. Open [Review](review.qmd). Take the top row under *Due*, or under *Not started* when nothing is due.
+2. Answer the recall questions before opening them, then redo one exercise without looking at the old solution.
+3. If the chapter has no recall questions yet, restudying it means writing them, and turning the text into numbered blocks as in [chapter 4 of Elementary Decision Theory](books/elementary-decision-theory/04-utility/notes.qmd).
+4. Record it: press *Copy command* on that row and run the command in the terminal.
+
+Each time a page is recorded, its next date moves further out: 2 days after the first time, then 7, 16, 35, 75 and 150 days.
+
+## Developing a subject
+
+A subject page has a section called *My own development*. Short pieces go there. A longer piece gets its own page in the subject folder, linked from the subject page and added to the sidebar.
+
+Link to a specific definition or result in a book instead of copying it: `[text](../../books/<book>/<chapter>/notes.qmd#def-name)`.
+
+## Writing patterns
+
+| To write | Type |
+|---|---|
+| Inline maths | `$u(P)$` |
+| A definition | `::: {#def-name}` then `## Title`, the statement, and `:::` |
+| A reference to it on the same page | `@def-name` |
+| A link to it from another page | `[text](path/to/notes.qmd#def-name)` |
+| A picture | `![Caption](images/file.png)` |
+| A folded answer | `::: {.callout-note collapse="true" title="Question?"}` then the answer and `:::` |
+| Code that runs | a block starting with ```` ```{python} ```` |
+
+## Saving
+
+Commit as usual, but not while a render is running.

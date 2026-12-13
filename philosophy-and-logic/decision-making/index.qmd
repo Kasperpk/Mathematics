@@ -1,0 +1,43 @@
+---
+title: "Decision making"
+description: "Choosing between actions by utility, and why a fair bet can be a bad one."
+number-sections: false
+---
+
+This is the page to open first when coming back to the subject. The main results are on one page, each linked to where it is worked out, and below them is the place to take the ideas further.
+
+## Main results
+
+| Idea | Statement | Where |
+|---|---|---|
+| Choosing by utility | Of two actions, take the one whose prospect has the larger utility. | [EDT 4, definition](../../books/elementary-decision-theory/04-utility/notes.qmd#def-choice-rule) |
+| Utility of a mixture | $u(P) = p_1u(P_1) + p_2u(P_2) + \dots$ | [EDT 4, definition](../../books/elementary-decision-theory/04-utility/notes.qmd#def-mixture) |
+| A favourable bet | Mr. Campbell's bet has utility $1.02 > 1$, so he takes it. | [EDT 4, example](../../books/elementary-decision-theory/04-utility/notes.qmd#exm-campbell-bet) |
+| Fair bet, concave utility | Expected profit 0 can still lower expected utility. | [EDT 4, example](../../books/elementary-decision-theory/04-utility/notes.qmd#exm-fair-bet) |
+
+: {tbl-colwidths="[24,50,26]"}
+
+EDT is [*Elementary Decision Theory*](../../books/elementary-decision-theory/index.qmd).
+
+## My own development
+
+Where I take the ideas from the books further, in my own words.
+
+Short pieces go directly under this heading. A longer piece gets its own page in this folder (`philosophy-and-logic/decision-making/`), linked from here and added to the sidebar in `_quarto.yml`.
+
+## Chapters to draw on
+
+Notes that belong to this subject but are not yet summarised in the table above.
+
+- [EDT 1 Introduction](../../books/elementary-decision-theory/01-introduction/notes.qmd)
+- [EDT 5 Uncertainty due to ignorance of the state of nature](../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.qmd): Bayes and minimax strategies, regret
+- [EDT 6 The computation of Bayes strategies](../../books/elementary-decision-theory/06-bayes-strategies/notes.qmd)
+- [EDT 8 Models](../../books/elementary-decision-theory/08-models/notes.qmd)
+
+## Connections
+
+The mixture formula is an expectation; see [Probability theory](../../mathematics/07-probability-and-statistics/index.qmd).
+
+## Open questions
+
+What I do not yet understand goes here.

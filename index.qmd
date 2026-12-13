@@ -3,49 +3,17 @@ title: "Study notes"
 subtitle: "What I am learning, kept so I can come back to it"
 number-sections: false
 toc: false
-listing:
-  - id: subjects
-    contents: "subjects/*.qmd"
-    type: table
-    fields: [title, description, reviewed]
-    field-display-names:
-      title: "Subject"
-      description: "Contents"
-      reviewed: "Last restudied"
-    sort: "reviewed"
-    sort-ui: false
-    filter-ui: false
-  - id: books
-    contents: "books/*/index.qmd"
-    type: table
-    fields: [title, author, description]
-    field-display-names:
-      title: "Book"
-      author: "Author"
-      description: "Progress"
-    sort: "title"
-    sort-ui: false
-    filter-ui: false
 ---
 
-## Subjects
+**Start with [Review](review.qmd).** It lists what to restudy next.
 
-Summaries, one page each. The subject restudied longest ago is listed first.
+| Area | What is in it |
+|---|---|
+| [Mathematics](mathematics/index.qmd) | Subjects I am building up, such as probability theory. Each has a summary page and room for my own development of the ideas. |
+| [Philosophy and logic](philosophy-and-logic/index.qmd) | The same, for logic and decision making. |
+| [Books](books/index.qmd) | Notes and exercises on what I read, chapter by chapter. A book has one home here; subjects link into it. |
+| [Writing](writing/index.qmd) | My own manuscripts and drafts. |
 
-::: {#subjects}
-:::
+: {tbl-colwidths="[28,72]"}
 
-## Books
-
-Where the notes and exercises live, chapter by chapter.
-
-::: {#books}
-:::
-
-## How this is organised
-
-- **A book** gets one folder under `books/`, with notes and exercises per chapter. Notes are written as numbered definitions, results and examples, and end in recall questions.
-- **A subject** is a single summary page under `subjects/` that links into the books. One chapter can be linked from several subjects.
-- A folder is created only when there is content, and a page appears in the sidebar only when it is placed there in `_quarto.yml`.
-
-The test for whether something belongs here: *am I learning this from a source, and do I want to restudy it?*
+How the system works, and how to add to it, is in the [guide](guide.qmd).

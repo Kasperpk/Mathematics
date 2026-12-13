@@ -1,0 +1,8 @@
+---
+title: "Summary"
+number-sections: false
+---
+
+To reiterate we have that the core mechanism by which data creates value. It is the ability to shrink the deficit there often is between the utility we achieve with the current information and the utility we would achieve with perfect information. Equation 1.6 formalizes this deficit as the **Expected Value of Information $(E(I)$)**:
+$$E(I)=E\left[\max _{a}u(a,\theta )\right]-\max _{a}E\left[u(a,\theta )\right]$$
+This equation neatly isolates the economic premium of data. The left side represents our expected payoff if we could see the future state $(\theta$) _before_ choosing our action $(a$). The right side represents the best choice we can make right now, trapped in our current state of ignorance. The difference between the two is the exact upper bound of what data is worth.

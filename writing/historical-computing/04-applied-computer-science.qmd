@@ -1,0 +1,14 @@
+---
+title: "Applied computer science"
+number-sections: false
+---
+
+With our newfound knowledge of how digital machines like the all-purpose computer works what matters now is connecting back to the origin of what motivated the design of this machine. It required lot's of hard and strenuous work to built and maintain computers in it's infantile era. Remember the ENIAC that had more than 18.000 vacuum tubes that would constantly need replacement? Remember that the first computers had to be programmed in machine language using punch cards that took up lot's of space and could easily deteriorate. All of these challenges were overcome. They were overcome because of the important challenges it helped address. Advancing science meant advancing society and critical were the machines also in defending against malicious attempts for example the Colossus helped decipher encrypted German messages. The original purpose was not to built machines that could entertain with endless supplies of funny videos and hours and hours doom scrolling. Towards the late 1950s and 1960s the digital computer had important use through increasing productivity and wealth of economies. By solving real business problems computers stay true to the original purpose a tool for advancement of society. We saw in the previous section how we can find solutions to problems in business by using computational algorithms like the logistical challenges we saw but could also be budget and resource allocation problems or financial trading. 
+
+In addition to these direct applications of programming where we can take some problem an solve it with algorithms we can also apply programming to develop entire applications. 
+
+## How to build software applications
+
+The building of production-grade software often runs through different phases including planning, design, coding, testing and deployment. Different development methodologies exists such as Waterfall, Scrum and Agile methods and these are *algorithms* or recipes to follow for designing ready software. When we create software we might start with small personal projects for which we might not have the ambition to make production-grade at least not from the beginning and so there we might skip directly to coding. 
+
+Let's try to build some software

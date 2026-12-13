@@ -1,0 +1,8 @@
+---
+title: "The Birth of Modern Investment Markets"
+number-sections: false
+---
+
+The transition to recognizably modern investment structures began in the Netherlands during the 16th-17th centuries. The Dutch East India Company (VOC), established in 1602, is widely considered the world's first publicly traded corporation. Gelderblom and Jonker (2004) describe how the VOC's innovation was making its shares fully transferable and establishing a permanent capital base—unlike earlier companies that liquidated after each voyage. The Amsterdam Bourse soon emerged as the first modern stock exchange, where shares and bonds were traded continuously. Van der Wee (2013) documents how this market quickly developed sophisticated practices including futures contracts, options, and short selling. By 1688, Joseph de la Vega's "Confusion of Confusions" was describing stock market behavior in terms remarkably similar to modern financial analysis. In England, similar developments followed with the establishment of the East India Company and later the Bank of England in 1694. Neal (1990) explains how London gradually developed into a financial center rivaling Amsterdam, with coffee houses like Jonathan's and Lloyd's serving as trading venues where merchants and investors gathered to buy and sell shares.
+
+*(Image missing in the Obsidian vault: First stock exchange.png)*

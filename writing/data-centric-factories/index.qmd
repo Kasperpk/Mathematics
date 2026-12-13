@@ -1,0 +1,42 @@
+---
+title: "Building knowledge and data-centric factories"
+description: "23 pages, about 46,500 words."
+number-sections: false
+toc: false
+---
+
+Draft manuscript, brought over from the Obsidian vault *Book writing* as written.
+
+- **The value proposition of data**
+  - **Introduction**
+    - [Introduction](0-the-value-proposition-of-data/0-introduction/0-introduction.qmd)
+  - **The role of information in a decision**
+    - [Introduction](0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/0-introduction.qmd)
+    - [Scientific study of decisions](0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/1-scientific-study-of-decisions.qmd)
+    - [Dealing with uncertainty](0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/2-dealing-with-uncertainty.qmd)
+    - [The value of information](0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/3-the-value-of-information.qmd)
+    - [Summary](0-the-value-proposition-of-data/1-the-role-of-information-in-a-decision/4-summary.qmd)
+  - **The role of information in a system**
+    - [The role of information in a system](0-the-value-proposition-of-data/2-the-role-of-information-in-a-system/2-the-role-of-information-in-a-system.qmd)
+  - **How the value of data and information has compounded**
+    - [How value of data compound](0-the-value-proposition-of-data/3-how-the-value-of-data-and-information-has/3-how-value-of-data-compound.qmd)
+  - **Summary**
+    - [Summary](0-the-value-proposition-of-data/4-summary/4-summary.qmd)
+- **Running and managing businesses with data**
+  - [The data-driven operating model](1-running-and-managing-businesses-with-data/0-the-data-driven-operating-model.qmd)
+  - [Finding ways to activate data value](1-running-and-managing-businesses-with-data/1-finding-ways-to-activate-data-value.qmd)
+  - [A word on data management](1-running-and-managing-businesses-with-data/2-a-word-on-data-management.qmd)
+  - [The right people and culture](1-running-and-managing-businesses-with-data/3-the-right-people-and-culture.qmd)
+  - **Sketches**
+    - [Enterprise architecture](1-running-and-managing-businesses-with-data/sketches/enterprise-architecture.qmd)
+  - [Sources](1-running-and-managing-businesses-with-data/sources.qmd)
+  - [Untitled](1-running-and-managing-businesses-with-data/untitled.qmd)
+- **Manufacturing knowledge and data-centric products**
+  - [Data lifecycles](2-manufacturing-knowledge-and-data-centric-p/1-data-lifecycles.qmd)
+  - [From single lifecycles to enterprise data factories](2-manufacturing-knowledge-and-data-centric-p/2-from-single-lifecycles-to-enterprise-data.qmd)
+  - [Manufacturing knowledge and data centered products](2-manufacturing-knowledge-and-data-centric-p/3-manufacturing-knowledge-and-data-centered.qmd)
+- **What do to now**
+  - [Learn about business and data](3-what-do-to-now/0-learn-about-business-and-data.qmd)
+  - [More data success stories](3-what-do-to-now/1-more-data-success-stories.qmd)
+  - [Time to practice and gain technical knowledge](3-what-do-to-now/2-time-to-practice-and-gain-technical-knowle.qmd)
+  - [Conclusions](3-what-do-to-now/3-conclusions.qmd)

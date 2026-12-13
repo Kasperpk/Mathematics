@@ -1,0 +1,77 @@
+---
+title: "Scientific study of decisions"
+number-sections: false
+---
+
+With the goal to understand decision making in-depth we will be looking at the mental process of making decisions through the scientific angle of *Decision Theory*. We might say that decisions theory is formalization of common sense that we all try to muster when we make decisions. More particularly the theory of decisions applies mathematical and psychological ideas to help us understand what dictates how an *agent* or group of agents makes a choice from a set of alternatives. 
+
+We can define a *decision problem* as a problem of choosing among several alternatives. These decisions are not only related to outward facing behaviors but also what we believe and say. For example whether we should believe the merchant trying to sell us their used car or in what way we should tell our mom we damaged the car we just bought. 
+
+Decision theory formalizes these types of problems by doing much of what science is about, namely by making a model. This aim of this model is to reduce the complexity enough to make actual calculations, while at the same time keeping enough important information that it is practical. This is not either much different from how an architect would make a blueprint or model before building. It's also similar to how an economist would use a model to describe how a certain policy would influence interest rates or other economic variables. When we create a model we have to make assumptions and this is true for decision models as well. The assumptions we have to make when defining a decision model are related to 
+
+1. The set of available actions $A$. 
+2. The set of states $S$ or *true nature of the world*. It might be that your Mom is angry, disappointed or even glad it didn't end up worse. 
+3. The regrets/risk or utility that describes the consequences or outcome of each action in the different states. 
+
+**The model of available actions**\
+To define and solve a decision problem we have to first get clear about what actions are available. We have to make assumptions because there are obviously an infinite amount of decision we can make for almost any practical decision problem. For example we could wear the blue trousers, the black trousers, we could wear both, wear none of them, use a t-shirt as trousers or just not go out. In general we make assumptions such as cutting it down to two actions here. Either we can wear the black or the blue trousers. Secondly while this exercise might help us think of actions we don't normally take into accounts we generally have to accept that there are probably actions which we are not even aware exists. These actions we are unaware of might even be better than those we are aware of. 
+
+**The model of set of states**\
+We have the actions. Say blue or black trousers. These actions wouldn't be a problem to choose from unless there was some consequences positive or negative. The problem arises because we are uncertain. We are uncertain about what the *true state of the world is*. In other words we are not sure if blue or black is the color of this season or how comfortable they are going to be. There might be a state of nature where the blue trousers are the most comfortable and one where the black are the most comfortable. It might be that the blue gets the most street credits but least comfortable. Thus there are conflicting goals and we have to balance and weight the options against what we desire the most. Let's work with four states of nature
+
+$\theta_1$ : The blue trousers are most comfortable and most well seen by society\
+$\theta_2$ : The blue trousers are most comfortable but least well seen by society\
+$\theta_3$ : The black trousers are most comfortable and most well seen by society\
+$\theta_4$ : The black trousers are most comfortable but least well seen by society
+
+This leads naturally to the next part of the model. 
+
+**The model of utility, regrets and risk**\
+Once we have some actions and states we have to make assumptions about what utility we assign for each combination. Say we pick the blue trousers but it turns out the black trousers are both most comfortable so it turns out that $\theta_3$ is the true state of nature. Then it will probably leave to some loss of utility or regret compared to the choice of the black trousers. While this might be an innocent and with limited consequences we can imagine larger and more impactful decisions having a greater deal of consequences. However it is also perhaps overlooked how small losses of utility can accumulate over time. When we define utility, risk and regret we have to express this often *subjective* judgement as a numerical quantity. This is obviously another challenging assumption and exercise as we cannot readily quantify the utility of comfort we gain from a pair of trousers. Consider also a company which has to decide whether to introduce a new product or make certain marketing activities. Expressing the utility in this case involves quantifying the influence the company both short and long-term. The decision makers might consider the impact on brand equity, sales and the structure of the company and how these things might even interact. This requires both understanding the short-term and long-term effects as well as the interaction both synergies and conflicts there could be between different goals. It might be that a new product increases sales immediately but over time erodes brand equity and later sales as a consequence. It might be that the launch of a new product initially dampen sales and profits but that the company acquires new capabilities which they can redistribute for long-term gains. Things are complex but reflecting on this is what creates a model that helps make things clearer and in order to define the problem and use mathematical operations this is needed. Decision theory has been criticized for this because it would be impossible to know and quantify our preferences exactly. However it's not really the purpose to know our exact preferences but instead it is to create a model that is useful for practical purposes. 
+
+Let's show an example that can make us understand better the concept of utility. 
+
+For instance consider the decision to enter a gamble where you can win $120 if a fair coin turns tails and lose $100 otherwise. Thus we define the decision problem. 
+
+You have the following actions\
+$a_1$ : enter the gamble or\
+$a_2$ don't enter the gamble. 
+
+The outcome of the decision depends on the true state of nature. Where we have the following.
+
+* $\theta_1$ The coin turns out tails
+* $\theta_2$ The coin turns out heads 
+
+Let's assume for a moment that all you care about is the pure mathematical expected value. Then you might calculate the utility from the expected payoff for each action and state of nature. The payoff will be 120 if you are in the gamble and the coin turns out tails. If it instead turns out heads the payoff is -100. If instead you choose not to gamble the payoff will be 0 no matter what the state of nature is. We can summarize it in this table.
+
+| $U(\theta, a)$ | $a_1$ | $a_2$ | $w$         |
+| -------------- | ----- | ----- | ----------- |
+| $\theta_1$     | 120   | 0     | $\frac 1 2$ |
+| $\theta_2$     | -100  | 0     | $\frac 1 2$ |
+
+We have a fair coin so we know that the probability of each state of nature is $\frac 1 2$. We might call this the *a prior* probability in the Bayesian statistical term which i will return to later. So now we can calculate the weighted average utility of each choice given the *a priori* probabilities. We use the following formula which sums up the weighted utility for $a_1$ $$U(a_1) = w \times U(\theta_1, a_1) + (1-w) \times U(\theta_2, a_2)$$
+$U(a_1)$  $0.5 \times 120 + 0.5 \times -100 = 10$\
+$U(a_2)$  $0.5 \times 0 + 0.5 \times 0 = 0$ 
+
+So it would seem that the best choice, that which maximizes utility is to enter the gamble as $10 > 0$.  We might think this would be an obvious choice however human psychology might shift the utility in favor of avoiding losses. The famous experiments by Daniel Kahneman and Amos Tversky showed that people are typically risk-averse when it comes to gains but risk-seeking when it comes to losses, and that a loss hurts roughly twice as much as an equal gain pleases. Thus even if the outcome of a decision is directly connected to a monetary value it might not even then be given what utility is. 
+
+Different factors come in to play. For example if the gamble is presented a kid who just saved up their first $100 and only have those money to spend on weekend candy and entertainment. This would likely make the loss hurt even more. It's similar to how incline someone would be in taking a very obvious positive expected value gamble such as winning $1.000.000 versus losing only $500.000. If the person just saved up $500.000 versus one with $5.000.000 then there is more to lose for the first person which decreases the utility of taking the gamble. The million is not worth as much (in utility) as it would cost in lost utility of going back to 0. 
+
+This means for example that the loss is accounted much higher and instead of the original loss of 100 in dollar terms the utility lost might be 200 or more
+
+| $U(\theta, a)$ | $a_1$ | $a_2$ | $w$         |
+| -------------- | ----- | ----- | ----------- |
+| $\theta_1$     | 120   | 0     | $\frac 1 2$ |
+| $\theta_2$     | -200  | 0     | $\frac 1 2$ |
+
+When you now calculate the utility of each action it becomes evident why a no gamble might be the choice of action. 
+
+$U(a_1)$  $0.5 \times 120 + 0.5 \times -200 = -40$ 
+
+$U(a_2)$  $0.5 \times 0 + 0.5 \times 0 = 0$ 
+
+One might argue how "rational" those preferences or utilities are. But in general it's useful to say that "preferences can't be irrational" instead a choice can be irrational if it does not optimize the utility. 
+
+## Different types of decision problems
+
+There are different types of decisions which changes the problem and ways of solving it. In the decision above there is uncertainty due to *randomness* introduced by the coin flip. It means we know the exact statistical properties which makes up the uncertainty. For many practical decision problems uncertainty is instead due to *ignorance of the true state of the world*. Instead of knowing the exact probability distribution of the states, we have to somehow make a guess by making assumptions and hypothesis about the true state of nature. This is the type of uncertainty we will try to study and hopefully see how high quality information can help reduce uncertainty closer to randomness or perhaps certainty, a situation with *perfect information*. An example of a decision under certainty could be the choice between an unconditional cash grant of $1.000 versus $500. This is a decision with perfect information which really means we no longer have a decision problem and instead it's obvious which action to choose. In addition to the degree and source of uncertainty decision problem can also differ between being individual versus corporative or multi-agent. For example the Mom and son situation introduced is interactive. The study of interactive decision problems have it's own branch of study called *Game theory*. In this section we will focus mostly on the study of individual decisions with no interaction as many of the fundamental concepts are shared. But it's important to realize that in business and life many decisions are both interactive and complex. Decision like these are so complex that we have to make our own simplified *models*. 

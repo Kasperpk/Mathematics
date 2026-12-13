@@ -1,0 +1,15 @@
+---
+title: "Industrial Revolution and Capital Formation (1700-1850)"
+number-sections: false
+---
+
+While investment principles have ancient origins, the modern investment landscape emerged alongside industrial capitalism beginning in the 18th century. This period witnessed unprecedented changes in how capital was organized, deployed, and traded. New financial innovations and institutions created the infrastructure that would eventually evolve into today's global investment markets. As Mokyr (2016) observes, the twin revolutions in industry and finance mutually reinforced each other, with each making the other possible on an unprecedented scale.
+
+The Industrial Revolution fundamentally transformed the relationship between capital and production. According to Allen (2009), early industrial enterprises required investment capital at levels previously unimaginable, creating pressure for new financing mechanisms. In Britain, where industrialization began, early factories and mines were often financed through partnerships among wealthy merchants and landowners, but these structures proved insufficient for the scale of industrial ambition.\
+*(Image missing in the Obsidian vault: First industrial revolution.png)*
+
+Neal's (2015) research demonstrates how capital-intensive enterprises like canals, railways, and large-scale manufacturing created demand for more sophisticated investment vehicles. The Bridgewater Canal, completed in 1761, pioneered the use of subscription-based financing, where investors purchased shares in the venture—a model soon replicated for other infrastructure projects.
+
+Railways, in particular, transformed investment markets. By the 1840s, British railway companies had raised unprecedented amounts of capital from thousands of investors. Baskin and Miranti (1999) note that railway securities became the first widely held industrial investments, creating a model for future corporate financing. The London Stock Exchange, which had previously focused on government bonds, became increasingly dominated by railway shares.
+
+*(Image missing in the Obsidian vault: Manufacturering.png)*
