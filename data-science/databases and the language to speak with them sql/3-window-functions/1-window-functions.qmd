@@ -111,3 +111,43 @@ WHERE
     OR awayteam_id = 8673
 ORDER BY (home_goal + away_goal) DESC;
 ```
+
+## Sliding windows
+
+In addition to calculating rank or aggregate information window functions can also be used to calculate information that changes with each subsequent row in a dataset. For example running totals. It can also be partitioned by one or more columns. 
+
+The general syntax is as follows and the `ROWS BETWEEN` indicates that i plan on slicing information in the window function for each row in the dataset. 
+
+```sql
+ROWS BETWEEN <start> AND <finish>
+``` 
+
+The starting and finishing point of calculation can be specified with different types of keywords including
+
+```sql
+PRECEDING
+FOLLOWING
+UNBOUNDED PRECEDING
+UNBOUNDED FOLLOWING
+CURRENT ROW
+```
+Preceding and following are used to specify the number of rows before or after the current row that i want to include in a calculation. Unbounded tells SQL that i want to use every row since the beginning or end. Finally current row tells SQL to stop at the current row. 
+
+Here is an example of calculating the running total and running average. Here by using the `ROWS BETWEEN` with two different aggregate functions. 
+
+```sql
+SELECT 
+	date,
+	home_goal,
+	away_goal,
+    -- Create a running total and running average of home goals
+    SUM(home_goal) OVER(ORDER BY date 
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
+    AVG(home_goal) OVER(ORDER BY date 
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_avg
+FROM match
+WHERE 
+	hometeam_id = 9908 
+	AND season = '2011/2012';
+```
+
