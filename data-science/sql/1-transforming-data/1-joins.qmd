@@ -1,0 +1,22 @@
+---
+title: "Joins"
+number-sections: false
+---
+
+Performing joins are one of the most common transformations and data manipulation operation. It allows us to combine data in a database.
+
+```sql
+SELECT
+    c.name AS country,
+AVG(CASE WHEN m.season='2013/2014' AND m.home_goal = m.away_goal THEN 1
+WHEN m.season='2013/2014' AND m.home_goal != m.away_goal THEN 0 END) AS ties_2013_2014,
+
+AVG(CASE WHEN m.season='2014/2015' AND m.home_goal = m.away_goal THEN 1
+	WHEN m.season='2014/2015' AND m.home_goal != m.away_goal THEN 0 END) AS ties_2014_2015
+
+FROM country AS c
+LEFT JOIN matches AS m ON c.id = m.country_id
+GROUP BY country;
+```
+
+Joins are good at asking questions such as "What is the total sales per employee?" that means joining sales and employee tables if possible and then grouping by the employee ID.

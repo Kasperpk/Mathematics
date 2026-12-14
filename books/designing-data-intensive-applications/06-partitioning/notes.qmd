@@ -1,0 +1,10 @@
+---
+title: "Partitioning"
+subtitle: "Notes on Kleppmann, *Designing Data-Intensive Applications*, part 2: Distributed data, on partitioning"
+number-sections: false
+review: []
+---
+
+We may store data across multiple nodes (replicas) as we have seen in the previous chapter using leader-follower architectures. A second concept of databases is that of partitioning something which makes room for scalability required for data-intensive applications. Large groups of data (datasets) can be split across multiple physical disks and the data can be queried again splitting the task across multiple processors in a data center.
+
+Typically partitioning is combined with replication where each partition is stored on multiple nodes. That means each record belongs to exactly one partition but can be stored across multiple nodes mostly because we want fault tolerance.

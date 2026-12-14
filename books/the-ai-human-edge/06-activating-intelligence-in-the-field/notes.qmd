@@ -1,0 +1,18 @@
+---
+title: "Activating intelligence in the field"
+subtitle: "Notes on chapter 6 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+Together, these layers drive more consistent player performance and overall team success through faster decision-making, more trusted recommendations, and more innovative resource utilization. This isn’t analytics as we’ve known it. This is analytics as a compounding asset. A system that improves with every decision, every rep, every cycle. The shift is clear: From dashboards to dialogue. From reports to real-time. From point-in-time accuracy to continuous learning. The next wave of advantage—and the AI-Human Edge—will not come from knowing more. It will come from learning faster and adapting smarter. Welcome to the next-gen playbook. One that talks back, learns fast, and helps you win when it matters most.
+
+**Chapter 6 Game Plan**: Activating Intelligence In the Field Here’s your 5-step game plan for transforming enabling technologies into an integrated, learning-ready system:
+
+* Step 1—Prioritize One High-Impact Use Case Focus on a single decision domain—like practice planning, substitutions, NIL offers, or recovery monitoring—where smarter tech alignment could yield immediate benefits. **Action**: Select one area where better intelligence could improve performance, trust, or speed.
+
+* Step 2—Match the Right Technologies to the Use Case Link the enabling technologies (EPMs, ELMs, sensors, Reinforcement Learning, Causal AI) that best support your chosen priority. **Action**: For your selected area, identify 2-3 tech components that could amplify decision quality and learning velocity.
+
+* Step 3—Build a Cross-Functional Feedback Loop Ensure that coaching, analytics, training, and recruiting teams share not only data but also outcomes and observations.  **Action**: Set up a recurring review (weekly, per game, or cycle) to log decisions made, system outputs used, and lessons learned.
+
+* Step 4—Translate Model Output into Usable Guidance If people can’t understand it, they won’t use it. Wrap predictive scores in ELM-style explainability or visual cues tailored to coaches, players, and staff.

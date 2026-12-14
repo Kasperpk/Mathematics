@@ -1,0 +1,14 @@
+---
+title: "Conclusions"
+subtitle: "Notes on chapter 13 of Anderson, *Creating a Data-Driven Organization*"
+number-sections: false
+review: []
+---
+
+Anderson sums up the points of what it will mean to be data-driven. He writes that "data-driven isen't about one particular thing. Instead as i have argued, it touches upon the whole analytics value chain, indeed the whole organization." (p.350) What Anderson alludes to here is that multiple components needs to function such as those captured in the data-driven operating models. You need data of high quality that is a foundation. You need capabilities in terms of the right organizational design with teams that are trained to make good use of data and processes that ensures consistency and productivity. The organization should adopt the mindsets of the learning organization and continiously experiment - take the IT hat of and become proactive in making moves with data, that propells the business forward. This is something that puts technical people out of the comfort zone but is very needed.
+
+![](images/data-driven-organization.png)
+
+A well designed organization has typically some form of federated or shared model that allows data to be shared and embedded with business units, thus empowering them to be data-driven which might require mentorship, support, standards and a clear path. Some people will produce quality work that helps the business run and manage their operations of dat, while others are forward-looking at a more strategic level. The final layer is where the culture sits and it's part of succeding with data. Organizations that apply best practices to these areas have a solid base for succeeding with analytics. This requires work, hard work but the benefits can be immense so go ahead, work on it early and often. Become data--driven.
+
+Having the right tools and culture in place means that people who join the organization can make an impact. The data scientist have the tools he or she need and other people are asking for their work because they want to use it for experimentation and getting insights.

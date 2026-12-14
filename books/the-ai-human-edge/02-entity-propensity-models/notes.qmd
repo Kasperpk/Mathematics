@@ -1,0 +1,55 @@
+---
+title: "Entity propensity models quantifying cause and effect"
+subtitle: "Notes on chapter 2 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+Some managers or business people may say that "we have an overabundance of data, but no insights about what we should do" (p. 79)
+
+We've seen his idea of nanoeconomics and capturing contextual data about entities at at very low level of detail. We can use that data intelligently as it captures each new interaction which we can use feedback of to adjust behavior. Over time we may come to understand real causal relationships at a much more nuanced and detailed level than before. This is what the Entity propensity model aims to do by modeling, optimizing, learning and adapting at the level of individual entities (e.g., players, coaches, doctors, engineers, programemrs, technicans). We may begin to understand the causal model offered by this data to make interventions and decision optimization and we can make **predictions** that alter moment-to-moment basis and in very nuanced ways.
+
+So wht causal models help do is understand how the world works and how for example we can manipulate training loads, treat customers, make our days better, make stocks increase and all these important things.
+
+![](images/causal-models-versus-predictive-models.png)
+
+We built a knowledge graph about individual entities so the models can adapt and learn as conditions evolve. These knowledge graphs in some way "underpin" the entity propensity models as Schmarzo writes. It tries to figure out how everything about certain entities are connected in the real world and how that may produce data we can collect and encode to provide the context we need for predictive and causal models.
+
+A high-quality EPM improves with every new piece of information and it has five core components. Here is an anatomy of an EPM.
+
+![](images/the-anatomy-of-the-epm.png)
+
+**EPM design canvas**\
+Most of the time the most powerful analytics come from the question "What data and information is needed in this system to provide more optimal outcomes?" Think back to the dutch experiment with households getting access to their energy consumption data. That data for sure was important. Schmarzo shows an example of an entity-propensity model (EPM) desing canvas in the scenario of sports where the entity is a single player here Mike Trout.
+
+![](images/entity-propensity-model.png)
+
+Here we have a specific entity which is Mike Trout. we also see a collection of different data sources and inputs about that entity these. We may have to create these data sources ourselves and be creative in finding them as each provide richness to our context and explanability of causal outcomes. Then we have propensity scores which are some "predictions about that specific entity which are of importance". So what are important things to score about an entity is obviously one of the decision to make. Sometimes it might be a single score, sometimes it might be multiple scores which then get's averaged into a total score. For a football player it may be training score, speed score, dribling score, passing score, game iq score, mentality score and so on. These scores are defined in brainstorming session of scores and features in Schmarzo's Thinking like a data scientist methodology.
+
+These scores can show for example what things to work on for specific entities.
+
+Here is the general entity propensity model architecture.
+
+![](images/epm-architecture.png)
+
+**Integrating entity-propensity into data and analytics tech stacks**\
+We may ask how this can be integrated into a data and IT infrastructure of a company. This can be seen below where we have data sources and then some modeling activities where we built the knowledge graph and how things need to be puzzled together before then extracting data into data platforms.
+
+It's at the data source and data generation level we can get creative as we try to built the *digital twin* - the living replica that mirrors the real world which we can collect data on and use that to monitor important stocks and built a learning system. Here we use historical and contextual performance data, in-game contextual signals, IoT-Enabled wearables & smart equipment, robotic precisions and controlled simulations.
+
+![](images/the-human-ai-edge.png)
+
+We're then doing the analytics this data that has been transformed, curated and integrated. AI agents and applications can tap into it for feedback and adaptions which we can use to constantly improve and adjust behaviors and answer questions at all sorts of levels.
+
+**key insight** the quality of the learning loops we create depends on the quality of the data collected. It's the "right mix of sensors, video systems, GenAI annotaton, contextual metadata - is the gateway to meaningful learning" (p.336) What Schmarzo says here is that when we develop the data foundation for our learning systems we should collect as much as possible which is relevant and be creative in how we are going to get exactly those important stocks we want in our system. This requires continious feedback and development.
+
+"Tracking only a few metrics or relying on outdated tools - you'll miss key drivers of performance and context. This creates blind spots where problems can grow unnoticed or successes go unrecognized" (p. 345)
+
+If something is not captured it cannot be improved that is why we create context and become creative in ways of capturing data.
+
+![](images/capturing-context-and-information-to-learning.png)
+
+To fit EPM's in to analytics and data stacks we have to understand the whole system of how we collect, combine and analyse the data in the final end, but that is true for any data project.
+
+**Answering different levels of questions with data**\
+Analytically we can use this data at different levels of decisions or granularity. Some data is specific to individual trainings and can help guide each moment-to-moment. Other data is used to make more long-term planning decisions for example evaluate players or coaches monthly or weekly. That's why the EPM can be reused across multiple use cases and provide exceptional economics. Schmarzo writes "By clearly defining and aligning EPM scores with these distinct emporal horizons, your analytics system becomes more precise, actionable, and contextual relevant."

@@ -1,0 +1,135 @@
+---
+title: "SQL The language of data"
+number-sections: false
+---
+
+The most foundational *mechanisms* for working with data is through structured query langauge. This is a language which first was introduced in the 1970s. It was replacing existing methods of accessing data which allowed the user to access many records in a single command. It's invention originates based on relational algebra and tuple relational calculus (wikipedia) and is primarily used to manage data in relational database management systems (RDBMS) which was introduced concurrently.
+
+To this day SQL remains the standard way of *talking* to or accessing data in databases. In a course on DataCamp i saw the following quote "*In the real world, every SQL query starts with a business question. Then it is up to you to decide how to write the query that answers the question.*"\
+It's therefore seen as a core skill for anyone who works professionally with data. That's why i introduce it here and use this page as a documentation for learnings and insights.
+
+The SQL language is somewhat intuitive atleast with simple queries it makes sense that you are trying to select some data from certain objects in a database. You can then filter and order for example to get specific information out. Here is an example where you might want to see the shortest duration in a movie database.
+
+```sql
+SELECT duration AS shortest_film
+FROM films
+ORDER BY duration
+LIMIT 1
+```
+
+Another example here is using the *WHERE* clause which again is quite intuitive almost like you would say it in plain english if you want to select certain objects.
+
+```sql
+SELECT AVG(gross) AS avg_gross_A
+FROM films
+WHERE title LIKE 'A%'
+```
+
+The number of possible operations put into the SQL language makes it so that any kind of *query* or question you can imagine is possible to write. The *ORDER BY* keyword also makes intuitive sense that you want your results in a ordered fashion.
+
+Here is an example of a query that asks for the certification, release year and title from the films object and then ordered by certification and then the highest release year.
+
+```sql
+SELECT certification, release_year, title
+FROM films
+ORDER BY certification, release_year DESC
+```
+
+Another example from is from the DataCamp course i have followed. Here we start with the business questions. *Which release year has the most language diversity*?
+
+```sql
+SELECT release_year, COUNT(DISTINCT(language)) AS distinct_languages
+FROM films
+GROUP BY release_year
+ORDER BY 2 DESC
+```
+
+## Order of execution
+
+The order of execution behind a *SQL* query is useful to understand. Let's look at a query here below.
+
+```sql
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+WHERE active = 1
+GROUP BY department
+HAVING COUNT(*) > 2
+ORDER BY employee_count DESC
+LIMIT 2;
+```
+
+The first thing that happens is the *FROM* clause loads data in to memory from the employees table. Then the *WHERE* clause filters on the rows where active = 1 keeping only active employees. The next step is *GROUP BY* which groups the filtered rows. The fourth step is the *HAVING* clause that keeps only those deparments with more than 2 employees. Then the *SELECT* clause selects the department name and the count of employees in each retained group. The next step is the *ORDER BY* clause which sorts the result set by *employee_count* which it can use because it comes after the select. Finally there is the *LIMIT* clause that returns only  the first two rows from the sorted result set.
+
+### Working with relational data
+
+As mentioned SQL emerged as the way of accessing data in relational databases. In a relational database data is organized into tables or relations in a normalized way. The relationship between tables can have different cardinality.
+
+* One-to-Many: The most common relationship where one record in one table can be associated with many records in another table.
+* One-to-One: A unique pairing between records in one table and another.
+* Many-to-Many: Where a record can match multiple tables in another table and the record from that table can match many records in the other table as well.
+
+Using SQL we can work with this relational data using *JOIN* operations. Here we can see the result of common joins.
+
+![](images/common-joins.png)
+
+Here are some examples of a query. Here we select region from the countries table, and the average GDP pr capita from the economies table. This is because the two tables both have country codes meaning we can link the tables. Then we group by region to get an average GDP per capitay per region in the year 2010.
+
+```sql
+SELECT region, AVG(gdp_percapita)
+FROM countries AS c
+LEFT JOIN economies AS e
+USING(code)
+WHERE year = 2010
+GROUP BY region;
+```
+
+We can adjust the query to answer another question. Here we select the same fields. We are looking for the average GDP per capitay by region in 2010. We then order the results to see the highest GDP per capita and only the 19 first rows.
+
+```sql
+SELECT region, AVG(gdp_percapita) AS avg_gdp
+FROM countries AS c
+LEFT JOIN economies AS e
+USING(code)
+WHERE year = 2010
+GROUP BY region
+ORDER BY AVG(gdp_percapita) DESC
+LIMIT 10
+```
+
+*Fun fact*: If you change the order of tables joined you can produce the equivalent result swapping out RIGHT and LEFT joins.
+
+A join type we haven't discussed yet is the *CROSS JOIN*. This is an interesting join type which creates all possible combinations of two tables.
+
+![](images/cross-join.png)
+
+Here is an example of that. ID 1 gets a pair with every single record (A,B,C) in the other table and the same happens for ID 2 and 3. In a datawarehouse this can be a useful operation to make. For example if we want to create a dimension that has to combine different possibilities.
+
+I've seen this being useful on several occasions.
+
+Another useful concept available in SQL for data warehouse development is *Set operations* such as *UNION*  and the *INTERSECT* operator. It's a set operation where we combine the records from one object with that of another. To accomplish that the two objects must have the same structure that is field names and data types.
+
+```sql
+SELECT *
+FROM economies2015
+UNION
+SELECT *
+FROM economies2019
+ORDER BY code, year;
+```
+
+This is useful for many purposes. For example when we have data from several systems which fits into the same table which both can be master and transactional data.
+
+Another set operation is the *EXCEPT* operator which returns only rows in the first table which are not in the second table. It's similar to making anti joins. Here is an example of finding all the cities which name does equal to a country name.
+
+```sql
+SELECT name
+FROM cities
+EXCEPT
+Select name
+FROM countries
+ORDER BY name;
+```
+
+In the next sections we will see how SQL can be used in various ways to manipulate and work with data in relational databases.
+
+[SQL - Wikipedia](https://en.wikipedia.org/wiki/SQL)

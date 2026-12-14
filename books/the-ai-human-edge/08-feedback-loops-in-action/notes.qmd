@@ -1,0 +1,55 @@
+---
+title: "Feedback loops in action"
+subtitle: "Notes on chapter 8 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+The previous chapter focused on the **how** by offering a reuseable pattern for how to go about designing and crafting these AI-Human-Edge systems. In this section we focus on something important namely the **operationalization** of putting these systems to use, because to benefit from it we need to use these systems actively "to evolve them continiously through observability, feedback and adaptation" (p. 333).
+
+**Key insight** anticipation is one of the goals with these learning systems. Instead of just looking retrospectively we try to anticipate so we can avoid certain things and already be prepared. This capability is integrated into the system through the UEX which need to not only deliver answers but must learn and evolve through experience. Then it becomes a continious dialog between human intuition and machines.
+
+I've used this sketch before but it's worth putting here again. We gain insights from the stocks we measure, we analyse it and adjust our behavior to adjust inflows/outflows and then recieve input again. Building the systems that Schmarzo introduces here this loop is so important, it has to be operationalized so improvements and learning is embedded.
+
+![](images/experimenting-testing-and-feedback-loops.svg){fig-alt="Sketch"}
+
+We need to retrain the model continiously update it with new information making it a bayesian thinker. Likewise there should be room for human reflection to dominate the model.
+
+There is a few challenges of making this operational. First of all the
+
+1) Touchpoints and measurements should naturally be embedded into the systems without friction
+2) Building the systems so that the right stakeholders recieve the right inputs at the right time, so they get instant feedback and can use that intelligently to anticipate and drive decisions.
+3) Make it intuitive and straightforward to use
+
+The data collection and use should not disturb or be annoying because then it will be skipped. That's also why for example i don't always fill out my deep work or time registration, it's too clunky and so a very important part is to make it seamless and frictionless.
+
+Secondly we need to build the systems so the right stakeholders recieve the right inputs as the right time. This means when we are in the day-to-day i get instant feedback on my deep work level and what i should do that day to make it as productive as possible, with the help of AI (anticipation and not retrospection). Speak the users language and be available when needed.
+
+Really make it easy and intuitive to use otherwise it's not going to be and things would be built for no reason. There needs to be **trust** which is very important and that comes through explanability and trust. We have to spend adequate time sourcing high-quality data and building the DAG in the right manner as well as continiously updating it.
+
+**key insight** this chapter is closely related to the learning organization, a book i have also been reading lately.
+
+Here is a plan for making the feedback loops operational based on the EPM and ELM.
+
+Step 1—Identify High-Impact Decisions\
+Start with the moments that matter most—lineup calls, in-game tactical shifts, player development choices. These are your leverage points. If feedback isn’t improving these decisions, it’s not doing its job.
+
+*Action*: What are the 5-10 decisions that, if improved even slightly, could change the course of your season or campaign?
+
+Step 2—Define What Success Looks Like Avoid vague goals. Anchor your feedback system to metrics that track both process (e.g., defensive rotation speed, recovery rate) and outcomes (e.g., win probability, injury reduction). Use a healthy mix of leading indicators (early warning signs) and lagging indicators (results).
+
+*Action*: Start with metrics that the team already trusts to build credibility and early traction.\
+Highly successfull and quality solutions that make massive difference for the clients success and ability to reach their strategic goals.
+
+Step 3—Instrument for Invisible Capture Design data capture to be frictionless, ambient, and accurate. Use wearables, spatial tracking, video analytics, and even voice annotation to observe without interrupting. High observation fidelity begins with instrumentation that blends seamlessly into the background.\
+*Action*: If it slows down the team, it’s not game-ready.\
+Observe our solutions and upload them to a place where we can get feedback on them continiously and then evolve them.
+
+Step 4—Integrate Human Insight\
+Data alone doesn’t tell the whole story. Build in opportunities for coaches, analysts, and players to provide real-time input, corrections, explanations, and exceptions. These human signals give the system context, enabling prediction to evolve into learning.\
+*Action*: Create simple ways for people to engage with the system. The faster you build trust, the quicker your loop improves.
+
+Make it so that people can go into the group of solutions and search for exactly what they are looking for both in terms of
+
+Step 5—Update and Retrain Continuously Feedback loops stagnate if they don’t evolve. Treat every practice block, game sequence, or post-match debrief as a new opportunity for learning. Show how the system improves over time, so people trust it more with each use.\
+*Action*: Make learning visible. If the system’s not adapting, the team will start ignoring it. This Game Plan should feel like a coach’s clipboard for analytics—quick to reference, directly tied to outcomes, and fully integrated into how your team operates. The loop doesn’t replace intuition—it supercharges it. In high-performance environments, the faster you learn, the quicker you win.

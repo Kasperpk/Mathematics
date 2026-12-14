@@ -1,0 +1,47 @@
+---
+title: "Encoding and evolving"
+subtitle: "Notes on Kleppmann, *Designing Data-Intensive Applications*, part 1: Foundations of data systems"
+number-sections: false
+review: []
+---
+
+**Changing systems**\
+One of the great abilities or characteristics of a well-functioning system is its ability to self-organize, evolve and learn over time. That is true for data base systems and the applications they support also. Requirements change, new products are launched and business reality change. In database new columns are added, fields are remove, renamed or change type. Therefore we need systems that can adapt to that environment.
+
+**What change means to data systems**\
+In relational databases there is often a fixed structure of columns and data types which we call a schema which is assumed. The schema can be updated but at a single point in time there will only be one schema. Some databases are "schemaless" which means that it does not enforce a schema and the database can hold a mixture of older and newer data formats written at different times.
+
+Data is often held in two representations one in the RAM which keeps data as abstract data structures such as objects, lists, structs, arrays, hash tables and so on. When programs then are running they use these for accomplishing the indented use of a program. Now when we want to persist data we need to write it down as a file on our local machine or to a server such as a relational database. When this has to happen the data the program has to **encode** the output of some program into a format that can be persisted which is a sequences of bytes that are
+
+- Written to disk
+- Sent over the network
+- Stored in Kafka
+- Exchanged between microservices
+- Saved in a DB
+
+That encoding defines:
+
+- How big it is
+- How fast it is to parse
+- Whether old/new systems can still read it
+- How painful schema changes will be
+
+Bad choices here = brittle pipelines, breaking consumers, nightmare migrations.
+
+Good encoding formats **support this explicitly** by ensuring backward capability and forward capability when old data is still stored in the system and different consumers may be on different versions
+
+When we write programins, programming languages come with built-in support for serializing or encoding in-memory objects into byte sequences however it's generally a bad idea to use these built-in encodings. It's better to use more standardized encodings such as JSON, CSV and XML which are good formats for APIs and logs for example. Avro is another encoding approach which uses a binary encoding format which often can take up even less space than formats like JSON, CSV and XML. Here is an example of how a binary encoding algorithm like Thrift BinaryProtocol would encode data.
+
+![](images/binary-encoding.png)
+
+Avro uses a special trick of having a writer schema and a reader schema which when reading resolves differences automatically.
+
+## Modes of dataflow
+
+There are many ways which data can flow from one process to another and as we have seen when that happens the data needs to be encoded. In this section we will look closer at some common ways data flows namely via databases, via service calls or via asynchronous message passing.
+
+**Dataflow in databases**\
+In a database, the process that writes to the database encodes (go from data structures in memory to sequence of bytes in a file) the data, and the process that reads from the database decodes it. Often it is possible that several processes can be accessing a database at the same time. It may be different applications or services or they may simply be several instances of the same service.
+
+**Dataflow through services: REST and RPC**\
+When data is communicated over a network then this can be done in a few different ways. One way is the client-server approach also known as API which let's the client connect to the servers to make requests to that API. In general that is how the web works where clients our web browser is requesting some web server, making the GET requet to download HTML, CSS, Javascript and images and also make post request to submit data to the server. There are standardized protocols that facilitate this communication (HTTP, URLs, SSL/TLS, HTML etc) which form a hierachy of protocols. Since these are standards that any web developer usually use, then you can access any website from any browser. Downloaded apps for phone or desktop also can function as clients. Servers themselves can also be clients for another service, for example a typical web app server acts as client to a database. This allows making modules or microservices that talk to eachother and the core idea behind Bezos API mandate. By making things modular it's easier to switch out components and have teams that can make releases without much coordination. WHen the protocol uses for communcation is HTTP we call it a *web service* and there are two popular approaches REST and SOAP. REST is a design philosophy that builds upon the principles of HTTP. It emphasizes simple data formats, using URLs for identifying resources and using HTTP features for cache control, authentication and content type negotiation.

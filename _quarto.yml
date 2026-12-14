@@ -11,6 +11,7 @@ project:
     - "mathematics/**/*.qmd"
     - "mathematics/**/*.ipynb"
     - "philosophy-and-logic/**/*.qmd"
+    - "data-science/**/*.qmd"
     - "books/**/*.qmd"
     - "books/**/*.ipynb"
     - "books/**/*.md"
@@ -34,6 +35,8 @@ website:
         href: mathematics/index.qmd
       - text: "Philosophy and logic"
         href: philosophy-and-logic/index.qmd
+      - text: "Data science"
+        href: data-science/index.qmd
       - text: "Books"
         href: books/index.qmd
       - text: "Writing"
@@ -71,6 +74,58 @@ website:
         - section: "Subjects"
           contents:
             - philosophy-and-logic/decision-making/index.qmd
+
+    - id: data-science
+      title: "Data science"
+      style: floating
+      collapse-level: 2
+      contents:
+        - text: "Overview"
+          href: data-science/index.qmd
+        - section: "The science of data"
+          href: data-science/the-science-of-data/index.qmd
+          contents:
+            - text: "Raw materials to finished goods"
+              href: data-science/the-science-of-data/raw-materials-to-finished-goods.qmd
+            - text: "Specialization in knowledge factories"
+              href: data-science/the-science-of-data/specialization-in-knowledge-factories.qmd
+            - text: "Knowledge and data centric factories"
+              href: data-science/the-science-of-data/knowledge-and-data-centric-factories.qmd
+            - text: "Data flow"
+              href: data-science/the-science-of-data/data-flow.qmd
+            - text: "Medallion architectures in practice at Data lab: laying the groundwork"
+              href: data-science/the-science-of-data/medallion-architectures-in-practice-at-data-lab.qmd
+            - text: "Sketches"
+              href: data-science/the-science-of-data/sketches.qmd
+        - section: "SQL"
+          href: data-science/sql/index.qmd
+          contents:
+            - section: "Foundations"
+              contents:
+                - text: "SQL The language of data"
+                  href: data-science/sql/0-foundations/1-sql-the-language-of-data.qmd
+            - section: "Transforming data"
+              contents:
+                - text: "Joins"
+                  href: data-science/sql/1-transforming-data/1-joins.qmd
+                - text: "Creating new columns"
+                  href: data-science/sql/1-transforming-data/2-creating-new-columns.qmd
+            - section: "Advanced SQL"
+              contents:
+                - text: "Subqueries"
+                  href: data-science/sql/2-advanced-sql/1-subqueries.qmd
+                - text: "Nested subqueries"
+                  href: data-science/sql/2-advanced-sql/2-nested-subqueries.qmd
+                - text: "Correlated subqueries"
+                  href: data-science/sql/2-advanced-sql/3-correlated-subqueries.qmd
+                - text: "Common table expressions"
+                  href: data-science/sql/2-advanced-sql/4-common-table-expressions.qmd
+                - text: "When to use what"
+                  href: data-science/sql/2-advanced-sql/5-when-to-use-what.qmd
+            - section: "Window functions"
+              contents:
+                - text: "Window functions"
+                  href: data-science/sql/3-window-functions/1-window-functions.qmd
 
     - id: books
       title: "Books"
@@ -158,6 +213,74 @@ website:
           contents:
             - text: "Numbers, sets and functions"
               href: books/mathematical-thinking/numbers-sets-and-functions.md
+        - section: "Schmarzo, The AI-Human Edge"
+          href: books/the-ai-human-edge/index.qmd
+          contents:
+            - text: "Empowering humans with AI in the middle"
+              href: books/the-ai-human-edge/00-empowering-humans-with-ai-in-the-middle/notes.qmd
+            - text: "1 From moneyball to AI-Human edge"
+              href: books/the-ai-human-edge/01-from-moneyball-to-ai-human-edge/notes.qmd
+            - text: "2 Entity propensity models quantifying cause and effect"
+              href: books/the-ai-human-edge/02-entity-propensity-models/notes.qmd
+            - text: "3 Given the model a voice - introducing entity language models"
+              href: books/the-ai-human-edge/03-entity-language-models/notes.qmd
+            - text: "4 The architecture of intelligence systems"
+              href: books/the-ai-human-edge/04-the-architecture-of-intelligence-systems/notes.qmd
+            - text: "5 The causal core - moving from prediction to understanding"
+              href: books/the-ai-human-edge/05-the-causal-core/notes.qmd
+            - text: "6 Activating intelligence in the field"
+              href: books/the-ai-human-edge/06-activating-intelligence-in-the-field/notes.qmd
+            - text: "7 Thinking like a data scientist - empowering the AI Engineer inside us"
+              href: books/the-ai-human-edge/07-thinking-like-a-data-scientist/notes.qmd
+            - text: "8 Feedback loops in action"
+              href: books/the-ai-human-edge/08-feedback-loops-in-action/notes.qmd
+            - text: "9 Delivering the real-time coaching mentoring edge"
+              href: books/the-ai-human-edge/09-the-real-time-coaching-mentoring-edge/notes.qmd
+            - text: "10 Building an adaptive organization"
+              href: books/the-ai-human-edge/10-building-an-adaptive-organization/notes.qmd
+            - text: "11 Beyond the arena - Unleashing human potential"
+              href: books/the-ai-human-edge/11-beyond-the-arena/notes.qmd
+            - text: "13 Creating your own digital assitant"
+              href: books/the-ai-human-edge/13-creating-your-own-digital-assistant/notes.qmd
+        - section: "Anderson, Creating a Data-Driven Organization"
+          href: books/creating-a-data-driven-organization/index.qmd
+          contents:
+            - text: "3 Data collection"
+              href: books/creating-a-data-driven-organization/03-data-collection/notes.qmd
+            - text: "10 Data-driven culture"
+              href: books/creating-a-data-driven-organization/10-data-driven-culture/notes.qmd
+            - text: "11 The data-driven C-Suite"
+              href: books/creating-a-data-driven-organization/11-the-data-driven-c-suite/notes.qmd
+            - text: "13 Conclusions"
+              href: books/creating-a-data-driven-organization/13-conclusions/notes.qmd
+        - section: "Kleppmann, Designing Data-Intensive Applications"
+          href: books/designing-data-intensive-applications/index.qmd
+          contents:
+            - text: "Reliable, Scaleable, and Maintable applications"
+              href: books/designing-data-intensive-applications/01-reliable-scalable-and-maintainable-applications/notes.qmd
+            - text: "Encoding and evolving"
+              href: books/designing-data-intensive-applications/04-encoding-and-evolving/notes.qmd
+            - text: "Leaders and followers"
+              href: books/designing-data-intensive-applications/05-replication/notes.qmd
+            - text: "Partitioning"
+              href: books/designing-data-intensive-applications/06-partitioning/notes.qmd
+        - section: "Strengholt, Building Medallion Architectures"
+          href: books/building-medallion-architectures/index.qmd
+          contents:
+            - text: "1 Laying the groundwork"
+              href: books/building-medallion-architectures/01-laying-the-groundwork/notes.qmd
+            - text: "2 The evolution of data architecture"
+              href: books/building-medallion-architectures/02-the-evolution-of-data-architecture/notes.qmd
+            - text: "3 Demystifying the medallion architecture"
+              href: books/building-medallion-architectures/03-demystifying-the-medallion-architecture/notes.qmd
+            - text: "4 Building a Medallion Foundation with Microsoft Fabric"
+              href: books/building-medallion-architectures/04-a-medallion-foundation-with-microsoft-fabric/notes.qmd
+            - text: "5 Constructing the Bronze layer"
+              href: books/building-medallion-architectures/05-constructing-the-bronze-layer/notes.qmd
+            - text: "6 Build the silver layer"
+              href: books/building-medallion-architectures/06-build-the-silver-layer/notes.qmd
+            - text: "7 Streamline the gold layer"
+              href: books/building-medallion-architectures/07-streamline-the-gold-layer/notes.qmd
 
     - id: writing
       title: "Writing"

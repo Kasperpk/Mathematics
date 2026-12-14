@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-345.3 -345.2 647.6 272" width="648" height="272">
+<rect x="-345.3" y="-345.2" width="647.6" height="272" fill="#ffffff"/>
+<rect x="-306" y="-240.2" width="163" height="146" rx="32" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-224.5" y="-160.2">Recieve inputs</tspan></text>
+<rect x="-309" y="-325.2" width="571" height="35" rx="8.8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-23.5" y="-300.7">Strategy and management</tspan></text>
+<rect x="-309" y="-282.2" width="575" height="35" rx="8.8" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-21.5" y="-257.7">HR, Sales, Finance and other supporting functions</tspan></text>
+<rect x="-102.5" y="-239.2" width="163" height="146" rx="32" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-21" y="-159.2">Perform tasks</tspan></text>
+<rect x="100.5" y="-239.2" width="163" height="146" rx="32" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="182" y="-159.2">Create output</tspan></text>
+<path d="M-145 -165.2 L-101 -164.2" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-114 -169.3 L-101 -164.2 L-114.3 -159.8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M61 -164.2 L101 -164.2" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M87.8 -169 L101 -164.2 L87.8 -159.5" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

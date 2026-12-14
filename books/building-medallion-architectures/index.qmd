@@ -1,0 +1,20 @@
+---
+title: "Building Medallion Architectures"
+author: "Piethein Strengholt"
+description: "Chapters 1 to 7, as written in Obsidian."
+number-sections: false
+---
+
+| Part | Chapter | Notes |
+|---|---|---|
+| Understanding the medallion framework | 1 Laying the groundwork | [Notes](01-laying-the-groundwork/notes.qmd) |
+| Understanding the medallion framework | 2 The evolution of data architecture | [Notes](02-the-evolution-of-data-architecture/notes.qmd) |
+| Understanding the medallion framework | 3 Demystifying the medallion architecture | [Notes](03-demystifying-the-medallion-architecture/notes.qmd) |
+| Crafting the medallion layers | 4 Building a Medallion Foundation with Microsoft Fabric | [Notes](04-a-medallion-foundation-with-microsoft-fabric/notes.qmd) |
+| Crafting the medallion layers | 5 Constructing the Bronze layer | [Notes](05-constructing-the-bronze-layer/notes.qmd) |
+| Crafting the medallion layers | 6 Build the silver layer | [Notes](06-build-the-silver-layer/notes.qmd) |
+| Crafting the medallion layers | 7 Streamline the gold layer | [Notes](07-streamline-the-gold-layer/notes.qmd) |
+
+The notes were brought over from the Obsidian vault *Data science* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+This book is drawn on in the subject [The science of data](../../data-science/the-science-of-data/index.qmd).

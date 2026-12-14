@@ -1,0 +1,17 @@
+---
+title: "Laying the groundwork"
+subtitle: "Notes on chapter 1 of Strengholt, *Building Medallion Architectures*"
+number-sections: false
+review: []
+---
+
+Before we dive into implementing any architecture the first step is to understand the source systems. The context has a lot to say in how the data processing and movement should be designed.  How many layers of curation should there be, what will happen at each stage and what kind of tools will be used. All of these questions depends on the context such as the financial and human ressources available, the size of the firm and number of source system, the data requirements and so on.
+
+Then comes questions such as do we go with batch or real-time processing? This influence the tools and techniques used for ingestion, transformation and orchestration. For example Spark have **structured streaming** within it's engine which facilitates continious processing of data streams such as from IoT sources, logs and other event based source systems. Another nice feature with spark and delta table is the change data feed. This is a property we can set on any delta table with a command like ALTER TABLE my DeltaTable SET TBLPROPERTIES (delta.enableChangeDataFeed = true). Thirdly CDC or change data capture is also a feature some databases have, which allows you to track the changes that happens in real-time. When discussing real-time data replication, stream processing, and the design of your Bronze layer, nuances come into play. For instance, consider using Microsoft Fabric’s mirroring capability to replicate data in near real time from a cloud native Azure SQL application into the lakehouse.
+
+One architectural decision is to decide whether to have **extra landing zones**. This is a preliminary area where raw data is ingested before it lands in the medallion architecture. There can be many good reasons for this, for example raw data can be unstructured and we want bronze data to be actual tables and so we unpack complex data structures from raw to bronze.
+
+**ETL and orchestration tools**\
+Orchestration is often a undercurrent of the data lifecycle. It's what makes us capable of scheduling and handling dependencies of jobs within the data cycle. There are currently some very popular tools including Apache Airflow, Azure Data Factory and Databricks Auto Loader, Databricks LakeFlow Connect and Databricks Workflows. Besides these there are many third-party tools such as Fivetran, Qlik, StreamSets, Syncsort, Informatica and Stitch. Choice of tools to perform the moving of data and orchestration can affect the entire architecture and what needs to be happening at each layer of the medallion.
+
+When everything comes down to it, the most important thing is to make designs that meets the organization's specific function and non functional requirements.

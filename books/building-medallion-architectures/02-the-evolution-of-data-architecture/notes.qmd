@@ -1,0 +1,68 @@
+---
+title: "The evolution of data architecture"
+subtitle: "Notes on chapter 2 of Strengholt, *Building Medallion Architectures*"
+number-sections: false
+review: []
+---
+
+Data architectures whether accidential or deliberately designed can be thought of as a part of data management. It describes how data is handled from ingestion to transformation,distribution and consumption. There are many factors that impact what architecture businesses end up with such as the existing skills of the workforce, the size of the company, the maturity with IT and digitalization, risk profile, leadership style and so on. However fundamentally the data architecture exists to solve some business problem of putting data to use which often requires solving a series of tasks.
+
+In data management frameworks the emphasiz is one having an oversighting function in data management and governance to oversee the data architecture to make sure it make sense and align with business goals. We may view this completely conceptually as a three-layered architecture as written on page 23.
+
+![](images/data-architecture-components.png)
+
+The first layer is the data providers and very similar to other ways of thinking about the data lifecycle the architecture describes data sources and data generation. The distribution layer is filled with technologies and tools which data teams have to choose between and that can be a complex manourve. There are certain solutions such as databricks and microsoft fabric which helps the users by having everything in one single software as a service that allows you to tackle everything from ingestion, storage, transformation, serving, orchestration, security even governance and data management.
+
+This three-layered architecture includes the metadata and governance layer which for example is omitted in the journey to wisdom drawing from the designing machine learning platforms however it is indeed something that Piethein emphasize.
+
+The three tiered diagram and particularly the distribution layer has evolved into the data platform management system from the traditional data warehouse. Some also call it the modern data stack. The data platform does have to interact with a set of external tools to complete the entire architecture.
+
+**What is a medallion architecture?**\
+A medallion architecture is a data design pattern used to logically organize data, most often in a lakehouse, using three layers for the data platform, with the goal of incrementally and progressively improving the structure and quality of data as it flows through each layer of the data architecture from Bronze -> Silver -> Gold.
+
+The bronze layer stores raw data from various sources in its native structure, serving as historical record and a reliable initial storage. The silver layer refines and standardized raw data for complex analytics through quality checks, standardization, deduplication and other transformations. It acts as a transitional stage for processed, granular data with improved quality and consistency. The gold layer is where data is refined completely with business logic.
+
+![](images/medallion-architecture.png)
+
+**A brief history of data warehouse architecture**\
+The data warehouse came to solve a list of challenges such as the optimization for transactions in OLTP and little opportunity to combine and integrate data well solely using these systems.
+
+**A brief history of data lakes**\
+Around 2000s emerged the idea of the data lake as a new type of storage built around open source software. They introduced a distributed architecture managing vast amounts of data in both unstructured, semi-structured and structured formats. One of the early proposals where built around something called Hadoop clusters with HDFS/Hive tables and the distributed MapReduce engine
+
+![](images/eearly-data-lake-architecture.png)
+
+The MapReduce programming framework and Hadoop distributed file system enables processing of large datasets using distributed algortihms across a cluster. Apache Hive was developed on top of Hadoop as a data warehouse system that offers SQL-like interfaces for querying data stored in HDFS. Hadoop with Hive supports schema-on-read approaches that allow ingesting data without fixed structured. Hadoop is still very important for modern data architectures because many of it's components are still present today. However nowadays Apache Spark is the modern verision of Hadoop.
+
+The Hadoop distributed file system scales horizontally while RDMBS scale vertically. HDFS divide data into large chunks (blocks) which are then distributed and replicated across nodes within a network of computers typically 128 MB or 256 MB in size. If the files are very small and numerous it can take significant time and overhead to read all of them. Since Hadoop is designed for large files a logical grouping that matches that enhances the efficiency of storage and processing.
+
+MapReduce is how the HDFS process data. It's a programming model that process data in parallel across a distributed cluster of computers. There are three phases it uses map, shuffe and reduce.
+
+1. The map phase divides the input data into smaller chunks which are processed in parallel across the nodes in the cluster. If the data is not evenly distributed some nodes can take longer than others reducing overall performance.
+2. In the shuffle phase the output data from the map phase is sorted and partitioned before being transferred to the reduce phase.
+3. In the reduce phase the previously shuffled data is aggregated and further processed in parallel across the nodes in the cluster.
+
+The **Apache Hive** was initially developed by Facebook provides SQL layers over Hadoop enabling users to query and analyze large datasets stored in Hadoop using SQL-like language known as HiveQL. It employes MapReduce as it's underlying execution engine like SparkSQL these days. It stored data in HDFS like data is now stored in abfss which stands for azure blob file system secure. Hive translate HiveQL into MapReduce jobs like Spark translate SparkSQL into Spark jobs then executed on the spark cluster. They read data from the file system, process it and write the output back to the file system which requires significant disk I/O and network data transfer.
+
+The concept of **external** and **internal** tables still remains. In hive a external table links to data stored outside of Hive for example in CSV or Parquet files in HDFS. Hive does not control this data and just provide file access which allows one to query to files by for example mounting the external table. Internal tables on the other hand are managed by Hive or in Databricks by unity catalog. Then there is the **metastore** which also comes from Hive that stored metadata about tables and columns in the HDFS cluster or the Spark cluster. After the MapReduce came the Spark project initiated as a research project in 2009 to explore ways to speed up processing jobs in Hadoop systems.
+
+By 2013, the Spark project, with contributions from over 100 contributors across 30 organizations, had significantly grown in popularity. To ensure its long-term sustainability and vendor independence, the team decided to contribute Spark as open source to the Apache Software Foundation. Accordingly, Spark became Apache Spark: an Apache top-level project. In 2013, the creators of Spark founded a company named Databricks to support and monetize Spark’s rapid growth. Databricks aims to simplify big data processing, making it more accessible to data engineers, data scientists, and business analysts. Following this, the Apache Spark community launched several versions: Spark 1.0 in 2014, Spark 2.0 in 2016, Spark 3,0 in 2020 and spark 4.0 in 2025.\
+Over the years, the pace of cloud adoption accelerated, and cloud-based solutions with decoupled storage and compute gained popularity, leading to the decline of traditional on-premises Hadoop deployments. Today, we can confidently say that Databricks made a smart strategic move.
+
+What does this mean for Hadoop? Has Hadoop become obsolete? No, it’s still alive in the cloud ecosystem, though it has undergone significant changes. Vendors replaced the HDFS with cloud-based object storage services. With object storage, the data blocks of a file are kept together as an object, together with its relevant metadata and a unique identifier. This differs from the HDFS, where data is stored in blocks across different nodes, and a separate metadata service (like the NameNode in the HDFS) tracks the location of these blocks.
+
+The same evolution has happened with Spark. It received many contributions, predominantly from Databricks. Nowadays, it can operate independently in a cluster of virtual machines or within containers managed by Kubernetes. This flexibility means you aren’t tied to a single, massive Hadoop cluster. Instead, you can create multiple Spark clusters, each with its own compute configuration and size. Depending on your needs, these clusters can all interact with the same object storage layer, making Spark both elastic and dynamic. Databricks is the leading force behind Apache Spark’s roadmap and development. It offers a managed platform, whereby users get the full benefits from Spark by not having to learn complex cluster management concepts or perform endless engineering tasks. Instead, users navigate through a user-friendly interface. Companies using Databricks will also benefit from its latest innovations.
+
+Following closely, in 2018, Netflix released Apache Iceberg to tackle performance and complexity issues in large-scale analytics data systems. Iceberg introduced a table format that improved slow operations and error-prone processes, enhancing data handling capabilities. It has gained popularity due to its rich feature set and ability to support Parquet, ORC, and Avro file formats.
+
+In 2019, Databricks launched Delta Lake to further address the challenges in traditional data lakes, such as the lack of transactional guarantees and consistency problems. Delta Lake brought ACID transactions, scalable metadata handling, and unified streaming and batch data processing, all while ensuring data integrity through schema enforcement and evolution. Delta Lake exclusively utilizes the Parquet file format for data storage and employs Snappy as the default compression algorithm.
+
+Delta Lake provides ACID transactions through a transaction log (also known as the DeltaLog). Whenever a user performs an operation to modify a table (such as an insertion, update, or deletion), Delta Lake breaks that operation down into a series of discrete steps composed of one or more of the actions below. Those actions are then recorded in the transaction log as ordered, atomic units known as commits
+
+As Delta Lake made its debut, the lakehouse architecture concept began to gain traction. This innovative model combines the benefits of both data lakes and data warehouses. It allows organizations to operate on a unified data platform, primarily using open source software as its foundation. While the concept of the lakehouse is not inherently tied to any specific technology, the most popular implementations of the lakehouse architecture are built around Apache Spark and Delta Lake. So, Spark delivers the compute for big data processing, while Delta Lake provides an open source storage layer.
+
+![](images/typical-data-lakehouse-architecture.png)
+
+The Medallion architecture, originally coined by Databricks, is not an evolution of any existing architectures. Instead, it is a data design pattern that offers a logical and structured approach to organizing data in a lakehouse. The term derives from its three distinct layers: Bronze, Silver, and Gold, which are user-friendly labels for managing data, similar to layering data in data warehouses or data lakes. The progression from Bronze to Gold signifies not only an improvement in data quality but also in structure and validation.
+
+This gap highlights a broader issue: there is no consensus on the specific roles of each layer, and the terms themselves lack descriptive precision. As we conclude that data modeling remains crucial, it’s clear that while the naming convention offers a starting point, the real challenge lies in its practical application and the variability between theoretical guidance and actual execution, a central topic explored in this book.

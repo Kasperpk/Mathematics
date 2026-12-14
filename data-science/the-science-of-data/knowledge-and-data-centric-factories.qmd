@@ -1,0 +1,55 @@
+---
+title: "Knowledge and data centric factories"
+number-sections: false
+---
+
+**My framework**\
+The knowledge and data centric factory is a combination of different elements and tools. Before any production process is initiated it's wise to spend adequate time designing and exploring what the reality of the needs are.
+
+![](images/the-knowledge-and-data-centric-factory.svg){fig-alt="Sketch"}
+
+## First things first
+
+**Using design thinking, data models, business processes diagrams and systems map, data strategy**\
+In my opinion the most important thing to start from is the innovative and problem-solving mindset oriented towards the business. My framework is one that considers "playing to win, instead of playing not to lose", words which i have loaned from Joe Reis. The figure above showing the data engineering diagram similarly is from Joe's and Matt Housley's fundamentals of data engineering diagram. I have extended the diagram a little bit to include desing thinking, problem solving and tools as these activities goes before any actual implementation and production of data assets.
+
+What's important in this phase is to use tools such as business process diagrams, systems mappings and data models. The attitudes taking here is the curiosity of systems and design thinking thus investigating business systems and talking to people to get rare insights into work systems that perform core activities. We want to find potential gaps, bottleknecks, pain points and missing pieces of information with the open-mind and rethinking mindset characterized by design thinking.
+
+Here we can be inspired by Matthew Benham and FC Midtjylland as they are clear examples of visionaries within this field.
+
+## Checklist questions
+
+**Data management and strategic fit**
+
+- Did we justify the ressource allocation towards this project? Use tools such as business process diagramming, systems mapping and BI personas.
+- How well do we understand what it is the user needs and what deliverables there are?
+- Essentially this comes down to practicing data management, having made throughout requirements gathering making sure we understand the problem and are aligned with business initiatives and strategies. It means spending adequate time in the design and problem solving phase to analyze business systems.
+- Who's responsible for managing and maintaining this solution?
+
+**Data ingestion**
+
+- Is the data generated in good quality? How can we increase the data quality from the origin? What data to we need? Make a data model, make a prototype. What kinds of transformations are needed? Do we need to combine with other data and make measures?
+- Can we readily ingest the data?
+- What is the loading strategy most appropiate?
+- How frequently is data generated in the system?
+- What is the format of the data?
+- Can our storage layer accept the ingested data?
+- What destination do the data have?
+
+**Transformations**
+
+* What kind of transformations are needed? (DAX measures, dimensional models, one-big-table)
+
+**Serving**
+
+- What's the best way to serve the data?
+- One big table, dimensional model, statistical learning, reverse ETL?
+
+**Orchestration and dataOps**
+
+- How can we scale this production to practice good dataops to make testing automatic, parameterize, metadata.
+
+**Security and configurations**
+
+- What about security on access to the data?
+- Are there any setup or configurations that are needed for this production?

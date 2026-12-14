@@ -1,0 +1,19 @@
+---
+title: "Designing Data-Intensive Applications"
+author: "Martin Kleppmann"
+description: "Four notes on parts 1 and 2, as written in Obsidian."
+number-sections: false
+---
+
+| Part | Notes |
+|---|---|
+| 1 Foundations of data systems | [Reliable, Scaleable, and Maintable applications](01-reliable-scalable-and-maintainable-applications/notes.qmd) |
+| 1 Foundations of data systems | [Encoding and evolving](04-encoding-and-evolving/notes.qmd) |
+| 2 Distributed data | [Leaders and followers](05-replication/notes.qmd) |
+| 2 Distributed data | [Partitioning](06-partitioning/notes.qmd) |
+
+The notes were brought over from the Obsidian vault *Data science* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+The vault also held an empty note, not brought over, for: Problems with replication lag (part 2).
+
+This book is drawn on in the subject [The science of data](../../data-science/the-science-of-data/index.qmd).

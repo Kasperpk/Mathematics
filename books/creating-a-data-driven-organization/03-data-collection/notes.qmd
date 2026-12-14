@@ -1,0 +1,43 @@
+---
+title: "Data collection"
+subtitle: "Notes on chapter 3 of Anderson, *Creating a Data-Driven Organization*"
+number-sections: false
+review: []
+---
+
+This chapter is about data sources and data collection which is the oil fields in accordance with the "data is the new oil" analogy. We can also think of it as all the raw materials that go into a production like manufacturing a physical product or a recipe. The previous chapter treated the important topic of data quality a thing that should not be overlooked or recieve unequal attention. That is a thing we also know when it comes cooking a recipe or manufacturing products. The cook can only do so much with bad ingredients.
+
+Data is produced and we can think of it as a byproduct of business operations and activity. However we can also be more strategic around data, making it appear on the balance sheet (at least our own). This is what data-driven companies do as Carl Anderson explains. Data-drivenness means getting serious about data and that means having a "well-though-out data acquisition or provisioning *strategy*". We often hear about the 3 V's of data which are volumne, variety, velocity and sometimes a fourth veracity which describes the ways in which the data landscape has evolved over the years leading to the term big data. A serious data acquisition strategy is driven by a fifth "V", namley value as Anderson describes.
+
+What data sources should we acquire? How should we acquire them? What data sources can we create ourselves? Our data-driven organization is very deliberate and considerate about these types of questions. These are complex questions and the reason why i agree that data management and governance is foundational. It's about looking ahead, looking for dangers, prioritizing limited resources, being innovative and understanding business.
+
+A question that Anderson tries to answer in this chapter is "how do we value a data source?" This is something organizations have struggled with. There are some interesting economics about data, something which Bill Schmarzo is debating in his work. For example in the book *The the Economics of Data, Analytics, and Digital Transformation*.
+
+The first realization is that data is producing value through use and not by collection itself. This seems obvious but still deserves to be restated time and time again. From economic theory we find the concept of supply and demand which describe how the price or value of any good in the market is given by the intersection of supply and demand. To increase the value of data we would have to increaes the demand which for example means increasing the quality of data and it's fit for purpose. A related theory is that of law of diminishing returns which describe how firms produce by combining inputs labour and capital until at some point adding an extra employee or piece of equipment no longer adds excess profits. Schmarzo proposes the idea that data can essentially shifts the production or ecnomic value curve upwards by "doing more with less" which has been the general gains from technological advancement and innovation. This happens when data is "Increasing operational uptime while reducing maintenance costs while improving customer satisfaction while reducing carbon footprint and emissions while increasing employee job satisfaction." (p. 43-44).
+
+The value of data therefore lies within it's quality and fit for purpose towards creating real business value. A third concept which Schmarzo calls the economic multiplier effect that Anderson also brings about in this chapter is this idea of building an entire contextual view by puzzling pieces of data together. This is also the approach Schmarzo relies on when creating his entity propensity models in his more recent work (notes here [2 Entity propensity models quantifying cause and effect](../../the-ai-human-edge/02-entity-propensity-models/notes.qmd)). When we are able to collect more and more data at increasingly granular levels it allows for ever more nuanced and situational awareness you may say. The picture here is from Anderson's book as he writes about colllecting all things and connecting the dots.
+
+![](images/connecting-the-dots-with-data.png)
+
+There are so many ways we can collect data and our imagination can have us create and generate our own data, like Matthew Benham is a good example of.
+
+When it comes to choosing how to build the data foundation there are many considerations like Anderson discusses. For example we could try to prioritize data based on the estimated or expected ROI which depends on several factors. For example if data is truly urgent, critical and have hard deadline, then that should be prioritized first. That could for example be for policitical or law reasons. Our next consideration should probably be some consideration of how data sources can drive innovation and shift production curve upwards, producing more profits and thereby being a valueable asset like any other. That's what we have to focus on doing with the data, making real impact such as optimizing operations, increasing revenue, reducing costs, making new innovations and better offers.
+
+Example questions to consider when evaluating a new data source.
+
+* What is the price of acquiring the data and the systems that produces it?
+* What is the quality of the data?
+* How much innovation and competitive edge does this data source provide? How does it align with business initiatives and goals?
+* How frequently is the data changing and updated? When is the data becoming stale?
+* What ways are there to extract data from the source? Flat files, API, database connection, web scraping?
+* Does it pose any security risks?
+* What is the format that the data source is producing and what is the volume of data generated?
+* How granular is the data capable of producing?
+* How does the data piece together with other?
+* How well document it the data source?
+
+**Estimating the value of a dataset**\
+So what is the ROI of a dataset? In general we might think that more data is better given that we might be able to puzzle more pieces together as a result. However we have to remember that ETL comes at a cost. Anderson mentions a framework from d'Alessandro et al. They tried to make some scientific estimations by making some expected value of their decisions with and without the data. This is a very hard exercise which might require some complex capital budgeting to estimate.
+
+sources:\
+Schmarzo, Bill. _The Economics of Data, Analytics, and Digital Transformation : The Theorems, Laws, and Empowerments to Guide Your Organization's Digital Transformation_, Packt Publishing, Limited, 2020.

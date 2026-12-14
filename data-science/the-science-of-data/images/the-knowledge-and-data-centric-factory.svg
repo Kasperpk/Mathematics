@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-818.4 -291.8 1225.1 397.2" width="1225" height="397">
+<rect x="-818.4" y="-291.8" width="1225.1" height="397.2" fill="#ffffff"/>
+<rect x="-357.6" y="-203" width="144.8" height="120" rx="30" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#ffffff" text-anchor="middle" xml:space="preserve"><tspan x="-285.2" y="-136">Ingestion</tspan></text>
+<rect x="-357.6" y="-203" width="144.8" height="120" rx="30" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<rect x="-206.8" y="-201.4" width="144.8" height="120" rx="30" fill="#d52a2a" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#ffffff" text-anchor="middle" xml:space="preserve"><tspan x="-134.4" y="-146.9">Transformati</tspan><tspan x="-134.4" y="-121.9">on</tspan></text>
+<rect x="-56.4" y="-202.2" width="144.8" height="120" rx="30" fill="#1626a2" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#ffffff" text-anchor="middle" xml:space="preserve"><tspan x="16" y="-135.2">Serving</tspan></text>
+<rect x="-353.2" y="-71.8" width="444" height="47.2" rx="11.8" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-131.2" y="-41.2">Storage</tspan></text>
+<rect x="-556.1" y="-163.4" width="152" height="94.4" rx="23.6" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-480.1" y="-109.2">Generation</tspan></text>
+<rect x="191.4" y="-8.1" width="140" height="80.8" rx="20.2" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="261.4" y="39.3">security</tspan></text>
+<rect x="-409.4" y="-8.2" width="140" height="80.8" rx="20.2" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-339.4" y="39.2">DataOps</tspan></text>
+<rect x="-259" y="-9" width="140" height="80.8" rx="20.2" fill="#96f2d7" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-189" y="25.9">Data</tspan><tspan x="-189" y="50.9">architecture</tspan></text>
+<rect x="-112.6" y="-8.2" width="152" height="77.6" rx="19.4" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-36.6" y="37.6">Orchestration</tspan></text>
+<rect x="47.4" y="-9.8" width="140" height="80.8" rx="20.2" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="117.4" y="25.1">Software</tspan><tspan x="117.4" y="50.1">engineering</tspan></text>
+<rect x="223" y="-263" width="146.4" height="77.6" rx="19.4" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="296.2" y="-229.7">Statistical</tspan><tspan x="296.2" y="-204.7">learning</tspan></text>
+<rect x="223.4" y="-175.8" width="144" height="76.8" rx="19.2" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="295.4" y="-130.4">Analytics</tspan></text>
+<rect x="224.2" y="-96.6" width="145.6" height="76.8" rx="19.2" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="297" y="-51.2">Reverse ETL</tspan></text>
+<path d="M97.4 -194.2 L210.2 -196.6" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M196.9 -201.1 L210.2 -196.6 L197.1 -191.6" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99.2 -136.9 L212 -139.3" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M198.8 -143.8 L212 -139.3 L199 -134.2" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94.4 -86.5 L207.2 -88.9" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M194 -93.4 L207.2 -88.9 L194.2 -83.8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="28" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-145.6" y="-244.5">The knowledge and data centric factory</tspan></text>
+<rect x="-570.1" y="-4.4" width="152" height="77.6" rx="19.4" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-494.1" y="28.9">Data</tspan><tspan x="-494.1" y="53.9">management</tspan></text>
+<path d="M-389.6 -110.7 L-362.2 -111.8" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-375.5 -116.1 L-362.2 -111.8 L-375.1 -106.5" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-576.8 82.8 L386.7 85.4" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-784.1" y="-214.4" width="157.3" height="64.2" rx="16.1" fill="#e7f5ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-705.4" y="-175.3">Design thinking</tspan></text>
+<rect x="-782.2" y="-114.2" width="157.3" height="64.2" rx="16.1" fill="#38d9a9" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-703.5" y="-75.1">Problem solving</tspan></text>
+<rect x="-784.1" y="-5" width="157.3" height="64.2" rx="16.1" fill="#be4bdb" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round"/>
+<text font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#1e1e1e" text-anchor="middle" xml:space="preserve"><tspan x="-705.4" y="34.1">Tools</tspan></text>
+</svg>

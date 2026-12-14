@@ -1,0 +1,12 @@
+---
+title: "The data-driven C-Suite"
+subtitle: "Notes on chapter 11 of Anderson, *Creating a Data-Driven Organization*"
+number-sections: false
+review: []
+---
+
+This chapter brings up the suite of roles that typically are related to managing data in organizations at the C-level. The first one being the CDO which at the heart should "leverage data strategically" (p. 306) The CDO as a role is not particularly well defined and can look very different from one business to another but by and large they are there to define the vision, strategy and direction for which to use data. In this way the CDO has the eye out for business opportunities where data can be an active core component. The CDO plays a role in bridging the gap tbetween the ambitions the organizatons have with data and the current reality by guided the organization through transitions, change management, education and data architecture questions. The CDO shapes the culture, increases the data literacy and move the organization towards higher analytical maturity.
+
+Anderson brings up another role, the CAO which do have a lot of overlaps with the CDO but is particularly focused on the *front-end* of building analytics being cloest to the "analysts, data scientists and other data-related roles" (p. 316). The CAO role could take the responsiblity of creating a center of excellence where analystis and data people across the organization meet, discuss their learnings, mentor and learn from eachother. The CAO will like Bill Schmarzo's work at the edge of using analytics in companies that is understand the idea of putting all the context possible available. The CAO should focus on going the last mile to put data to use and make it available at the times where it's needed the most. The CAO likely has quite a bright future as businesses will need people that keep asking the right questions and use data to build evidence based decision making.
+
+Overall these two roles can be a part of succeeding with data as they take on the high-level overview that helps organization see their work with data as a program that is running long-term and not a single project.

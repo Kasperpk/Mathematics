@@ -1,0 +1,29 @@
+---
+title: "SQL"
+description: "Querying relational data: joins, new columns, subqueries, common table expressions and window functions."
+number-sections: false
+---
+
+Notes on SQL, brought over from the Obsidian vault *Data science* as they were written.
+
+## Pages
+
+- **Foundations**
+  - [SQL The language of data](0-foundations/1-sql-the-language-of-data.qmd)
+- **Transforming data**
+  - [Joins](1-transforming-data/1-joins.qmd)
+  - [Creating new columns](1-transforming-data/2-creating-new-columns.qmd)
+- **Advanced SQL**
+  - [Subqueries](2-advanced-sql/1-subqueries.qmd)
+  - [Nested subqueries](2-advanced-sql/2-nested-subqueries.qmd)
+  - [Correlated subqueries](2-advanced-sql/3-correlated-subqueries.qmd)
+  - [Common table expressions](2-advanced-sql/4-common-table-expressions.qmd)
+  - [When to use what](2-advanced-sql/5-when-to-use-what.qmd)
+- **Window functions**
+  - [Window functions](3-window-functions/1-window-functions.qmd)
+
+The vault also held an empty note, not brought over, for: Summarizing data.
+
+## Open questions
+
+What I do not yet understand goes here.

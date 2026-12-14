@@ -1,0 +1,12 @@
+---
+title: "Data-driven culture"
+subtitle: "Notes on chapter 10 of Anderson, *Creating a Data-Driven Organization*"
+number-sections: false
+review: []
+---
+
+The first parts of this books mentions culture on several occasions and explains how that is one and perhaps the most important component of data-drivenness. Carl Anderson spends the tenth chapter discussing more in-depth what characterize a data-driven culture perspectives which he share with Bill Schmarzo another author i have read works from. What characterize those organizations that both authors call data-drivenness is that they are building countless experiments and with the growth mindset.
+
+![](images/experimenting-testing-and-feedback-loops.svg){fig-alt="Sketch"}
+
+The figure here is a replication from Carl Anderson book chapter 10. It connects back to the feedback loops and systems thinking design that i have studied before and is exactly what data-drivenness is about. Learning continiously through experiments and data scientific approaches.

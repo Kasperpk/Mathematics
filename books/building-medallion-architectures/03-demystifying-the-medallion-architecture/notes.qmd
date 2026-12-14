@@ -1,0 +1,61 @@
+---
+title: "Demystifying the medallion architecture"
+subtitle: "Notes on chapter 3 of Strengholt, *Building Medallion Architectures*"
+number-sections: false
+review: []
+---
+
+What Piethen explains is that often when he talk to organizations about the medallion architecture it brings confusion more than anything else. There are no clear rules on what to do when it comes to ingestion, transformation and moving data across the data cycle. There is as he sais "significant debate about the scope, purpose and best practices for each layer" (p. 95). We can begin by looking at the over-all three layered design which is something i have seen in various forms many times.
+
+![](images/overall-three-layered-design.png)
+
+Each layer here should play it's own part in making the raw data come to the business and do "it's magic" that is help monitor important stocks and making causal and statistical models for prediction and scientific inference. Again that is all we are trying to do, namely what Bill Inmon proposed already in his early books about data warehousing. We need an architecture that can support the building of the corporate information factory or what i call the knowledge and data-centric factory.\
+Peithein emphasize that it's important to view these layers as logical and not physical. That means the bronze layer does not refer to some specific physical implementation, but as a logical layer that could span several physical layers which are related to the idea or concept of being a landing zone.
+
+## **Bronze layer as the initial storage**
+
+The **bronze layer** is the zone where data initially lands. As Piethein writes "it serves as a queryable reservoir for raw data" (p. 98). It means we are storing data in it's original form which means it can become raw materials that has yet to be modified by any transformation process. Sometimes the bronze layer is a single storage other times it's multiple layers which could depend on the complexities of data structures. For example document stores can have data in JSON, CSV and XML formats for which it can make sense to land that data in raw format before it gets then persisted in formats like delta.
+
+One of the decisions at the point of ingestion is the processing pattern where some source system offer full extracts, others incremental or continious streams. For that to be possible the source system must have some way of querying data with some timestamp column. When it then comes to writing the data down again, there are also many different decisions to take. The most simple one is to just overwrite whatever you have at the destination, but most often you will land raw data alongside previously stored data for example by structuring folders according to date of ingestion. Then you can read the data in incrementally according to some watermark and then write it down to delta tables where you can merge, overwrite or  append this newly ingested data to the existing data. Even if this is possible some source systems allow updating values after the fact and so then it has to be optional to full load on such occasions.
+
+The concept of **schema** and it's evolution is something that gets quite a lot of attention from data professionals. New requirements emerge, business change which means new attributes can be added or removed to and from data sources which will also turn up in the data processing at some point. Handling schema evolutions becomes very important and central issue in the data system. The open-source delta storage format have tried to deal with this reality having options such as mergeSchema on writes to delta tables. Sometimes schemas or developments become so large that we cannot elegantly merge them and we may need to overwrite or even create a new data pipeline that lands the data in another location.
+
+In the bronze layer it can also be very important to implement validations which could be in formats, schema and otherwise completeness. This has similarites with six sigma and quality management systems from physical manufacturing systems. In data systems we can use the term DataOps to refer to it and like in physical systems data quality of raw materials is probably the biggest determiner of what value is produced at the final end. Early validation and detection of challenges means we can act early and often to solve the problems. There are tools such as the already built-in default schema enforcement of delta lakes, things like delta live tables, monte carlo data or Ataccama. Finally you can use custom made solutions such as scripts that validate data.
+
+**DataOps, Usage and governance**\
+As mentioned we can use the term dataOps to refer to the concept often applied to physical manufacturing systems which seeks to optimize and control the process. It can include
+
+* Setting up alerts that monitor things like abnormal states like data sizes, pipeline durations and so on.
+
+Again as everything else the most important thing is that decision are there to meet the requirements of the business. The layer is logical and not rigid. There can be more or less layers dependent on the needs of the organization and options for making DataOps practices. So in practice we may have something like this
+
+![](images/bronze-layer-in-practice.png)
+
+## The silver layer
+
+It's important no to rush to the silver layer. We need to take our time to do things right from the start and that begins with the layer just covered. Take the time to validate the data in the bronze layer and otherwise design strong and robust pipelines for that phase. Be deliberate and align the procedure and processes with the needs of the relevant business.
+
+Some typical operations including trimming down raw payloads of data, changing data types, removing duplicates and renaming attributes. While it is always prefered to handle data quality challenges as close to the source as possible it can be necessary to address also at the silver layer. Like in the bronze layer, there are many complex decisions to be made some of which we will explore here.
+
+**Cleaning data activities**\
+We don't have to wait until the final phase to begin performing data cleansing. What kind of cleaning activities do we need to do? Many times the raw data contains many attributes which are not relevant for the analytical purpose. Therefore it makes sense to trim down data payloads at this stage to make it easier to work with later on. It's also here that we being build historical tables where we merge new data instead of just overwriting which we can do in the bronze layer. Source systems namings are also often not particularly helpful to work with analytically and so being able to change the names already here leviates alot of work that otherwise would have to be done at gold layer where we mostly just want to focus on business logic and creating finalized analytical products. We can also use this opportunity to cast data types so that they fit whatever the need is later on. Additionally the author suggest
+
+* Masking sensitive data
+* Anomaly and outlier detection
+* Master data management
+* Standardizing data such as formats for dates
+* Conforming data by for example unioning entity and transaction tables from different databases in the same source system.
+
+Again this is a complex challenge for which there are no completely exhaustive list that can be created. It requires a deep understanding of the data and the business processes that generate the data and will use it later on.
+
+**Designing the Silver Layer's data model**\
+At the silver layer we may start to conform data for example by combining data sources that share they same entities that can be matched. However the author suggest separating this atleast if the data comes from different source systems. If data comes from the same source but different database it may be the best option to conform or harmonize the data. Then there are other debates such as do we want to join data in the silver layer? I remember i've seen it being done in a clean layer which was substage in the gold layer. One can take it a step further and consider things related to creating dimensional models however the author suggest postponing things like creating surrogate keys, slowly changing dimensions or hash keys.
+
+**Automation tasks**\
+As the author points out. "The key to scaleability lies in automating the majority of your tasks". However not all processes and tasks can be automated throughout the ELT process. Typically the bronze and silver activities are general and applies across source systems or at least major types of source systems such as databases and APIs. Metadata driven frameworks are the gold standard for automating processes in data systems. When it comes to deliverying the final products in the gold layer the activities are often very specific and complex and so in that phase detailed tasks replace general ones. There are something that can be reused like a template that dimensions and facts follow so they look alike.
+
+## The gold layer
+
+At the gold layer we catch up where silver data ended. It's a layer that abstracts away the rough cleansing done in the previous steps. That is a good thing becuase it comes with it's own challenges which are great enough.
+
+ This means that the **gold layer** can focus on business logic and have abstracted away much of the rough cleansing. It's at the gold layer the data products begin to take form as various components of the enterprise data are becoming finalized. This is for example where dimensional models are implemented phyiscally and important business logic is defined. This often requires a mixture of very specific tasks related to that area of the business but also some general tasks like handling surrogate keys, primary keys and creating the star schema joins.

@@ -1,0 +1,28 @@
+---
+title: "Delivering the real-time coaching mentoring edge"
+subtitle: "Notes on chapter 9 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+"It's one thing to have great analytics available first thing Monday morning. It's another to have them whispering the right call in your ear on 4th and 3th with 58 seconds left, the championship hanging in the balance, and an exhausted team on the field" (p. 335).
+
+I really like this passage because it is completely correct.
+
+Here is an example from the book of how this systems provides real-time coaching and mentoring which **amplifies human intuition**. I like that idea. I'ts not supposed to be reducing our own intelligence but instead heighten it through the *mentoring* role, so we constantly learn.
+
+![](images/real-time-intelligence-system.png)
+
+This is why we have to focus on the UEX and the experience and make it frictionless. As we can see here the data comes in from the important sources we have and is processed real-time to then be outputtet in a way that makes it integrate frictionless nto the business systems.
+
+![](images/anatomy-of-real-time-decisions-intelligence.png)
+
+There is no doubt that we will see these systems in many facets such as traffic coordinators, customer service, fitness training and much more.
+
+![](images/real-time-intelligence-in-action.png)
+
+Chapter 9 Game Plan: Implementing the Real-Time Coaching Edge Here’s your 5-step game plan for embedding real-time decision intelligence into your coaching workflow:    Step 1—Identify High-Impact Coaching Decisions Start with the game-defining moments—substitutions, timeouts, lineup changes, pinch-hits, or pitch calls. These are your leverage points for in-game analytics.    Action: List the 5-10 decisions per game that would benefit most from real-time decision support.    Step 2—Instrument for Real-Time Awareness
+
+Chapter 9 Game Plan: Implementing the Real-Time Coaching Edge Here’s your 5-step game plan for embedding real-time decision intelligence into your coaching workflow:    Step 1—Identify High-Impact Coaching Decisions Start with the game-defining moments—substitutions, timeouts, lineup changes, pinch-hits, or pitch calls. These are your leverage points for in-game analytics.    Action: List the 5-10 decisions per game that would benefit most from real-time decision support.    Step 2—Instrument for Real-Time Awareness
+
+Adoption lives or dies on trust. Show coaches not just what to do, but why. Include logic previews, override tracking, and postgame review mechanisms to refine cues and increase confidence.    Action: Choose 1-2 cues to pilot and include side-by-side summaries that explain “why now” in plain language.    Step 5—Start Small, Learn Fast Begin with one position group, scenario, or decision type. Use postgame reviews to assess cue accuracy, coach response, and game impact. Let success stories drive broader adoption.    Action: Run a pilot during your next scrimmage or non-conference game—track which cues were accepted, ignored, or overridden—and why. Analytics don’t win games. Decisions do. But more intelligent, faster, more confident decisions? That’s how championships are built.
