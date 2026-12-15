@@ -1,8 +1,11 @@
 project:
   type: website
   output-dir: _site
-  # Rebuilds review.qmd, the review queue, before every render.
-  pre-render: tools/review.py
+  # Before every render: refresh the tables that come from Excel, then rebuild
+  # review.qmd, the review queue.
+  pre-render:
+    - tools/excel.py
+    - tools/review.py
   # Only these become pages. README.md, CLAUDE.md and the templates are left out.
   render:
     - index.qmd

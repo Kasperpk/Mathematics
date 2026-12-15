@@ -14,6 +14,13 @@ quarto preview
 
 A browser tab opens and refreshes each time a file is saved. Leave it running while working.
 
+## Writing view
+
+Notes open in the Visual Editor, which shows headings, tables, maths and pictures formatted while typing.
+
+- `Ctrl+Shift+F4` switches between this view and the plain source.
+- `Ctrl+Shift+K` opens the page as it will look on the site.
+
 ## Where things go
 
 | Kind of thing | Folder | Rule |
@@ -33,6 +40,36 @@ A folder is created only when there is something to put in it, and a page appear
 3. End with a section called *Recall questions*: five to ten questions with the answers folded away.
 4. Add the page to the sidebar in `_quarto.yml` and a row to the book's `index.qmd`.
 5. Put it in the review queue: `python tools/review.py add books/<book>/<chapter>/notes.qmd`
+
+## Adding a drawing
+
+1. In the file explorer, create an empty file `images/<name>.excalidraw.svg` next to the note. It opens as a drawing board.
+2. Draw and save.
+3. Insert it in the note like any other picture: `![Caption](images/<name>.excalidraw.svg)`
+
+To change the drawing later, open the same file again. The picture in the note follows.
+
+## Adding a table from Excel
+
+Calculate in Excel and let the note show the result, so a number is never typed twice.
+
+1. Save the workbook next to the note. The first row of the range becomes the header. Maths such as `$a_1$` can be typed straight into a cell.
+2. In the source view, add a block that names the workbook, the sheet and the range:
+
+   ```
+   ::: {#tbl-loss excel="workbook.xlsx" sheet="Sheet1" range="A1:F3"}
+
+   Caption of the table
+   :::
+   ```
+
+3. Save the note, then press `Ctrl+Shift+B`. The table appears inside the block.
+
+After changing the workbook, save it in Excel and press `Ctrl+Shift+B` again. The tables are also refreshed each time the site is built. Changes typed into the table itself are overwritten, so change the workbook instead.
+
+If a workbook, sheet or result is missing, the update stops and says which note and line to look at.
+
+There is a worked example in [solving a decision problem](philosophy-and-logic/decision-making/3-solving-a-decision-problem.qmd#tbl-loss-s2).
 
 ## Restudying
 
@@ -58,6 +95,8 @@ Link to a specific definition or result in a book instead of copying it: `[text]
 | A reference to it on the same page | `@def-name` |
 | A link to it from another page | `[text](path/to/notes.qmd#def-name)` |
 | A picture | `![Caption](images/file.png)` |
+| A drawing that stays editable | `![Caption](images/name.excalidraw.svg)` |
+| A table from Excel | `::: {#tbl-name excel="workbook.xlsx" sheet="Sheet1" range="A1:F3"}` then the caption and `:::` |
 | A folded answer | `::: {.callout-note collapse="true" title="Question?"}` then the answer and `:::` |
 | Code that runs | a block starting with ```` ```{python} ```` |
 

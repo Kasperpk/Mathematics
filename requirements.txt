@@ -3,6 +3,9 @@ sympy
 matplotlib
 ipykernel
 
+# Excel tables in the notes (tools/excel.py)
+openpyxl
+
 # Verification: executes every notebook and fails on any failed assertion
 pytest
 nbmake

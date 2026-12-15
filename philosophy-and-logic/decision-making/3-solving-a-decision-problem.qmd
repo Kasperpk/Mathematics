@@ -1,0 +1,108 @@
+Now we know that to solve a decision problem in the scientific way requires us to define the model. This means defining
+
+- a set of possible **actions**
+- a set of possible **states of nature**
+- a **loss or regret function**
+- a **criterion** for choosing among strategies (Bayes, minimax, …)
+
+To improve the solution to the decision problem we carefully design experiments. 
+
+Let's go through a couple of examples to put this into action. 
+
+Imagine a company that is currently considering merging with another company. They have two actions 
+
+1. Ask the company if they want to merge in a 50/50 ownership model. 
+2. Don't ask the company to merge and continue with the current corporate strategy.
+
+The possible states of nature we could imagine would be 
+
+1. The merged company brings synergy which means that the company is able to grow steadily. 
+2. The merged company does not bring synergy and instead the merged company is left worse off. 
+
+
+Regret functions. Now in this simplified problem we only have 2 actions and 2 states of nature. The loss for each combination we can define as follows. If the merged company brings synergy where everybody learns and it enables a better product/service for the customers over time then the first action to ask the company is probably best. Say it has a regret of 0. The second action then has perhaps a bit of regret since this synergy was never obtained so it has regret of 2. 
+
+In the other scenario the merged company does not bring synergy and instead the merged company is left worse of. This means that the second action to not ask would probably be best with a regret of 0. The first action is then imagineably the one with a regret say of 3. It's probably a bit higher in regret than the other way around since this would perhaps means relationships are broken. 
+
+We can summarize this in a table 
+
+| $\theta$ / $a$ | $a_1$ | $a_2$ |
+|:--------------:|:-----:|:-----:|
+| $\theta_1$     | 0     | 2     |
+| $\theta_2$     | 3     | 0     |
+
+At this point we have no data to help us decide and so we might fall back to something as simple as minimax which in this case would be $a_2$ because it can at maximum produce a regret of 2. However this is not a very sophisticated way of dealing with the decision problem, although it is the most sophisticated thing we can do with the information we have. 
+
+Now let's instead introduce experiments into the decision problem which is the way scienctist would do in order to make their claims. The question is what kind of experiment could help indicate what the true state of nature here is? A crystal ball would mean the regret would always be 0 which is a 2-point gap from the regret of 2 in the minimax strategy. 
+
+Carefully designing experiments is one of the most important tasks we have as decision theorists. In this example we could imagine that a 2-week trial period could be one. This could be a trial period where the two companies merge and try to see whether it will work out. However this has to be without legally making the takeover, but by trying to invite eachother to meetings and otherwise consider what would it actually mean to merge the two companies. 
+
+Based on this experiment we might find that 
+
+1. $z_1$ the trial period shows promising. Meetings and introducing eachother provides value. 
+2. $z_2$ the trial period does not show anything meaningful. This means meetings don't provide value and otherwise people just run their own show as per usual. 
+
+Now the next thing is to try to understand how this experiment is related to the state of nature. I will assume that the trial period if showing promising is more likely to observe the state of nature $\theta_1$. We have to turn that into some conditional probability because this trial period is unfortunately not a crystal ball. So let's assume that if the state of nature is that the company merge is overall net present positive then we observe $z_1$ 7 out of 10 times or with 70% probability. 
+
+For the $z_2$ i will assume that this will be observed most frequently when the state of nature is that the two companies will not profit from merging. So let's assume that with 65% probability this is observed when the state of nature is $\theta_2$. We can summarize this in the following table. 
+
+| $\theta$ $z$ | $z_1$ | $z_2$ |
+|:--------------:|:-----:|:-----:|
+| $\theta_1$     | 0.7     | 0.3     |
+| $\theta_2$     | 0.35     | 0.65     |
+
+
+With this we can now be abit more sophisticated. We evaluate different strategies where a strategy is a rule for how to act in light of certain observations. With two possible observations and two possible actions this example keeps things quite simple which means it's feasible to evaluate all $m^n = 4$ strategies. 
+
+These strategies are as follows.
+
+1. $s_1$: $a_1$, $a_1$. Here we ignore the data and always choose to go for the merge
+2. $s_2$: $a_1$, $a_2$. Here we choose action $a_1$ if we observe $z_1$ and $a_2$ if we observe $z_2$. 
+3. $s_3$: $a_2$, $a_1$. Here we do the opposite of $s_2$ which might be considered the contrarian strategy.
+4. $s_4$: $a_2$, $a_2$. Here we ignore the data and always choose not to reach out. 
+
+What we can do now is to calculate the action probabilities. First we position ourselves in a state of nature and we ask what is the probability under each strategy that we can take. Consider for example strategy $s_1$. In this strategy we take $a_1$ no matter how the trial period has been. That means the probability of taking this action in each state is 1. 
+
+| State $\theta$ | $L(a_1)$ | $L(a_2)$ |  $P(a_1)$ | $P(a_2)$ | Average loss                                |
+| -------------- | -------- | -------- |  -------- | -------- | -------- | ------------------------------------------- |
+| Successfull merge         | 0       | 2        | 1        | 0        | $1 \times 0 = 0$                            |
+| Unsuccesfull merge         | 3        | 0        | 1      | 0      | $1 \times 3 = 3$ |
+
+This leads to an average loss of 0 and 3. For strategy $s_2$ we have that
+
+::: {#tbl-loss-s2 excel="merger.xlsx" sheet="Average loss" range="A1:F3"}
+
+| State $\theta$     | $L(a_1)$ | $L(a_2)$ | $P(a_1)$ | $P(a_2)$ | Average loss |
+|:------------------:|:--------:|:--------:|:--------:|:--------:|:------------:|
+| Successful merge   | 0        | 2        | 0.7      | 0.3      | 0.6          |
+| Unsuccessful merge | 3        | 0        | 0.35     | 0.65     | 1.05         |
+
+Average loss under strategy $s_2$
+:::
+
+
+| State $\theta$ | $L(a_1)$ | $L(a_2)$ |  $P(a_1)$ | $P(a_2)$ | Average loss                                |
+| -------------- | -------- | -------- |  -------- | -------- | -------- | ------------------------------------------- |
+| Successfull merge         | 0       | 2        | 0.3        | 0.7        | $0.3 \times 0 + 0.7 \times 2 = 1.4$                            |
+| Unsuccesfull merge         | 3        | 0        | 0.65      | 0.35      | $0.65 \times 3 + 0.35 \times 0 = 1.95$ |
+
+
+| State $\theta$ | $L(a_1)$ | $L(a_2)$ |  $P(a_1)$ | $P(a_2)$ | Average loss                                |
+| -------------- | -------- | -------- |  -------- | -------- | -------- | ------------------------------------------- |
+| Successfull merge         | 0       | 2        | 0        | 1        | $0 \times 0 + 1 \times 2 = 2.4$                            |
+| Unsuccesfull merge         | 3        | 0        | 0      | 1      | $0 \times 3 + 1 \times 0 = 0$ |
+
+
+We can see here that strategy 4 is equivalent of the minimax strategy that seemed like the best solution with no-data. However we can also notice that strategy 2 for example has a maximum loss now of 1.0. This is because we now have some data that seems to indicate what the true state of nature is. With this we can achieve a better outcome atleat a lower average loss over more trials. Strategy $s_2$ would be the action which adheres to the **Minimax average loss rule:** pick the strategy whose *worst-case* average loss (its maximum, across states of nature) is as small as possible. This is a deliberately pessimistic rule — it only asks "how bad can this get," and ignores how likely that worst case actually is. 
+
+Again we have to consider how realistic the assumptions here are. Is there really only those two actions and possible states of nature? Are the assumptions about the experiments and their conditional probabilities correct? and is the utility assumed correct? These are all up for debate. 
+
+## Introducing Bayesian methods to improve decision solutions
+The approach used above makes it necessary to evaluate every strategy to find the admissable ones and the ones with the minimax average loss could be a potential candidate. While it is practical for simple problems like this this approach is not very feasible as the problem space grows. Even with 3 actions and 3 possible observations the number of strategies grows to $3^3 = 27$ which would be quite laboursome to solve. 
+
+Keeping every decision problem to just a few actions and observations is just not practical either. But fortunately this is not necessary. We can use Bayesian concepts to turn an otherwise large problem space into a no-data problem where we don't have to evaluate every possible strategy. To do this we will work with two concepts *a priori* and *a posterior* probabilities. These are two concepts of Bayesian statistics. The *a priori* is a belief we assign to the probability of some random variable. THe a priori probability of whether a coin will fall heads or tails will be 50% as the theoretical frequentist would so when it comes to random variable for which we can design controlled experiments and repeat them many times they will be very close. However in many practical scenarios like this example above we cannot design a controlled experiment that we can repeat over and over again for whether these two specific companies will successfully merge or not. Frequentist statistics then conclude that we cannot talk about the probability of these outcomes. Bayesian statistician relax these assumptions and instead lets us assume some a prior probability. We can make it data driven. For example we can try to look at how similar merges have fared. 
+
+When we solve problems like this we go a little bit away from using strategies although it is still useful to think about strategies and therefore not necessarily a step that should be skipped passed. It's just not not feasible to evaluate all of them when dealing with most practical decision problems. 
+
+Now let's apply these ideas here. 
+
