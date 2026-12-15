@@ -70,15 +70,10 @@ What we can do now is to calculate the action probabilities. First we position o
 
 This leads to an average loss of 0 and 3. For strategy $s_2$ we have that
 
-::: {#tbl-loss-s2 excel="merger.xlsx" sheet="Average loss" range="A1:F3"}
-
-| State $\theta$     | $L(a_1)$ | $L(a_2)$ | $P(a_1)$ | $P(a_2)$ | Average loss |
-|:------------------:|:--------:|:--------:|:--------:|:--------:|:------------:|
-| Successful merge   | 0        | 2        | 0.7      | 0.3      | 0.6          |
-| Unsuccessful merge | 3        | 0        | 0.35     | 0.65     | 1.05         |
-
-Average loss under strategy $s_2$
-:::
+| State $\theta$ | $L(a_1)$ | $L(a_2)$ |  $P(a_1)$ | $P(a_2)$ | Average loss                                |
+| -------------- | -------- | -------- |  -------- | -------- | -------- | ------------------------------------------- |
+| Successfull merge         | 0       | 2        | 0.7        | 0.3        | $0.7 \times 0 + 0.3 \times 2 = 0.6$                            |
+| Unsuccesfull merge         | 3        | 0        | 0.35      | 0.65      | $0.35 \times 3 + 0.65 \times 0 = 1.05$ |
 
 
 | State $\theta$ | $L(a_1)$ | $L(a_2)$ |  $P(a_1)$ | $P(a_2)$ | Average loss                                |
@@ -104,5 +99,5 @@ Keeping every decision problem to just a few actions and observations is just no
 
 When we solve problems like this we go a little bit away from using strategies although it is still useful to think about strategies and therefore not necessarily a step that should be skipped passed. It's just not not feasible to evaluate all of them when dealing with most practical decision problems. 
 
-Now let's apply these ideas here. 
+Now let's apply these ideas here. Imagine 
 
