@@ -1,0 +1,105 @@
+---
+title: "Thinking like a data scientist - empowering the AI Engineer inside us"
+subtitle: "Notes on chapter 7 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+We've been presented the idea in the first part the laid the foundation and context. The first chapters 4-6 of the second part introduced the entity propensity model as the analytic scoring engine that understand invidual entities and the entity language models that you can interface with to translate complex analytics into real-time guidance as it understand the causal relationships between variables within the model. The concept of a *utility function* introduces the perspective of how this becomes a valueable asset that we might call a *intelligence system*.
+
+The **thinking like a data scientist** methodology that we investigate in this chapter makes a game plan for building these systems. With system we mean a collection of elements, interconnections and purpose and Schmarzo sees four important elements, that is a solid data foundation of high quality, well crafted analytical models such as dimensional models or causal/statistical models. These elements provide feedback loops through the real-time interface and guidance
+
+* Data
+* Analytics models
+* Feedback loops
+* Real-time decision support
+
+Whether coaching a team, serving customers, planning a workshift or managing these systems are there to increase the overall performance by giving access to high quality information. Building these systems can be hard work but the important is that we create systems that learn and organizations that learn will get better over time.
+
+## **Step 1: Asses Business Initiatve**
+
+At first we know that the data-driven operation models all emphasize that to succeed with data requires a combination of different elements. One such element is that of having the perspective of business closely relate to efforts within the data science department. We might call it requirements something which should aim to increase the utility function of the business. There are many ways to make that real positive impact and it might come from defined business strategies and visions.
+
+For example in our business we aim to "Enhance our effectiveness of solving analytical solutions" that means better implementations for our customers that they could not get otherwise. How could we built a system around that? This is an ideation phase where design thinking principles are the top priority.
+
+* What behaviors and outcomes do we need to model?
+* How we'll translate those models into real-world action?
+* How we'll learn and adapt over time (via learning constructs and reinforcement learning)
+* What outcomes does truly define successs? are we optimizing for revenue, wins, brand equity, academic performance, athlete development, retention, or some prioritized combination?
+* How will success be measured - both immediately and over time? Will we prioritize short-term visibility or long-term program resilience? How will we detect early signals of progress?
+
+Below here is an example from the book which works with the business initiative of enhancing effectiveness of recruiting and retaining world-class basketball athletes. I can think of other examples like enhancing the value proposition of our data consultancy, which might be through better solutions. We want to have better solutions, because if we don't we dissapear in the mix of all the other data agencies who do things just as well or perhaps even better. In addition there might be internal workers who perform the work we want to do and so there is not job for us.
+
+**Benefits**\
+In concrete terms, how will the organization win if we succeed? Who benefits, and how will value be realized?
+
+If we succeed i am not sure if it will be possible. In my opinion we have to alter our offer to some extend. I think i might be better at least as a operations manager who can optimize processes and automate.
+
+**Potential impediments**\
+What obstacles - technical, political, cultural or resource-related could block progress?
+
+**Failure ramifications**\
+If we fail, what's truly at stake? What financial, competitive, reputational, or organisational risks would we face?
+
+**Unintended consequences**\
+Even if we succeed, what second-order risks or ripple effects might emerge that we need to anticipate now?
+
+![](images/step-1-tlads-assessing-business-initiatives.png)
+
+![](images/step-1-tlads-part-2.png)
+
+Once the strategi initiative is identified we face the next challenge. Deciding what to optimize. This will shape the data we collect, the models we built and so on. We need to define what we want to optimize for, essentially define our utility function. It's the thing the system will adjust towards maximizing the stock of. If our goal is to create the best possible solutions we need to optimize for that through it's effectiveness (the best possible way to do something), clean (understandable code and approach), ability to hand-over (someone else can take responsibility) this might be some scores we are constantly optimizing for.
+
+The most effective systems are considering ways of optimizing multiple goals that all positively impact the utility function. For example the goal of better solutions likely also is going to produce long-term financial goals and customer value. It's also something that employees benefit from as well as the partners. Schmarzo highlights the following, where we should also think about the ethical value of our solutions. We should treat our customers with respect and in a ethical manner.
+
+Schmarzo sums up the following things that you might optimize for or atleast some broad categories to think about when defining the utility function for the specific initiative.
+
+![](images/economic-value-definition-wheel.png)
+
+## Step 2: Emphasize with stakeholders
+
+There is going to be a system that is going to use this new solutions of EPMs and ELMs. We need to think about the entire system of how different feedback loops is going to be made. How will we as engineers use this idea? Do we get a model that helps us gauge if it's a good solution? Do we have a forum where we can share our ideas or something third. What outcomes do each stakeholder ultimately care about?
+
+This is an important concept of any offer, product or service - that is to understand the personas that actually are going to use this product.
+
+## Step 3: Model business entities
+
+The next step revolves around the **entity** which our intelligence system will center around. It could be multiple, but for example in our business it's engineers or analytical solutions even. Schmarzo uses the more straightforward example of an athlete.
+
+**Important** the model of entity guide the data collection and the questions such as those below here
+
+* Who or what are the core entities driving success in this initiative?
+* What specific attributes or signals most accurately forecast the entity's future behavior and value?
+* How does the entity surrounding environment shape outcomes?
+* Which strategically important dimensions remain difficult to observe today?
+* Can our models anticipate entity evolution early enough to intervene?
+
+To make an example with my own academy the entity centers around the athlete, and the goal is to improve my academy offering to include a personalized AI-Human edge intelligence system, that allows players to develop and learn. This is definitely another way of making intelligence systems than more traditional but then again i don't think it's to far away.
+
+## Step 4: Identify & prioritize use cases
+
+We have a strategi, a initiative, a vision. We also have an idea of the entities or the digital objects which is involved in our business and the vision we have for it. But to go further we need more specific implementation ideas. Sometimes i would say this step blends with step-1 and i think sometimes we start here from an idea of an actual use case. But nonetheless it might go from a broad vision of improving the players capabilities answering more directly what kinds of decisions, systems could generate momentum towards that vision.
+
+**key insight**: ask "where are we still relying on our instinct or gut feeling?" "which decision or moments and systems can we make more intelligent, while providing exceptional value propositon", "what kind of data do we need to generate that infrastructure, workflow and so on?"
+
+## Step 5 brainstorm scores and features
+
+As the final step we want to indentify key decisions we want to optimize and propensity scores that informs them. What can we do to improve a players overall abilities, technically, tactically, phyiscally and mentally? those are some key questions we have.
+
+What are the propensity scores that guide these decision? The score on the players in some of these dimensions help guide what we could say or do to improve utility of the system.
+
+![](images/epm-scores.png)
+
+**Key insight**: at the final layer we find specific ways of utilizing the model we have built. We use scores such as EPM scores that are summarizing the level of important stocks in the system.
+
+**Important takeway**: we begin working with data scientist at this point to make nuanced variables and metrics that become the important stocks we monitor. In football it's tactical, technically, physically and mentally there are important stocks and we can break these down to, knowing when to drible, when to pass and shoot. It's turning, first-touch, dribling. It's using the body to fake, get in on a opposition and so on. It's also mentally and how you deal with setbacks and so on.
+
+At the final stage we are thinking about the kinds of intelligence we want to build into the system. Where should algorithms help us? Where should the new technologies provide insights and guide us? In my case i want to use AI to adapt and learn over time based on feedback. This is causal AI.
+
+**Key insight** map the scores (level of important stocks) to decisions or interventions in the system. These are the important leverage points we know from having mastered the craft of football and having football intelligence.
+
+![](images/mapping-scores-to-decisions.svg){fig-alt="Sketch"}
+
+Finally we want to build the user experience where we built all these ideas into systems directly. We need it to be integrated into the systems to get the benefits. We need the EPM and ELM to adapt over time so it's learns from every interaction with the entity.
+
+![](images/feedback-loop-uex-design.png)

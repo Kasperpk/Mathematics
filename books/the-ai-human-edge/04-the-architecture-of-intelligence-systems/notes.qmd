@@ -1,0 +1,133 @@
+---
+title: "The architecture of intelligence systems"
+subtitle: "Notes on chapter 4 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+The evolution of analytics that Schmarzo talks about in this book is one that adapts and learns at a more moment-to-moment context basis and uses every interaction to improve the accuracy. This is what he calls analytics maturation shown in figure 4-1 from his book on page 162.
+
+![](images/analytics-maturation.png)
+
+This maturation curve is starting with descriptive and predictive analytics used for monitoring stocks and fore seeing the levels of these stocks. The mid-curve as Schmarzo calls it introduces *causal analytics* optimizing human decision-making through quantifiable cause-and-effect relationships.
+
+The top is what he calls *Intelligence Analytics*, where systems improve through feedback, adaptation, and learning in the context of the moment.
+
+I would say you can still monitor a stock and have intelligence analytics but from what i see it's more about the amount of data you use in terms of building rich context and the real-time adaptation you have, so you use a model that learns from each interaction rather which can be a dashboard that informs a system or a statistical approach.
+
+In this way Schmarzo says that analytics goes from being used after the whistle is blown to being available at the moment, in the field guiding real-time which he considers higher *intelligence* than more static and retrospective analysis.
+
+In this chapter we are presented three interconnected layers that power the new competitive advantage with analytics.
+
+* **Intelligence technologies**
+
+Cognitive engines that provide the foundation to simulate decision-making under pressure and adatp to changing conditions. That is technologies like generative AI, Agentic AI, Large Language Models, Reinforcement learning which all built on the foundation of deep learning.
+
+* **Learning Constructs**
+
+This is the learning infrastructure that enables intelligence systems to learn, adapt and improve with every interaction. Schmarzo highlights instrumentation, observability, feedback loops, backpropagation, stochastic gradient descent (SGD) and temporal different (TD) learning. These are concept often built into the models we use but are also concepts we can use to understand how systems learn and adapt.
+
+* **Intelligence Analytics**
+
+This is where insight becomes action and delivers more accurate, relevant and valueable outcomes. These some of the concepts earlier presented including entity propensity models (EPMs), entity language models (ELMs), adapative scoring engines, conversational AI interfaces.These are the concepts that built on the intelligence technologies.
+
+Schmarzo calls this the new intelligence stack and the edge will belong to those individuals, teams and organizations who learn and adapt the fastest.
+
+### Intelligence systems
+
+Tomorrow's leading organizations use these three interconnected layers to adapt and learn so they improve their business.
+
+In these systems there are some feedback loop built in to them so that they learn and adapt making the more relevant over time. This is highly related to systems thinking as we study how well functioning systems adapt through feedback loops. To really integrate these ideas into the systems within the business Schmarzo further elaborates how you go from
+
+* **monitoring** to **modeling**
+* **predicting** to **learning**
+* **insight** to **adaptation**
+* **cost centers** to **self-improving economic engines**.
+
+The use of real-time data and highly contextual data that aligns with strategic goals these.
+
+### Layer 1: Intelligence technologies - the cognitive foundation
+
+The new evolution of intelligence systems that Schmarzo presents are designed more with systems thinking lenses more so than getting dashboards published.
+
+Generative AI can help create new content and accomplish work, workflows and processes that the business is doing on a regular basis. Mapping the processes and workflows helps identifies these behaviors and skills that are needed to operate the business.
+
+Large language models can also be used to chat with data and provide real-time guidance creating a interface with data that is beyond dashboards.
+
+Agents are using data, sensing, deciding, acting and learning autonomously. As an example a recovery assistant might monitor an athletes emotional state and fatigue level to design a training protocol. I think i can use this for example in my own football academy business where i built trainings. This process is constantly iterative and creates a feedback loop through trail and error.
+
+### Layer 2: Learning constructs - how systems learn, adapt and self-organize
+
+In systems that learn we have some mechanism for recieving feedback loops and adjusting according to some general goal or purpose that we are seeking. This is a concept we try to built into the systems in the business as we are trying to achieve superior outcomes and *the learning organization*. That's why it's important to go the last mile to ensure that information is not hidden from the system. Deep learning models builts these concept into them with the backpropagation and stochastic gradient descent. The systems we built around these tools also need to incorporate the ideas of feedback loops. To really get the value from data it requires us to really learn from it not just look at it but actually drive actions. This is what determines what really is a well functioning system that adapts and continiously refine it's understanding of the world in real-time.
+
+### Layer 3: Intelligence analytics - where value is redeemed
+
+It's the entity propensity models, entity language models, adaptive scoring engines and conversational interfaces that are the front-end of these new intelligent systems built on the foundation of data, technology and systems thinking.
+
+What we hope is that we have captured a lot of context rich, high-quality data at a very granular level. The more we reach that the stronger the system we have, a system that is more flexible, self-organizing and adaptive. Consider for example if a had deep work scores on a minute to minute basis, then i would be able to adjust not in retrospective but as i was encountering the day in real-time.
+
+Looking at the image below from the book on page 185 we can see that idea of compounding the value of data by having access to temporal granularity as Schmarzo calls it. That is from the long-term overview to the details of every interaction, every play, every customer interaction, every coding exercise, every conversation and so on.
+
+![Temporal granularity](images/temporal-granularity.png)
+
+With this learning we could improve processes and workflows, customer value, employee value, partner and ecosystem value, societal value, environment value and ethical value in the busines, something which leads to better financial outcomes. Schmarzo describes this as the **utility function** of the business in which our intelligence systems can all have positive impact on if used right.
+
+![](images/utility-function.png)
+
+To understand what *entity propensity models* are i can refer back to [Entity propensity models quantifying cause and effect](../02-entity-propensity-models/notes.qmd) where the essential message is that these models are the "behavioral systems that understand data surrounding an entity and use it to make predictions or inferences about those entities".
+
+For example i myself is an entity and i optimize for deep work score and then i have certain behaviors that lead to different scores such as my mental clarity score, environment score, sleep score, exercise score and so on. Some of the most important processes for me are my meditations that keeps me clear on my priorities, help me take difficult decisions.
+
+It's also around players that i coach, so their mentality score, speed score, game intelligence score, fitness and strength score.
+
+The *entity language models* were also covered in previous sections but to reiterate here they are tools that provides the system with the real-time, context-aware information built on the technologies described. It's the ELM that connects the information back into the system about the state of the important stocks within the system and guide on what adjustments to make to get the stock to the desired level. It could be that i in real-time get information about what foods to eat, when to fast, what kind of people to talk to and in general what activities to undertake. For example i visit someone, i see a 20% drop in deep work, the model tells me to leave the situation.
+
+![](images/elm-architecture.png)
+
+The word **adaptive scoring engine** has been mentioned a few times now and it is a mechanism for updating scores at the entity-level in real-time. So based on behaviors the model updates the scores about that entity. Schmarzo calls them adaptive because they work with real-time data streams from data pipelines and use that as feedback loops immediately. There are many creative ways to create scores and it's perhaps one of the most challenging but also potentially useful areas.
+
+Some examples from the book include a **team influence score** which is a score given to employees basesd on how much they improve morale and productivity which can be used to identify promotions and how to staff projects.
+
+The general architecture of the adaptive scoring engine is a follows.
+
+![](images/adaptive-scoring-engine-architecture.png)
+
+Finally within intelligence analytics we can redeem value with conversational interfaces which might replace dashboards. Powered by the foundations laid before data might be put to use by asking questions of it and getting real-time feedback into the system. Example from the book
+
+“Why did we break down late in the third quarter?” → “Fatigue index peaked at 8.1. Suggest a lineup shift or Protocol B to prevent a repeat.”
+
+“Who’s ready for a leadership track?” → “Erin from checkout. Peer reviews, schedule flexibility, and team support scores all trending positive. Suggest mentor pairing next cycle.”
+
+As we now wrap up this architectural discussion Schmarzo presents a game plan for operationalizing these idea, where he gives five actionable steps.
+
+Game Plan: Here are five actionable steps to help you move from analytics theory to intelligence systems that adapt, guide, and grow in value over time.
+
+* Step 1—Map Your Intelligence Stack
+
+Take inventory of your current analytics ecosystem. Most teams already have pieces of the puzzle—predictive tools, dashboards, wearable data, or feedback loops—but haven’t aligned them strategically.
+
+Action: Create a simple diagram of your current stack. Identify where Predictive AI, Causal AI, Learning Constructs (like feedback loops), or Communication Interfaces (dashboards, alerts) already exist. This becomes your foundation for targeted upgrades.
+
+* Step 2—Pilot One EPM Use Case
+
+Choose a high-impact decision that affects athlete outcomes and is currently driven by gut feel or disconnected data.
+
+Action: Select one important athlete insight—like transfer risk, fatigue monitoring, or leadership emergence—and build a simple EPM prototype using predictive and causal inputs. Focus on modeling what’s likely to happen and why.
+
+* Step 3—Build a Feedback Loop
+
+Without feedback, your models remain static. The goal is to create systems that improve with each interaction.
+
+Action: Start logging when coaches override a recommendation, when player behavior diverges from the model, or when a predicted risk occurs. Use this data to adjust model logic, score weightings, or messaging tone.
+
+* Step 4—Pair Your EPM with an ELM Output
+
+Even excellent scores can be overlooked if they’re not presented in the proper language or at the right moment.
+
+Action: Take one EPM output and wrap it in a plain-language message using ELM technologies. Deliver it in real time to a coach, analyst, or staff member during practice, film review, or pre-game planning.
+
+* Step 5—Evaluate for Granularity and Reuse
+
+The most effective models are built at the optimal time resolution and reused across multiple workflows.
+
+Action: For each model, ask: Is this built for the right time grain: season, game, or moment?

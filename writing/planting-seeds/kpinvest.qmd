@@ -1,8 +1,0 @@
----
-title: "KpInvest"
-number-sections: false
----
-
-## The foundation for investments
-
-### The capitalistc system

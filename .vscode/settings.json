@@ -1,6 +1,10 @@
 {
     "python-envs.defaultEnvManager": "ms-python.python:system",
     "local-history.enabled": 0,
+    "workbench.editorAssociations": {
+        "*.qmd": "quarto.visualEditor",
+        "{git,gitlens}:/**/*.qmd": "default"
+    },
     "chat.agentSkillsLocations": {
         ".agents/skills": true,
         ".github/skills": true,

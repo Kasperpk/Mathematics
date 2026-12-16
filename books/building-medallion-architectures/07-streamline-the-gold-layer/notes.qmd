@@ -1,0 +1,36 @@
+---
+title: "Streamline the gold layer"
+subtitle: "Notes on chapter 7 of Strengholt, *Building Medallion Architectures*"
+number-sections: false
+review: []
+---
+
+We catch up where we left our construction of the silver phase. We've made several considerations that has established the foundational layer. If we have done our job right we have a stable, reliable and robust data processing framework on best practices and most importantly serves the need of the organization to whom we serve. The next step is the most detailed and pivotal part for "decision making and reporting". This is where data materials become products which requires deep understanding of business challenges and processes.
+
+At this point we harmonize data from different sources, built business logic with the objective increasing the value of data.
+
+**Transform data using a star schema**\
+The paradigme of analytics have and remains to be the star schema data model which has shown incredible effective in puzzling data together for monitoring important business entities. The star schema builds on a data model which mirrors how business entities are related in the physical world. There are important things to monitor in a business and several perspectives around it which we would like to be able to slice and dice on, and that's exactly what the dimensional model or star schema supports. As we speak to stakeholders this data model may become apparent for us and we may ask questions to gain insights that turn into requirements and physical data models.
+
+A star schema often revolves around some subject area within the entire business which make up some part of the conceptual enterprise data model. For example vendors, customers, machines, employees and so on are typical subject areas or domains. It could also purchase, marketing, finance, sales and so on. When we begin we usually spend time discovering and defining requirements with stakeholders across the organization which we can capture conceptually in a data model. We may also start to use personas that describe how they would like data to help them, this helps clarify the entire system of how the data will be used as a feedback loop to guide action. It's important to be able to describe this otherwise data may just lie there stale if never used  to monitor important stocks in the business.
+
+In the final gold layer here we focused on improving data quality in a lot of dimensions making it align with business goals and performance. At this stage data is ready to be consumed in a high-performance way. The implementations in the gold layer often involves complex business logic and it's absolutely necessary that things evolve over time and close contact is kept with those who use the data.
+
+**Governance guidelines**\
+One of the things that can make a data team more productive is to have some governance rules about how to go about day-to-day operations. These rules makes it clear what is expected of someone and ties back to the ideas of organizational design where to get the most out of workers you should provide them with stability and consistency. One can say that data governance is the rules that create consistency and stability for data workers.
+
+Data governance can helpe establish those rules and guidelines and when working data in data environments those guidlines may involves. There will likely be scenarios that has to be handled ad-hoc
+
+1) How to correctly catalog data. That means how should data be structured inside the data system. Is it the medallion architecture with three-level namespaces? How are the naming conventions and processing steps we follow in general?
+2) What are the ways we are going to work when we make typical development tasks such as adding new dimensions, adding new fields, creating facts etc. Do we add slowly changing dimensions?
+3) What development environments. Do we have dev, test, prod or only a single environment?
+4) What is the process for onboarding a new employee or external resources so they can help and contribute to the team of developers?
+5) How can or should developers in their day-to-day operations ensure data quality, what we do to establish data quality.
+6) Guidelines on managing snapshots from legacy systems like outdated data warehouses
+
+Then beyond the guidelines for a specific development team we also need to think about more broadly how a governance framework can align with the data strategy.
+
+1. Who owns the data?
+2) Strategies for effective master data management
+3) Address the handling of data redeliveres and overwrites
+4) Detail the escalation process and the use of discussion boards for issue resolution

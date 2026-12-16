@@ -1,8 +1,0 @@
----
-title: "Investment Theory and the Rise of Financial Institutions"
-number-sections: false
----
-
-The 19th century also saw the emergence of more sophisticated investment theory. Bernstein (1996) describes how thinkers like Louis Bachelier began applying mathematical principles to financial markets, laying the groundwork for modern portfolio theory. Practical investment guides proliferated, with works like Thomas Gibson's "The Pitfalls of Speculation" (1906) offering early versions of investment analysis techniques.\
-The growing complexity of markets spurred the development of specialized financial institutions. Investment banks emerged as critical intermediaries, with firms like J.P. Morgan & Co. in the United States and the Rothschild banking houses in Europe underwriting securities issuances and facilitating capital formation. Carosso (1970) details how these institutions created the infrastructure for transforming industrial ambitions into tradable securities.\
-For individual investors, new vehicles emerged to facilitate market participation. The first investment trusts appeared in Britain in the 1860s, followed by similar vehicles in other countries. The Foreign and Colonial Government Trust, established in 1868, promised "to give the investor of moderate means the same advantages as the large capitalist." According to Rutterford and Sotiropoulos (2016), these early mutual funds democratized investment by allowing smaller investors to achieve diversification previously available only to the wealthy.

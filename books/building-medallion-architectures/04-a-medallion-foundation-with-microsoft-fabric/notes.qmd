@@ -1,0 +1,29 @@
+---
+title: "Building a Medallion Foundation with Microsoft Fabric"
+subtitle: "Notes on chapter 4 of Strengholt, *Building Medallion Architectures*"
+number-sections: false
+review: []
+---
+
+In this section Piethein moves towards some practical implementations of what we learned in the last part. The key insights from last chapter was a foundation and demystification of the medallion architecture. The medallion is one possible architecture one can be guided by when moving data from raw materials to analytical assets. The suggested layers bronze, silver and gold are conceptual ideas and can consist of various sublayers but are each there with some important function within the complete ELT process. There are some general guidelines we can hope to follow but the most important thing is that the choices made suits and live up to the requirements of the organization. One key aspect is that we should take our time and do things right from the start. That means spending considerable time from the initial phase of landing data in bronze layers and define the requirements needed for the organization.
+
+**Case study: Oceanic Airlines**\
+Before implementing any thing the Oceanic Airlines gathered from within the company many relevant stakeholders in order to define some overall requirements about data. That work ended up guiding the following architecture that uses some different technologies from microsoft.
+
+![](images/high-level-architecture-design.png)
+
+Fabric is a SaaS platform that allows data scientist and other data professionals to build and deploy data-centric solutions. At the highest level of organization Fabric has domains which are logical groups such as departments. Next comes capacities and workspaces, where each workspace conencts to a single domain and provide a communal area to make artifacts accessible to end users. Workspaces are also used in other services like Azure Databricks. Workspaces are linked to capacities that is a bucket or pool of compute and in Fabric these are licenses where you purchase some amount of compute power (CUs).
+
+![](images/organization-of-fabric.png)
+
+As a data platform service Fabric has to support workloads that can ingest, transform and serve data. It does this through the data engineering workloads where you can build pipelines and work with distributed processing frameworks so you can read/write data in large amounts and also perform transformations on distributed nodes.
+
+To setup a fabric platform you have to log in to azure and setup a subscription and a resource group for which you assign a fabric capacity. Then you can log in with your account on https://app.fabric.com and begin working. Then comes the security group management where you can add users and service users which needs access to certain artifacts and workloads.
+
+How to organize workspaces is an interesting design question. Workspaces is both a way of managing who has access to what but also logically grouping production lines. For example a team of engineers may be having workspaces for their work while some users are having their own. As organizations grow there will definitely come more and more new things that is added.
+
+![](images/organization-of-work-and-workspaces.png)
+
+Currently i think the best practice is to have a workspace for storage both dev, test and prod. This is then the storage that all workspaces read from and write to, otherwise data would have to be duplicated when branching out. Then i think it makes sense to more or less group all data engineering work into the same workspace dividing folders into notebooks, pipelines and dataflows. Here you also have a variable library that have the lakehouse ID's and workspace ID's for dev, test and prod so you can deploy the solution. You may then have a separate workspace for reports and that could be for each team of analysts or departments. Here they can work with the gold lakehouse and make their own views upon conformed dimensions and facts or work with silver tables for more data scientific work. They may have their own lakehouse so they can persist data which they may have transformed. If they want to ingest local data they can use dataflows which they probably also will have a folder for in their own workspace.
+
+In sum managing a data analytics platform like Microsoft Fabric can involve numerous configurations options and considerations, which can make managing workloads both complex and challenging for organizations.

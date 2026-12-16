@@ -1,0 +1,27 @@
+---
+title: "Leaders and followers"
+subtitle: "Notes on Kleppmann, *Designing Data-Intensive Applications*, part 2: Distributed data, on replication"
+number-sections: false
+review: []
+---
+
+Replication, which is the topic of this chapter is a long-standing one in the database software area. In a database there are nodes which stores copies of the data and these are called *replicas*. In modern databases the system is often distributed which means there are multiple replicas. Some challenges arise as it means that every write to a database needs to happen at every replica. A commen design is to have a leader replica and this is the node that all writes of clients are happening first. The other replicas then recieve data from the leader trough the *replication log* or *change stream*. The followers then update their local copy via the log.
+
+Reading from the database can then be done from any replica since they are updated and synchronized. It's a built-in feature of many relational databases and also used in nonrelational ones.
+
+![](images/synchronous-and-asynchronous-followers.png)
+
+The followers and leader should ideally by synchronized at all times, but that can be expensive so in some cases the system will be asynchronous atleast for some time. This is shown in the figure 5.2 from the book. The first leader follower interaction is synchronous such that the leader is not making writes visible before the first follower is synchronized. Follower 2 is substantially delayed and it can take some time for example minutes or more but usually it's just seconds. In most cases there is actually only one node that is synchronous while the others are not often called *semi-synchronous*. Much research is being done on database replication as there can be serious problems iin asynchronous systems if they lose data because the leader fails. Chain replication is one such possible solution which has been implemented in systems such as Microsoft Azure Storage.
+
+**Setting up new followers**\
+To setup a new follower databases takes a snapshot of the leader replica and copy that to the new follower while then making any changes that have happened since then by inspecting what has happened to the leader's replication log since that snapshot.
+
+The transaction log also helps recover from node outages which can happen for example if network is interrupted or there is simply planned maintenance of some node. From the log we know the last transaction that was processed before faulting, so by again connecting to the leader and collect the changes since that point the follower can become updated. If the leader fails then the challenge is greater. First of all the crash, power outage, network issue or something else has to be detected to know that the leader has failed. Detecting the fault often happens by bouncing messages back and forth between nodes and ensuring that there is a response. If there is no response in 30 seconds or something like that we assume it's down (does not apply for planned maintenance). Next we have to choose a new leader which most often is the follower that is most up to date. Thirdly the system has to be reconfigured to use the new leader. The old leader has to become a follower and followers have to send their request to the new leader.
+
+**Different way of implementing replication logs**\
+There are different ways of implementing replication logs including
+
+* Statement-based replication: In relational databases it means that every INSERT, UPDATE or DELETE statement is forwarded to followers and each follower parses and executes the SQL statement as if it had been retrieved by a client.
+* Write-ahead log (WAL) shipping
+* Logical (row-based) log replication
+* Trigger-based replication

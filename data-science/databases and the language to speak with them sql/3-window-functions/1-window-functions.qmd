@@ -1,0 +1,153 @@
+---
+title: "Window functions"
+number-sections: false
+---
+
+Another important operation in SQL is to be able to create window functions. These allows us to perform calculation like aggregate calculations. This could be running totals, rankings, moving averages and so on.
+
+Here is an example of solving the problem. How can we select a list of matches, the country, season and the overall average number of goals scored in each match in the dataset.
+
+```sql
+SELECT
+	-- Select the match id, country name, season, home, and away goals
+	m.id,
+    c.name AS country,
+    m.season,
+	m.home_goal,
+	m.away_goal,
+    -- Use a window to include the aggregate average in each row
+	AVG(m.home_goal + m.away_goal) OVER () AS overall_avg
+FROM match AS m
+LEFT JOIN country AS c ON m.country_id = c.id;
+```
+
+The window functions also allows us to create a rank of information according to any variable i want to use to sort the data. When setting this up i will need to specify what column/calculation i want to use to calculate the rank. This is specified using the ORDER BY statement. We can see the use of such RANK statement here.
+
+```sql
+SELECT
+	-- Select the league name and average goals scored
+	l.name AS league,
+    AVG(m.home_goal + m.away_goal) AS avg_goals,
+    -- Rank each league over the average goals
+    RANK() OVER(ORDER BY AVG(m.home_goal + m.away_goal)) AS league_rank
+FROM league AS l
+LEFT JOIN match AS m
+ON l.id = m.country_id
+WHERE m.season = '2011/2012'
+GROUP BY l.name
+-- Order the query by the rank you created
+ORDER BY league_rank;
+```
+
+Alternatively we can flip the result by including the DESC keyword in the RANK()  over.
+
+```sql
+SELECT
+	-- Select the league name and average goals scored
+	l.name AS league,
+    AVG(m.home_goal + m.away_goal) AS avg_goals,
+    -- Rank leagues in descending order by average goals
+    RANK() OVER(ORDER BY AVG(m.home_goal + m.away_goal) DESC) AS league_rank
+FROM league AS l
+LEFT JOIN match AS m
+ON l.id = m.country_id
+WHERE m.season = '2011/2012'
+GROUP BY l.name
+-- Order the query by the rank you created
+ORDER BY league_rank;
+```
+
+## Window partitions
+
+The bread and butter of the window functions is the keywords we can put into the over() clause. For example the partition by keyword allows me to calculate seperate values for different categories.
+
+Here is an example of how the using the partition by keyword. Here the result shows for Legia Warszawa each match they have participated in, the date, the season, the home goal, away goal and whether Legia was the home team or away team. It then also shows the average home goals for a specific season and the average away goals for the specific season which the current row is part of. Because of the order of execution
+
+1. `FROM`
+2. `WHERE`
+3. `GROUP BY` / `HAVING`
+4. Window functions (in `SELECT`)
+5. `ORDER BY`
+
+The averages we see are for those games where Legia Warswaza is participating.
+
+```sql
+SELECT
+	date,
+	season,
+	home_goal,
+	away_goal,
+	CASE WHEN hometeam_id = 8673 THEN 'home'
+		 ELSE 'away' END AS warsaw_location,
+    -- Calculate separately the average home and away goals scored, partitioned by season
+    AVG(home_goal) OVER(PARTITION BY season) AS season_homeavg,
+    AVG(away_goal) OVER(PARTITION BY season) AS season_awayavg
+FROM match
+-- Filter the data set for Legia Warszawa (id 8673) matches only
+WHERE
+	hometeam_id = 8673
+    OR awayteam_id = 8673
+ORDER BY (home_goal + away_goal) DESC;
+```
+
+We can also partition by multiple columns like we do here.
+
+```sql
+SELECT
+	date,
+	season,
+	home_goal,
+	away_goal,
+	CASE WHEN hometeam_id = 8673 THEN 'home'
+         ELSE 'away' END AS warsaw_location,
+	-- Calculate average goals partitioned by season and month
+    AVG(home_goal) OVER(PARTITION BY season,
+         	EXTRACT(MONTH FROM date)) AS season_mo_home,
+    AVG(away_goal) OVER(PARTITION BY season,
+            EXTRACT(MONTH FROM date)) AS season_mo_away
+FROM match
+WHERE
+	hometeam_id = 8673
+    OR awayteam_id = 8673
+ORDER BY (home_goal + away_goal) DESC;
+```
+
+## Sliding windows
+
+In addition to calculating rank or aggregate information window functions can also be used to calculate information that changes with each subsequent row in a dataset. For example running totals. It can also be partitioned by one or more columns. 
+
+The general syntax is as follows and the `ROWS BETWEEN` indicates that i plan on slicing information in the window function for each row in the dataset. 
+
+```sql
+ROWS BETWEEN <start> AND <finish>
+``` 
+
+The starting and finishing point of calculation can be specified with different types of keywords including
+
+```sql
+PRECEDING
+FOLLOWING
+UNBOUNDED PRECEDING
+UNBOUNDED FOLLOWING
+CURRENT ROW
+```
+Preceding and following are used to specify the number of rows before or after the current row that i want to include in a calculation. Unbounded tells SQL that i want to use every row since the beginning or end. Finally current row tells SQL to stop at the current row. 
+
+Here is an example of calculating the running total and running average. Here by using the `ROWS BETWEEN` with two different aggregate functions. 
+
+```sql
+SELECT 
+	date,
+	home_goal,
+	away_goal,
+    -- Create a running total and running average of home goals
+    SUM(home_goal) OVER(ORDER BY date 
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total,
+    AVG(home_goal) OVER(ORDER BY date 
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_avg
+FROM match
+WHERE 
+	hometeam_id = 9908 
+	AND season = '2011/2012';
+```
+

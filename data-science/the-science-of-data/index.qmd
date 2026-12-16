@@ -1,0 +1,35 @@
+---
+title: "The science of data"
+description: "Data products, data platforms and the data-driven organization: book notes and my own reflections."
+number-sections: false
+---
+
+This is the page to open first when coming back to the subject. Everything here was brought over from the Obsidian vault *Data science* as it was written.
+
+## Main results
+
+Not summarised yet. Summarising the books below on this page, each result linked to the chapter that works it out, is still to do.
+
+## My own development
+
+- [Raw materials to finished goods](raw-materials-to-finished-goods.qmd)
+- [Specialization in knowledge factories](specialization-in-knowledge-factories.qmd)
+- [Knowledge and data centric factories](knowledge-and-data-centric-factories.qmd)
+- [Data flow](data-flow.qmd)
+- [Medallion architectures in practice at Data lab: laying the groundwork](medallion-architectures-in-practice-at-data-lab.qmd)
+- [Sketches](sketches.qmd): drawings and pictures from the vault that no note used
+
+## Chapters to draw on
+
+- Schmarzo, [*The AI-Human Edge*](../../books/the-ai-human-edge/index.qmd)
+- Anderson, [*Creating a Data-Driven Organization*](../../books/creating-a-data-driven-organization/index.qmd)
+- Kleppmann, [*Designing Data-Intensive Applications*](../../books/designing-data-intensive-applications/index.qmd)
+- Strengholt, [*Building Medallion Architectures*](../../books/building-medallion-architectures/index.qmd)
+
+## Connections
+
+The manuscript [Building knowledge and data-centric factories](../../writing/data-centric-factories/index.qmd) develops the same ideas at length. The query language itself is under [SQL](../sql/index.qmd).
+
+## Open questions
+
+What I do not yet understand goes here.

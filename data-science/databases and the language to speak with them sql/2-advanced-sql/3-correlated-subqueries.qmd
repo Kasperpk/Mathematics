@@ -1,0 +1,71 @@
+---
+title: "Correlated subqueries"
+number-sections: false
+---
+
+In the previous sections i answered the question "Which match stages, where the stakes get higher in each stage, tend to have a higher than average number of goals scored?"
+
+I achieved this using simple subqueries in SELECT, FROM and WHERE statements. There is also another way to achieve this using a correlated subqueries. For these examples we will look at some dataset for premier league football. We will try to figure out of the league is as exciting as people say.
+
+Comparing the maximum number of goals scored in a single match across each season against the maximum for the Premier league. Using a subquery we get.
+
+```sql
+SELECT
+    season,
+    MAX(home_goal + away_goal) AS max_goals,
+    (SELECT MAX(home_goal + away_goal)
+     FROM match
+     WHERE season = main.season
+     AND country_id IN (SELECT country_id FROM league WHERE name = 'England Premier League' )
+    ) AS pl_max_goals
+FROM match AS main
+GROUP BY season;
+```
+
+What if we wanted to answer the question. "What's the average number of matches per season where a team scored 5 or more goals? How does this differ by country?"
+
+```sql
+SELECT
+	c.name AS country,
+    -- Calculate the average matches per season
+	AVG(outer_s.matches) AS avg_seasonal_high_scores
+FROM country AS c
+-- Left join outer_s to country
+LEFT JOIN (
+  SELECT country_id, season,
+         COUNT(id) AS matches
+  FROM (
+    SELECT country_id, season, id
+	FROM match
+	WHERE home_goal >= 5 OR away_goal >= 5) AS inner_s
+  -- Close parentheses and alias the subquery
+  GROUP BY country_id, season) AS outer_s
+ON c.id = outer_s.country_id
+GROUP BY country;
+```
+
+Having multiple subqueries as is often needed in order to transform the data in the database can be turned into common table expressions. This makes it possible to retrieve information needed into a main query.
+
+```sql
+
+WITH s1 AS (
+	SELECT country_id, id
+	FROM match
+	WHERE (home_goal + away_goal) => 10),
+s2 AS (
+	SELECT country_id, id
+	FROM match
+	WHERE (home_goal + away_goal) <= 1
+)
+
+SELECT
+	c.name AS country,
+	COUNT(s1.id) AS high_scores,
+	COUNT(s2.id) AS low_scores
+FROM country AS c
+INNER JOIN s1
+ON c.id = s1.country_id
+INNER JOIN s2
+ON c.id = s2.country_id
+GROUP BY country
+```

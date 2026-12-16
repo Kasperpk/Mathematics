@@ -1,0 +1,399 @@
+---
+title: "Medallion architectures in practice at Data lab: laying the groundwork"
+number-sections: false
+---
+
+At Data lab we provide consultancy within data and analytics. There are different kinds of services within that area that we provide. It's both the overall architectural decisions that we can assist with, procedures and ways of work and actual implementation. As a business ourselves we have our own data and analytics potential and have our own data.
+
+The three major systems we currently use are
+
+* Economics for finances and sales
+* Jibble for time registration
+* Microsoft for our enterprise applications
+
+To build our own groundwork and data foundation we want to understand our data requirements and build a solid conceptual data model. This is how we usually approach building the data foundation in a business, which comes from a strategic and well thought-out understanding of business needs from which we can built a data acqusition strategy.
+
+How do we define requirements and understand what the kinds of ways we can use data productively is? We can begin to ask ourselves some questions and brainstorm.
+
+First of all the economics and finances are important, that is true for any business as the ultimate goal is to be profitable as a result of serving customers. The finance data provides good feedback on how well we are satisfying demands of customers and if we are able to produce something that is desired and with quality.
+
+| Category                                                                | Idea A | Idea B | Idea C | Idea D |
+| ----------------------------------------------------------------------- | ------ | ------ | ------ | ------ |
+| Strategic alignment                                                     | Yes/No | Yes/No |        |        |
+| Does this support one or more of our organizations strategic objectives |        |        |        |        |
+| Does this have the support of executive management                      |        |        |        |        |
+| Is this a regulatory or compliance issue we must address?               |        |        |        |        |
+| Does this have funding approval?                                        |        |        |        |        |
+| Business impact                                                         |        |        |        |        |
+| Does this provide a quantifiable benefit that outweights cost?          |        |        |        |        |
+| Is there a well-defined business objective?                             |        |        |        |        |
+| Is there cross-functional support?                                      |        |        |        |        |
+| Does this deliver a new capability?                                     |        |        |        |        |
+| Business readiness                                                      |        |        |        |        |
+| Is there an ability and willingness to consume what we deliver?         |        |        |        |        |
+| Are we able to leverage or extend an existing capability?               |        |        |        |        |
+| Do we have the bandwidth to support it?                                 |        |        |        |        |
+
+**Extracting data with application interface programming**\
+To extract data from our source systems we currently use API methods. The framework we use is inspired by software development using metadata-driven approaches as well as working object oriented programming.
+
+To scale our data production we use these ideas. The general thought process is that we want to generalize things we can such as extracting data from source systems. Extracting data from APIs have many similarities which makes it possible to build a *template* if you will that all of them can fall into. The template needs to define all the specifics that allows the generalized job to handle every single one of them. In our case we define a master schema, the metadata that can be used to configure the specifics needed later on when we scale up production.
+
+This type of template or metadata definition could have been done using a data warehouse table but we have decided to use a python definition writing it as a dataclass and using *StructTypes* to define the fields and data types for the different configurations needed. As can be seen here below the important settings for an API are things such as URL, authentication but there are many more important details that should be considered when making this scaleable. For example many API's have endpoints where it needs parameters for example something that lies in another endpoint or other query parameters.
+
+````python
+@dataclass
+class Master_Api_Schema:
+
+    """Comprehensive schema definition for API metadata configurations.
+
+    Defines the structure for storing API configuration including authentication,
+
+    pagination, URL construction, and silver layer mapping specifications.
+
+    """
+
+    schema: StructType = None
+
+    def __init__(self):
+
+        """Initialize the schema by building all component schemas."""
+
+        self.schema = self.build_schema()
+
+    def build_schema(self):
+
+        """Build the complete API master schema with all nested components.
+
+        :return: StructType - the complete API metadata schema.
+
+        """
+
+        auth_param_schema = StructType([
+
+            StructField("AuthType", StringType(), True),        HeaderSecrets | BearerTokenSecret | BasicSecret | OAuth2ClientCredentials | None
+
+            StructField("AuthUrl", StringType(), True),
+
+            StructField("TokenName", StringType(), True),
+
+            StructField("KeyVaultName", StringType(), True),
+
+            StructField("StaticHeaders", MapType(StringType(), StringType()), True),
+
+            StructField("HeaderSecrets", MapType(StringType(), StringType()), True),
+
+            StructField("TokenSecretName", StringType(), True),
+
+            StructField("UserSecretName", StringType(), True),
+
+            StructField("PasswordSecretName", StringType(), True),
+
+            StructField("ClientIdSecret", StringType(), True),
+
+            StructField("ClientSecretSecret", StringType(), True),
+
+            StructField("Scope", StringType(), True),
+
+            StructField("SendClientCredentialsInBody", StringType(), True),
+
+        ])
+
+
+        # -------------------------
+
+        # XML / advanced pagination
+
+        # -------------------------
+
+        pagination_schema = StructType([
+
+            StructField("rootTag", StringType(), True),
+
+            StructField("rowTag", StringType(), True),
+
+            StructField("NextPageFilter", StringType(), True),
+
+            StructField("NextPageSelect", StringType(), True),
+
+            StructField("NextPageKey", StringType(), True),
+
+            StructField("NextPageType", StringType(), True),    # link | number | cursor
+
+        ])
+
+
+        # -------------------------
+
+        # Base parameter table
+
+        # -------------------------
+
+        base_param_table_schema = StructType([
+
+            StructField("TableZone", StringType(), True),       # raw | bronze | silver
+
+            StructField("TableSchema", StringType(), True),
+
+            StructField("TableName", StringType(), True),
+
+            StructField("SelectColumns", ArrayType(StringType()), True),
+
+            StructField("FilterCondition", ArrayType(StringType()), True),
+
+            StructField("TransformColumns", MapType(StringType(), StringType()), True),  # {output_col: spark_sql_expr}
+
+        ])
+
+
+        # -------------------------
+
+        # API header schema
+
+        # -------------------------
+
+        api_header_schema = StructType([
+
+            StructField("Accept", StringType(), True),
+
+            StructField("Content-Type", StringType(), True),
+
+        ])
+
+
+        # -------------------------
+
+        # API URL parameters
+
+        # -------------------------
+
+        api_url_param_schema = StructType([
+
+            StructField("Param1", StringType(), True),
+
+            StructField("Param2", StringType(), True),
+
+            StructField("Param3", StringType(), True),
+
+            StructField("Param4", StringType(), True),
+
+        ])
+
+
+        # -------------------------
+
+        # Optional query parameters (sent as ?key=value)
+
+        # Supports load-type specific params with placeholder resolution
+
+        # -------------------------
+
+        api_query_params_schema = StructType([
+
+            StructField("AlwaysApply", MapType(StringType(), StringType()), True),
+
+            StructField("IncrementalApply", MapType(StringType(), StringType()), True),
+
+            StructField("FullLoadApply", MapType(StringType(), StringType()), True)
+
+        ])
+
+
+        # -------------------------
+
+        # Cloud file options
+
+        # -------------------------
+
+        cloud_file_opts_schema = StructType([
+
+            StructField("cloudFiles_format", StringType(), True),
+
+            StructField("multiLine", StringType(), True),
+
+            StructField("cloudFiles_useIncrementalListing", StringType(), True),
+
+            StructField("rootTag", StringType(), True),
+
+        ])
+
+
+        # -------------------------
+
+        # API load window
+
+        # -------------------------
+
+        api_load_days_schema = StructType([
+
+            StructField("DaysInterval", IntegerType(), True),
+
+            StructField('FullLoadDaysOffset', IntegerType(), True),
+
+            StructField("DaysOffset", IntegerType(), True),
+
+            StructField("TimeFormat", StringType(), True),
+
+        ])
+
+        # -------------------------
+
+        # FINAL MASTER SCHEMA
+
+        # -------------------------
+
+        api_master_schema = StructType([
+
+            # Identity
+
+            StructField("ObjectName", StringType(), True),
+
+            StructField("ApiName", StringType(), True),
+
+            StructField("ApiVersion", StringType(), True),
+
+            StructField("ApiCall", StringType(), True),
+
+            StructField("ApiUrl", StringType(), True),
+
+
+            # Source identification
+
+            StructField("SourceSystem", StringType(), True),
+
+
+            # API mechanics
+
+            StructField("ApiHeader", api_header_schema, True),
+
+            StructField("AuthParam", auth_param_schema, True),
+
+            StructField("ApiUrlParam", api_url_param_schema, True),
+
+            StructField("ApiQueryParams", api_query_params_schema, True),
+
+
+            # Pagination strategies
+
+            StructField("Pagination", pagination_schema, True),
+
+            # Schema
+
+            StructField("Schema", StructType(), True),
+
+
+
+            # Parameter source
+
+            StructField("BaseParamTable", base_param_table_schema, True),
+
+
+            # Ingestion behavior
+
+            StructField("IncludeInFileName", ArrayType(StringType()), True),
+
+            StructField("ExplodeColumns", ArrayType(StringType()), True),
+
+            StructField("FileOptions", cloud_file_opts_schema, True),
+
+            StructField("ApiLoadDays", api_load_days_schema, True),
+
+        ])
+
+        return api_master_schema
+
+
+
+    def get_schema(self):
+
+        """Return the built API master schema.
+
+        :return: StructType - the complete API metadata schema.
+
+        """
+
+        return self.schema
+        ```
+
+````
+
+Each new source that we add then needs to fit into this template defining the details needed for it's own specific use. To use an example we have defined for the Economics system the following details
+
+```python
+default_dict = {
+
+    "ApiName": "Economics",
+
+    "ApiVersion": "v1",
+
+    "ApiCall": "GET",
+
+    "ApiHeader": {
+
+        "Accept": "*/*",
+
+        "Content-Type": "application/json"
+
+                },
+
+    "AuthParam": {
+
+        "AuthType": "HeaderSecrets",
+
+        "KeyVaultName": "datalabdataplatform",
+
+        "HeaderSecrets": {
+
+            "X-AgreementGrantToken": "API-Economics-X-AgreementGrantToken",
+
+            "X-AppSecretToken": "API-Economics-X-AppSecretToken"
+
+            },
+
+    "Pagination": {"NextPageKey": "pagination",
+
+                   "NextPageSelect": "nextPage"}
+
+                },
+
+    "SourceSystem": "Economics",
+
+    "FileOptions": {"cloudFiles_format": "json",
+
+                        "multiLine": "true"
+
+                        },
+
+    "ApiLoadDays": {"DaysOffset": 0,
+
+                    "DaysInterval": 1,
+
+                    "FullLoadDaysOffset": 365},
+
+    }
+```
+
+These are some general things that applies to all the endpoints we are going to extract from in this systems. We then go on to define details for the individidual endpoints that we need to extract from economics.
+
+```python
+Meta_Tables_Config = [
+    {   **default_dict,
+        "ObjectName": "Customers",
+        "ApiUrl": "https://restapi.e-conomic.com/customers",
+        "ApiQueryParams": {"AlwaysApply": {"pagesize": "1000", "skippages": "0"}},
+        "ApiLoadDays": None,},
+    {   **default_dict,
+        "ObjectName": "Accounts",
+        "ApiUrl": "https://restapi.e-conomic.com/accounts",
+        "ApiQueryParams": {"AlwaysApply": {"pagesize": "1000", "skippages": "0"}},
+        "ApiLoadDays": None,},
+    {  **default_dict,
+
+        "ObjectName": "Invoices",
+        "ApiUrl": "https://restapi.e-conomic.com/invoices/booked",
+        "ApiQueryParams": {
+            "AlwaysApply": {"pagesize": "1000", "skippages": "0"},
+            "IncrementalApply": {"filter": "date$gte:{start_date}"}
+```
+
+Here are some examples of the endpoints such as Customers, Accounts and Invoices.

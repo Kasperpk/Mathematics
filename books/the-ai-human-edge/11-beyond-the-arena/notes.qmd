@@ -1,0 +1,92 @@
+---
+title: "Beyond the arena - Unleashing human potential"
+subtitle: "Notes on chapter 11 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+While this book applies many of the concepts to the world of spots and elite athletic performance there is actually a possibility for incorporating the AI-Human Edge into many different professional disciplines.
+
+Schmarzo describes how AI is not replacing but more there to enhance or improve effectivness by providing data-driven intelligence to the systems that makes feedback loops and adaptive learning possible.
+
+**Key insights**: It's all about making feedback loops into the system monitoring important stocks and providing feedback that allows us to adjust behavior and flows.
+
+The core concepts are feedback loops, learning velocity and intelligence support and these can be applied to any system whether it's an athelete, sports team, engineer or individual. In any such systems where information and feedback loops can help adjust flows. The EPM and ELMs are just the engines that Schmarzo proposes as the platform for operationalizing the concept where AI is infused into systems with this purpose of making them more adaptive and intelligent.
+
+"*While elite athletes recieve tailored analytics, real-time feedback and performance optimization tools, the nurses, teachers, operators, engineers and social wokers who hold our society together often operate without personalized, data-informed support - navigating complexity without data-driven guidance*" (p. 408). This passage actually resonated with me quite hard. I feel kinda overwhelmed with the complexity i have to navigate and how to acquire all the skills i feel are demanded. It's like knowledge work has really become a extremely demanding and it's true it's really hard to feel confident that what you do on a given day is actually productive. I have this feeling often. I wish i was just an athlete knowing that i had to wake up, do my workouts and then i could go to bed knowing i had done what i needed - as a data engineer and part of a startup i feel like i have to go in so many directions and i have a hard time just focusing on a single thing.
+
+I really want to get better at this and just planning productive days which makes sense and are data-driven so to avoid burnout and actually feel everyday like i am accomplishing something that is important and productive.
+
+![](images/the-human-asset-investment-gap.png)
+
+One of the reasons i think that sports have become so data-driven is that we have found ways to measure it. Athletes have wearables where coaches can see training load, fatigue on different important stocks. In-game player data on sprints, passes completed, shots taken and chances created are captured and stored digitally.
+
+What about a software engineer or data engineer? How do we measure their performance for example? That seems to 1) not be taken as serious, 2) not found out how to connect that job into some specific measures or stock we can measure.
+
+*The power of the EPMs lies in the codification of causal factors that drive an individual's behaviors and performance* (p. 411). This is essential. Sleep should probably be recorded, then problem solving and coding, applied computer science such as projects where we use the concepts we have trained including writing code for some projects, making data-intensive applications and imitating some of the best coders out there.
+
+This is actually a very interesting conversation. When i reflect upon this i really don't know if i want to be a pursuring the career i am right now. While the pay is okay i don't know if i think about it if it's just a distraction from what i really want and what do i actually really want?
+
+Schmarzo shows some examples of applying the concepts to other professions than sports.
+
+![](images/epms-in-sports-and-healthcare.png)
+
+Applying these concepts means that everyday i go to work to achieve peak performance in what i do. I need to embed this growth into my everyday rythm of work. Schmarzo describes how it looks, something which i feel like he has been doing before
+
+* Micro-feedback loops
+* AI-Assited decision support
+* Model retraining
+* Aligned learning incentives
+
+![](images/four-pillars-of-institutionalized-development.png)
+
+Quick aside: as i was reading this i realized that the time i spent on linkedin is really waste of time unless i just post something and do some quick engagements like liking and commenting on post that make an impact. I have to approach my job more like an elite athlete.
+
+**Measuring what matters: why observability fuels learning**\
+As mentioned previously, the world of sports particularly at the elite level is highly data-driven. There is a lot of built-in observability and ways of capturing data with precision and detail. Coaches and players do not just have summary statistics, they have details about individual actions in the game and training. It's embedded into their rythm of work with wearables, measurements from coaches and nutritional coaches.
+
+"*It sustains feedback loops that help athletes - and teams - get better with every play*". (p. 413).
+
+"*Behavior is feedback. Friction is feedback. Even silence is feedback. Systems that close the loop adapt. And each time they adapt, they build trust, reduce cognitive burden, and support the end user more intelligently*" (p. 439)
+
+They capture data across three things:
+
+* The moment: a pitch, pass or rep
+* The event: a game, race or shift
+* The arc: a season, training cycle, or championship run
+
+This objective observability we need to include into the rythm of our own life and work. That is
+
+* Instrument the moment: use sensors, wearables, conversations, comments, or video to observe what happens during critical actions, not just what's assumed or remembered later
+* Capture what works and what dosen't: Log the decisions made and their consequences across events. What succeeded? What failed? What made no difference?
+* Learn across time: Spot patterns across days, weeks and seasons to see how behaviors evolve - and how the system should adapt to serve better
+
+Example of moment, event and arc.
+
+Moment: Deep work session\
+Event: A day\
+The arc: The full week
+
+Through this observability and capturing stocks to create feedback loops we create the
+
+* observe -> learn -> adapt -> reapt cycle
+
+Or an equivalent analogy using the human
+
+* percieve -> decide -> act -> learn -> adapt
+
+*
+
+![](images/objective-outcome-observability-across-time.png)
+
+Architecting a system that is intelligent is one of the most exciting things about this book and i want to apply this for sure to my own life and professional work. This way of applying elite sports into my professional work will make i huge difference i think, because right now it's seems very boring and that i don't achieve more everyday.
+
+By doing this we can
+
+* Train Once—Build an intelligent system around one high-impact role or scenario.
+* Deploy Broadly—Adapt it across other roles, functions, or environments with minimal rework.
+* Refine Continuously—Enhance performance across all areas of the system, leveraging shared learning and contextual feedback.
+
+This is actually something i have thought of doing. Like making one good example of how to apply a concept and then providing that to the model.
+
+Summing up: It's a very good and healthy way to approach my work and life if i can apply the concepts and ideas that elite performance and sports do. I will allow my to humanize my work and see how doing to many things is creating burnout. I will be better at getting my sleep, eating the right things and having productive learning days throughout the week. I will end up having the career i want because i deliberately practice and know the things i am working towards.

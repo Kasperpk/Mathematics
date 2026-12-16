@@ -1,0 +1,12 @@
+---
+title: "When to use what"
+number-sections: false
+---
+
+Joins are foundational. These are good at asking questions such as "What is the total sales per employee?" that means joining sales and employee tables if possible and then grouping by the employee ID.
+
+Correlated subqueries are good at matching data from different columns in one or more tables such as determining who each employees immediate supervisor is.
+
+Multiple/nested subqueries can be used to answer questions such as "*What is the average deal size closed by each sales representative in the quarter?*"
+
+Finally a common table expression or CTEs are good for comparing a large number of  disperate pieces of information. For example a summary table that examines different departments performance and combine it into a single query. Each department can have it's own CTE that can be combined.

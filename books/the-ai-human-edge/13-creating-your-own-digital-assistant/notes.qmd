@@ -1,0 +1,116 @@
+---
+title: "Creating your own digital assitant"
+subtitle: "Notes on chapter 13 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+This is really what i am working on applying all the ideas that Schmarzo presents in this book. I want to approach my own life and work **as the elite sports, focusing on optimizing performance, well-being and growing towards the place i actually want to be economically, professionally, socially and health-wise.**
+
+I want to see myself as a athlete but instead of sports i am performing in the data, software and AI engineering arena. This means having a clear schedule, testing my skills, sleeping and eating well plus doing thiings for recovery.
+
+In this chapter Schmarzo presents a culminating idea, the YODA (Your own digital assistant) which is there always on and understands my context. We want to have details because as Schmarzo acknowledge success in business don't come from following industry averages. This is something that Alex Hermozi is also flagging in his entrepreneurial and business advice. We need rare insights those things that sit two or three standard deviations from the average or mean.
+
+If we don't focus on this and provide rich context GenAI systems will reproduce the mean answer, average out context, smooth over nuance and default to generic guidance. It's not going to give extraordinary outcomes. This slides into mediocrity, not what design thinking is about. Similarly as GenAI is trained on existing data it's biases towards that limiting "*innovation and forward thinking ideas*" (p. 456).
+
+The structural approach that is suggested looks as follows:
+
+1. Set context and intent
+2. Upload relevant information
+3. Build a narrative
+4. Use Personas
+5. Reflect and Refine
+
+This means we start by *frame the decision so YODA knows the game you're playing. Define the situation, desired outcomes, and success criteria (metrics) in detail*. Secondly we upload information that is relevant that is supporting files, stats and domain knowledge. Thirdly building a narrative means guideing the YODA with structured questions to help it connect the dots, focus on what matters, and "think" in your context. The fourth step ask YODA to role-play as expert advisors - exploring, ideating, and uncovering angles you might not have considered. The fifth is to collaborate with YODA to reivew, summarize, and sharpen its recommendations. Explore what-if scenarios to stress-test its advice.
+
+## Set context and intent
+
+The first step is to set context and and intent. That means providing some instructions to the system which could be custom instructions and prompt. The more context we can provide to give the model clarity about what's at stake, variables in motion and what win looks like. The following information might help
+
+* The objective: Are you trying to win at all costs, manage long-term player health, or build roster chemistry
+* The priorities: What trade-offs are on the table - risk of injury, competitive advantage, fatigue management? Which of these priorities are more important and why?
+* The timing: WHy now? is this decision driven by recent trends, upcoming matchups, or a critical stretch in the seasono?
+* The stakes: What's truly at risk - playoff seeding, team momentum, a player's recovery window, program success?
+* The success criteria: How will you evaluate whether this was the right call - tomorrow, next week, or at season end? That is what are the factors against which you will measure the success of this decision in the short, medium, and long-term?
+* The decision impact: Who will fee
+
+## Upload relevant information
+
+The context also means providing some relevant and high-quality data into the systems which it can use to understand and learn. It's about transferring skills, experience, instincts and signals - perhaps like a second brain. Forexample the game assistant might get the following information
+
+* Game stakes: Win-loss records, playoff implications, opponent strength
+* Player factors: Minutes logged, injury status, coach insights, motivation
+* Situational cues: Travel fatigue, altitude, tip-off timing, schedule congestion
+* Strategic priorities: Push for a win now? Protect long-term health? Preserve team rythm?
+
+![](images/uploading-relevant-information.png)
+
+It's about making alot of subject matter expertise around the system.
+
+## Build a narrative through structured prompts
+
+One of the important things with using this AI or third-cognitive system is to use it in the right way. Schmarzo describes that "*Acting as Socrates, I’d like to work through this decision together, step by step. I’ll ask questions to help me think this through, just as a coach would. Let’s start here…*” (p. 463)
+
+The socratic method is a good guideline on how to use the third system of judgement. Where we can ask clarifying questions, ask about assumptions, evidence, alternatives, consequences and perspective shift.
+
+* Prompt: “What signs of overuse or fatigue are present in this player’s recent workload data?
+* Prompt: “What are the risks of playing the athlete now versus managing minutes or resting entirely?”
+* Prompt: “How might limited minutes affect team rhythm or the psychology of other starters?”
+* Prompt: “What outcomes are most likely if the player rests this game and returns next week?”
+* Prompt: “If we lose this game but gain long-term health, is that an acceptable trade-off?”
+
+Here are some examples from the book to illustrate: “What happens when we play video games right before bed?” “How do you feel the next morning when you’re tired at school?” “What could we do instead that helps you wind down?” “What would a good compromise look like?” Rather than dictating behavior, you’re guiding a conversation toward better self-awareness, trade-offs, and outcomes. It’s the same with GenAI—lead with curiosity, and it learns to think with you (Figure 13-5). Figure 13-5: Pro Tip: Improve Your Questions with AI and Socrates Step 4: Build a Narrative Through Structured Prompts Prompt: “Now acting as the Director of Performance Science for an NBA team…” —or—
+
+**Key insight**: Train your questions like a philosopher and coach - you are actually teaching YODA how to collaborate and ideate more effectively with you with each question you ask
+
+Explore things like "What happens when we play video games right before bed?", "How do you feel the next morning when you're tired at school?", "What could we do instead that helps you wind down?", "What would a good compromise look like?"
+
+It's about having a conversation and getting inputs for the system 2 thinking.
+
+## Build a narrative through structured prompts
+
+Through structured prompts we can create *personas* and make the YODA function as a subject matter expert. This gives it more focus, enhancing it's sharpness. It could be a mental health coach that helps me choose the right things for my career and life to maximize depth. Some prompts could for example be
+
+"Respond as a coach that help me produce long-term value and maximize deep work throughout my life and career".
+
+## Reflect and decide
+
+"*Summarize options and recommend a course of action based on long-term performance optimization, considering team goals, player health and competitive dynamics*". It's now time to test it in the real world. Explore alternatives, assessing risks and make more well-informed decisions. Look for
+
+* A concise recap of key objectives, desired outcomes, benefits, constraints and insights
+* An evaluation of short-term vs. long-term outcomes and the critical factors that impcat them
+* Conduct a SWOT analysis
+* Provide recommendations, with the justification and rationale for each recommendation.
+
+Key reminders
+
+1. Start with structured prompts: Frame your intent. Set the stakes, share your desired outcomes, outline constraints, and define what success looks like and how it will be measured
+2. Upload relevant context: Feed the AI rich, domain-specific knowledge, such as performance data, coaching notes, injury histoyr, opponent intelligence. Include search and analyst reports to broaden and deepend its perspectives
+3. Leverage personas: Assign expert roles (coach, trainer, AD) to drive more nuanced and disciplined responses
+4. Drive narrative with the socratic method: Guide the AI's thinking step-by-step - don't settle for the first answers. Become socrates and always ask YODA for its rationale and what other information you should be considering, and what other questions you should be asking
+5. Compare scenarios: Explore alternate paths ask "what if" questions, and evaluate short-term wins against long-term risk.
+6. Refine and revisit: Save threads, add new data, and reask your questions tomorrow. Contextual simulations is iterative by design
+
+I am reflecting on this lately and it's quite a tough question. I think building a business could be fun and doing something different like making our unique marketing, making a unique product and service and growing it into an incredible and unique business.
+
+"The future of the next talents is not who does the best right now, but who leans faster - who has the highest learning velocity".
+
+Here is how a response from the assistant could look like.
+
+![](images/coaching-assistant-mockup.png)
+
+Another example from financial advisory. Here there will be an EPM both for the advisor and the client. First here for the financial advisor
+
+![](images/financial-advisor-epm-1.png)
+
+![](images/financial-advisor-epm-2.png)
+
+![](images/client-epm-1.png)
+
+![](images/client-epm-2.png)
+
+![](images/client-epm-3.png)
+
+Using these EPM's the ELM can go beyond just the general advise or industry average that it falls back on in lack of context.
+
+“*This client values security, simplicity, and lifestyle consistency. Begin by validating that all three options are financially sound, then gently guide them toward a narrative that reflects their values, not just the plan math. Emphasize emotional clarity over numerical detail. Frame the phased retirement strategy as the most flexible, but don’t assume that flexibility is appealing—it may read as instability. Based on current signals, the ELM recommends leading with the delayed retirement strategy as the anchor, as it provides higher income confidence, allows for more savings compounding, and aligns with their stated desire for stability and control. Suggest revisiting the other options only if their circumstances change or new priorities emerge. Reinforce their financial readiness while pacing the decision slowly—the client will respond best to affirmation and steady guidance.*” (p. 518) Figure A-5.

@@ -1,0 +1,31 @@
+---
+title: "Creating new columns"
+number-sections: false
+---
+
+Since the very first professional and enterprise use of data came to be there has been a need to transform and manipulate data. Naturally so SQL offers many functions and operations to perform such transformations. One of the useful ones is the CASE WHEN pattern which can be used to construct columns.
+
+Here is an example of constructing a home_team column which looks at an ID and then codes the value based on that.
+
+```sql
+SELECT
+	CASE WHEN hometeam_id = 10189 THEN 'FC Schalke 04'
+		 WHEN hometeam_id = 9823 THEN 'FC Bayern Munich'
+	ELSE 'Other' END AS home_team,
+	COUNT(id) AS total_matches
+FROM matches_germany
+GROUP BY home_team;
+```
+
+Here is another example of using CASE WHEN patterns in combination with aggregate functions to find the goals scored at home and away for Real Sociedad
+
+```sql
+SELECT season,
+    SUM(CASE WHEN hometeam_id = 8560
+    THEN match.home_goal END) AS home_goals,
+    SUM(CASE WHEN awayteam_id = 8560
+    THEN match.away_goal END) AS away_goals
+FROM match
+GROUP BY season
+ORDER BY season DESC
+```

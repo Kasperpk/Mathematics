@@ -1,0 +1,90 @@
+---
+title: "Nested subqueries"
+number-sections: false
+---
+
+Alot of data work is understanding how to mix and match the different operations to achieve the desired results. We can use subqueries for this purpose.
+
+**Subqueries inside where for semi and anti joins**\
+For example semi joins and anti joins. Semi-join returns records from a table where a specified condition matches in another table. Anti-join selects records from a table where a specified condition does not find a match in another table.
+
+The general syntax
+
+```sql
+SELECT *
+FROM some_table
+WHERE some_field IN (SELECT some_field
+FROM another_table WHERE field2 = some_condition);
+```
+
+It's important that the some_field is of the same data type as the some_field in another_table.
+
+Here is a practical example of a semi join which uses a *nested subquery* to select the unique languages which have country codes in the Middle East region ordered by name. This is one way to produce that result.
+
+```sql
+SELECT DISTINCT(name)
+FROM languages
+WHERE code in (SELECT code FROM countries WHERE region = 'Middle East')
+ORDER BY
+name;
+```
+
+This is how queries become building blocks for larger queries and how we can accomplish basically whatever we have imagination for. Here is another query which finds the country code and name of countries in Oceania which does not have a currency in the currencies table thus performing a anti-join using a nested query.
+
+```sql
+SELECT code, name
+FROM countries
+WHERE continent = 'Oceania'
+-- Filter for countries not included in the bracketed subquery
+AND code NOT IN
+    (SELECT code
+    FROM currencies);
+```
+
+**Subqueries inside SELECT**
+
+Here we show an example of selecting the number of monarchs for distinct continents. This could also have been accomplished using a join and group by statements but this subquery does the job as well.
+
+```sql
+SELECT DISTINCT continent,
+				(SELECT( COUNT(*) FROM monarchs WHERE states.continent =                     monarch.contitent) AS monarch_count
+FROM states
+```
+
+In fact any subquery can be replaced by a join but sometimes it can be beneficial to use one or the other.
+
+**Subqueries inside FROM**\
+It's also possible to use subqueries inside FROM which can help select columns from multiple tables in a single query.
+
+A general pattern for this could be the following
+
+```sql
+SELECT right_table.column, left_table.column
+FROM right_table, left_table
+WHERE right_table.column = left_table.column
+```
+
+Here is a practical example which answers the question: How many distinct languages are spoken in given country as of recorded by this database.
+
+```sql
+SELECT c.local_name, sub.lang_num
+FROM (SELECT code, COUNT(*) AS lang_num
+  FROM languages
+  GROUP BY code) AS sub, countries c
+WHERE sub.code = c.code
+ORDER BY lang_num DESC;
+```
+
+Writing queries like these is advanced and complex so you really have to understand what you're doing and what it is you are trying to accomplish.
+
+```sql
+SELECT name, country_code, city_proper_pop, metroarea_pop, city_proper_pop/metroarea_pop*100 AS city_perc
+FROM cities
+-- Use subquery to filter city name
+WHERE name IN (SELECT capital FROM countries WHERE continent = 'Europe' or continent LIKE '%America')
+-- Add filter condition such that metroarea_pop does not have null values
+AND metroarea_pop IS NOT NULL
+-- Sort and limit the result
+ORDER BY city_perc DESC
+LIMIT 10
+```

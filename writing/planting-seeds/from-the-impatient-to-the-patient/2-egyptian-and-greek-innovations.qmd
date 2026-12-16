@@ -1,6 +1,0 @@
----
-title: "Egyptian and Greek Innovations"
-number-sections: false
----
-
-Ancient Egypt developed its own investment structures, primarily centered around agricultural production. Hudson (2004) describes how temple organizations and wealthy landowners created cooperative investment schemes for irrigation projects and large-scale farming. The Egyptians also developed a sophisticated grain banking system, where deposited grain earned interest—a physical manifestation of capital growth. By the 5th century BCE, Greece had developed maritime investment to a high art. Athenian investors created the *bottomry loan*—a financial instrument that combined investment with insurance. As documented by Malmendier (2009), these loans financed trading voyages but were canceled if the ship sank, effectively transferring risk from merchant to investor in exchange for higher potential returns. The Greek port of Piraeus became a center for these financial arrangements, with specialized laws governing investment disputes and standardized contracts.

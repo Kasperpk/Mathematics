@@ -1,0 +1,46 @@
+---
+title: "Building an adaptive organization"
+subtitle: "Notes on chapter 10 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+I've red several books such as *the learning organization*, *creating a data-driven organization* or *the invincible company* which all agree on the fact that the organizations that learn are naturally more equipped to become better. It's a cultural change to reward experimentation, normalize failure as feedback and also build feedback into the daily operations.
+
+Ask what did we learn? How fast did we learn it? and what can we test next? This is what this chapter is dedicated for, an idea that have been mentioned several times throughout the book.
+
+To become truly adaptive, organizations must integrate learning into its operating system. That means beyond ad hoc insights and into institutionalized feedback loops that operate with the same consistency as the daily activities in the business. That means continious reviews.
+
+We have to increase the **learning velocity** of the system.
+
+![](images/the-learning-velocity.png)
+
+That means
+
+* Minimize Friction in Capture Design: systems that automatically log coaching cues, player responses and game-day actions with minimal manual input. From biometric wearables to verbal tagging, the goal is to make learning observable without disrupting flow. Less friction means more signal.
+* Retrain Models on a Cadence Treat: model refresh cycles like recovery protocols—essential, recurring, and non-negotiable. Align retraining with post-game, weekly, or milestone checkpoints to keep AI recommendations sharp and situationally aware. Consistency turns models into trusted teammates.
+* Make Learning Visible You: can’t improve what you can’t see. Tag events, track overrides, and expose where the richest learning signals emerge—by player, unit, or coaching staff. Visibility makes growth measurable and actionable.
+* Track and Share Learning Velocity: Don’t just track results—track how fast people adjust. Build dashboards or simple trendlines that show time-to-adjust, override reversal rates, or adaptation post-error. Speed of learning becomes your new competitive KPI.
+* Automate Feedback Integration: Feedback shouldn’t depend on memory or meetings. Bake override logs, outcome mismatches, and post-session notes into the system architecture so learning happens behind the scenes. Frictionless feedback creates continuously smarter systems.
+* Treat Model Updates as Ritual: Institutionalize model refinement like a pre-game routine. Mark it on calendars. Make it expected. Pair model updates with team check-ins to maintain human alignment. Rituals build rhythm. Rhythm builds intelligence.
+
+![](images/institutionalizing-the-feedback-learning-flywheel.png)
+
+**The game plan**
+
+Step 1—Embed the Adaptive Loop.\
+Build your organization’s learning infrastructure around the four-stage loop: Capture → Analyze → Decide → Adapt. These loops should be present not only in analytics workflows but also embedded in training, player development, and in-game decision flows. To scale learning, make feedback collection frictionless, retraining routines predictable, and progress visible.
+
+Action: Audit where learning loops already exist—and where they’re missing—across your daily and game-day operations. Add “model refresh” and “learning velocity” checkpoints to your team calendar.
+
+Step 2—Make Trust a Model Design Requirement. If coaches don’t trust the model, they won’t use it, regardless of its accuracy. Trust starts with transparency and explainability.    Action: Begin tracking override behavior and ensure that model reasoning in natural language is clear and understandable to coaches.
+
+Step 3—Operationalize AI Across the Calendar.\
+AI isn’t a postseason luxury. It should inform daily choices in practice planning, substitution patterns, rehabilitation prioritization, and tactical preparation. Think of AI not as an analyst, but as an always-on assistant coach.\
+Action: Document 3-5 touchpoints per week where ELMs or EPMs can become part of staff or player routines.
+
+Step 4—Prioritize Data Integrity Around Key Decisions. Impactful decisions start with great data. But not all data is equally valuable. **Focus your integrity efforts on the signals that drive your most consequential choices**, like injury risk, matchup strategy, or player load.\
+Action: Create a “Data Integrity Map” by linking high-stakes decisions to their respective propensity scores and those scores to the quality and source of their supporting data.
+
+Step 5—Reinforce a Culture of Learning. Shift language from blame to growth. Normalize experimentation. Use setbacks as fuel. Let players, coaches, and analysts all contribute to how the team learns, not just how it performs.\
+Action: Start every week with a 3-question debrief: “What did we learn? How fast did we learn it? What can we test next?”

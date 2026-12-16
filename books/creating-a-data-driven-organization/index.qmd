@@ -1,0 +1,19 @@
+---
+title: "Creating a Data-Driven Organization"
+author: "Carl Anderson"
+description: "Chapters 3, 10, 11 and 13, as written in Obsidian."
+number-sections: false
+---
+
+| Chapter | Notes |
+|---|---|
+| 3 Data collection | [Notes](03-data-collection/notes.qmd) |
+| 10 Data-driven culture | [Notes](10-data-driven-culture/notes.qmd) |
+| 11 The data-driven C-Suite | [Notes](11-the-data-driven-c-suite/notes.qmd) |
+| 13 Conclusions | [Notes](13-conclusions/notes.qmd) |
+
+The notes were brought over from the Obsidian vault *Data science* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+The vault also held empty notes, not brought over, for: 1 What do we mean by data-driven; 4 The analyst organization; 12 Privacy, ethics and risk.
+
+This book is drawn on in the subject [The science of data](../../data-science/the-science-of-data/index.qmd).

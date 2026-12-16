@@ -1,0 +1,20 @@
+---
+title: "Specialization in knowledge factories"
+number-sections: false
+---
+
+The industrial revolution and it's productivity gains came from among other things with specialization and division of labour. Each person had one special task to do and could then specialize in that. What if analyical manufacturing could benefit from the same idea? I think it's already showing with some separation between analysts, data scientists and data engineers. But even within engineering especially in large scale manufacturing there are specialized areas such as ingestion, orchestration, software development, serving, security, dataOps and so on. Even the idea of merging can be a specialized role in of itself.  So how do i imagine the most effective data or knowledge systems look like?
+
+**Engineers**\
+A team of engineers each with specialized knowledge in orchestration, ingestion, software development, dataOps, security. Perhaps one engineer can have two knowledge areas where he for example specialize in when to merge use autoloader, views versus tables and so on.
+
+**Data management**\
+Depending on the scale of production there should be a team of data management which make the rules and policies for how to perform activities in the knowledge system and built long-term sustainable success with knowledge. Bridge gap between IT and Business.
+
+**Analytical teams**
+
+**Most important things**
+
+* Building long-term sustainable success (not following hype, make common sense decisions, be ethical, have fun, be proactive and innovative with knowledge and let the core business goals, vision and mission drive knowledge work)
+
+

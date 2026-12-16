@@ -1,0 +1,8 @@
+---
+title: "Data flow"
+number-sections: false
+---
+
+I am talking with my dad sometimes about investing. Recently we had a talk about capital allocation which was very good. We decided to practice a little bit so taking each of our own companies and apply our new knowledge. I've been thinking about what kind of data flows are appropiate in our process or system of business.
+
+![](images/process.svg){fig-alt="Sketch"}

@@ -1,0 +1,26 @@
+---
+title: "The AI-Human Edge"
+author: "Bill Schmarzo"
+description: "The opening and chapters 1 to 11 and 13, as written in Obsidian."
+number-sections: false
+---
+
+| Part | Chapter | Notes |
+|---|---|---|
+|  | Empowering humans with AI in the middle | [Notes](00-empowering-humans-with-ai-in-the-middle/notes.qmd) |
+| Context and foundation | 1 From moneyball to AI-Human edge | [Notes](01-from-moneyball-to-ai-human-edge/notes.qmd) |
+| Context and foundation | 2 Entity propensity models quantifying cause and effect | [Notes](02-entity-propensity-models/notes.qmd) |
+| Context and foundation | 3 Given the model a voice - introducing entity language models | [Notes](03-entity-language-models/notes.qmd) |
+| Intelligence technologies and analytics | 4 The architecture of intelligence systems | [Notes](04-the-architecture-of-intelligence-systems/notes.qmd) |
+| Intelligence technologies and analytics | 5 The causal core - moving from prediction to understanding | [Notes](05-the-causal-core/notes.qmd) |
+| Intelligence technologies and analytics | 6 Activating intelligence in the field | [Notes](06-activating-intelligence-in-the-field/notes.qmd) |
+| Intelligence technologies and analytics | 7 Thinking like a data scientist - empowering the AI Engineer inside us | [Notes](07-thinking-like-a-data-scientist/notes.qmd) |
+| Intelligence technologies and analytics | 8 Feedback loops in action | [Notes](08-feedback-loops-in-action/notes.qmd) |
+| Intelligence technologies and analytics | 9 Delivering the real-time coaching mentoring edge | [Notes](09-the-real-time-coaching-mentoring-edge/notes.qmd) |
+| Operational and adaptive intelligence | 10 Building an adaptive organization | [Notes](10-building-an-adaptive-organization/notes.qmd) |
+| Operational and adaptive intelligence | 11 Beyond the arena - Unleashing human potential | [Notes](11-beyond-the-arena/notes.qmd) |
+| Operational and adaptive intelligence | 13 Creating your own digital assitant | [Notes](13-creating-your-own-digital-assistant/notes.qmd) |
+
+The notes were brought over from the Obsidian vault *Data science* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+This book is drawn on in the subject [The science of data](../../data-science/the-science-of-data/index.qmd).

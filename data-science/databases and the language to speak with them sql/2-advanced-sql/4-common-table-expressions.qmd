@@ -1,0 +1,41 @@
+---
+title: "Common table expressions"
+number-sections: false
+---
+
+Common table expressions functions as a way to organize subqueries sequentially. It makes the code more readable and is a great way to structure code when writing SQL.
+
+We see that there are often many different options and ways to go and it often depends on the database/question which one to choose. A subquery can mean that the processing time of the query is taking longer, however it creates opportunities that a regular join does not allow for.
+
+Here is an example query where you want to solve the following problem
+
+*How do you get both the home and away team names into one final query result?*
+
+Here we define two CTEs. First one that joins between the match and team and finds the long name for the home team and one that finds the long name for the away team. We keep the id of the match since this we can use to join the two and have the combined answer and thereby we have solved the problem.
+
+```sql
+WITH home AS (
+  SELECT m.id, m.date,
+  		 t.team_long_name AS hometeam, m.home_goal
+  FROM match AS m
+  LEFT JOIN team AS t
+  ON m.hometeam_id = t.team_api_id),
+-- Declare and set up the away CTE
+away AS (
+  SELECT m.id, m.date,
+  		 t.team_long_name AS awayteam, m.away_goal
+  FROM match AS m
+  LEFT JOIN team AS t
+  ON m.awayteam_id = t.team_api_id)
+-- Select date, home_goal, and away_goal
+SELECT
+	home.date,
+    home.hometeam,
+    away.awayteam,
+    home.home_goal,
+    away.away_goal
+-- Join away and home on the id column
+FROM home
+INNER JOIN away
+ON away.id = home.id;
+```

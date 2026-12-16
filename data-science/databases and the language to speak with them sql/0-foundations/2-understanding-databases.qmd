@@ -1,0 +1,7 @@
+Most of the worlds data and what you work with as a data engineer is data in databases. Enterprises that work with data will have their own systems in place. Some of these might be local spreadsheets but in many cases when the company matures they will want to move those solutions if they are valueable to more professional tools and software. This is where they will often build or buy an application which will support their operations and this application will need a proper database underneath to facilitate reads and writes of data as a result of the ongoing operations. 
+
+Understanding databases is foundational for data engineers and this is what we are going to cover here. 
+
+Databases came with the very first computer programs back in the 1960s and 1970s. Here different structures where proposed but the relational model ended up becoming one of the most popular ones and still to this day is the most used model for structuring data. 
+
+What characterize the design of relational database is that it tries to reduce redundancy by normalizing the data. This means each table serve it's own purpose and several keys are uesd to bind the tables together. There are concepts such as *Foreign* keys and *Primary* keys. A foreign keys is a column or set of columns which reference another table. This foreign key has to be unique for each row so the referenced row can be identified. 

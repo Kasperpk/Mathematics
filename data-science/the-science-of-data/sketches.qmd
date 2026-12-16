@@ -1,0 +1,34 @@
+---
+title: "Sketches"
+number-sections: false
+---
+
+Drawings and pictures from the Obsidian vault *Data science* that no note there used. They are kept here so nothing is lost; one that turns out to belong to a note can be moved next to it.
+
+## From *Sketches*
+
+### DDOM
+
+![](images/ddom.png)
+
+### Argument for data
+
+![](images/argument-for-data.svg){fig-alt="Sketch"}
+
+### Simple value chain
+
+![](images/simple-value-chain.svg){fig-alt="Sketch"}
+
+### CausalModels
+
+![](images/causalmodels.svg){fig-alt="Sketch"}
+
+### the intelligent organizational system map
+
+![](images/the-intelligent-organizational-system-map.png)
+
+## From *Medallion architectures by Piethein Strengholt / Sketches*
+
+### Traditional data warehouse architecture
+
+![](images/traditional-data-warehouse-architecture.png)

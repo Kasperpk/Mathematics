@@ -1,0 +1,45 @@
+---
+title: "Given the model a voice - introducing entity language models"
+subtitle: "Notes on chapter 3 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+Value of data comes through use. That is so obvious but so right and it's something we as data professionals building systems have to make sure it will. Design thinking principles and doing the upfront work to understand the BI persona (customer story) and the entire system is needed. We have to provide the system with the right information at the right time so that it can adjust behaviors, inflows and outflows that impact the important stocks. This is exactly what happened in the dutch experiment where the household got access to their energy consumption data very clearly so they could begin to adjust inflows and outflows (reducing outflows) of energy which would then impact the stock of energy consumption that they were monitoring. That's how intelligent systems are built with use of data. The ELM is one of those tools that can bring data out to systems that can consume them, whether it's people or other parts of a business processes.
+
+**What is an ELM**\
+The ELM is an large-language model which can use it's algortihm to answer queries in natural language and "convert complex EPM scores into fluent, decision ready language". It may write something like "Pitcher fatigue at 81%. Recommend prepping bullpen for next inning" (p. 121). The customer can use it to ask natural language questions to follow-up. How is the current week going in terms of revenue and profit? or "What customers are performing well right now?".
+
+**Key insight** the ELM is deliverying at precisely the right moment so we can **anticipate** and avoid taking the wrong decision as opposed to getting that feedback later.
+
+**important idea** the ELM is action-focused and guide strategic shifts and momentum rather than overwhelm with complexity.
+
+**key note** the ELM should explain the reasoning (DAG) for it's output and surface the right inputs plus letting the user overwrite and control the dial when the model is wrong so it's a trusted co-pilot.
+
+The ELM can constantly recieve feedback to adjust itself shown in the figure here.. It becomes a learning system.
+
+![](images/elm-model-in-work.png)
+
+The ELM comes it when data needs to be delivered and served and it's where there may be room for improvement as the current data architecture often require people to find the data "in the basement". It's defintely a great point Schmarzo is making herem that some insight fail because the delivery is poor corresponding to the data in the basement. I feel it myself. i have my deep work tracking but it's too far away from me in my day-to-day to really give me real-time information when i need it in working situations. I have had some success with a physical posted note but that is not to brilliant either. If i could have some visible tracker in the corner of my screen or something like that, that could be enourmous. Below here is two examples of the ELM in use. We can see that it can be used for various purposes and tap into the data we have sourced and develop entity scores for. The model then gives the system real-time feedback.
+
+![](images/elm-in-use.png)
+
+![](images/elm-in-use-2.png)
+
+Here is another example of an ELM engine for healthcare systems.
+
+![](images/healthcare-elm.png)
+
+Here the model guides various decisions about what the patient could do. They are here to make systems more intelligent and give more evidence and scientific methods. By giving the model feedback we improve it over time to give us what we want. This important loop is shown below here where we have to keep giving the model feedback.
+
+![](images/closed-loop-learning-system.png)
+
+Together this creates the AI-human centered intelligence system, that listens, learns, adapts and improves with every interaction. There is definitely possible to use AI systems, provide them feedback and in general just use them to create things. I would like to be better at using them for data engineering tasks and management. The end of the chapter here provides a game plan for which to follow. This include
+
+1. Identify high stakes decisions that need translation
+2. Select a target user for communication
+3. Choose 1-2 model outputs to translate
+4. Enable override logging
+5. Refine with real feedback
+
+The magic happens when we create feedback loops that learn from every interaction.

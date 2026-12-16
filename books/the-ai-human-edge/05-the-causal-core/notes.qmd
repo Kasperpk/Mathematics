@@ -1,0 +1,38 @@
+---
+title: "The causal core - moving from prediction to understanding"
+subtitle: "Notes on chapter 5 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+Understanding causal effects is extremely useful as it reflects the true-state of affairs, allowing us to take informed choices and form informed beliefs.
+
+Below here are three tools that make it work. DAGs as i have studied in graph algorithms are particularly powerful when it comes to expressing causal models but also processes and workflows.
+
+![](images/building-causality-into-intelligence-systems.png)
+
+A do operator makes it very clear what is the action we should take upon knowing the conditions *y*. Having well tested theories through experiments and science provides the best possible explanation and judgement of what we should or what can explain certain phenomenon.
+
+Counteractual reasoning is the ability of the model to make hypothetical questions by understanding deeply the true state of affairs.
+
+Schmarzo wants to move away from only using the new technologies such as LLM to predict the next words but actually make them able to reason about the causalities so that it can for example explain the *why* of something such as
+
+“The webinar contributed \$4.7M in incremental pipeline over 3 quarters—net of seasonal variation, market activity, and existing brand momentum.” (p. 226).
+
+The overall idea that Schmarzo presents is that to take these technologies and built them into the EPMs and ELMs that drive the intelligence analytics, we need to do the following.
+
+![](images/the-causal-spine.png)
+
+It's starts by understanding the the causal models which is about using DAGs and mappings to understand the real relationships between variables and entities. To begin with it's sort of an brainstorming exercise where we asks ourselves questions of how things relate and in what way. A data scientist can then work with this DAG and develop highly intelligent information into the system that can be used to make the right choices.
+
+![](images/example-dag-to-be-used-in-data-science.png)
+
+With the DAG and understanding of the causal model we can also begin to ask ourselves. What will happen if we don't intervene? what will the life or world look like under those conditions? We can identify what matters the most, what leverage points do we have to make the highest contribution to utility?
+
+We are almost like scientists asking what kind of ways can we intervene or adjust? we are observant and creatively looking for small details.
+
+![](images/making-counterfactual-questions-with-data.png)
+
+by going through these steps ending at the EPM we moving towards having a living, adaptive system which becomes better over time as it is constantly learning and adapting, makes predictions transparent to stakeholders and connects the strategic "*why*" to the operational "*what next*".
+
+A good example was the data science project at Aarsleff Rail which was about the prediction of projects would be profitable or not. There was some statistical model that used some features such economic data, but there was never made a causal model which helped the analyst intervene and understand what action to take. That is what i really like about this new type of intelligence analytics. The model needs to know the DAG and also learn more about it with new interactions. This is not given to us, we have to work towards building this system and teach it over time.

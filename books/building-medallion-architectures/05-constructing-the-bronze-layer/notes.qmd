@@ -1,0 +1,92 @@
+---
+title: "Constructing the Bronze layer"
+subtitle: "Notes on chapter 5 of Strengholt, *Building Medallion Architectures*"
+number-sections: false
+review: []
+---
+
+Once we have some architecture we are decided on which could be on of the SaaS tools such as Fabric or Databricks and we have set everything up with the right configurations, environments, licenses and so on. We also at this stage have some idea of what kind of use-cases we are going to start supporting and the source-system landscape that may produce or generate data we need. Then we are at the stage where we want to initiate the data cycle that begins with the *ingestion* of data into the bronze layer, the raw landing zone for data.
+
+**Building the data pipeline**\
+Each data source comes with it's own unique challenges. Databases of relational kind often make up the bulk of enterprise data underlying the IT-landscape. Building a pipeline that ingest data from such a database is helped by the *information schema* that holds information about the objects in the database. That way we can iterate over the objects and do the initial ingestion in bulk. We can create a query on the information schema and persist that as a table or view which we can combine with some ELT driven metadata that enables scaleable pipelines.
+
+SELECT * FROM INFORMATION_SCHEMA.TABLES\
+WHERE TABLE_TYPE = 'BASE TABLE' AND TABLE_SCHEMA = 'SalesLT'
+
+Strengholt, Piethein. Building Medallion Architectures: Designing with Delta Lake and Spark (p. 201). O'Reilly Media. Kindle Edition.
+
+It's also possible to make it a lookup activity directly and query the database through that to create the "temporary view" that is looped over. That just means we can't combine it with other ELT specific details which we may want to be able to do, and we may not want to ingest all tables which we could control if we persisted the table.
+
+With data ingested to bronze it may land in a structure as follows where data is partitioned by date and then tables keeping it in the highly optimized parquet formats.
+
+![](images/folder-and-file-structures-in-bronze.png)
+
+This is from the book tutorial which is perhaps oversimplified way to do it because data volumes are quite small in the dataset. In many scenarios we are going to prefer being able to load data incrementally using watermarks on tables. It could also be alternative ingestion metods such as azure functions or APIs.
+
+"The primary lesson here is that the specifics of the data ingestion process heavily depend on the characteristics of the source system and the nature of the data you need to handle."
+
+Strengholt, Piethein. Building Medallion Architectures: Designing with Delta Lake and Spark (p. 209). O'Reilly Media. Kindle Edition.
+
+One of the key important things is to have DataOps integrated into our workflows much like six sigma and data quality is built into business processes. What we can do is log our data pipeline activities that checks number of rows processed, duration of pipeline and so on. It helps us monitor and track the pipeline over time and guides optimization. We can varify counts of rows compare amounts
+
+**Implementing lakehouse tables**\
+At this stage we have parquet files in our landing zone with the data we have ingested. In most cases we would also prefer to have tables that can be persisted and later queried. To do that we may extend the current for each loop and copying data and we can create a notebook that is able to persist tables in the bronze layer making minimal transformations. This notebook will take some parameters so that we can use it generically. Typically that means having parameters such as schema names, table names, full or incremental loading as well as other things. We may add metadata columns here such as source system and time of processing. There are several other methods than using for example sparks merge, it could for example be appending or overwriting data. It's also possible to persist data with the structured streaming functionality or using mirroring of databases. As an example the following code snippet may be used.
+
+```
+# Read data
+df = spark.read.parquet(f"Files/{schemaName}/{filePath}/{tableName}.parquet")
+
+# Add a loading date column to the DataFrame
+df = df.withColumn("loading_date", current_date())
+
+# Write the data to the Delta table with schema merge
+df.write.format("delta") \
+    .mode("append") \
+    .partitionBy("loading_date") \
+    .option("mergeSchema", "true") \
+    .saveAsTable(f"{schemaName}.{tableName}")
+
+Strengholt, Piethein. Building Medallion Architectures: Designing with Delta Lake and Spark (pp. 231-232). O'Reilly Media. Kindle Edition.
+```
+
+One of the decision to make at this point is how we are going to manage schemas. In  the code snippet above we are reading in the raw data as it is, but if there are unstructured data formats we may not want to write that down as a delta table. In that case we may define a schema such as that here below. This means we can unfold nested structures before we write it down to the bronze layer.
+
+```
+# Define the schema
+schema = StructType([
+    StructField("CustomerID", IntegerType(), True),
+    StructField("NameStyle", BooleanType(), True),
+    StructField("Title", StringType(), True),
+    StructField("FirstName", StringType(), True)
+])
+
+Strengholt, Piethein. Building Medallion Architectures: Designing with Delta Lake and Spark (p. 233). O'Reilly Media. Kindle Edition.
+```
+
+Schema definitions may be defined inside a notebook itself but in order to make notebooks reuseable we can define such configurations in a metadata section for example by writing YAML or JSON. This helps manage schemas over time. Here is an example YAML file
+
+```
+columns:
+  - name: CustomerID
+    type: integer
+  - name: NameStyle
+    type: boolean
+  - name: Title
+    type: string
+  - name: FirstName
+    type: string
+    PII: true
+
+Strengholt, Piethein. Building Medallion Architectures: Designing with Delta Lake and Spark (p. 236). O'Reilly Media. Kindle Edition.
+```
+
+This can be particularly useful when we work with large amounts of columns and complex data structures. What i have been seeing mostly is that bronze keeps all the columns from the landing zone when persisting tables and then silver layer is selecting columns from that, thereby defining the schema for example as a json object in a metadata repository.
+
+Summing up we have seen that constructing a bronze layer a queryable table of raw data materials can be quite intrigate. There are many considerations to be made and this is where everything starts so we ought to plan meticiously. The important points are to
+
+* Acknowledge that each dta source may present unique challenges
+* Design dedicated pipelines for each data source and use templates for common processing steps to maintain consistency and reuseability
+* Develop a strategy to manage schema evolution and conduct technical validations effectively. Implementation of metastore could be a good option
+* Organize data using file and folder structures for raw data and distinct schemas for delta tables.
+
+We need to understand the requirements of the business, the source systems and choice capabilities available which are suitable.

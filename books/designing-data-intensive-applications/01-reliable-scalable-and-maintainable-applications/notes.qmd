@@ -1,0 +1,54 @@
+---
+title: "Reliable, Scaleable, and Maintable applications"
+subtitle: "Notes on Kleppmann, *Designing Data-Intensive Applications*, part 1: Foundations of data systems"
+number-sections: false
+review: []
+---
+
+When designing data intensive applications, it’s important to pick a data model that is suitable for your application. With data model the author here means relational, document, graph, or others. Data models are a huge subject. Data started out being represented as one big tree (the hierarchical model) but that was not good for representing many-to-many relationships. The relational model intended to improve on that. More recently software developers have found that some applications do not fit well in the relational model either which let to the emergence of “NoSQL” datastores which diverged into _document_ and _graph_ databases. Both the graph and document stores have that in common that they typically do not enforce a schema. However, the application typically assumes some data structure it just depends on whether the schema is explicit (enforced on write) or implicit (handled on read). These three types are all widely used today and each good in its respective domain. We can represent a graph in a relational database but it would often be awkward. Each data model comes with its own query language for example SQL, MapReduce, MongoDB’s aggregation pipeline. In addition, there are genome database software and Big Data Style which are used in for example academic research in medicine and physics.
+
+**Graph databases**
+
+Another way to structure data is in graph databases. This is very common with many-to-many relationships for which the relational model can handle simple cases. A graph like data model structure the data into a set of vertices and edges. Many kinds of real-world constructs can be put into such model, such as social networks, web pages, rail or road networks. There are many graph algorithms which works on this type of data structure which can find the fastest or cheapest way from two points in a graph. This is for example used in logistics to find the fastest way to navigate.
+
+![](images/figure-1.gif)
+
+**Property graphs**
+
+**Triple-stores and SPARQL**
+
+In triple-store all information is stored in the form of very simple three-part statements: (_subject, predicate, object_). For example, you could have the triple (_Jim, likes, bananas_). Here Jim is the subject, likes is the predicate and bananas is the object. Jim would be the vertex in a graph. The object could be one of two things.
+
+1. A value in a primitive datatype, such as a string or a number. Here the predicate and object is like a key-value property for the vertex. Such as the vertex _lucy_ with the property {“age”: 33}.
+
+2. Another vertex in the graph. In that case the predicate is an edge in the graph where the subject is the tail vertex and the object is the head vertex. That is the case for the Jim, likes, bananas triple.
+
+Below here Is some example data represented in Turtle triples
+
+![](images/figure-2.gif)
+
+Fortunately, we can write it more concisely by using semicolons to say multiple things about the same object.
+
+![](images/figure-3.gif)
+
+The triple-data store is often connected to the **semantic web** which refers to the idea of websites publish all their information in text and pictures to some database an kind of internet-wide “database of everything” which then can be used for making LLMs for example.  An RDF is a resource description framework where the Turtle language shown above was a human readable format. It can also be written in XML
+
+![](images/figure-4.gif)
+
+The data exchange is done via http protocols so there has to be endpoints in which <http://other.org/foo#within> and [http://other.org/foo#lives_in](http://other.org/foo#lives_in) data is actually located and can be accessed.
+
+**The SPARQL query language**
+
+The SPARQL is a query language for triple-stores using the RDF data model. As an example view the code below which expressed the query that finds persons who emigrated to Europe from USA:
+
+![](images/figure-5.gif)
+
+## Storage and retrieval
+
+The fundamental operations that are performed on databases are storing some data that is given to it and then give that data back when asked for retrieval by the user. From the user’s perspective query languages are used to perform these operations, but in this chapter, we look at it from the database perspective.
+
+When we ask for data, we the database needs to locate it. This can be a very slow operation if it simply must sequentially shift through all the bytes. Databases instead use indexing which is a metadata layer that helps locating the data.
+
+![](images/figure-6.gif)
+
+The standard index implementation in relational databases is the B-trees indexing. B-trees keep key-value pairs sorted by key, which allows efficient key-value lookups and range queries. The log-structured indexes we saw earlier break the database down into variable-size _segments,_ typically several megabytes or more in size, and always write a segment sequentially. B-trees break the database down into fixed-size _blocks_ or _pages_, traditionally 4 KB in size and read or write one page at time. This design corresponds more closely to the underlying hardware, as disks are also arranged in fixed-size blocks. Each page can be identified using an address or location, which allows one page to refer to another – similar to a pointer, but on disk instead of memory. B-tree implementation typically keep a log that insures things can be backed up.

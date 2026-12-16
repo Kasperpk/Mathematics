@@ -17,3 +17,6 @@ __pycache__/
 /search.json
 /listings.json
 **/*-listing.json
+
+# Temporary file Excel keeps next to an open workbook
+~$*.xlsx

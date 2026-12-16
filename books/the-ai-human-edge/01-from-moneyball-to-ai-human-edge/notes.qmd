@@ -1,0 +1,47 @@
+---
+title: "From moneyball to AI-Human edge"
+subtitle: "Notes on chapter 1 of Schmarzo, *The AI-Human Edge*"
+number-sections: false
+review: []
+---
+
+Schmarzo opens this chapter with the Moneyball tale once again and for a good reason. It was one of those moments where some great idea spread out and organization began to seriously ask "What data are we overlooking that could give us an edge?" Since then organizations have been investing heavily in technology and tools to collect and produce data assets. It has perhaps become a competitive necesity rather than a edge to run and manage your business using data. Utilizing data better is one of those leverage points that organizations have been trying to use along with other disciplines such as more effective business processes, marketing, finance and so on. Data has become part of almost any of these subdisciplines of business where marketing people use analytics to increase the success of their efforts and the same is true for operations and business process professionals. It's used from the strategic level of allocating ressources down to the day-to-day operations where data is used to monitor important stocks and provide feedback in many forms.
+
+**From disruption to diminishing returns**\
+Oakland where perhaps the first team to really leverage data and succeed with it in sports. That created an edge for them however something like that don't last. It struck out and competing clubs found out and that's why a durable competitive advantage was not secured as it could be imitated. It became more and more common and today every professional sport and team are bringing data into their operating models. When everyone has access to the same data and track the same things it no longer is a advantage but an expectation and this is a classic curve of "innovation hitting it's ceiling". Maybe we are there now with all the hype around data and particularly more traditional analytics.
+
+![](images/law-of-diminishing-returns.png)
+
+Schmarzo explains that this is the law of diminishing returns a concept that has been known for a long time. For example when business first begin to spend something on marketing budgets they may see great returns but over time the curve flattens as each new dollar spent returns less. Collecting more and more data may have the same curve if it's not used correctly to learn and improve business.
+
+**Intelligence analytics: A new class of systems**\
+What Schmarzo claim is that the analytical competitor needs to move towards the next generation of "Intelligence Analytics" , "that dosen't just predict - it learns, adapts and compounds in value" (p. 46). What he says is that the core of this evolution includes **entity propensity scores** "predictions about how specific individuals are likely to behave or perform under partifuclar conditions". It's an evidence based way of understanding the world in terms of causal models and these are dynamic such that they update in light of new information, like bayesian statistics and self-organizing systems it improves with every use. It's the new form of analytics that as Schmarzo predicts creates new opportunity for innovation with data.
+
+![](images/from-prediction-to-intelligence.png)
+
+As business professionals dedicated to the discipline of data science and everything which that includes we need to stay up to date with this just like in any other science, things constantly move and change. We have to be flexible, curious and interested in learning new things as they are introduced. However we still need to have a solid grasp of the fundamentals and build capabilities over time which is exactly what is so strong about businesses. Schmarzo's EPM and ELM are according to him "taking the baton from Moneyball" and guides the next level analytics.
+
+**Improving analytics with context**\
+Using statistics that summarizes over general populations can indeed help us make better inferences about some phenomenon. However there is often contexts which is leaved out which may cause noise in the statistical model or because it's impractical to collect data in very detail. What Schmarzo suggest that by including nanoeconomics and real-time capabilities then we end up with very intelligent systems such as the teacher who adjust mid-lesson when students disengage. It's systems that increasingly can adapt based on new information and adjust behavior. Schmarzo therefore explains that increasingly intelligent analytics needs nanoeconomics which is "the science of modeling an individual's predictive performance and behaviroal propensenties within specific, contextual situations" (p. 52). This requires that 1) we can understand the causal model more nuanced and 2) we are able to capture the context digitally. With technological advancement the second point is becoming more realistic and therefore also inspires the lookout for the first. Many companies in various industries are beginning to work with this form of analytics perhaps pioneered by the tech companies such as Google, Amazon or Netflix. However tech companies are not the only ones to take this route. Retail, banking and many industrial firms are coming along. The sports industry can not be ignored either. This has been a source of great innovation with Moneyball as the original story.
+
+![](images/from-macroeconmics-to-nanoeconomics.png)
+
+By bringing in information at the nano level in real time we are able to capture the entire context which enables to make very nuanced decisions at a play-by-play, person-by-person, time-by-time, customer-by-customer, day-by-day, moment-by-moement basis. The use-cases are many for example when recruiting people for organizations they can use this idea to capture context and score candidates.
+
+Schmarzo also point out that "systems, when properly built, learn faster than humans" refering to companies like Google, Yahoo and Amazon who "didn't dominate because they had more data. They won because they created feedback loops- systems where every interaction trained the next recommendation, and where feedback wasen't background noise.. it was fuel. This is the core of nanoeconomics" (p. 67). This is quite nice because it fits my existing beliefs and something i try to use myself as i score and track my deep work and energy levels of certain activities and try to use it as feedback to change the flows (behaviors) towards desired outcomes. Use predictive and causal models to inform decisons, use the outcome of those decisions as feedback, use that feedback to update model and repeat. Then every interaction becomes a part of the system and creates a self-organizing system. This creates the economic multiplier of learning systems
+
+![](images/economic-multiplier-of-learning-systems.png)
+
+**Combining free through and scientific use of data**\
+There is a balance to strike between data and still having freedom of though and not end in paralysis analysis.
+
+In this chapter 1 there are many connections to other material like the learning organization which builds upon earlier research in business science literature. For example Taylors focus on management as the discipline to increase effectiveness of workers and work systems something that lay the foundation for operations research, quality management. With technological advancements we are today in a situation where a lot of Taylors original thoughts can be realized by capturing data to help run and manage businesses.
+
+Here is a step-by-step guide to getting started with this new type of analytics and intelligence thinking.
+
+![](images/getting-started-with-intelligence-thinking-1.png)
+
+![](images/getting-started-with-intelligence-thinking-2.png)
+
+**Evolving use of data in organizations**\
+We may view Schmarzo's ideas as the frontier of how to use data in organizations, something that has been studied and practiced for many decades. The babelonians and ancient egypts used accounting methods to track trading activity. As business have become more organized and scientifically studied these ideas have been studied more extensively. Several seminal thinkers in this social science discipline have further refined these ideas one of them being Taylor who founded areas such as operations research and quality management which heavily use data to make evidence based decision to optimize business operations. Schmarzo's ideas are then evolvements of these.
