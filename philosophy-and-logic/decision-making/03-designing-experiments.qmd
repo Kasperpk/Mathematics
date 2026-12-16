@@ -1,6 +1,0 @@
----
-title: "Designing experiments"
-number-sections: false
----
-
-As we have been studying decisions it is clear that one very important element is the ability to design experiments. We have seen that utility can be dramatically increased if we are able to design experiments such that our decisions can align with what will bring us the highest utility. 

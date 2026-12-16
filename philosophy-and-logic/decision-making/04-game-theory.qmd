@@ -1,8 +1,0 @@
----
-title: "Game theory"
-number-sections: false
----
-
-Game theory can be seen as interactive decision theory. For example you strategies will depend on what you think other people will do, say and believe. 
-
-In a multi-agent setting *players* as we might call them can make coalition and coorporation if they have a joint goal. Sometimes they can bargain based on their ability to increase the payoff of the coalition as a whole. 

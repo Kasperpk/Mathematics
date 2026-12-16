@@ -1,0 +1,11 @@
+> "Game theory is a bag of analytical tools designed to help us understand the phenomena that we observe when decision-makers interact."
+
+As with the decision problems in decision theory we assume that agents in interactive decision problems decide based on some exogenous objective such as utility. Decision makers that act accordingly to what brings them most utility (with the information they have) are considered to be rational. In interactive games these decision makers take into account the other decision maker's behaviors.
+
+Game theory like decision theory make models of real-life situations. The theory of Nash equilibrium has been used to study and explain industrial behaviors particularly in oligopolistic markets but also political competition.
+
+The theory of mixed strategy equilibrium has been used to explain "the tongue lengths in bees and tube length in flowers. The theory of repeated games has been used to illuminate social phenomenon like threats and promises. The theory of the core reveals a sense in which the outcome of trading under a price system is table in an economy that contains many agents" (p. 1).
+
+So a range of concepts and theories have been developed to study these interactive decision problems that occurs in all walks of life.
+
+Like decision theory. Game theory uses mathematics to express its ideas formally. However, the game theoretical ideas that we discuss are not *inherently* mathematical.
