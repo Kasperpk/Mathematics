@@ -1,0 +1,14 @@
+---
+title: "Exercises"
+number-sections: false
+---
+
+Here are some example exercises from Gensler's book around page 152 as i can see it. It's about symbolizing some sentence first some abstract ones, later some that could occur in natural langauge. 
+
+![](images/propositional-logic.svg){fig-alt="Sketch"}
+Here is another exercise which is about calculating the truth value of each of the expression. 
+
+![](images/propositional-logic-exerciser.svg){fig-alt="Sketch"}
+Another exercise here requires me to evaluate the final truth/false of each sentence here where we assume some values for A, B and so on. 
+
+![](images/propositional-logic-exercise-1.svg){fig-alt="Sketch"}

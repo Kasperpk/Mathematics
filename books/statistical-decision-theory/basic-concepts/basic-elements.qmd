@@ -1,0 +1,27 @@
+---
+title: "Basic elements"
+number-sections: false
+---
+
+Bayesian analysis is an approach to statistics which seeks to utilitze prior information. This go naturally together with decision theory because they have the common goal of utilizing sources of information. 
+
+In a decision problem under uncertainty we have a unknown quantity $\theta$ which effects the decision process is commonly called the *state of nature*. When we make decision it's clearly important to understand the possible states of nature and what they are. 
+
+Collecting data is typically about indicating or understanding the state of nature $\theta$ and the goal for us as decision scientists is to design experiments to generate observations and data that can indicate it. For example it might be to make an experiment which is designed to draw observations from some probability distribution which has $\theta$ as an unknown parameter. In such situations $\theta$ will be called the *parameter*. 
+
+Decisions are synonomous with actions which we denote $a$ and set of all possible acctions are under the set $A$. Another key element of a decision is to understand the outcomes or regret or utiliy function. We want to understand the regret/risk/loss/outcome or utility of a particular action taken and some state of nature $\theta$ turns out to be. We can call it $R(\theta, a)$ and is defined for all actions and possible states of nature. 
+
+When we perform data collections to obtain information about the decision problem, often the $\theta$ we might use ideas from statistics which essentially is a scientific method for collecting and analysing data. We can denote the outcome (a random variable) $X$ and it being indepedent observations from a common distribution. 
+
+The set of possible outcoes is the *sample space* and will be denoted $X$ which is usually a subset of $R^n$, $n$-dimensional Euclidean space. 
+
+The probability distribution of $X$ will of course, depend upon the unknown state of nature $\theta$. Let $P_{\theta} (A)$ or $P_{\theta} (X \in A)$ denote the probability of the event $A(A \subset X)$ when $\theta$ is the true state of nature. For simplicity $X$ will be assumed to be either a continious or a discrete random variable, with density $f(x | \theta)$. 
+
+**Strategies and rules for making decisions**\
+A strategy or decision rule describes how one will make decisions. It could be that data will be used to guide the action. For example if the weather indicator says rain, then rain coat. It could also be that someone acts the same way and ignores any data. One could say a greedy algorithm. It might also be that one make randomized decision rules so that with some probability $p$ takes action $a_1$ and with some probability take action $a_2$. 
+
+The book provides an example of a game where you can choose heads or tails and if matches your opponents choice you get $1 and otherwise you lose $1. If you took a fixed strategy here your opponent would quickly realize this and response to guarantee he wins. A pattern choice of constantly switching would also be realized by an intelligent opponent. Therefore the choice has to be random. 
+
+## Paradigmes of decision
+
+There are two braod paradigmes the conditional Bayes approach and the frequentist or classical statistics approach. In general "one should keep an open mind as to which method to use in a given application". Bayes method requires the specification of a prior which we cannot be certain of. We also have to take into account the constraints that are imposed during analysis which means at some point we have to be satisfied with the information we have collected and the scope of the problem. 

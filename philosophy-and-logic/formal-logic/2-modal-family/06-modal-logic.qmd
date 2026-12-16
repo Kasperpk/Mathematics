@@ -1,0 +1,176 @@
+---
+title: "Modal logic"
+number-sections: false
+review: []
+---
+
+First-order logic which we have covered in the previous sections is the logic that mathematics is built around and may be accepted as the universal foundation for logic. Why would we need other forms of logic then? The mathematical logic is very focused on understanding the reality and proving it with first-order rules. However in some arguments particularly pure philosophical ones we are curious enough to consider multiple possible worlds. The concept of *modality* Modal logic is more particularly a branch of logic developed for philosophical logic and consist of a family of subareas including episemic and doxastic logic, temporal logic and deontic logic. Shared among them are the concept of modality. 
+
+Modalities could be necessary truth  or necessary false which are statements that either true/false no matter how the world might have been. Possiblity is also a modality one where some statement might be or possibly is true. In order to built sentences and arguments with modality the formal language introduces two new symbols. 
+
+□ to express necessity and\
+◇ to express possibility.  
+
+Thus □B can be read as It is necessarily the case that B, and ◇B as It is possibly the case that B. To express things in modal logic requires intellectual humility. It hands us some freedom to explore what is possible and what is necessary in real and hypothetical worlde. For example there are many types of possibilities. What may be humanly possible and physically possible are distinct. It may not be physically possible in the current state of the world to jump 5 meters from standing, but who is to say that it could not be humanly possible in some world. Modal logic deals with all of them. Modal logic deals with what is conceptually, physically, logically, epistemically possible. The possible worlds help us illustrate whehter something is possible, impossible, necessary or contingent and the different types of possibilites. 
+
+A modal formula is one that includes modal operators, and depending on the interpretation that we assign to them, different modal formulas will be provable or valid. The modal logic introduces some new symbols to our familiar connectives from propositional logic. 
+
+![](images/modal-logic.svg){fig-alt="Sketch"}
+We can see how these can be used in sentences and how the syntax tree looks like. We can interpret the symbols in other ways as well. For example  □  can be read as something is proveable, that we know or belive or something is morally obligatory. In this way we  have that  □B means It is provable that B or □B to mean S knows that B or S believes that B. In terms of morality part of deontic logic we can say that □B means It is morally obligatory that B, and ◇B means It is morally permissible that B. 
+
+**The language of modal logic**\
+It's nice to have this as a part of our arsenal because it opens up our minds to some possible worlds that gives us the humbleness needed for proper argumentation. Sometimes we may think that all we see is all their is and could possible be. This is a quite fixed and non-curious standpoint and modal logic does not allow such narrow sight. Now let's try to built this more formally from syntax and semantics just as we did with TFL and FOL. Let's abbreviate modal logic to ML. We have the following expressiveness
+
+1.  Every atom of ML is a sentence of ML.
+2. If A is a sentence of ML, then ¬A is a sentence of ML.
+3. If A and B are sentences of ML, then (A ∧ B) is asentence of ML.
+4. If A and B are sentences of ML, then (A ∨ B) is asentence of ML.
+5. If A and B are sentences of ML, then (A → B) is asentence of ML.
+6. If A and B are sentences of ML, then (A ↔ B) is asentence of ML.
+7. If A is a sentence of ML, then □A is a sentence of ML.
+8. If A is a sentence of ML, then ◇A is a sentence of ML.
+9. Nothing else is a sentence of ML.
+
+**Natural deduction in ML**\
+Natural deduction in modal logic includes all of the natural deduction rules from TFL but also introduces rules for the modal operators and a special kind of subproof which we call strict subproof. This kind of subproof includes a □ in the assumption line instead of a formula and can be used to reason about alternate possibilities. The things we can prove inside a strict subproof holds in all alternate possibilites. It's not allowed to refer to any lines outside the strict subproof expect a few exceptions to the rules which will be mentioned here. The first general rule describes how we may introduce □. Here we make a strict subproof and derive some poof of B inside it. This allows us to introduce it's necessary that B in this case, because everything we prove in the strict subproof holds for all alternate possibilites. 
+
+![](images/natural-dedcution-ml.svg){fig-alt="Sketch"}
+We get the rule for □ elimination as shown in the following example. Here is the exception to the rule that you cannot refer to lines outside strict subproofs. Here we are allowed to prove $B$ from the $\square B$ on line 1. 
+
+![](images/square-elim.svg){fig-alt="Sketch"}
+
+We haven't seen any notion of possibility yet and the $\diamond$ symbol is yet to be introduced. However that is actually because we can express possibility in terms of necessity. For example $◇A= ¬□¬A$, which is to say that A is possibly true by saying that A is not necessarily false. It's possible to convert from necessity to possibilites in multiple ways. 
+
+System T is another modal system. System K is very simple and do not allow for things like proving $A$ from $\square A$. System T allows that, and it makes perfect sense since if it's necesary that $A$ is true then it's also surely true. 
+
+![](images/another-rule.svg){fig-alt="Sketch"}
+Another system, system S4 then adds the following quite intuitive rule that if $A$ is necessary true, then in some strict subproof it is also true.  
+
+![](images/rule-natural-deduction.svg){fig-alt="Sketch"}
+Finally there is S5 sytem which we simply get by adding the following rule which allows us to also express that if something is possible true, then it's necessary that it is possibly true.
+
+![](images/ni-rule-ml.svg){fig-alt="Sketch"}
+Consider for example the proof on page 352. Here 
+
+![](images/modal-logic-proof.svg){fig-alt="Sketch"}
+
+### **Semantics in modal logic**
+
+**The key idea**\
+There are some key constrasts between TFL and modal logic. In terms of semantics the greatest difference is that in modal logic we capture more than what can seem to be strictly true and false. 
+
+- In TFL: each sentence is just **true or false** (full stop).
+- In ML: each sentence is **true or false at a world**.
+
+The way we write that is to have some valuation function *v* and a world *w* and we write that $v_w(A) = T$ if $A$ is true at $w$ under valuation $ν$ and that $ν_w(A) = F$ if it's false.  
+
+So instead of “A is true”, we say “A is true at world w on valuation v”. The truth value of these ML interpretations is very similar to what we have seen earlier. For example $v_w(A \land B) = T$ if $v_w(A) = T$ and $v_w(B) = T$ so that the formula A and B is true in some world $w$ if both of them are true independently. The following shows all of the semantics for the connectives which now are evaluated **world-by-world**:
+
+- `ν_w(¬A) = T` iff `ν_w(A) = F`
+- `ν_w(A ∧ B) = T` iff `ν_w(A) = T` and `ν_w(B) = T`
+- `ν_w(A ∨ B) = T` iff `ν_w(A) = T` or `ν_w(B) = T` (or both)
+- `ν_w(A → B) = T` iff `ν_w(A) = F` or `ν_w(B) = T` (or both)
+- `ν_w(A ↔ B) = T` iff both have the same truth value at w
+
+So: when you check truth of a complex formula, you always say:
+
+> “At **this** world w, according to ν, what is the value of A, B, etc.?”
+
+The main difference is that there are two now modal operators and they are described with the following:
+
+- `□A` is true at $w$ **iff** $A$ is true at **every world** that is possible relative to $w$.
+- `◇A` is true at $w$ **iff** $A$ is true at **some world** that is possible relative to $w$.
+
+We can also write this using quantifiers such that\
+$v_w(\square A) = T$ if and only if  $\forall w(v_w(A) = T)$ and\
+$v_w(\diamond A) = T$ if and only if  $\exists w(v_w(A) = T)$
+
+One very important idea in modal logic is that which above is written as  “possible relative to w”. In modal logic it's called an **accessibility relation** where we open up for the possibility that some world can be possible relative to to others. 
+
+Finally we need the following semantic concepts to cover everything we had in TFL. 
+
+* $A_1, A_2....A_n ∴  B$ is a valid argument if there is no world in any interpretation such that the premises $A_1, A_2....A_n$ are all true and $B$ false. We call this **modally valid**.
+* $A$ is **modal truth** if and only if $A$ is true at every world in every interpretation
+* $A$ is a **modal contradiction** if and only if $A$ is false at every world in every interpretation. 
+* $A$ is **modally satisfiable** if and only if $A$ is true at some world in some interpretation. 
+
+**Three things for modal logic interpretations**\
+That's it we have formally covered modal logic and it's semantics.  In order to work with modal logic we need interpretation which requires three things, a collection of possible worlds $W$ which can be anything just not empty, and accesibility relation $R$ and a valuation function $v$.  
+
+1. **W**: a non-empty set of possible worlds 
+Could be anything: {1, 2, 3}, {a, b, c}, etc and formally we don't care what they are, only how they are related and what's true in them
+
+2.  **R**: an **accessibility relation** on W 
+$R\space w_1 \space w_2$ means “$w_2$ is possible relative to $w_1$” or “$w_1$ accesses $w_2$”.
+
+3. **ν**: a **valuation function**    
+Finally we have the valuation function which maps atomic sentences in ML to truth values at any world. 
+
+   - Input: (sentence, world)
+   - Output: truth value (T or F)
+   - For atoms, ν is arbitrary: any atom may be assigned T or F at each world
+   - For complex formulas, ν must obey semantic rules.
+
+**How to use diagrams to understand and evaluate interpretations**\
+It may be helpful to use a diagram to represent an intepretation in ML. Consider for example the diagram below. Here $P$ is true at world *v*. Since world *w* can access world P, ◇P is true at that world. 
+
+![](images/accesibility-relations.png)
+Imagine saying that "it might be raining". This is not generally judged as true because one can imagine a scenario where it is raining. Rather, its truth depends on whether such a scenario is ruled out by available information. By choosing an accessibility relation such that *wRv* is *v* is compatible with with the information that is available to the speaker in *w*. 
+
+Another example can be considered in the diagram below where i have sketched an interpretation in modal logic where there are 3 possible worlds {1,2,3} and the relation between them are transitive and complete as they would be in a S5 system. What can we say about for example A and B here? Starting with A we can see that it is not the case that A is true in all worlds accessible, but it is true in some and therefore ◇A is true. The same goes for B. 
+
+![](images/modal-logic-interpretations.svg){fig-alt="Sketch"}**How to show something is false**
+Like in other in other forms of logic, in order to show that an argument is invalid, we have to show that there are cases where the premises are true and the conclusion false. To built *counter-interpretations* is to prove this in a modal logic setting, which includes worlds and their relations. 
+
+## Imperative logic and deontic logic
+
+There are, as we have seen, different branches of logic, and one of these is **imperative logic**. Earlier it was established that some uses of language are not traditionally considered suitable for formal analysis, such as commands and questions. This view is debated, however, since even if such expressions cannot be evaluated as true or false, they may still support structured reasoning. Imperative logic therefore attempts to extend logical analysis beyond declarative statements.
+
+Imperative logic focuses on the validity of inferences involving **commands, instructions, or requests**, rather than declarative truths. Since imperative language is common in everyday reasoning, studying it may provide a more complete understanding of logical competence in practical contexts.
+
+To distinguish imperative from declarative content, we mark imperative sentence letters with underlining. For example, the declarative sentence “You’re not doing anything” may be symbolized as ¬A, whereas the imperative “Don’t do anything!” would be written as $\neg \underline A$ (with the sentence letter underlined). Sentences may also combine declarative and imperative elements. For instance, “You run fast, but run right!” could be symbolized as $F \land \underline R$. Similarly, a mixed conditional such as “If you are doing A, then do B” may be symbolized as $A \rightarrow \underline B$.
+
+Because imperatives are neither true nor false, we cannot use the standard notion of logical validity. Instead, one proposal (e.g., Gensler) defines an imperative argument as valid if **the conjunction of its premises with the contradictory of its conclusion is inconsistent**. Intuitively, this means the conclusion must follow from the premises in a way that leaves no coherent alternative.
+
+Gensler illustrates this with the following example:
+
+- Don’t eat cake.
+- If you don’t eat cake, then give yourself a gold star.  
+    ∴ Give yourself a gold star.
+
+This follows a imperative modus ponens structure which is valid since under consistency test. There are other examples from Gensler's book such as 
+
+* If this is greasy food, then don’t eat this.
+* This is greasy food.
+	∴ Don’t eat this. 
+
+Here we may translate into logic and again see that it follows consistency something we consider a valid imperative.\
+$G \rightarrow \neg \underline E$\
+$G$\
+$\neg \underline E$ 
+
+* Don't multitask between A and B
+* Do A
+	∴ Don't do B
+	
+$\neg \underline {(A \land B)}$\
+$\underline A$\
+$\neg \underline B$ 
+
+Imperative logic shows that structured reasoning is not limited to truth-evaluable statements. Even where truth and falsity do not apply, patterns of consistency and inference still allow for meaningful logical analysis of everyday practical reasoning. What we can hope is that those people who give imperatives does so based on logical reasoning. For example "don't eat cake" may arise from a strong inductive declarative argument. 
+
+Let me also introduce **deontic logic**, a philosophical branch of logic that deals with concepts such as obligation and permission. While imperative logic focuses on commands and practical reasoning, deontic logic provides a formal framework for analyzing normative concepts. It is concerned with reasoning about what ought to be the case, rather than what is the case.
+
+Deontic logic is commonly used to analyze reasoning about **duty, law, and ethics**, and has applications in fields such as moral philosophy, legal theory, and computer science. Instead of evaluating statements as true or false in a purely descriptive sense, deontic logic introduces modal operators that express normative force.
+
+The most common operators are:
+
+- **O p** — It is obligatory that p
+- **P p** — It is permitted that p
+- **F p** — It is forbidden that p (often defined as O¬p)
+    
+For example, the statement “You must stop at a red light” can be formalized as O(stop), whereas “You may park here” can be expressed as P(park). These operators allow us to analyze the structure of normative reasoning in a precise and systematic way.
+
+Like other modal logics, deontic logic studies how such operators interact. For instance, if something is obligatory, then it is typically also permitted (O p → P p). Similarly, if something is forbidden, then its negation is obligatory (F p ↔ O¬p). By formalizing these relations, deontic logic helps clarify arguments involving norms, rules, and responsibilities.
+
+![](images/deontic-logic-cheat-sheet.png)

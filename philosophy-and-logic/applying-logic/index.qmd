@@ -1,0 +1,11 @@
+---
+title: "Applying logic"
+description: "Using logic to think clearly, decide and solve problems."
+number-sections: false
+toc: false
+---
+
+- [Applying logic](01-applying-logic.qmd)
+- [Decision making](../decision-making/index.qmd), which has its own subject page
+- [Healthy skepticism](03-healthy-skepticism.qmd)
+- [Where logic, problem solving and thinking clearly](04-where-logic-problem-solving-and-thinking.qmd)

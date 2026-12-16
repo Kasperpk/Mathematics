@@ -1,0 +1,14 @@
+---
+title: "Outline"
+number-sections: false
+---
+
+* Why study decisions. Describe how many decisions we might make and why the accumulation of small and seemingly innocent but good decisions might be better than great decisions that seem large and important. Studying decisions can help improve this which we do quite regularly. Although we can just use our common sense and that might not be any wrong doing it we can perhaps improve our common sense but also make more scientific choices in our day to day life. 
+
+The goal is to argue for why studying decisions can be important. 
+
+* What is a decision: Define a decision, the types of decision problems that exist, give examples
+* How come decisions are difficult: Uncertainty, lack of awareness, complexity
+* Decision theory: Formalizing common sense
+* Decisions by individuals 
+* Decisions in collectives

@@ -1,0 +1,9 @@
+---
+title: "Biblography"
+number-sections: false
+---
+
+**Biblography**\
+Magnus, P. D., Tim Button, Robert Trueman, and Richard Zach. 2025. _forall x: Calgary – An Introduction to Formal Logic_. Fall 2025 revision. University of Calgary. Accessed [date you accessed]. [https://forallx.openlogicproject.org/forallxyyc.pdf](https://forallx.openlogicproject.org/forallxyyc.pdf?utm_source=chatgpt.com).
+
+Anellis, I. H. (2011). Peirce’s Truth-functional Analysis and the Origin of the Truth Table. _History and Philosophy of Logic_, _33_(1), 87–97.

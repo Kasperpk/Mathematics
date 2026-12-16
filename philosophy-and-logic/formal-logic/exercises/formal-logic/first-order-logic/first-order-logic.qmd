@@ -1,0 +1,177 @@
+---
+title: "First order logic"
+number-sections: false
+---
+
+Now we begin to analyze arguments that introduce quantifiers something which first order logic is capable of handling.
+
+## Proving valid statements in FOL
+
+**Argument 1**\
+All who deliberate about alternatives believe in free will (at least implicitly).\
+All deliberate about alternatives.\
+∴ All believe in free will. 
+
+Appraising this argument intuitively it seems fair and it follows a modus ponens structure. So if we symbolize it we have the following and that is a completely valid inference to make. The rules of natural deduction applies to first order logic as well and in this case it's a logical connective that connects two statements that uses quantifiers. 
+
+$\forall x D(x) \rightarrow B(x)$\
+$\forall x D(x)$\
+∴ $B(x)$
+
+**Argument 2**\
+The next argument we have is the following:\
+ Everyone makes mistakes.\
+∴ Every logic teacher makes mistakes.
+
+This is also intuitively valid and a fair argument. If we symbolize it as it is said we have the following
+
+$\forall x M(x)$\
+∴ $\forall x L(x) \rightarrow M(x)$ 
+
+We may need some extra work to fully prove that it's valid by working with some assumptions as shown here below. We can take some arbitrary name from the domain (a) and make assumptions about it. If we assume a is a logician then we can derive that a is also making mistakes simply by reiterating. Because of that we can introduce the logical connective and also generalize since a is completely arbitrary and will hold for any object chosen from within the domain.
+
+![](images/quantifiable-logic.svg){fig-alt="Sketch"}
+
+**Argument 3**\
+No feeling of pain is publicly observable.\
+All chemical processes are publicly observable.\
+∴ No feeling of pain is a chemical process. 
+
+What i've been doing here below is to intuitively understand the argument using venn diagram to visualize it. The formal proof besides it use various techniques to derive the conclusion which follows validlidly from the premises. I had some challenge in stating the premises correctly at first
+
+![](images/quantifiable-proof-exercise.svg){fig-alt="Sketch"}
+
+**Argument 4**\
+All (in the electoral college) who do their jobs are useless.\
+All (in the electoral college) who don’t do their jobs are dangerous.\
+∴ All (in the electoral college) are useless or dangerous.
+
+For this argument we have to assume both cases and derive the disjunction. 
+
+![](images/law-of-excluded-middle-and-proof.png)
+
+**Argument 5**\
+The next argument is as follows 
+
+All that’s known is experienced through the senses.\
+Nothing that’s experienced through the senses is known.\
+∴ Nothing is known. 
+
+To derive the formal proof for this argument
+
+![](images/formal-proof-quantifiable-logic.png)
+
+## Disproving invalid statements in FOL
+
+Consider this argument
+
+Some Marxists plot violent revolution.\
+Some faculty members are Marxists.\
+∴ Some faculty members plot violent revolution.
+
+Why is this invalid. Well intuitively we cannot know if the "some" part of the first statement overlaps with the some part of the second statement thus we cannot infer that this concept of plotting violent revolution applies to the maxists faculty members. Intuitively i understand that this is invalid, but how can we make that analysis more formal? 
+
+What we have symbolicly is:\
+$\exists M(x) \land P(x)$\
+$\exists F(x) \land M(x)$\
+$\therefore \exists F(x) \land P(x)$ 
+
+To prove something is invalid can be done with a counter model. A counter model is shows a situation where all premises are true but the conclusion false. 
+
+First we consider what would make the conclusion false, in thhis case if it is not the case that there is some object which is both a faculty member and plot violent revolution. 
+
+So we have some domain $D = \{a,b\}$ for which we assume that $M^I = \{a,b\}$, $F^I = \{b\}$ and $P^I = \{a\}$. We can have a situation where some person $a$ where predicates $M$ and $P$ both applies and some person $b$ for which the predicate $F$ applies, however the conclusion could still be false because in that case the predicate $F$ and $P$ does not apply to the same object. This is how we may analyze a counter model and prove that a argument is invalid. 
+
+**Argument 2**\
+No material thing is infinite.\
+Not everything is material.\
+∴ Something is infinite.  
+
+∀x(M(x)→¬I(x))\
+¬∀xM(x)\
+∴ ∃xI(x)
+
+This _feels_ tempting, but:
+
+> saying that something is not material does **not** say it is infinite.
+
+Domain: {a}\
+Interpret:
+
+- $M^I = \varnothing$ 
+- $I^I = \varnothing$
+So:\
+• nothing is material → premise 2 true\
+• “all material things are not infinite” vacuously true\
+• nothing infinite → conclusion false
+
+**Argument 3**\
+Some smoke\
+Not all have clean lungs\
+Some who smoke don't have clean lungs
+
+Again we can consider a counter model with domain $D = \{a,b\}$. Here we have that some smoke so let's say $S = \{a\}$. Not all have clean lungs could mean that perons $b$ does not have clean lungs so $C = \{b\}$. In this case both premises are true but the conclusion is false. 
+
+**Argument 3**\
+All valid arguments that have “ought” in the conclusion also have “ought” in the premises.\
+All arguments that seek to deduce an “ought” from an “is” have “ought” in the conclusion but don’t have “ought” in the premises.\
+∴ No argument that seeks to deduce an “ought” from an “is” is valid. [
+
+**Argument 4**\
+Here we have the following argument. Intuitively this seems invalid yes because there could be fast kicker's who are not succesful and so the causal direction is not necessarily in bidirectional.
+
+Every kick returner who is successful is fast.\
+∴ Every kick returner who is fast is successful.
+
+$\forall x S(x) \rightarrow F(x)$\
+$\therefore \forall F(x) \rightarrow S(x)$ 
+
+Consider the counter model of two objects $D = \{a,b$} where the predicate $S$ belongs to $a$ that is $S = \{a\}$ and the predicate $F$ is represented by both $a$ and $b$ thus we have $F = \{a,b\}$. In this case the first premise is true, but the conclusion is false. 
+
+## Proving symbolized arguments are valid
+
+**Argument 1**
+
+∼(∃x)(Fx • Gx)\
+(∃x)Fx\
+∴ (∃x)∼Gx
+
+                 ¬∃x(Fx ∧ Gx)          ∃x Fx
+                         |                 |
+                         |                 |
+                         |            drop ∃
+                         |                 |
+                         |                Fa
+                         |
+                 ───────────────────────────────
+                 assume ¬∃x¬Gx
+                         |
+                 reverse squiggle
+                         |
+                        ∀x Gx
+                         |
+                         |
+                 reverse squiggle
+                         |
+                 ∀x ¬(Fx ∧ Gx)
+                         |
+                 ───────────────────────────────
+                         |
+                   drop ∀ using a
+                         |
+                     ¬(Fa ∧ Ga)
+                         |
+                   drop ∀ using a
+                         |
+                         Ga
+                         |
+                   ─────────────
+                   combine with Fa
+                         |
+                      Fa ∧ Ga
+                         |
+                    contradiction ⊥
+                         |
+                 ───────────────────────────────
+                         |
+                       ∃x ¬Gx

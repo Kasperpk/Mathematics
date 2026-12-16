@@ -1,0 +1,36 @@
+---
+title: "Inductive and deductive arguments"
+number-sections: false
+review: []
+---
+
+The tale "A Scandal in Bohemia" is one of Arthur Conan Doyle's many classics about the detective Sherlock Holmes. This mystery begins with Holmes receiving a letter without the usual date, signature and address related to it. His longstanding partner Dr. Watson asks him "What do you think it means?" Holmes ask Dr. Watson to hold the letter up against the light. This reveals some letters that are weaved into the material. The letters G and E. Holmes suspect that the G stands for Gesellschafts which is the German word for Corporation. The letter E stands for Egeria a city close to Bohemia in Germany which is known for it's paper production. It turns out that correctly enough the sender is from Bohemia in Germany perhaps not so surprising given the usual plot in these tales. The tales of Sherlock Holmes are quite fascinating and shows the use of logic in the best possible way. Detectives are the ultimate users of logic as they observe with unusual attention to details follow traces of any hints. They explore and induce logically on what follows what. It's not only mechanical and obvious for example to get the idea to pick up the letter hold it against the light requires imagination. So does trying different words for which the letters could stand for in order to complete the picture. That's right finding things out is an creative endeavor something we may rarely put in connection with fact finding. 
+
+One of the most important distinctions in logic is between **deductive** and **inductive** arguments.\
+A deductive argument aims at certainty. If the premises are true and the reasoning is valid, the conclusion must also be true. Deductive reasoning is central to mathematics and formal logic because it preserves truth through structure alone.
+
+Inductive arguments, by contrast, aim at probability rather than certainty. They support conclusions that are likely but not guaranteed. Much of scientific reasoning is inductive: researchers gather observations and infer general patterns or theories from limited evidence.
+
+For example:
+
+- Most social workers are politically left-leaning.
+- M is a social worker.
+- ∴ M is probably left-leaning.
+
+This conclusion is not guaranteed, but it is supported to some degree by the premises. Inductive reasoning allows us to form expectations and revise them when new evidence emerges.
+
+This flexibility is central to rational inquiry. When additional evidence appears, we often adjust our beliefs accordingly. Logical thinking therefore involves not only drawing conclusions but also revising them when warranted.
+
+This seems reasonable given the available evidence. But suppose we learn that M strongly opposes tax increases. If most people who oppose tax increases are right-leaning, this new evidence challenges our earlier conclusion. If we further strengthened the premise to something universal (e.g., “All people who oppose tax increases are right-leaning”), we would move closer to a deductive inference that contradicts our original belief.
+
+The key lesson is flexibility. Logical and critical thinkers adjust conclusions when new evidence emerges.
+
+Inductive reasoning is also central to everyday thinking. I like to imagine the mindset of a detective like Sherlock Holmes: attentive, creative, and skeptical. Holmes demonstrates how powerful careful observation and disciplined reasoning can be.
+
+If an argument is valid—meaning the conclusion logically follows from the premises—then it may give you a reason to believe the conclusion. Notice the cautious wording: _may give you a reason_. In general, if the premises are true and the reasoning is strong, you have grounds for accepting the conclusion. But good logic also requires intellectual humility: avoid jumping to conclusions, remain skeptical, and stay flexible in your beliefs.
+
+Consider instead Weston's example of how Sherlock Holmes had to explain one of his deductions in "The Adventure of Silver Blaze" on page 22 in his book.\
+"A dog was kept in the stables, and yet, though someone had been in and had fetched out a horse, the dog had not barked.... Obviously the .. visitor was someone whom the dog knew well." (p. 22). 
+
+Detective's are incredible good at constructing arguments from very nuanced details that many will miss and reading Sherlock Holmes is always an incredible master class in reasoning and forming logical arguments from observations.\
+Holmes are working with two premises here namely that the dog had not barked at the visitor and that dogs pressumably barks at strangers. This is perhaps a controverial statement since some dogs may not bark at strangers, however Holmes often have to work with these assumptions in order to make some inductive inferences. If these two premises are true then it does seem like a reasonably strong argument to conclude that the visitor was familiar with the dog. 

@@ -21,9 +21,16 @@ EDT is [*Elementary Decision Theory*](../../books/elementary-decision-theory/ind
 
 ## My own development
 
-Where I take the ideas from the books further, in my own words.
+Where I take the ideas from the books further, in my own words. A longer piece gets its own page in this folder (`philosophy-and-logic/decision-making/`), linked from here and added to the sidebar in `_quarto.yml`.
 
-Short pieces go directly under this heading. A longer piece gets its own page in this folder (`philosophy-and-logic/decision-making/`), linked from here and added to the sidebar in `_quarto.yml`.
+- [Outline](outline.qmd)
+- [Decisions](01-decisions.qmd)
+- [Utility theory](02-utility-theory.qmd)
+- [Bayesian solutions](03-bayesian-solutions.qmd)
+- [Designing experiments](03-designing-experiments.qmd)
+- [Game theory](04-game-theory.qmd)
+
+People are both loss averse and risk averse. There is a lot of statistics and matematics when it comes to decision making, if we ought to make them scientifically. For example insurance companies, sports betting companies and casiones are making a living of making these favorable statistical bets.
 
 ## Chapters to draw on
 
@@ -33,6 +40,7 @@ Notes that belong to this subject but are not yet summarised in the table above.
 - [EDT 5 Uncertainty due to ignorance of the state of nature](../../books/elementary-decision-theory/05-ignorance-of-the-state-of-nature/notes.qmd): Bayes and minimax strategies, regret
 - [EDT 6 The computation of Bayes strategies](../../books/elementary-decision-theory/06-bayes-strategies/notes.qmd)
 - [EDT 8 Models](../../books/elementary-decision-theory/08-models/notes.qmd)
+- [Berger, *Statistical Decision Theory and Bayesian Analysis*](../../books/statistical-decision-theory/index.qmd)
 
 ## Connections
 

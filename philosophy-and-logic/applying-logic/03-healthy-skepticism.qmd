@@ -1,0 +1,56 @@
+---
+title: "Healthy skepticism"
+number-sections: false
+---
+
+I mentioned in the part on formal logic that arguments can have different purposes. So in addition to analyzing the structure of arguments using formal analysis we also need to combine that with critical thinking. Critical thinking involves healthy skepticism about the premises that the arguer sets up and the agenda of the arguer. 
+
+### Our own limitations
+
+As people we are influenced by our social upbringing, culture and inborn natural instincts. To think well and critically is to take responsibility in how these factors influence our behaviors, thinking and judgements. Science is designed to overcome some of these challenge such as following strict procedures including peer reviewing and transparency in data collection and analysis methods. 
+
+The author introduces the first chapter with two quotes which i know very well. The first one being 
+
+> "*Civilization advances by extending the number of operations we can perform without thinking about them*" - Alfred North Whitehead
+
+I like this quote as it has shown to be very great at explaining what kind of things that leads to advancement of civilizations among them the computer. The second quote i am also very fond of and a firm believer of
+
+> "*Simplicity is the ultimate sophistication*" - Leonardo da Vinci
+
+Many behavioral and social experiments have shown that us people act towards our natural instincts which can produce some odd results when studied scientifically. For example the experiment where some would ask people if they could go in front of them in the line achieved the same result when the word *because* was introduced to give a reason even if that reason was sound like "i am in a rush" or "i have to make some copies" which is not a good reason. Researchers have come to believe that most of the time human behavior is under influence of some natural instinct or biases. 
+
+One such example from the business world is where it has been observed that increasing the prices of a good alone can increase the demand for it. This shows that people use the expensive = good stereotype or heuristic and on the flip-side cheap has "come to mean inferior" (p. 6). It's not to say that this is entirely irrational because this heuristic may work 9 times out of 10 and that's good enough given the time and effort it would take to always find the right price for a good. 
+
+This mechanisms has also shown up in other experiments where for example the same good but priced differently let to greater outcomes for those who paid a larger price simply because of this expectation that it would work for them given the quality signal of the price. 
+
+Scientist have discovered a broad collection of these *judgmental heuristics* or shortcuts which we operate with similar to the expensive = good one. There are good reasons for these behaviors as we as people cannot be analyzing all aspects of our complex environment, we simply don't have time, energy or capacity for that. The purpose of this book is to understand some of those that relate to what makes us believe or do what we are asked. 
+
+#### Levers of influence tools of the trade
+
+One of the most well know influences of what we decide to believe or do is the voice of authority. As people we are very easy to follow orders and or believe in anything which seems to be coming from an authority or "expert". This has led to some serious bad outcomes such as the *Captainitis* in which crew members didn't correct an obvious mistake from a captain. In general we should always demand good arguments no matter what source it comes from. 
+
+A second strong lever for what we do, believe and say is that of social proof. This is so strong and inborn that we don't even perceive it. We are under strong influence of what others do and believe that we become almost identical with the people around us. I would like to begin to go against these views and spot where i become so steered by this and take responsibility for myself. 
+
+Marketers use knowledge of those kinds of heuristics and for example increase the price to signal value, use appeal to authority by having popular figures connected with their name or use words like "do like xxx number of others" to appeal to social proof, which is very very strong.  
+
+Another well know psychological effect is that of comparisons. When we are presented with something we judge it in terms of some anchor we might have from something we can compare that something with. Say we lift a weight that is light and then later a weight that is heavy. That contrast makes us overestimate the weight of the second and underestimate the weight of the first. Marketers use this against us for example by first presenting an expensive option which makes less expensive options appear cheaper than they actually are. I see this a lot with tiered subscriptions and exclusive deals. Automobile dealers also use this by first negotiating a price and then offering new features and accessories such as tinted windows, better tires, surround sound in which each price in comparison with the total sum seems negatable. 
+
+## Commitment and consistency
+
+This influence likely stems from the fact that consistent people are more likely to bear fruit. Personal consistency is evolutionary a desireable trait one that is viewed as rational, assured, trustworthy and sound. But it can as the other influences well see be exploited.
+
+Business people and sales people use the influence of commitment and consistency that we people favor. For example if we can *get the foot-in-the-door* by making a small sale, then we can more easily win larger orders (because now they are a customer).
+
+This effect has been studied by social scientists. In one such experiment a group of people had accepted a three-inch-square sign reading "Be a Safe Driver". Because of that this group of homeowners were much more willing to comply with the larger request of a larger sign outside their house that would block the view something that people without this prior acceptance almost all refused. 
+
+In their own eyes these people had become ones that agrees to requests mde by strangers, who takes action on things he believes in, who coorporates with good causes. To stay consistent with that, the people would go along way. 
+
+This way of "manipulating" the self-image by small commitments is something that businesses are aware of. What you can do is make customers make small commitments in text, have them agree with what you're selling is what they need and then give them a very small purchase. Make them excited by what you have to offer. 
+
+Making public commitments can be one of the most effective ones to make ourselves stick to the plans. For example saying i will commit to create 2 successfull businesses. 
+
+Its bad to lie because your relationships will suffer from it. If you can get that inner choice you likely can create long-term commitments rather than short-lived compliance. 
+
+### Building arguments
+
+We want to turn muddy thinking into clarity, but how do we actually do it? One practical strategy is to begin with a theory or decision you want to support, defend, or reject. We then want to work on developing premises that are strong and communicate that message very clearly without vagueness and redundancy. Recently, while writing about data and analytics, I began asking myself why data is truly worth the time and budget companies invest in it. I initially took this for granted. Studying logic changed that. I realized that building strong arguments requires careful work—especially in formulating solid premises. Premises are the foundation of any argument. I also noticed that many of my own arguments were vague, both in writing and in conversation.

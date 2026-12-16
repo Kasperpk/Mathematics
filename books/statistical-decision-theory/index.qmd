@@ -1,0 +1,14 @@
+---
+title: "Statistical Decision Theory and Bayesian Analysis"
+author: "Berger"
+description: "Basic concepts, utility and loss."
+number-sections: false
+toc: false
+---
+
+James O. Berger, *Statistical Decision Theory and Bayesian Analysis*.
+
+- **Basic concepts**
+  - [Basic elements](basic-concepts/basic-elements.qmd)
+- **Utility**
+  - [Utility and loss](utility/utility-and-loss.qmd)

@@ -1,0 +1,33 @@
+---
+title: "Belief logic"
+number-sections: false
+---
+
+Let me also introduce **belief logic**, a branch of modal logic that studies reasoning about belief and doxastic attitudes. Whereas deontic logic analyzes norms such as obligation and permission, belief logic focuses on what agents take to be true. It provides a formal framework for analyzing statements about belief, doubt, and epistemic commitment.
+
+Belief logic is often referred to as **doxastic logic** (from the Greek _doxa_, meaning belief or opinion). It extends classical logic by introducing operators that represent the beliefs of an agent. Instead of asking whether a proposition is true, belief logic allows us to represent whether someone believes it to be true.
+
+The standard operator is:
+
+- **Bₓ p** — Agent x believes that p
+    
+
+For example, the sentence “Alice believes that it is raining” can be formalized as Bₐ(rain). This makes it possible to distinguish between the truth of a statement and an agent’s belief about that statement. A proposition may be false even if someone believes it, and true even if no one believes it.
+
+Belief logic is especially useful for analyzing reasoning that involves disagreement, uncertainty, or differing perspectives. For instance, two agents may hold incompatible beliefs without generating a logical contradiction in the system itself. The contradiction exists at the level of beliefs, not necessarily at the level of facts.
+
+Like other modal logics, belief logic studies how its operators interact with logical connectives. For example, belief is typically closed under implication in idealized systems: if an agent believes p and believes that p implies q, then the agent is said to believe q. This reflects an assumption of logical rationality, though real human reasoning often departs from this ideal.
+
+Belief logic is often formalized using **possible-world semantics**, where believing a proposition corresponds to holding it true across a set of worlds compatible with an agent’s beliefs. This allows us to model notions such as mistaken beliefs, uncertainty, and belief revision in a rigorous way.
+
+In this framework, belief differs from knowledge. Knowledge is typically modeled as factive (if an agent knows p, then p is true), whereas belief is not factive. An agent may believe something that turns out to be false, making belief logic especially relevant for analyzing misinformation, disagreement, and bounded rationality.
+
+Whereas imperative logic studies commands and deontic logic studies norms, belief logic studies mental attitudes toward propositions. It shifts the focus from what is true or required to what is believed.
+
+- “Bob believes that the earth is flat” → B_b(flat)
+- “Alice believes that Bob is wrong” → Bₐ(¬flat)
+- “Alice believes that Bob believes p” → Bₐ(B_b p)
+    
+This last example shows that belief logic allows **nested beliefs**, which are important in areas such as game theory, AI, and philosophy of mind.
+
+Belief logic thus expands formal reasoning into the psychological domain, enabling precise analysis of belief, disagreement, and informational uncertainty while preserving the structural rigor of modal logic.

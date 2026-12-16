@@ -1,0 +1,98 @@
+---
+title: "Are there limits to what we can say or think"
+number-sections: false
+review: []
+---
+
+The phrase _“You can’t say that”_ is usually understood pragmatically rather than logically. It often means: you cannot say something if you want to keep your job, gain funding, give a good presentation, or win a match (Beaney, p. 56). In such cases, the limits are imposed by our interests, goals, or social contexts.
+
+The philosophical question addressed in this chapter is different: **are there logical limits to what we can say or think?** If such limits exist, then there is an immediate difficulty: we cannot straightforwardly _state_ those limits, since doing so would require us to step beyond them. This motivates the idea that some things cannot be _said_ but may nevertheless be _shown_.
+
+**Language as the starting point**\
+Since saying and thinking are expressed in natural language, it is natural to begin by examining language itself. Frege and Russell provide an important background. For Frege, the most basic form of thought involves applying a **first-level concept** to an **object**. For example:
+
+> “Messi is a footballer”  
+> can be symbolized as:  
+> Fm
+
+Here, _Messi_ is an object, and _is a footballer_ is a concept.
+
+Not all predicates apply to all objects. While a person can play football, a television cannot. But saying “This TV cannot play football” is not simply false — it is conceptually misguided. The predicate _plays football_ does not meaningfully apply to electronic devices at all. This is an example of a **category mistake**, closely related to Frege and Russell’s insistence that objects are not concepts, and concepts are not objects.
+
+Russell’s theory of types aimed to prevent paradoxes by restricting how we can speak about classes and classes of classes. A class cannot be a member of itself, and strictly speaking, even saying that a class is _not_ a member of itself is meaningless. The distinction itself cannot be captured as an ordinary factual statement.
+
+## Introducing Wittgenstein
+
+Ludwig Wittgenstein was deeply influenced by Frege and Russell and shared their conviction that logic reveals the underlying structure of thought. From the beginning, his central concern was **what can meaningfully be said**, and—equally importantly—**what cannot**. This concern places him at the heart of the question in Beaney’s Chapter 4: whether there are limits to what we can say or think, and how those limits manifest. 
+
+**Language as a Picture of Reality**\
+Wittgenstein's position in this debate was that he held that language, when properly analyzed, mirrors the structure of reality. This means meaningful propositions **pictures a possible state of affairs**: it represents objects as standing in determinate relations. If the pictured arrangement obtains, the proposition is true; if it does not, the proposition is false. 
+
+On this view, language and reality share a common **logical form**. This form cannot itself be stated in language; rather, it is exhibited by the way meaningful sentences are constructed. Logical analysis aims to strip away surface grammar to reveal this underlying form.
+
+He distinguishes **names** from **concept-words**. A name like _Messi_ refers to an object, whereas a concept-word must appear in predicate position, as in “x is a footballer.” This grammatical asymmetry reflects a deeper logical distinction. Language itself _shows_ the difference between objects and concepts; it cannot coherently _state_ it. For early Wittgenstein, meaningful sentences **picture possible states of affairs**. A sentence is true if the pictured state of affairs obtains, and false if it does not. Importantly, a sentence must ultimately connect with reality: its constituent names must refer to objects that exist. 
+
+A sentence like “The King of France is a philosopher” fails not because it is false, but because its apparent structure masks a failure of reference. Proper analysis reveals that there is no object for “the King of France” to refer to. At the most fundamental level, language must be grounded in “logical atoms” of reality.
+
+**Sense and senselessness**\
+According to Wittgenstein, a sentence has a sense if and only if it pictures a possible state of affairs. The sentence "No concepts are objects" lacks sense in Wittgensteins view because it does not picture a possible state of affairs. 
+
+Consider an argument 
+	 it is raining
+	 If it is raining, then there are clouds in the sky
+	 There are clouds in the sky
+This is an perfect *valid* inference where the conclusions follows logically from the premises. We can write it in symbolic form as 
+	 P
+	 P -> Q
+	 ∴ Q
+This is one of the most basic rules of inference and how science and good arguments are built and is called *modus ponens*. If the argument is compared to a house built of bricks, then the rules of inference are like the mortar that holds the bricks together and not the bricks themselves. Wittgensteing dinstinguishes between senselessness and nonsense. Logical propositions are senseless, they are not nonsense since they *show* something. 
+
+**Saying and Showing**\
+A crucial distinction in the _Tractatus_ is between **saying** and **showing**.
+
+- What can be **said** are propositions that describe how things stand in the world.
+- What can only be **shown** are features of language and logic themselves—such as logical form, the distinction between objects and concepts, or the validity of rules of inference.
+
+For example, the claim “Objects are not concepts” cannot be meaningfully said, because any attempt to state it treats concepts as objects within a domain, thereby undermining the very distinction it tries to express. Yet the distinction is **shown** by the grammar of language itself: names occupy argument positions, while concept‑words appear as predicates. Language, when used correctly, already displays this structure.
+
+**Sense, Nonsense, and the Limits of Language**\
+A proposition has **sense** if and only if it represents a possible state of affairs. Some strings of words are grammatical yet fail to do this. Wittgenstein distinguishes:
+
+- **Sensical propositions**: picture possible states of affairs (e.g. “Messi is a footballer”).
+- **Senseless propositions**: tautologies and contradictions. They say nothing about the world, but they **show** the logical structure of language (e.g. “It is raining or it is not raining”).
+- **Nonsense**: attempts to say what cannot be represented at all, even though they may look grammatical (e.g. category mistakes or metaphysical claims).
+
+Metaphysics, ethics, aesthetics, and philosophy itself fall outside what can be _said_ on this early view. Statements about the soul, the meaning of life, or the ultimate structure of reality do not picture possible states of affairs and therefore lack sense. They are not false; rather, they are **unsayable**.
+
+This leads to Wittgenstein’s famous conclusion:
+
+> “Whereof one cannot speak, thereof one must be silent.”
+
+The role of philosophy, therefore, is not to produce metaphysical theories but to **clarify language**, exposing when we are tempted into nonsense. Once this clarification is complete, philosophy should, in a sense, disappear.
+
+We can produce nonsense by violating grammatical rules such as "peanutted aquamarines sloshes rebarbative", but philosophers are interested in nonsense that occurs even when sentence are perfectly grammatical. For example "My TV is playing football", playing football is not a predicate that applies to electronic devices. Sentences such as "No concepts are objects" is disguised nonsense. Metaphysics traditionally investigates the most fundamental categories of thought, such as object, existence, substance, space, and time. Logical empiricists, influenced by Wittgenstein, argued that many metaphysical statements are meaningless. They distinguished:
+
+- **Analytic propositions** (true by meaning alone)
+- **Synthetic propositions** (true or false depending on the world)
+    
+Only synthetic propositions, they argued, genuinely describe reality, and such propositions must in principle be verifiable by experience. Since metaphysical claims are neither analytic nor empirically verifiable, they were dismissed as nonsense.
+
+**Later Wittgenstein (Philosophical Investigations) from logical form to use**\
+In his later work, Wittgenstein rejected his earlier thinking that language could be regimented into *pictures* of reality. This single generality was replaced with his notion of **language‑games**. His realization was that statements made in a courtroom, by a child, or in a scientific paper belongs to a different language‑game, even if the same words are involved. Words are as diverse as the functions of tools in a toolbox. Embedded in **forms of life** the shared human activities and practices that give words their point. He remarked that 
+
+> If a lion could talk, we would not understand him
+
+This was his way of clarifying what he meant with the importance of human activity and human life for what it is we counts as a meaningful or appropriate. As such the meaning of a word comes from being used, and there are many ways of using words in contexts and so the meaning depend on the language game. 
+
+Despite the dramatic shift, there is continuity between early and later Wittgenstein. In both periods, he resists traditional metaphysics and sees philosophy not as a theory‑building enterprise but as an activity of clarification. The difference lies in where the limits are located:
+
+- **Early Wittgenstein**: limits are fixed by logical form; what lies beyond them is unsayable.
+- **Later Wittgenstein**: limits are internal to particular language‑games; confusion arises when we ignore the rules of use.
+    
+In both cases, Wittgenstein challenges the idea that philosophy discovers deep metaphysical facts. Instead, it reveals the boundaries of sense by examining how language works.
+
+**Philosophical confusion as misuse of language**\
+On the later view, philosophical problems arise when language is torn from the contexts in which it normally functions. Metaphysical puzzlement is often the result of extending a word beyond the language‑game that gives it meaning. Philosophy’s task is therefore therapeutic: to remind us how words are actually used, and thereby to dissolve confusion.
+
+**So are there limits to what we can say or think?**\
+Perhaps we don't know as much as we would like to believe and perhaps we are not able to even put a finger as to why. Philosophical work aims at questioning these kinds of thinks to perhaps awake us. There are indeed limits to what we can say or think, and while there may be difficultires in saying what they are, they can certainly be shown by carefully elucidating the complex working of language. 

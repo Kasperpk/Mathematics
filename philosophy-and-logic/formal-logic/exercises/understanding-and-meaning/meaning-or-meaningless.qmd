@@ -1,0 +1,48 @@
+---
+title: "Meaning or meaningless"
+number-sections: false
+---
+
+To find truth more so than validity we have to understand the content or meaning behind the arguments and information we absorb. By understand the world around us such as science we become more capable of that. Additionally by reading, listening and observering attentiatively we become more aware and capable. 
+
+In this exercise we will use LP and PR concepts to deem a statement meaningful or meaningless.\
+This means that for a statement to be meaningful in LP what we claim out to be publicly testable. For a statement to be meaningful in PR it's truth could make a difference about what choices we ought to make about beliefs. 
+
+1. It's cold outside
+This statement can be tested publicly. If you go outside and you freeze then it's cold. It could also be pragmatically meaningful, since it's truth value would have practical difference on your choice if you go out. If you go out you would need to wear warm clothes.
+
+2. That clock is fast
+This is publicly testable. If the clock goes faster compared to a normal clock, that is if there in 60 seconds in a normal clock goes more than 60 seconds in that particular clock then it's fast. The practical implication would be that you could not trust that clock to be right on time.
+
+3. There are five-foot-long blue ants in my bedroom
+While this sounds bizarre it can be tested. You go into the room and observe it. 
+
+4. Nothing is real
+Cannot be tested so is not LP testable. If it was pragmatic you could say that it may make a practical difference if nothing was real. If nothing is real would you do something different? I think i would for sure. I am not quite sure what i would do differently but definitely something. 
+
+5. Form is metaphysically prior to matter
+This is not observationally testable, there are no emperical critieria of metaphysical priority. 
+
+There also does not seem to be any cash value of this statement, it does not guide prediction, explanation or action. 
+
+6. At noon all lengths, distances and velocities in the universe doubles
+This would actually be difficult to test. For example with a meter stick would also be double. The practical difference would also be non existinct.
+
+7. I'm wearing an invisible hat that can't be felt or percieved in any way. 
+Not testsable or pragmatic no practical difference. 
+
+8. Regina has a pain in her little toe but shows no signs of this and will deny it if you ask her. 
+There is no verification condition. It also dropds out of practice if pain never affects behavior, communication or treatment. 
+
+9. Other humans have no thoughts or feelings but only act as if they do
+
+10. God exsits
+No empericial verification condition. On the other hand for those who believe in God it can have practical difference or cash value. Namely that it will guide moral actions and community practices so in that sense it is a useful or meaningful statement.
+
+11. One ought to be logically consistent
+Not emperically testable -> meaningless as a factual claim. On the other hand the claim may make a practical difference. If it's true that one must be logically consistent, then one has to make arguments and reason using rules of logic. 
+
+12. Any statement whose truth or falsity could make no conceiveable practical difference is meaningless
+Not emperically testable or have verification condition. It is meaningful in PR since this essentially is a definition of pragmatist meaning, so if it's true then PR is true. 
+
+13. Any statement that isen't observationally testable is meaningless

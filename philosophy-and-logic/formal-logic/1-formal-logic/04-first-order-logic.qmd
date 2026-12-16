@@ -1,0 +1,421 @@
+---
+title: "First-order-logic"
+number-sections: false
+review: []
+---
+
+The propositional logic and natural deduction systems we have studied is the foundation, but the logic needed for our langauge and mathematics requires further extension. Propositional logic can be useful when the domain is simple like for example digital circuit designs, however when we are in more complex areas we need more expressiveness. First-order-logic let's us extend our vocabolary with notions of *every* or *all* and *some* which in logic means atleast one. 
+
+**Names, predicates and domains**\
+In natural language we often need to refer to objects that represent things like persons, places, numbers, cities etc. Such concept is also needed in FOL and syntactically we refer to these as singular terms sometimes called names or *terms*. A term can be variables, constants or functions. So for example a variable *x* is a term, some constant like "Anna" or "Peter" is a term, the number 5 is a term and a function like Add(5) is term. 
+
+The way we represent terms are often with lower-case letters ‘a’ through ‘r’ and we can add subscripts to reuse the same letter. One important distinction is that we need to use a distinct name for each singular item, so b for Bob has to be subscripted or changed if there are multiple of them within some domain. 
+
+In addition to terms we need some way of expressing properties and relations about these terms. Like in TFL we needed to state things like "The gardener or the butler did it". In TFL this would become two separate atomic sentences B, G and we would connect them with the logical OR operator to form the premise. In FOL we instead use *predicates*. Predicates performs the same role but the syntax is slightly different. Imagine we wanted to express the same sentence  "The gardener or the butler did it" in FOL we would first define two terms
+
+b: Butler\
+g: Gardener\
+Then we would form the predicate *D* as\
+*D:* "The .....x  did it" 
+
+Predicates are represented with capital letters ‘A’ through ‘Z’ and again we can use subscripts to reuse letters. To fully complete the system we need to combine terms and predicates into what we call formulas. Formulas are written as ''‘*D(b)*’ where *b* is a term or name of some object, in this case "Butler" and *D* is the predicate about that object, so it literaly represents "The Butler did it". We can now reuse the logical connectives from TFL in order to represent the complete sentence
+
+‘*D(b)* ∧ *D(g)*’ 
+
+A third important idea of FOL is that of domains. Domains let's us concentrate about certain categories or sets of objects and make constraints that are often implicit known in natural language, but that ambiguity is not wanted in logic. For example rarely does “everyone” mean everyone and instead some group such as people in some city, class or whatever. An important rule is that the domain must have at least one thing or member. To see an example the authors uses the example of the following domain: people in Chicago. 
+
+This means that whatever we may say applies over this range of the domain. By defining a domain: *the Eiffel tower*, we are able to make the following sentence. 
+
+P(x): ....x is in Paris.
+
+There exists no ambiguity because the domain is only the Eiffel tower and so this is perfectly valid. In algebra the domain will often be some arbitrary numbers, while in geometry it will stand for some points in a coordinate system. 
+
+**Closed sentences and open formulas**\
+Once we have combined terms and predicates using connectives, we arrive at a specific type of formula that represents a complete proposition, which is either true or false within a given domain. We call these sentences, or sometimes closed formulas. A sentence is a formula that has no free variables. In the examples we used above, such as $D(b) \lor (D(b)$ all the positions within the predicates are filled by concrete terms (constants like $b$ for Butler. These expressions are complete and can be assigned a definitive truth value. Contrast this with an open formula like "$P(x)$ ...x is in Paris". This formula contains the free variable $x$. Standing alone, $P(x)$ cannot be evaluated as definitively true or false; its truth value depends entirely on which object we substitute for $x$ from our domain. The goal of constructing well-formed formulas in logic is often to create sentences—statements whose truth value is fixed and unambiguous given an interpretation of the domain and predicates. We will formalize how variables like $x$ become bound and make a complete sentence when we introduce quantifiers $\forall$ and $\exists$ in the next section.
+
+**Generality for everyone**\
+FOL departures from TFL in distinct ways and perhaps the most important one is that it introduces expressiveness of generality. It's not very easy to work with generality in TFL as it usually means you have to write sentence for every object you want to generalize over. FOL has a nice way of making this possible in a much more compact way. Particularly the introduction of two **quantifiers**.
+
+* The universal quantifier represent the notion of *every*  and has the symbol‘∀’ 
+* The existential quantifier refers to *some* or *atleast one*  and has the symbol '∃'. 
+
+What this allows us to do is to write something like ‘∀*x D(x)*’. This syntax is a very compact way of saying "For every x ther person x did it" or just "everyone did it" where everyone means whatever we defined within the domain. Notice the variable or term *x* that functions as a placeholder that can be replaced by any object in the domain. Using the other quantifier we may predicate  ‘∃*x D(x)*’ and phrase it as “there is some x such that x did it”. We learned already in propositional logic, it can be very useful to paraphrase sentences and nothing about that has changed. For example the sentence "no one  did it" can be paraphrased as ‘It is not the case that someone did it’ or “everyone didn't do it”. These two examples showcase a useful conversion between the two quantifiers namely that $‘¬∃x D(x)’$ or $‘∀x ¬D(x)’$ are equivalent. Now that i've introduced quantifiers there is one particularly important concept to understand regarding the variables inside formulas. I alluded to it shortly earlier by using the word *free* about a variable. Free variables exists outside the scope of a quantifier. For example the scope of a quantifier $\forall x$ or $\exists x$ is the portion of the formula immediately following the quantifier. Parentheses are crucial for defining scope precisely. In $\forall x(P(x) \land Q(x))$, the scope of $\forall x$ is the entire expression $P(x) \land Q(x)$. Both occurrences of *x* are said to be *bound*. In $\forall xP(x) \land Q(x)$, the scope of $\forall x$ is just P(x). The *x* in $Q(x)$ is free. To identify which variables are free and which are bounded we can use a recursive definition where the base case is some simple atomic formula like $P(x,y)$. Here both *x* and *y* are free. 
+
+**Formal structural inductive and recursive definitions**\
+So far we have introduced FOL and defined the syntax and semantics for it. In this section we will for the sake of order define formally the important parts. What we are dealing with here are constructs that in principle can grow infinitely and so we cannot define every single possible expression. Just as in TFL when we defined sentences, we had to somehow instead define them by describing the rules that shapes these elements. This is an recursive approach to making definitions something that is immensely clever and have profound use in computer science. 
+
+Every recursive definition or algorithm is grounded in some base case that allows us to eventually come to closure. In FOL there are two base case for the term definition, namely that.
+
+* Every variable is a term.
+* Every constant symbol is a term.
+
+From these base cases we can construct more complex definitions of terms such as those where a function wraps around them. That is if the function *f* is an n-ary function symbol and t1,…,tn are terms, then f(t1,…,tn) is a term. That's it, nothing else in FOL is a term. 
+
+This is also how we could deduce what a syntactically correct sentence in TFL was, by breaking it down and if we end up at atomic sentences consisting of a single sentence letter, we would have defined a correct sentence. In FOL we have formulas and much in the same way, we can define some base case. The base case for formulas are that 
+
+* Any predicate *P* or *n*-place *P* for which 1,2..n are terms then *P(1,...,n)* is a formula
+* If *F* is a formula then ¬*F* is also a formula
+* If *F*, *H* are formmulas, then combining them with logical connectives creates formulas (*F ∧* *H*),  (*F* ∨ *H*), (*F* → *H*), (*F* ↔ *H*)
+* If *F* is a formula, and *x* is a variable, then using the quantifiers bounded by the variable is a formula ∀x*F* and ∃x*F* are formulas. Nothing else is a formula.
+
+To perhaps see this for you minds eye, imagine a tree you start at the bottom from the base case, an atomic formula some valid predicate. From here you build up branches and finally leaves until the entire sentence is described. This idea is visualize below in what is known as an abstract syntax tree.
+
+![](images/recursive-definition.svg){fig-alt="Sketch"}
+Another analogy may be that you have some LEGO bricks and some rulebook for how you can combine them. You may use red 1x1 bricks, you may attack two blocks on top of a grey platform and you may attach a yellow roof piece on top of any structure. With an unlimited amount of LEGO bricks, you can generate an infinitely number of structures. 
+
+What else do we have to define? Well the free variables i introduced also can be defined. We have two base cases. 
+
+A single isolated variable is obviously free so we can write $FV(x)={x}$, where $FV$ is a function that returns the free variable occurrence of some input, here just *x*. The second base case is $FV(c) = \varnothing$. A single constant is not a variable and so the function returns nothing. Now we begin the recursive definitions the first being function terms. To return  the number of free variables in some function term $f(t_{1},\dots,t_{n})$, we have to return the number of variables inside, because it is only quantifiers that can bind variables.
+$$
+FV(f(t1,…,tn))=FV(t1)∪⋯∪FV(tn)
+$$
+That is every variable within the terms of the functions are free. For formulas we have that, for an atomic formula $P(t_{1},\dots,t_{n})$ and the free variables are just the terms within that atomic formula.
+$$
+FV(P(t1,…,tn))=FV(t1)∪⋯∪FV(tn)
+$$
+For negated formulas the free variable is the *unnegated* value of  $FV(\neg \varphi) = FV(\varphi)$. For binary connectives ($\land, \lor, \rightarrow, \leftrightarrow$) the free variables are both of them.
+$$
+FV(φ \land ψ)=FV(φ)∪FV(ψ)
+$$
+For quantified formulas ($\forall x,\varphi$ and $\exists x,\varphi$) the free variables are the those variables not refered to and bound by the quantifier. 
+$$
+FV(∀x φ)=FV(φ) 
+$$
+$$
+FV(∃x φ)=FV(φ)
+$$
+
+We have now both defined terms, formulas and variables using recursive defintions. Now imagine we want to prove something about every possible formula. That could be that they posess some properties like soundness and completeness.
+
+hold for these recursively defined structures requires a specialized proof technique called the **principle of structural induction**. This principle allows us to prove a property $P$ for every formula $F$. First we need to start from the base case and show that $P$ holds for all atomic formulas $F(t_{1},\dots ,t_{n})$. Next we need to explore if it still holds when we introduce the constructors which we can combine atomic formulas with, so connectives and quantifiers.  Assume for example that $P$ holds for simpler formulas $\varphi$ and $\psi$ (the Inductive Hypothesis, or IH), and show that it holds for $\neg\varphi$ and any connective here shown with the asterix symbol $(\varphi \star \psi)$. Finally assume that $P$ holds for $\varphi$ (IH), and show that it holds for $\forall x,\varphi$ and $\exists x,\varphi$.
+
+By following these steps, we guarantee the property holds across the entire structure of the language. This principle is assumed whenever we use phrases like:
+
+> “We prove this by induction on the structure of the formula $\varphi$.”
+
+**Substitution and variable capture**\
+The previous section introduced quantifiers $\forall ,\exists$ which bind variables like $x$i n $\forall xP(x)$. We noted earlier that an open formula like $P(x)$ has a free variable, while a sentence (or closed formula) has none. When we move variables in and out of quantifiers during logical reasoning (e.g., using a universal statement $\forall x, P(x)$ to infer $P(\text{Bob})$, we perform an operation called substitution. To prove things like completeness and soundness of a logical system, we need an extremely precise definition of how this works, focusing on three key ideas: substitution itself, the problem of variable capture, and how to avoid it through renaming.
+
+Substitution is the mechanical operation of replacing every free occurrence of a specific variable (say, \(x\)) within a formula $\phi$ with a given term $t$. We often write this as $\phi [t/x]$. However, a naive substitution can fundamentally change the meaning of a formula if we aren't careful. This unintended consequence is called variable capture, where a variable that was free in the substituting term $t$ accidentally becomes bound by a quantifier in the surrounding formula $\phi$. Consider the formula $\phi : \exists y,(x<y)$. In standard arithmetic, this is True for any number $x$ (there is always a larger number $y$. If we substitute the term $t=y+1$ for the free variable $x$ naively, we get: $\exists y,((y+1)<y)$This resulting formula is always False (a contradiction), because $y+1$ can never be less than $y$. The substitution failed because the $y$ in our term $y+1$ was "captured" by the existing $\exists y$ quantifier.
+
+To preserve the meaning of a formula during substitution, we must ensure the process is capture-avoiding. The formal procedure requires us to perform alpha-renaming (or alpha-conversion) whenever a clash of names might occur. Before substituting a term $t$ for variable $x$ in a formula $\phi$, if any variable in $t$ is also a bound variable in $\phi$, we must first rename the bound variable in $\phi$ to a fresh variable name that is not used anywhere else. 
+
+1) Capture-Avoiding Substitution: Original Formula $\phi$: $\exists y,(x<y)$ Term $t$: $y+1$ Identify the clash, here the variable $y$ in the term $t$ is bound by the quantifier in $\phi$. 
+2) Alpha-Rename: We rename the bound $y$ in $\phi$ to a fresh variable $z$: $\phi^{\prime}$ becomes $\exists z,(x<z)$ $\phi$ and $\phi^{\prime}$ are logically equivalent. 
+3) Perform the Safe Substitution: Now we substitute $t$ into the safe formula $\phi^{\prime}$: 
+
+Result: $\exists z,((y+1)<z)$ This result correctly represents the original idea ("There exists a number $z$ such that $y+1$ is less than $z$") without changing the logic. This rigorous control over variables is essential for the formal proofs you will encounter later in logic studies.
+
+The operation of substituting a term $t$ for all free occurrences of a variable $x$ in a formula $\varphi$, written $\varphi[t/x]$, is defined recursively on the structure of terms and formulas. Bound variables may be renamed (α-renamed) when needed to prevent variable capture.
+$$
+y[t/x] = \begin{cases} t & \text{if } y = x,\\ y & \text{if } y \ne x. \end{cases}
+$$
+$$
+c[t/x]= c
+$$
+For some formula, we substitute every free occurence *x* with term *t* which we can write formally as:
+$$
+f(t1,…,tn)[t/x]=f(t1[t/x],…,tn[t/x])
+$$
+We can also substitute free variables in predicates by the same definition. 
+$$
+P(t1,…,tn)[t/x]=P(t1[t/x],…,tn[t/x]) 
+$$
+Identity predicate:
+$$
+(t1=t2)[t/x]=(t1[t/x]=t2[t/x])
+$$
+$$
+(¬φ)[t/x]=¬(φ[t/x])
+$$
+For any connective $\star$:
+$$
+(φ⋆ψ)[t/x]=(φ[t/x])⋆(ψ[t/x])
+$$
+Before substituting inside a quantified formula, rename bound variables so they:
+
+- are not equal to $x$,
+- do not appear free in $t$.
+
+After α-renaming:
+$$
+(∀y φ)[t/x]=∀y (φ[t/x])
+$$
+$$
+(∃y φ)[t/x]=∃y (φ[t/x])
+$$
+If the quantifier binds $x$:
+$$
+(∀x φ)[t/x]=∀x φ
+$$
+$$
+(∃x φ)[t/x]=∃x φ
+$$
+
+## Building sentences in FOL
+
+Now that we have introduced the basic components of first-order logic, we can expand our toolkit by looking at some additional sentences. Symbolizing statements in FOL is largely a matter of combining _predicates, names, quantifiers,_ and _connectives_ in the right way.
+
+Consider the following four statements. From the wording, we can infer that the domain should be **all books in a certain library**. Every sentence refers to books, and these books might be either _checked out_ or _on the shelf_.
+
+1. Every book on the shelf is available for borrowing.
+2. Some book that is checked out is a mystery novel.
+3. Not all books on the shelf are in good condition.
+4. None of the books that are checked out are textbooks.
+
+To symbolize these, we introduce the following predicates:
+
+- $S(x): \;\; \_\_\_  \text {x is on the shelf}$
+- $A(x): \;\; \_\_\_  \text {x is available}$
+- $C(x): \;\; \_\_\_  \text {x is checked out}$
+- $M(x): \;\; \_\_\_  \text {x is a mystery novel}$
+- $G(x): \;\; \_\_\_  \text {x in good condition}$
+- $T(x): \;\; \_\_\_  \text {x is a textbook}$
+
+Consider sentence 1. It may be paraphrased as _“for any book, if that book is on the shelf, then it is available”._ That alludes to the fact that we need to use the universal quantifier. We may have the following predicates. Notice that we have the _if...then_ pattern in the paraphrase. That helps us now combine everything as follows:
+
+$∀x(S(x) → A(x))$.
+
+Read as "For every x it is such that S(x) leads to A(x)".
+
+Moving on to sentence 2 again the we can paraphrase it as: “There is some book which is both checked out and which is a mystery novel”. Again we need to combine the predicates with a quantifier since we are expressing "there is some" or "there is at least one". We get that
+
+$∃x(C(x) ∧ M(x))$
+
+Let's just look at the third sentence as well. "It is not the case that every book on the shelf is in good condition" and we can symbolize that as follows: ¬∀x(S(x) → G(x)) or equivalent $∃x(S(x) ∧ ¬G(x))$.
+
+Finally the fourth sentence can be written as $¬∀x(C(x) → ¬T(x))$ or the logically equivalent $¬∃x(C(x) ∧ T(x))$.
+
+**Multi-term predicates**\
+Up until now we have only considered one-place predicates and one quantifier. Sometimes predicates concern relation between two objects such as  ___ is to the left of ___\
+These are two-place predicates and need to be filled in with two terms to make a sentence. One can imagine any *n*-place predicate for example a three-place predicate: ___  told  ___ about ___\
+We will use the following three examples to analyze two-place predicates. 
+
+1. Peter find Lucas.
+2. Lucas find Peter.
+3. Peter find Peter.
+
+For starters let's define the FOL interpretation abit more formally. So we have the following domain, terms and predicate. 
+
+$domain: people$\
+$p: Peter, l: Lucas$\
+$F(x,y):   x... find  ...y$
+
+It's quite straightforward how these sentences would be represented. Simply plot in the terms such that the combined formula matched the string. Confirm that you agree that sentences 1,2 and 3 are symbolized as follows: $F(p,l)$, $F(l,p)$, $F(p,p)$
+
+Consider three additional sentences that also have two-place predicates. 
+
+4. Peter finds himself.
+5. Peters finds Lucas, but not vice versa.
+6. Peter is found by Lucas.
+
+It can be useful to paraphrase sentence 4 to "Peter finds Peter". Then it becomes very obvious that the FOL symbolization would be $F(p,p)$. Sentence 5 likewise can be paraphrased to Peter finds Lucas *and* it is not the case that Lucas finds Peter. This makes it clear that this is a conjunction $F(p,l) ∧ ¬F(l,p)$. For sentence 6 it's very clear already that it can be symbolized as $F(p,l)$. 
+
+Once we introduce multiple generality then it's important to be aware of the order of the gaps. If instead the general sentence was F(y,x) then the first sentences would instead be L(l,p). 
+
+**Building sentences with quantifiers**\
+Consider the sentence "for every person x, there is some person y that x finds". This sentence can be captured quite elegantly in FOL with $∀x∃y F(x,y)$. We may also consider the sentence "there is some particular person y whom every person x finds". Following the natural order of the quantifiers from the sentence we have that $∃y∀x F(x,y)$. This shows that the order of the quantifiers matters, something which is also very important for mathematical definitions. For example the definition that a function f is pointwise continuous can be symbolized in FOL as:\
+$∀𝜖∀x∃𝛿∀y( |︁ |︁x − y |︁ |︁ < 𝛿 → |︁ |︁f (x) − f (y) |︁ |︁ < 𝜖)$\
+Or that a function *f* is uniformly continuous can be represented as:\
+$∀𝜖∃𝛿∀x∀y( |︁ |︁x − y |︁ |︁ < 𝛿 → |︁ |︁f (x) − f (y) |︁ |︁ < 𝜖)$
+
+Let $\mathcal{I}$ be an interpretation with domain D: people, instruments and concerts and the following predicates. 
+$$
+\begin{aligned}
+C^{\mathcal{I}}(x) &: \;\; \_\_\_~x~\text{is a concert},\\[4pt]
+I^{\mathcal{I}}(x) &: \;\; \_\_\_~x~\text{is an instrument},\\[4pt]
+P^{\mathcal{I}}(x,y) &: \;\; \_\_\_~x~\text{plays an instrument}~\_\_~y,\\[4pt]
+A^{\mathcal{I}}(x,y) &: \;\; \_\_\_~x~\text{attends}~\_\_\_~y,\\[4pt]
+F^{\mathcal{I}}(x,y) &: \;\; \_\_\_~x~\text{is a friend of}~\_\_\_~y.
+\end{aligned}
+$$
+We also include the name (constant symbol): $m^{\mathcal{I}} = \text{Matthew}.$
+
+We may then want to symbolize “There is an instrument that Matthew plays”. To do that we may see the paraphrase for our minds eye "There is atleast one instrument *and* Matthew plays that instrument such that we get $∃x(I(x) ∧ P(m,x))$. The sentence "Someone plays an instrument" also uses the existential quantifier together with the predicate P(x,y) and we get $∃x∃y(P(x,y) ∧ I(i))$. What about "There is some concert to which Matthew attends"? The symbolization may be written as $∃x(C(x) ∧ A(m,x))$. Sometimes it can be very useful to go towards the symbolization in steps. For example we could write $∃x$(x is a concert and y is attending x). By doing this we have made some progress and only have one fragment left. 
+
+The sentence "Every one that goes to conerts plays an instrument" can be paraphrased to for every person x, if there exists a concert y that x attends, then there exists an instrument z that x plays.∀x(∃y(C(y) ∧ A(x,y) )) → x is playing an instrument z). That's the first stepping stone and we finally have $∀x(∃y(C(y) ∧ A(x,y) )) → (∃z (I(z) ∧ P(p,z)))$. Finally we may have the example “For any person x who is a friend of some concert-attendee, x plays an instrument that is also played by a friend of x.” The first stepping stone may be to have the following: ∀x (∃y ( F(x,y) ∧ y is a concert-attendee ) )  → ∃i ( I(i) ∧ P(x,i) ∧ i is played by a friend of x ). The final representation is then $∀x(∃y (F(x,y) ∧ ∃z (C(z) ∧ A(y,z)))) → (∃i (I(i) ∧ P(x,i) ∧ ∃v ( F(v,x) ∧ P(v,i))))$.
+
+**Introducing identities into formulas**\
+A final thing we have to try and make room for in first-order logic is that of symbolizing identity. Perhaps the best way to get our heads around that is to work with an example. Consider the sentence "Paul sends a message to everyone else". The everyone *else* can be difficult to express with the current syntax because if we wrote something like $∀x(M(p,x)$ where *p* stands for Paul. Since *p* will be in the domain for us to speak about him, then that means he sends a message to himself and that's not what the predicate meant. Introducing the identity symbol '=', we can connect two objects if they are indistinguishable or refer to the same object. That means we can actually include that into our predicate such as the following: $∀x(¬x = p → M(p,x))$. This symbolization may have been even more obvious if we had furst paraphrased the sentence as "For all x, if x is not Paul, then Paul sends a message to x". 
+
+It’s also helpful when we have sentences that use the word “else” and “other than”. One example may be “Only Paul ran faster than Herbet”, we can symbolize that as $∀x(R(x,h) ↔ x = p)$, where R is the predicate. We could also have a sentence like “Everyone except Paul ran faster than Herbert”. This could be symbolized $∀x(¬x = p ↔ R(x,h))$
+
+We can use identity to indicate how many things there are of a particular kind. Sentences such as 
+
+- There are atleast
+- There are at most
+- There are exactly 
+
+If there are atleast three footballs on the pitch then we can write: $∃x∃y∃z((F(x) ∧ F(y) ∧F(z)) ∧ ((¬x = y ∧ ¬y = z ) ∧ ¬x  = z)$. 
+
+## Interpretations of FOL
+
+In TFL truth tables defined valuations as assignment of truth and false to sentence letters. In FOL we are instead using interpretations to tackle this challenge. More formally we define an interpretations as follows:
+
+1. We have a specificiation of a non-empty domain: The set of objects we are talking about
+2. Each term that we care to consider is assigned some name within the domain
+3. Each sentence letter we care to consider is assigned a truth value
+4. For each predicate that we care to consider (apart from “=”) it needs to follow the rules and specify it's terms and what order the predicate is to be true of. 
+   * 1-place predicates → sets of objects
+   * 2-place predicates → sets of ordered pairs
+   * n-place → sets of ordered n-tuples
+
+FOL is said to be an extensional language. For one-place predicates, extensions are collections of objects from the domain of which the predicate is true, for two-place predicates they are ordered pairs of objects, etc. Predicates that have the same extensions are not distinguishable in the sense that FOL is not capable of differences or nuances of meaning. Let's consider an example. 
+
+$$\begin{aligned}
+P^{\mathcal{I}}(x) &: \;\; \_\_\_~x~\text{plays in the national basketball league NBA}\\[4pt]
+\end{aligned}$$
+Whatever those things that plays in the national basketball league here NBA this sentence is true. Another sentence is more direct but is also true of $P(x)$ and so indistinguishable in FOL although the meaning is clearly different. 
+$$\begin{aligned}
+L^{\mathcal{I}}(x) &: \;\; \_\_\_~x~\text{is Luka Dončić}\\[4pt]
+\end{aligned}$$
+When we have two-place predicates FOL cares only about which tuples of objects make the predicate true — **not why**, **not the meaning**, only the extension. The extension in the case of a 2-place predicate is a **set of ordered pairs**
+
+**Truth in FOL**\
+As mentioned, truth tables were the weapon to evaluate the truth of TFL sentences. FOL uses interpretations but how do we evaluate their truth? First of all let's make it quite clear what a formula is in FOL. We have the following valid formulas
+
+1. Atomic formula, that is single predicates about one or more terms. 
+2. Formulas whose main logical operator is a sentential connective, that is some atomic formula combined with one of the connectives. 
+3. Formulas whose main logical operator is a quantifier. 
+
+Thus in general we can say that
+
+* A∧ B is true in an interpretation if both A is true and B is true in that interpretation.
+* A∨ B is true in an interpretation if either A is true or B is true in that interpretation.
+* ¬A is true in an interpretation if A is false in that interpretation.
+* A → B is true in an interpretation if either A is false or B is true in that interpretation.
+* A ↔ B is true in an interpretation if A has the same truth value as B in that interpretation.
+*  ∀xA(. . . x. . . x. . .) is true in an interpretation if every object in the domain satisfes A(. . . x. . . x. . .).
+* ∃xA(. . . x. . . x. . .) is true in an interpretation if atleast one object in the domain satisfes A(. . . x. . . x. . .).
+
+We may consider the following FOL interpretation
+
+$D=x∣x \space \text {is a country in the Northern Hemisphere}$
+
+The predicate symbols are interpreted as follows:
+$$
+\begin{aligned} 
+P^{\mathcal{I}}(x) &: \;\; \_\_\_~x~\text{has a predominantly warm climate},\\[4pt] 
+R^{\mathcal{I}}(x,y) &: \;\; \_\_\_~x~\text{is geographically north of}~\_\_\_~y. \end{aligned}
+$$
+The constant symbols denote:
+$$a^I=Italy, \space b^I=Norway$$
+The truth of atomic sentences is straightforward. In this example the sentence $P(a)$ is true since Italy has a warm climate. $R(b,a)$ is likewise true while $P(b)$ and $R(a,b)$ are false. We can also include an identifier $a=a∧P(a)$ and the formula will still be true. That simply says Italy is Italy and Italy has a warm climate.
+
+Now let’s consider some formulas with quantifiers. If we want to include _Greece_ in our sentences as a name, we would have to extend the interpretation as follows:
+$$a^I=Italy,\space b^I=Norway,\space g^I=Greece$$
+This now in our new go-to interpretation also means that
+$$
+∃x(R(x,a)∧P(x))
+$$
+is true, since Greece lies south of Italy and has a warm climate.\
+The following sentence must be false:
+$$\forall x \exists y\, R(x,y)$$
+because there must be some *x* in the domain for which there is no country further south, e.g., the southernmost country in the domain.
+
+Suppose we want to show that
+$$\exists x\, A(x,x) \to B(d)$$
+is not a validity. This requires showing that the sentence is not true in every interpretation; i.e., that it is false in some interpretation. Let’s define some domain, say the set of major landmarks in Europe. The name _d_ must refer to something in the domain, so in this case the only option is
+
+$d^I=Eiffel Tower$
+
+If we let the predicate **A(x,y)** be
+
+$A(x,y): \;\; \_\_\_ \text{x is identical with} \space \;\; \_\_\_ y$
+
+then $A(d,d)$ is surely true. For the consequent to be false, we need to construct a predicate that makes $B(d)$ false, such as:
+
+$B(x): \_\_\_~x~\text{is located in Spain}$
+
+Since the Eiffel Tower is not in Spain, $B(d)$ is false. So there is an interpretation in which $\exists x A(x,x) \to B(d)$
+
+is false, and therefore the sentence is **not valid**.
+
+More generally we have that:
+
+- To show that A is **not a validity**, it suffices to find an interpretation where AAA is false.
+- To show that A is **not a contradiction**, it suffices to find an interpretation where AAA is true.
+
+**Representing interpretations as diagrams**\
+One thing that might make our life cooler is that we can represent interpretations as diagrams.\
+Consider this two-predicate interpretation ‘R(x,y)’ as being true of and only of: ⟨1, 2⟩, ⟨2, 3⟩, ⟨3, 4⟩, ⟨4, 1⟩, ⟨1, 3⟩. To Show this diagrammatically 
+
+![](images/how-things-are-connected.svg){fig-alt="Sketch"}
+In this way we get a graph like visualization of our interpretation, something quite useful. 
+
+**Semantic concepts**\
+We know have notions of what makes FOL sentences true. It did not concern valuations of rows in truth tables but instead interpretations. The way we evaluate if some sentence is true or false is very much similar to TFL rules with a few extensions of the universal quantifiers. There are a few additional semantic concepts that should be introduced here. 
+
+The first one being **entailment**. Using the symbol  ⊨ it states that an FOL sentence *S* is a **validity** if *S* is true in every interpretation; i.e., ⊨ *S*. More generally S<sub>1</sub>,*S*<sub>2</sub>,. . . ,*S*<sub>n</sub> ∴ *K* is valid in FOL if there is no interpretation in which all of the premises are true and the conclusion is false and invalid in FOL otherwise. It sound very much like how we defined tautologies in TFL and that is also exactly what it is. 
+
+Similarly we have to be aware that *S* is a **contradiction** if *S* is false in every interpretation; i.e., ⊨ ¬*S*, again the same concept as TFL. Two FOL sentences A and B are **equivalent** if they are true in exactly the same interpretations as each other; i.e. A ⊨ B and B ⊨ A. The FOL sentences A1, A2, . . . , An are **jointly satisfable** if some interpretation makes all of them true. They are jointly unsatisfable if there is no such interpretation.
+
+## Natural deduction in first-order logic
+
+The natural deduction systems we developed for TFL is reintroduced here but with some modifications. Most importantly FOL introduces quantifiers and identity that requires some additional rules. First let's see how we can eliminate quantifiers. 
+
+**Universal quantifier rules**\
+To deduce something to be true of a single member from the assumption or proof that it holds for every member seems non problematic. That is also the case. There is not alot of restrictions but we have to remember to replace every *free* occurence of the quantified variable with the name and only if it's the main logical operator. 
+
+**∀-Elimination (Universal Instantiation, UI)**\
+The following examples shows how this may look. 
+
+![](images/elim-universal-qua.svg){fig-alt="Sketch"}
+**∀-Introduction (Generalization, UG)**\
+How may we generalize and introduce the universal quantifier? Intuitively that seems much harder, and it is. We have to be careful when introducing this quantifier. The important restriction here is that the variable in the predicate we want to generalize for is arbitrary. That means it cannot be part of an assumption or premise, because those are not completely arbitrary, those are variables we refer to by name. As an example we may return to mathematics. For example if you can show something to be true of one arbitrary rational number or set of rational numbers, it's likely that you can generalize to the set of all rational numbers. Let's take some problematic examples to showcase what is meant by completely arbitrary. Lets say we have the following interpretation:
+
+domain: All footballers\
+*B(x)*: ___ x is a footballer\
+*P(r)*: Have a poster of r __\
+r: Ronaldinho
+
+We may symbolize this with the first premise in the following FOL argument. Here we correctly eliminate the universal quantifier and derive that since Ronaldinho is a footballer, he must have a poster of himself. However if we then decided to introduce the universal quantifier here thinking that *r* is a arbitrary variable then that is wrong. Since r was included in the original premise already then it's no longer arbitrary. 
+
+![](images/invalid-example.svg){fig-alt="Sketch"}
+
+**Existen quantifier rules**\
+We also have another quantifier to look at. To eliminate the existen quantifier means that we go from saying *atleast one* or there are *some* members within there domain which property *P*, to stipulating that this particular member has that property. That seems somewhat of a challenge and closely related to the introduction of the universal quantifier. There is a general structure to make this work. The premises contain some exist quantifier such as ∃xφ(x) and the crux is then to explore what else may be true given that premise. To do that we start with some assumption again for some arbitrary identity. 
+
+**∃-Elimination (Existential Instantiation, EI)**
+
+![](images/ext-elim.svg){fig-alt="Sketch"}
+Introduction is much more straightforward. If some predicate hold for any *member* of some set then there is atleast one for which this predicate is true allowing us to perform **∃-Introduction.
+
+There are some general rules which concers how quantifiers interact. For example there is logical equivalence between ¬∃xA and ∀x ¬A. This is to say that "It is not the case that there is atleast one *x* for which *A* holds" and "For every *x* it is not the case that *A*". 
+
+**Rules for identity**\
+The rules for introducting and eliminating identity are as follows. It's rare to introduce '=' into some proof because unless previous predicates or premises state that two objects are identical we are only allowed to introduce this on the object itself. That an object is identical to itself produces little value or information. To include this into a proof we can write *x = x*       =I at any point for some variable *x*. 
+
+To eliminate identity requires some more justification. If we have proven that *x = y* then we can replace occurences of *x* with *y* and vice versa. For example *B(a,b)* can we written as *B(b,b)*, *B(a,a)* or *B(b,a)*. That is identity is symmetric and also transitive. More formally we may write the following. 
+
+	m   a = b
+	n   A(. . . a. . . a. . .) 
+	    A   (. . . b . . . a. . .) =E, m, n
+(page 327)
+
+**Validity vs. Theorems**\
+There is an important distinction between **validity** and **theorems**, even though the symbols for each — ⊨ and ⊢ — look deceptively similar.
+
+**P₁, P₂, …, Pₙ ⊢ C**\
+means that there is a **formal proof** of the conclusion _C_ from the premises _P₁, …, Pₙ_, using the rules of the proof system, and discharging any temporary assumptions appropriately.\
+If such a proof exists, we say that _C_ is a **theorem** (if there are no premises) or that _C_ is **derivable** from the premises.
+
+In contrast:\
+**P₁, P₂, …, Pₙ ⊨ C**\
+means that the argument is **semantically valid**: there is **no interpretation** (no model) in which all the premises are true while the conclusion is false. Validity is a purely semantic notion; it concerns truth in all possible structures, not proofs.
+
+Although these two concepts are different, they are tightly connected. For standard logical systems (including propositional and first-order logic), we have two fundamental meta-theorems:
+
+- **Soundness:** If P₁, …, Pₙ ⊢ C, then P₁, …, Pₙ ⊨ C.  
+    That is, **everything provable is valid**.
+- **Completeness:** If P₁, …, Pₙ ⊨ C, then P₁, …, Pₙ ⊢ C.  
+    That is, **every valid argument has a proof**.
+
+These results give us a powerful strategy: depending on the task, we can choose to work **syntactically** (constructing a proof) or **semantically** (testing interpretations).
+
+- To **disprove** an argument, it is usually easier to give a **countermodel** showing that the premises can be true while the conclusion is false.
+- To **show** that a conclusion follows from premises, it is often easier to produce a **formal proof**.
+
+By contrast, proving that something is **not** a theorem or proving that something **is** valid requires checking all possible interpretations — something we avoid in practice by relying on the interplay between derivations and models.
+
+Soundness and completeness therefore make the proof system trustworthy: proofs guarantee semantic truth, and semantic validity guarantees that a proof can, in principle, be found.

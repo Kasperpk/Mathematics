@@ -68,9 +68,128 @@ website:
       contents:
         - text: "Overview"
           href: philosophy-and-logic/index.qmd
-        - section: "Subjects"
+        - text: "Introduction"
+          href: philosophy-and-logic/overview.qmd
+        - section: "Analytical philosophy"
+          href: philosophy-and-logic/analytical-philosophy/index.qmd
           contents:
-            - philosophy-and-logic/decision-making/index.qmd
+            - text: "Analytical philosophy"
+              href: philosophy-and-logic/analytical-philosophy/analytical-philosophy.qmd
+            - text: "Are there limits to what we can say or think"
+              href: philosophy-and-logic/analytical-philosophy/are-there-limits-to-what-we-can-say-or-think.qmd
+            - text: "Finding meaning"
+              href: philosophy-and-logic/analytical-philosophy/finding-meaning.qmd
+        - section: "Formal logic"
+          href: philosophy-and-logic/formal-logic/index.qmd
+          contents:
+            - section: "Foundations"
+              contents:
+              - section: "Introduction"
+                contents:
+                - text: "Introduction"
+                  href: philosophy-and-logic/formal-logic/0-foundations/00-introduction/00-introduction.qmd
+              - section: "Arguments"
+                contents:
+                - text: "What is an argument"
+                  href: philosophy-and-logic/formal-logic/0-foundations/01-arguments/00-what-is-an-argument.qmd
+                - text: "Identifying arguments"
+                  href: philosophy-and-logic/formal-logic/0-foundations/01-arguments/01-identifying-arguments.qmd
+                - text: "The valid argument"
+                  href: philosophy-and-logic/formal-logic/0-foundations/01-arguments/02-the-valid-argument.qmd
+                - text: "Analyzing and building arguments"
+                  href: philosophy-and-logic/formal-logic/0-foundations/01-arguments/03-analyzing-and-building-arguments.qmd
+                - text: "Inductive and deductive arguments"
+                  href: philosophy-and-logic/formal-logic/0-foundations/01-arguments/04-inductive-and-deductive-arguments.qmd
+            - section: "Formal logic"
+              contents:
+              - text: "Propositional logic"
+                href: philosophy-and-logic/formal-logic/1-formal-logic/01-propositional-logic.qmd
+              - text: "Natural deduction"
+                href: philosophy-and-logic/formal-logic/1-formal-logic/02-natural-deduction.qmd
+              - text: "Constructing proofs"
+                href: philosophy-and-logic/formal-logic/1-formal-logic/03-constructing-proofs.qmd
+              - text: "First-order-logic"
+                href: philosophy-and-logic/formal-logic/1-formal-logic/04-first-order-logic.qmd
+            - section: "Modal family"
+              contents:
+              - text: "Modal logic"
+                href: philosophy-and-logic/formal-logic/2-modal-family/06-modal-logic.qmd
+              - text: "Belief logic"
+                href: philosophy-and-logic/formal-logic/2-modal-family/07-belief-logic.qmd
+            - section: "Applied logic"
+              contents:
+              - text: "Ethical logic"
+                href: philosophy-and-logic/formal-logic/3-applied-logic/08-ethical-logic.qmd
+            - section: "Meta theory"
+              contents:
+              - text: "Meta theory"
+                href: philosophy-and-logic/formal-logic/4-meta-theory/09-meta-theory.qmd
+            - text: "Conclusions"
+              href: philosophy-and-logic/formal-logic/10-conclusions.qmd
+            - text: "Biblography"
+              href: philosophy-and-logic/formal-logic/11-biblography.qmd
+            - text: "Recall questions"
+              href: philosophy-and-logic/formal-logic/recall-questions.qmd
+            - text: "Reflections"
+              href: philosophy-and-logic/formal-logic/reflections.qmd
+            - section: "Exercises"
+              contents:
+              - section: "Arguments"
+                contents:
+                - text: "Contructing arguments"
+                  href: philosophy-and-logic/formal-logic/exercises/arguments/contructing-arguments.qmd
+                - text: "Turnaround arguments"
+                  href: philosophy-and-logic/formal-logic/exercises/arguments/turnaround-arguments.qmd
+              - section: "Formal logic"
+                contents:
+                - section: "First-Order-Logic"
+                  contents:
+                  - text: "First order logic"
+                    href: philosophy-and-logic/formal-logic/exercises/formal-logic/first-order-logic/first-order-logic.qmd
+                - section: "Natural deduction"
+                  contents:
+                  - text: "Natural deduction"
+                    href: philosophy-and-logic/formal-logic/exercises/formal-logic/natural-deduction/natural-deduction.qmd
+                - section: "Propositional logic"
+                  contents:
+                  - text: "Exercises"
+                    href: philosophy-and-logic/formal-logic/exercises/formal-logic/propositional-logic/exercises.qmd
+                - section: "Syllogistic logic"
+                  contents:
+                  - text: "Syllogistic logic"
+                    href: philosophy-and-logic/formal-logic/exercises/formal-logic/syllogistic-logic/syllogistic-logic.qmd
+              - section: "Sketches"
+                contents:
+                - text: "Logic log"
+                  href: philosophy-and-logic/formal-logic/exercises/sketches/logic-log.qmd
+              - section: "Understanding and meaning"
+                contents:
+                - text: "Meaning or meaningless"
+                  href: philosophy-and-logic/formal-logic/exercises/understanding-and-meaning/meaning-or-meaningless.qmd
+        - section: "Decision making"
+          href: philosophy-and-logic/decision-making/index.qmd
+          contents:
+            - text: "Outline"
+              href: philosophy-and-logic/decision-making/outline.qmd
+            - text: "Decisions"
+              href: philosophy-and-logic/decision-making/01-decisions.qmd
+            - text: "Utility theory"
+              href: philosophy-and-logic/decision-making/02-utility-theory.qmd
+            - text: "Bayesian solutions"
+              href: philosophy-and-logic/decision-making/03-bayesian-solutions.qmd
+            - text: "Designing experiments"
+              href: philosophy-and-logic/decision-making/03-designing-experiments.qmd
+            - text: "Game theory"
+              href: philosophy-and-logic/decision-making/04-game-theory.qmd
+        - section: "Applying logic"
+          href: philosophy-and-logic/applying-logic/index.qmd
+          contents:
+            - text: "Applying logic"
+              href: philosophy-and-logic/applying-logic/01-applying-logic.qmd
+            - text: "Healthy skepticism"
+              href: philosophy-and-logic/applying-logic/03-healthy-skepticism.qmd
+            - text: "Where logic, problem solving and thinking clearly"
+              href: philosophy-and-logic/applying-logic/04-where-logic-problem-solving-and-thinking.qmd
 
     - id: books
       title: "Books"
@@ -142,6 +261,26 @@ website:
               contents:
                 - text: "Notes"
                   href: books/elementary-decision-theory/10-estimation-and-confidence-intervals/notes.qmd
+        - section: "Introduction to Logic"
+          href: books/introduction-to-logic/index.qmd
+          contents:
+            - section: "Analyzing arguments"
+              contents:
+              - text: "Complex argumentative passages"
+                href: books/introduction-to-logic/analyzing-arguments/complex-argumentative-passages.qmd
+              - text: "Problems in reasoning"
+                href: books/introduction-to-logic/analyzing-arguments/problems-in-reasoning.qmd
+        - section: "Statistical Decision Theory and Bayesian Analysis"
+          href: books/statistical-decision-theory/index.qmd
+          contents:
+            - section: "Basic concepts"
+              contents:
+              - text: "Basic elements"
+                href: books/statistical-decision-theory/basic-concepts/basic-elements.qmd
+            - section: "Utility"
+              contents:
+              - text: "Utility and loss"
+                href: books/statistical-decision-theory/utility/utility-and-loss.qmd
         - section: "Gelfand, Algebra"
           contents:
             - text: "Introduction"

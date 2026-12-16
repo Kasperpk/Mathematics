@@ -1,0 +1,117 @@
+---
+title: "Natural deduction"
+number-sections: false
+---
+
+In natural deduction systems we have developed certain rules that apply for our system of logic. For example propositional logic deduction systems have rules for each logical connective and first order logic have rules for each logical connective plus quantifiers. In this exercise block we will try out some different exercises to develop our natural way of constructing proofs. There is generally two kind of strategies, you may start from something you want to prove and then work backwards to see what do you need to have in order to prove that. You can also start from some set of premises or axioms that we assume or have established from prior logical arguments. 
+
+Consider for example that we want to prove that i am the best person for some role or some job. What would need to be established for that. 
+
+I bring the right experience needed to solve the tasks related to this job\
+I have the right attitude and mindset that can help me grow in this role\
+I make others around me better and help them accomplish their job as well\
+I am good at communicating so that when i engage in conversation and meetings i can\
+clearly articulate complex things
+
+Therefore i am the best person for this job
+
+**Exercises examples**\
+When we approach an argument, try to see first if you can identify the premises and conclusions as they are in the written or spoken form. Then use intuition or critical thinking to follow the train of thought and analyze whether it seems logical. If unsure about it then admit this. That is the most important thing, that is to be honest about if there is something you don't understand. To help us now we can use different techniques such as diagramming the argument and paraphrasing which can make it more obvious what kind of hidden premises there may be and what kind of concepts may need to be elaborated or defined. From there we may symbolize the argument and apply our natural rules of reduction to it. 
+
+Consider the argument here below:\
+Either the dashboard is broken or the ETL job failed.\
+The dashboard is not broken.\
+Therefore, the ETL job failed.
+
+Intuitively this seems reasonable to conclude given the premises. Obviously we have to be somewhat interested in the soundness of the premises which in this case is atleast very simple. let's try to symbolize it as that may help us apply the rules of natural deduction. 
+
+Let $D$ = The dashboard is broken and $E$ = the ETL job failed. Then we can write the following proof to validate that the conclusion is right. 
+$$
+\begin{array}{lll}
+1.& D \lor E & \text{Premise} \\
+2.& \neg D & \text{Premise} \\
+3.& \ \ \ D & \text{Assumption} \\
+4.& \ \ \ \bot & 2,3 \\
+5.& \ \ \ E & \bot E \\
+6.& \ \ \ E & \text{Assumption} \\
+7.& \ \ \ E & \text{Reit} \\
+8.& E & \lor E\, 1,3\text{–}5,6\text{–}7
+\end{array}
+$$
+Let's look at another argument
+
+If the API times out, the ingestion fails.\
+If the ingestion fails, the report is delayed.\
+The API times out.\
+Therefore, the report is delayed.
+
+When we read this we can see that there are three premises two of which are conditionals and one which establishes the truth of some statement. Intuitively the argument seems valid and also sound and often these chained conditional statements are what helps us arrive at some conclusions. 
+
+$$
+\begin{array}{lll}
+1.& A \rightarrow I & \text{Premise} \\
+2.& I \rightarrow R & \text{Premise} \\
+3.& A & \text{Premise} \\ 
+4.& I & \rightarrow E\,1,3 \\
+5.& R & \rightarrow E\,2,4 \\
+\end{array}
+$$
+So from this we can deduce that $R$ is true which is that the report is delayed. We needed all three premises for this to be true. 
+
+Let's have a third argument\
+If the model is retrained, accuracy improves.\
+If the model is retrained, monitoring metrics reset.\
+The model is retrained.\
+Therefore, accuracy improves and monitoring metrics reset.
+
+We see again two conditionals and a statement about one of those antedecants that can begin the chain of inference. It seems logical reasonable to make this argument and if we would symbolize it we would reach to the same conclusion. The question is though will the accuracy improve? That requires some prior established evidence otherwise it seems like a unstable premise. 
+
+Let's look at another argument 
+
+Either the query is slow or the cluster is overloaded.\
+The cluster is not overloaded.\
+If the query is slow, the SLA is violated.\
+Therefore, the SLA is violated.
+
+We have an argument here of a new form. We can symbolize it as follows
+
+$$
+\begin{array}{lll}
+1.& Q \lor C & \text{Premise} \\
+2.& \neg C  & \text{Premise} \\
+3.& Q \rightarrow S & \text{Premise} \\ 
+4.& \ \ \ C  & \text{Assumption} \\
+5.& \ \ \ \bot & 2,4 \\
+6.& \ \ \ Q & \bot E \\
+7.& \ \ \ Q & \text{Assumption} \\ 
+8.& \ \ \ Q & \text{Reit} \\
+9.& Q & \lor E\, 1,4\text{–}6,7\text{–}8 \\
+10.& S & \rightarrow E\, 3,9
+\end{array}
+$$
+This is quite a long statement but we end up with the conclusion that validates this argument so it confirms our intuition. 
+
+Let's make it a bit more natural language style and consider the argument below. First of all the way it's phrased does not exactly correspond to the words we connect with logical connectives, so we have to paraphrase it. 
+
+Presuming that we followed the map, then unless the map is wrong there’s a pair of lakes just over the pass. We followed the map. There’s no pair of lakes just over the pass. Hence the map is wrong.
+
+The conclusion here is hinted to us by the word "Hence" and so the conclusion is that the map is wrong. Let's try to symbolize some of the atomic sentences. We have that 
+
+$F$ = We followed the map\
+$W$ = The map is wrong\
+$A$ = There is a pair of lakes over the pass
+
+Then from the reading the first premise becomes
+
+$F \rightarrow (\neg W \rightarrow A)$ 
+
+The sentence then lays out the following premises and we can use the natural deduction rules to infer that the argument is indeed right. 
+
+$1. F \rightarrow (\neg W \rightarrow A)$\
+$2. F$\
+$4. \neg A$\
+$5.\ \ \ \neg W$ assumption\
+$6.\ \ \ A$  $\rightarrow I 1,5$\
+$7.\ \ \ \bot$  $4,6$\
+$8. \ \ \ W$ $\bot E$\
+$\therefore W$

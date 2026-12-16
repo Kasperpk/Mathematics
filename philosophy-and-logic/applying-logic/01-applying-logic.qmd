@@ -1,0 +1,6 @@
+---
+title: "Applying logic"
+number-sections: false
+---
+
+Logic can be applied to my *logical* or thinking activities as a way of discerning the nature of the world around me. It's like a open curious child that looks at things and wonders how things are working. This curiosity of how things follow from what and how things work is a quality which logic really just tries to formalize. 

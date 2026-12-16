@@ -1,0 +1,10 @@
+---
+title: "Utility and loss"
+number-sections: false
+---
+
+In defining a decision model and problem we have two major problems. The first is quantifying the utility or loss. For example how do you quantify the utility of things such as taste, reputation, goodwill? 
+
+For example if a company decides to market their main product in a discount store, they might initially see their sales sore, but the long term effect could be a decrease in brand equity and create a long term loss of utility. Even if the outcome was of some monetary value it would still not necessarily be translated directly in to utility. For instance $100 is much more worth to someone with $0 dollars on hand versus someone with $1.000.000 and so there is some diminishing return. 
+
+## Utility theory

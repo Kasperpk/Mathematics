@@ -1,0 +1,161 @@
+---
+title: "Recall questions: formal logic"
+number-sections: false
+review: []
+---
+
+From the flashcards in the Obsidian vault. Answer each one before opening it.
+
+## Recall questions {.unnumbered}
+
+::: {.callout-note collapse="true" icon=false title="1. What is an argument?"}
+An argument is consist of sentences of premises and conclusions
+:::
+
+::: {.callout-note collapse="true" icon=false title="2. How does one analyze an argument?"}
+Start by deciphering what the premises are both obvious and hidden and what is postulated to follow from them.
+:::
+
+::: {.callout-note collapse="true" icon=false title="3. What is propositional logic?"}
+Propositional logic is the most fundamental and simple form of logic. It deals with statements that can either be true of false and use logical connectives to combine propositions.
+:::
+
+::: {.callout-note collapse="true" icon=false title="4. What is an axiom?"}
+An axiom is something that is self-evident, something that does not need a proof.
+:::
+
+::: {.callout-note collapse="true" icon=false title="5. What does it mean to be rational?"}
+To be skeptic and critically thinking following stable truths. For example there are often scams or trends about food and so on, so much that we miss the most simple advises. These things are unstable, irrational like when we say or do something that we look back at and think what was i thinking.
+:::
+
+::: {.callout-note collapse="true" icon=false title="6. What are some limitations of propositional logic?"}
+It is limited to sentences and arguments that can evaluate to true or false.
+:::
+
+::: {.callout-note collapse="true" icon=false title="7. What is the rule that allows you to conclude \"A - > C\" after assuming A and deriving C?"}
+->Introduction (conditional introduction).
+:::
+
+::: {.callout-note collapse="true" icon=false title="8. What is required to use V-Elimination"}
+A disjunction P v Q, a subproof from P deriving R and a subproof from Q deriving R, then concluding R.
+:::
+
+::: {.callout-note collapse="true" icon=false title="9. What rule allows you to infer P from (P Ʌ Q)?"}
+Ʌ-Elimination
+:::
+
+::: {.callout-note collapse="true" icon=false title="10. What rule allows you to infer (P ∨ B) from P?"}
+V-introduction (disjunction introduction)
+:::
+
+::: {.callout-note collapse="true" icon=false title="11. What rule allows you to infer Q from (P → Q) and P?"}
+->Elimination (Modus ponens)
+:::
+
+::: {.callout-note collapse="true" icon=false title="12. What is the pattern for ¬-Introduction (Negation Introduction)?"}
+Assume A, derive the contradiction ⊥, conclude ¬A.
+:::
+
+::: {.callout-note collapse="true" icon=false title="13. What rule lets you infer any statement S from a contradiction (⊥)?"}
+The explosion rule or elimination rule of contradiction.
+:::
+
+::: {.callout-note collapse="true" icon=false title="14. How do you introduce ¬¬A?"}
+From A, conclude ¬¬A using ¬-Introduction on ¬A.
+:::
+
+::: {.callout-note collapse="true" icon=false title="15. What does ↔-Elimination allow you to conclude from (P ↔ Q)?"}
+That P - > Q or Q -> P so introduce conditional.
+:::
+
+::: {.callout-note collapse="true" icon=false title="16. What is the general structure of a subproof?"}
+Begins with an assumption, derive steps within an indented box, close the subproof when the rule permits.
+:::
+
+::: {.callout-note collapse="true" icon=false title="17. What common mistake invalidates a conditional proof?"}
+Depending on extra assumptions other than the one being discharged.
+:::
+
+::: {.callout-note collapse="true" icon=false title="18. Why is a row where the antecedent is false (in a conditional) still true?"}
+Because material implication treats all cases with a false antecedent as true (false → anything = true).
+:::
+
+::: {.callout-note collapse="true" icon=false title="19. What rule do you use to conclude a contradiction (⊥)?"}
+Contradiction is shown when both A and ¬A appear in the same subproof or derivation.
+:::
+
+::: {.callout-note collapse="true" icon=false title="20. How do you translate “x ∈ A ∧ B” into propositional logic?"}
+As **P ∧ Q**, where P = “x ∈ A” and Q = “x ∈ B”.
+:::
+
+::: {.callout-note collapse="true" icon=false title="21. What does it mean for an argument to be _valid_?"}
+It is impossible for all premises to be true and the conclusion false.
+:::
+
+::: {.callout-note collapse="true" icon=false title="22. What is an counterexample of an argument?"}
+A counterexample is one example where the conclusion does not follow from the premises, that is when a premise is true by the conclusion false.
+:::
+
+::: {.callout-note collapse="true" icon=false title="23. What does the Soundness Theorem ensure about proofs?"}
+It ensures that any derivation from an argument is valid, there are no counter examples.
+:::
+
+::: {.callout-note collapse="true" icon=false title="24. What does the Completeness Theorem ensure?"}
+If there is an corresponding derivation of every valid argument
+:::
+
+::: {.callout-note collapse="true" icon=false title="25. How do you show an argument is invalid?"}
+By proving that there is a case such that the premises are true but the conclusion is false
+:::
+
+::: {.callout-note collapse="true" icon=false title="26. How do you show an argument is valid (in Ch.20 terms)?"}
+Show that _every_ truth assignment that makes the premises true also makes the conclusion true (or give a proof if allowed).
+:::
+
+::: {.callout-note collapse="true" icon=false title="27. What is _entailment_ (⊨)?"}
+A semantic symbol that shows when a argument is a tautology, that is, it is true in all cases.
+:::
+
+::: {.callout-note collapse="true" icon=false title="28. What is a discharged assumption?"}
+A discharged assumptions is when we are able to close the subproof following some assumption and make some derivation from it.
+:::
+
+::: {.callout-note collapse="true" icon=false title="29. What is an interpretation?"}
+An interpretation in FOL is quite like an valuation in TFL. It is the thing we are evaluating over when we consider if sentences are true of false. The interpretations tell us among other things which predicates are true of which objects. They provide us with an account of the truth of atomic sentences. From chapter 27 we defined that there are three kinds of sentences in FOL
+:::
+
+::: {.callout-note collapse="true" icon=false title="30. How can we define an extension?"}
+An extension in FOL is an predicate
+:::
+
+::: {.callout-note collapse="true" icon=false title="31. What is validity in FOL?"}
+In FOL validity is when a sentence evaluate to true in every interpretation.
+:::
+
+::: {.callout-note collapse="true" icon=false title="32. How do you show that some sentence is valid?"}
+By showing there is no intepretation where the sentence is false
+:::
+
+::: {.callout-note collapse="true" icon=false title="33. How can you show that a sentence is not valid?"}
+By showing one interpretation where the sentence is false
+:::
+
+::: {.callout-note collapse="true" icon=false title="34. How is creativtiy related to logic?"}
+it's quite astounishing. Many of the best scientist had incredible imaginations and creavity. Logic is an creative and intellectual virtue which asks you to think, explore and imagine.
+:::
+
+::: {.callout-note collapse="true" icon=false title="35. What was Gottlob Freges work on numbers?"}
+Frege understood that the most basic foundation was that numbers are related to concepts and are properties of the property
+:::
+
+::: {.callout-note collapse="true" icon=false title="36. What are the basic rules of FOL?"}
+The basic rules like in TFL tells us what we are allowed to do in terms of introducing and eliminating connectives. In FOL we have the same rules but also new ones for quantifiers and identities.
+:::
+
+::: {.callout-note collapse="true" icon=false title="37. What is the basic rule for universal quantifier introduction?"}
+If we want to introduce the universal quantifier we need to prove that some statement is true for all names in the domain. We can do that if we prove some predicate say P(a) where a is some arbitrary name with there was nothing special about.
+:::
+
+::: {.callout-note collapse="true" icon=false title="38. How is the term validity used in FOL?"}
+The same way as tautology in TFL, that it is true when A is true in every interpretation.
+:::

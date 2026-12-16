@@ -1,0 +1,18 @@
+---
+title: "Contructing arguments"
+number-sections: false
+---
+
+In this exercise i am going to make an argument for or against some statements. 
+
+1. Offering the bribe is in the agent’s self-interest.
+Bribing is against law\
+Bribing is morally and ethically wrong\
+Offering the bribe is not in the agent's self-interest
+
+2. Every act is right if and only if it’s legal.
+
+3. All acts that maximize good consequences are right.
+Here the concept of good consequences needs elaboration. If it means the betterment of humanity for the long-term then yes, then this argument is true. 
+
+Good consequences means betterment of humanity and earth ecosystems

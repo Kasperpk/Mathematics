@@ -1,0 +1,76 @@
+---
+title: "Identifying arguments"
+number-sections: false
+review: []
+---
+
+To reiterate, an argument is a set of statements in which one or more premises are offered in support of a conclusion. Consider the following simple example (from Magnus, Button, Trueman, and Zach):
+
+> Either the butler or the gardener did it.  
+> The butler didn’t do it.  
+> ∴ The gardener did it.
+
+This form is especially clear because the structure is explicit. In natural language, however, arguments are often presented less directly:
+
+> The gardener did it. After all, it was either the butler or the gardener, and the butler didn’t do it.
+
+Both passages express the same argument. The essence of the logical structure remains constant even when the linguistic form changes.
+
+In these examples the argument shows itself quite clearly. We can pick out the premises and conclusion quite easily although the second version makes it slightly more complicated. This is the type of wording we might encounter most often in our everyday life which is where we most often are presented with arguments. 
+
+It's a great challenge comparable to the work of a detective to unclutter and distill the arguments we meet. For example the sales person trying to persuade and motivate certain action. We have to see through those motives and listen to the actual *argument* behind it. 
+
+Very often there will be premises in much larger quantity and some of them not even stated. These can be cultural norms or accepted truths but there is no guarantee that these are based on solid facts. In fact there is a good chance if one inspects his or her own thoughts and judgements that one might realize that many of these are build on popular opinions or perhaps some intuition which has never been argued for. So practicing logic is an exercise that will have me look at these arguments and the sentence, a verbal proposition or a chain of thoughts. I will have to declutter, simplify and separate out the parts. This helps untangle the argument so it comes into the form of “a set of reasons or evidence (premises) in support of a conclusion.” Get to the core of things by stripping away the clutter. 
+
+In order to declutter and identify the argument we might start with first identifying the premises which are presented or lies latent in the argument. A helpful tool for identifying arguments is the use of **indicator words** that signal premises or conclusions. So there are certain words we can look for. 
+
+| Premises            | Conclusions        |
+| ------------------- | ------------------ |
+| Since               | So                 |
+| Because             | Therefore          |
+| Given that          | Hence              |
+| For the reason that | Thus               |
+| As indicated by     | Accordingly        |
+| As shown by         | Consequently       |
+| Yet                 | Which means that   |
+| ..                  | Which implies that |
+|                     | Obviously          |
+
+These indicators are not foolproof, but they often provide useful clues when analyzing real-world reasoning.
+
+## Paraphrasing
+
+As we untangle the argument we can refrase or paraphrase it. Reformulating sentences to make it more clear what is claimed and from what premises it is so, is one of our tactics. For example consider the following argument that they present as an exercise for the reader to paraphrase
+
+"The Detroit Pistons did not lose because of the lack of ability. They are an all-around better team. They lost because of the law of averages. They will beat the San Antonio Spurs every two times out of three. When you examine the NBA finals of 2005, that is exactly how they lost the seventh (last game) because that would have been three out of three. The Spurs will beat the Pistons one out of three. It just so happens that, that one time was the final game, because the Pistons had already won two in a row. — Maurice Williams, “Law of Averages Worked Against Detroit Pistons,” The Ann Arbor (Michigan) News, 8 July 2005" (page 53)
+
+Here we can try to make it more clear what is claimed and on which assumptions or premises it is so. I believe the final claim or conclusion here is that: The Detroit Pistons lost the NBA finals in 2005 not because they were a worse team, but because of the law of averages. The following premise is quite verbose in the argument 
+
+- The Detroit Pistons are an all-around better team than the San Antonio Spurs.
+- A better team should win most games against a weaker team.
+- The Spurs are expected to beat the Pistons only one time out of three.
+- The Pistons had already won two games in the finals.
+- According to the law of averages, if a team usually loses, it must occasionally win.
+- The seventh game was such an occasion in which the Spurs won.
+- Therefore, the Pistons lost the 2005 NBA Finals because of the law of averages, not because they lacked ability or were the worse team.
+
+We can sort of divide this analytical approach into three stages
+
+1. Paraphrase -> make it more clear what is being claimed and what is being assumed
+2. Standardize -> make it following the premise to conclusion structure
+3. Evaluate -> is the argument now valid and sound?
+
+## Diagramming
+
+What the authors also propose is the technique of diagramming arguments. As with other types of things we try to get our head around, diagrams and visual tools can be helpful. In this case below three different arguments are represented diagrammatically. 
+
+![](images/diagramming-arguments.svg){fig-alt="Sketch"}
+These diagrams shows relationships between premises, where sometimes they are dependent and other times not. When argument structure is complicated is when diagrams become even more useful as we can more easily show it rather than say it. Consider for example the argument presented on page 57. 
+
+1.  Desert mountaintops make good sites for astronomy. 
+2. Being high, they sit above a portion of the atmosphere, enabling a star’s light to reach a telescope without having to swim through the entire depths of the atmosphere. 
+3. . Being dry, the desert is also relatively cloud-free
+4. . The merest veil of haze or cloud can render a sky useless for many astronomical measures.
+The first statement is the conclusion, so we write it at the bottom. The second statement is a premise which directly supports the conclusion. The third and fourth statements work a bit differently "as they must **work together**" (p. 57).
+
+![](images/example-argument-diagrammed.svg){fig-alt="Sketch"}

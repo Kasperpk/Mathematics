@@ -1,0 +1,83 @@
+---
+title: "Natural deduction"
+number-sections: false
+review: []
+---
+
+Up until now we’ve studied what follows what by identifying an argument as a sequence of premises and some conclusion. We've come to know the idea of validity and that it's the cornerstone of logic. This is already quite sophisticated concepts that's beneficial for analyzing and structuring arguments. We introduced a language made up of logical connectives and letters and together we can express any sentence. 
+
+| Goal     | Ask                          | Rule needed |
+| -------- | ---------------------------- | ----------- |
+| A → B    | Can I get B from assuming A? | →I          |
+| A ∧ B    | Can I prove both separately? | ∧I          |
+| A ∨ B    | Can I prove one side?        | ∨I          |
+| ¬A       | Can I reach ⊥ from A?        | ¬I          |
+| Anything | Can ⊥ give this?             | ⊥E          |
+
+Table 5. Working backwards rules
+
+Truth tables directly evaluate every combination that an argument may produce. As became obvious that could quite quickly become a futile exercise as sentences became more complex in the sense of growing numbers of sentence letters. The natural deduction system similar is interested in the validity of arguments however boils this down to some basic rules of inference, which can be combined to analyze more complicated arguments. The necessity for a natural deduction system becomes even more clear when we get to first-order logic where there can be an infinite number of interpretations. 
+
+The idea of establishing some rules for inference originate back to the 1930s but the system that is going to be of focus here is that of Frederic Fitch which was first published in 1952. 
+
+**The formal proof**\
+The ability to construct proofs is really the ultimate challenge for anyone studying logic. On page 113 the authors of *forallx* writes that “A formal proof or derivation is a sequence of sentences, some of which are marked as being initial assumptions (or premises). The last line of the formal proof is the conclusion”. A natural deduction system contains a set of rules for each connective which describe what possible moves are legal and in that sense making proofs can be compared to playing chess or solving a puzzle. Let's first see how a formal proof may look like.
+
+![](images/formal-proof-structure.svg){fig-alt="Sketch"}
+Here we have three premises highlighted by "PR" to the right. Here we hope to derive some proof that F or G is true. First of all we have the basic rule that If a sentence **A** has been established at any point in a proof, we may **restate (reiterate)** it later. This is simply the rule that already-proved lines can be reused. To prove F or G we need to some basic rules for each connective and that is what follows here. In general we have rules for introducing and eliminating connectives. Some of these rules are very straightforward and intuitive while others require some mork work. Let's look at what rules there are for introducing the conjunction connective. 
+
+**Rules for conjunction**\
+To do write something like **A ∧ B** as a proof, we need to have proved somewhere in the lines above both **A** and **B** respectively. It could be on any line and do not have to be right after eachother. Here we introduce the notation**∧-Introduction** and write it on the line of the proof where we introduce it as well as the lines of proof that allows this. Below is shown the general rule for this rule of inference that allow us to introduce the logical connective for and. 
+
+![](images/conjunction-introduction.svg){fig-alt="Sketch"}
+
+There is also a rule that eliminate the symbol. How may we eliminate the **A ∧ B**. It may be that we need to work separately with one of the parts and it's perfectly valid to infer **A** or **B** alone on any line that follows the proof of their conjunction. This is written as **∧-Elimination**.
+
+These rules let us combine results or extract parts of a conjunction.
+
+**Rules for conditionals**\
+Conditionals are very commonly used in arguments and offer powerful deductive reasoning structures such as *Modus Ponens*. Consider that we have proven or have the premise that **A → B** as well as the antedecant **A**. An argument in natural language may sound as follows:
+
+- If Jane is smart, then she is fast.
+- Jane is smart.
+- Therefore, Jane is fast.
+
+This is completely valid and we may infer **B** in the abstract example. When both conditions are met this give us the rule for eliminating the conditional connective. **→-Elimination (Modus Ponens)**. 
+
+The introduction of the conditional requires us to prove **A → B**. The way we do that is hypothesise or **assume** A to be true in what we call a _subproof_, then derive **B**, and **discharge** the assumption. In science it's typically how theories are formed. For example the *atomic* hypothesis that everything is made up of small atoms have been a hypothesis and been used to explain all sorts of phenomenon. It's generally accepted now given the supportive evidence that has been proved. Subproofs arevisually shown by an indented block and once discharged, the assumption cannot be used outside the block. Subproofs can contain any number of steps, and you may nest subproofs inside other subproofs. We use the notation **→-Introduction** on the line where we introduce the conditional connective. 
+
+**Rules for disjunction**\
+From **A**, we may infer **A ∨ B** for any **B**.\
+Disjunction introduction is extremely permissive.
+
+* **∨-Introduction**
+
+Eliminating a disjunction is more involved:\
+If we have **A ∨ B**, and two subproofs showing:
+
+- assuming **A** leads to **C**
+- assuming **B** leads to **C**
+then we may conclude **C**.
+
+* **∨-Elimination**
+
+We cannot pick which disjunct is true, but if **both** lead to the same result, that result is justified.
+
+**Rules for negation and contradiction**\
+Natural deduction uses a special symbol for contradiction: **⊥**.\
+If assuming **A** leads to a contradiction (**⊥**), then we may infer **¬A**.
+
+*   **¬-Introduction (Proof by Contradiction)**
+
+If both **A** and **¬A** appear in a proof, we may infer **⊥**.
+
+  * **¬-Elimination**
+  *\
+Proof by contradiction is foundational in mathematical reasoning.
+
+Another important aspect of the natural deduction system is to be able to create subproofs. These represent hypothetical reasoning: _“What follows if we also assume X?”_\
+When a subproof ends, its assumptions are discharged, and **lines inside it cannot be referenced outside**.
+
+Example mistake: inferring a statement on line 5 based on a line from a closed subproof (line 3).  Correct reasoning requires ensuring only undischarged lines are cited.
+
+Subproofs can be nested, and discharging assumptions lets us build more complex conditional proofs.
