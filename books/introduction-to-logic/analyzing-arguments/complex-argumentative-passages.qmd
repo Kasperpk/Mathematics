@@ -1,0 +1,43 @@
+---
+title: "Complex argumentative passages"
+number-sections: false
+---
+
+Even with diagramming techniques and paraphrasing an argument can be too complex to really grasp. For example as we have been pointing out, these can be interwoven, with propositions serving both as premises and subconclusions, others are repeated words. We must strive to understand the arguments laid out and identify the role of each element in the passage as a part of a flow. Only by identifying the flow and connection of premises and conclusions have we identified the argument and we can go about deciding whether the conclusion do indeed follow from the premises affirmed. 
+
+Consider this argument
+
+1) It is very unlikely that research using animals will be unnecessary or poorly done. 2) Before an experiment using a vertebrate animal is carried out, the protocol for that experiment must be reviewed by an institutional committee that includes a veterinarian and a member of the public and 3) during the research the animal's health and care are monitored regularly. 4) Researches need healthy animals for study in science and medicine, beacuse 5) unhealthy animals could lead to erroneous results. This is a powerful incentive for 6) scientists to make certain that any animals they use are healthy and well nourished. Furthermore 7) research involving animals is expensive, and because 8) funding is limited in science 9) ony high-quality research is able to compete effectively for support. 
+
+We may use a diagram to show the logical structure of this passage. Here we can see there are some subconclusions like 4, 6 and 9 which builts on the premises 5,4,7 and 8. Together they form premises for the final conclusion at 1. 
+
+![](images/diagram-that-shows-logical-structure.png)
+What can help us here is that if two arguments or premises had were repeated using different wording we could use the same number to signal that this is a repetition. 
+
+I also kind of like this passage here where we really get a good argument that is entirely cogent. It's a really well established argument with proper premises to back up the conclusions here. 
+
+The Journal [the New England Journal of Medicine] . . . has taken the position that it\
+will not publish reports of unethical research, regardless of their scientific merit. . . . There\
+are three reasons for our position. First, the policy of publishing only ethical research, if\
+generally applied, would deter unethical work. Publication is an important part of the\
+reward system in medical research, and investigators would not undertake unethical\
+studies if they knew the results would not be published. Furthermore, any other policy\
+would tend to lead to more unethical work, because, as I have indicated, such studies\
+may be easier to carry out and thus may give their practitioners a competitive edge.\
+Second, denying publication even when the ethical violations are minor protects the\
+principle of the primacy of the research subject. If small lapses were permitted we\
+would become inured to them, and this would lead to larger violations. And finally,\
+refusal to publish unethical work serves notice to society at large that even scientists\
+do not consider science the primary measure of a civilization. Knowledge, although\
+important, may be less important to a decent society than the way it is obtained.
+
+Here we see the argument structure which is quite complex. There are three major premises which directly supports the initial opening which are 2, 8 and 11 and these are themselves supported by various premises. Each proposition has a clear logical role in leading to the conclusion that the passage aims to justify, that research done in unethical ways will not be published in the *New England Journal of Medicine*. 
+
+![](images/diagram-of-argument.png)
+Unfortunately many arguments in news papers or even conversations fall short of this standard. These include statements which are unclear, where the connections are tangled or misstated, where the flow of argument is confusing even by the sender. Logical analysis, paraphrase supported by diagrams can expose such deficiencies. Therefore exhibiting the structure of arguments can really enable us to sbetter see where the strength and weaknesses are. 
+
+## Exercises
+
+Each of the following famous passages, taken from classical literature and philosophy, comprises a set of arguments whose complicated interrelations are critical for the force of the whole. Construct for each the diagram that you would find most helpful in analyzing the flow of argument in that passage. More than one interpretation will be defensible.
+
+![](images/complex-argument-exercise.svg){fig-alt="Sketch"}

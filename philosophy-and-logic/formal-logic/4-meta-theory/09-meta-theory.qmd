@@ -1,0 +1,50 @@
+---
+title: "Meta theory"
+number-sections: false
+review: []
+---
+
+It can sometimes be helpful to consider sentences of a particular simple form. Such form may be **disjunctive normal form** such as the sentences below.\
+ A\
+ (A ∧¬B ∧C)\
+ (A ∧B) ∨(A∧¬B)\
+ (A ∧B) ∨(A∧B ∧C ∧¬D ∧¬E)\
+ A∨(C ∧¬P234 ∧P233 ∧Q) ∨¬B\
+In all of these sentences they are only built up from connectives negation, disjunction and conjunction. In general a sentence of disjunctive normal form have the shape:\
+(±A1∧...∧±Ai)∨(±Ai+1∧...∧±Aj)∨...∨(±Am+1∧...∧±An)
+
+Our aim is to prove that there is for any sentence an equivalent sentence in disjunctive normal form. To do that we will consider a truth table below.
+
+![](images/truth-table-metatheory.png)
+If we write four sentences whose only connectives are negations and conjunctions and every negation has minimal scope we can write the following
+
+1. ‘A ∧ B ∧C’           which is true on line 1 (and only then)
+ 2. ‘A ∧¬B ∧C’         which is true on line 3 (and only then)
+ 3. ‘¬A ∧¬B ∧C’      which is true on line 7 (and only then)
+ 4.   ‘¬A ∧¬B ∧¬C’  which is true on line 8 (and only then)
+
+ Combining them we get the following and this gives us a sentence in DNF which is true on exactly those lines where one of the disjuncts is true and therefore it is logically equivalent to S.\
+ (A ∧B ∧C)∨(A∧¬B ∧C)∨(¬A∧¬B ∧C)∨(¬A∧¬B ∧¬C)\
+Pick any arbitrary sentence S and let A_1 ... A_n be the atomic sentences that occur in S. To obtain a sentence in DNF that is logically equivalent S, we consider S's truth table. 
+
+**Conjunctive normal form**\
+To no suprise there is also such as thing as **conjunctive normal form**. It is exactly analogous to the above definition and so it has to meet the following conditions 
+
+- (cnf1) No connectives occur in the sentence other than negations, conjunctions and disjunctions;
+- (cnf2) Every occurrence of negation has minimal scope;
+- (cnf3) No conjunction occurs within the scope of any disjunction.
+And generally the sentence looks like this\
+(±A1∨...∨±Ai)∧(±Ai+1∨...∨±Aj)∧...∧(±Am+1∨...∨±An)
+
+## Functional completeness
+
+This chapter opens up with the question. Could we make any truth table characteristic from our known connections or de we need a new one? We are in search of finding out if our connectives are **jointly functionally complete**. That means iff, for any possible truth table, there is a sentence containing only those connec tives with that truth table. That happens to be the case. The functional completeness theorem proves this. 
+
+![](images/functional-completeness-theorem.png)
+Given any truth table we can use the method of proving the DNF or the CNF theorem via truth tables and write down a scheme which has the same truth table only using our known connectives. As an example we may have the following truth table which indicates that some new connective may be needed to create this relationship between inputs and outputs.
+
+![](images/new-connective.png)
+But that is not necessary. Using our algorithm from above we just combine the following logical operators to produce the same truth table.\
+(A ∧B ∧¬C)∨(A∧¬B ∧C)∨(¬A∧B ∧¬C)
+
+In fact we could actually show that another logical operator *nand* is functionally complete all  by itself. This is why NAND gates are used in digital logics because from them we can built all other elementary logic gates and design entire digital devices. The same is true for NOR logical operators. 

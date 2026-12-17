@@ -1,0 +1,346 @@
+---
+title: "Analytical philosophy"
+number-sections: false
+review: []
+---
+
+Analytical philosophy is a great compliment to formal logic. Whereas formal logic tries to abstract away as much as possible meaning and context it is also in our interest to investigate soundness. I have decided to divide this out in a separate section to keep the part on formal logic fairly tight. It doesn't mean things are not overlapping or could be fit into the same place but it's just that i have decided to split the two. *meta-thinking* or thinking about thinking, talking about talking, reasoning about reasoning. 
+
+Some of the most powerful thinking tools are mathematical, to think in terms of mathematics is to see functions, sets, relations, order, geometry and so on around us. However someimtes things are not possible to be tamed by mathematics and that's where we can use other analytical tools and critical thinking. The cool thing about this place is that "everything is up for grabs" as there are not "feasible algorithms" in this branch of philosophy\
+Our habits, emotions and social influences are highly impacting our behaviors and judgements. Critical thinking examines these phenomenom and studies how we may understand the world around us.
+
+**Introduction**\
+Analytical philosophy seeks clarity in expression and meaning. Do we really think in an analytical way when we express or digest messages? For example what would someone think of thoughts when expressing the sentence introduced in last chapter "The present king of France is a philosopher"?
+
+> "Given time, or if we think hard anouthg about something, are we not bound to come up with the right way of expressing ourselves?"
+
+I highlighted this quote because in some way i think this is an limitation that machines may not have. However machines only operate precisely once we specify a precise representation. The fuzziness dosen't disappear, we shift the burden onto the human who writes the representation. 
+
+"Analytical philosophy is the emphasis of clarity, precisions of thinking and rigour of argumentation". Creativity is another intellectual virtue and analytical philosophy also contains these. As he writes "All good philosophy is conceptually creative: it gives us new conceptual reasources to think more carefully and deeply about things, which can in turn lead to fruitful applications and the development of more systematic theories"
+
+"Is 2+2 = 4" true everwhere? Is "This sentence is false" true or false? If such questions don't have answers do that mean they are meaningless? Maybe language sometimes mislead us. What is analysis? Well the above puzzles or questions were really to engage in some analytical philosophy and some thought thinking. 
+
+## How many things are there?
+
+Analysis is often far more creative than what is thought. For example for the most part the hardest things to do are the ones you need to do. The mathematician and philosopher Gottleb Frege studied numbers and arithmetic. He essentially views arithmetic as form of logic where numbers are logical objects. For example the concept could be the book itself, the set pages inside or the collection of words and the number would depend on the object or concept that we are thinking of. 
+
+![](images/concepts-as-a-basis-for-counting.svg){fig-alt="Sketch"}
+"We can only count something when we have a concept by means of which to think of it" (p. 10). This is the fundamental idea behind Gottleb's philosophical work on numbers. We assign numbers not the the things themselves but to the concept of which we think of things. If we conisder a concept such as page of this book to be a property, then numbers can be seen as "properties of properties" and that can be expressed in logical terms. 
+
+![](images/numbers-as-properties-of-properties.svg){fig-alt="Sketch"}
+**Objects and concepts**\
+Thus to answer how many things there are, we need to know what kind of things are meant. In other words we need to understand the relevant concept to determine the number. In Frege's terminology there is a distinction between *objects* and *concepts*. Objects can be conceived by means of different concepts, and one and the same object can fall under different concepts. 
+
+> "The relation of an object's falling under a concept is regarded by Frege as the most fundamental logical relation of all. It forms the core of the simplest kind of thought we can have" (page 11)
+
+Gottlob is a human may be a thought and this thinking places Gottlob with the property of being a human. This is what Frege characterize as thinking that a particular object (Gottlob) falls under a particular concept (the concept "human"). This relation cannot be analysed further and is the basis for more complex thoughts such that whatever object falls under the concept "human" may also fall under the concept "have parents". 
+
+We may also have thoughts not only about objects but also concepts, such as "page of this book" and that this concept can fall within the concept "has 150 instances" means we have a *first-level concept* and a *second-level concept*. First level concepts are concepts under which objects fall and second level concepts are concepts within which the first level concepts fall. 
+
+Number statements are therefore to be analyzed according to Frege as stating of a first-level concept that it falls within a second-level concept which assigns are certain number of isntances to it. We may continue to say things about second-level concepts with third-level concepts and so on which forms a hiearchy of concepts. 
+
+**Extensions of concepts**\
+The distinctions between objects and concepts is the most fundamental distinctions in Frege's philosophy (and similar distinctions have been drawn throughout the history of philosophy). An extension of a concept is also called a 'class' or 'set'. The principle is that for every concept there is a class of things that fall under it. The concept "human" is one that Gottlob likely fall under along with his philosophical colleagues. In Frege's terminology they belong to the extension of the concept "human". This class or logical object is according to Frege itself a kind of object, not a 'concrete' but an 'abstract' object. 
+
+> ‘Concrete’ objects are the objects that exist in our empirical, spatio-temporal world; ‘abstract’ objects are the objects of our rational thought, whose ‘existence’ is another of those tricky questions that have plagued philosophers at least since Plato.
+
+Beaney, Michael. Analytic Philosophy: A Very Short Introduction (Very Short Introductions) (p. 12). OUP Oxford. Kindle Edition. 
+
+**What are natural numbers?**\
+Gottlob found appropiate classes which to identify numbers and for example he may analyze say "2 is a square root of 4" as "the object 2 falls under the concept of square root of 4". This meant that numbers can be regarded as logical objects. 
+
+If we define the natural numbers (0,1,2,3) as classes, understood as logical objects, then we need to find appropiate logical concepts. The concept of identity or being identifical to itself and the concept of negation which objects that are not identifical to itself fall under are two fundamental concepts. But let's look at the number 0, this number falls under the null class which falls under the concept is identical with 0". We can extend this class to include 1,2,3 and so on and in this way define all the natural numbers. 
+
+The question that opened this chapter "How many things are there?" may then be answered with Frege's work. Because there must be some class which contain all things. Using the notion set moving forward instead of classes, we can rephrase it as "is there a set of all objects?" Well it turns out that, that produces an contradiction. It is because the set of all objects also will contain the set itself and all the subsets and this in turn produces a larger set than the set of all things and that cannot really be true thus we have *reductio ad absurdum*. 
+
+**Infinity**\
+Now we could reject that sets themselves are objects, but that would still require us to count all things other than sets. 
+
+The kind of analysis illustrated in this chapter is indeed what inspired—and continues to inspire—the development of ‘analytic’ philosophy. We have looked here at concepts such as those of “thing”, “object”, “concept”, “set”, “number”, and “infinity”. But there are other important concepts, such as those of “existence”, “meaning”, “sense”, “thought”, “God”, and “goodness”, not to mention ‘‘analysis’’ itself, the elucidation of which also requires analysis. Some of these concepts will be explored in the chapters that follow. We will see further illustration of the conceptual creativity that lies at the heart of fruitful analysis.
+
+Beaney, Michael. Analytic Philosophy: A Very Short Introduction (Very Short Introductions) (p. 23). OUP Oxford. Kindle Edition. 
+
+## How can we speak of what does not exists?
+
+This chapter is introduced by an interesting and very philosophical question. To start of the discussion Michael breaks down how we make sense of statements such as  "*I am a footballer*" This information is made sensible to use if 
+
+1. You know to whom the object "I" refers to 
+2. You know what it is to be a footballer or in Frege's terminology the concept of "footballer and 
+3. You understand that i am claiming that what it is to be a footballer applies to me or in other words that i am asserting that the object that is me falls under the concept "footballer" 
+![](images/understanding-statements-deeply.svg){fig-alt="Sketch"}
+This claim is true if i indeed fall under the concept "footballer". 
+
+What if we speak about things which does not exist? Like for example Unicorns. Frege resolve this using the same idea as with statements about numbers. To say that *unicorns do not exists* suffices to say that the concept "unicorns" has 0 instances. The connection to  modern logic is that we can express such as statement with quantifiers $\neg \exists Ux$. Read as "it is not the case that there is some *x* such that *x* is a $U$", where $U$ represent the concept "unicorn". What Frege distinguished here is the second-level concept "is instantiated" from the first-level concept "unicorn".  Frege thereby distinguished between Sinn (sense) and Bedeutung (reference). 
+
+As such we don't need to prove that unicorns must somewhow "subsist" even when we are saying they don't. That is because we are talking about the concept of being a unicorn and not about unicorns themselves and say that this concept is not instantiated. 
+
+**Theory of descriptions**\
+Another influential person and philosopher was Bertrand Russell. His important theory of descriptions. The example that Michael provides is the sentence or the claim:
+
+> The King of France is a philosopher
+
+One of Russells grade analytical tools was to paraphrase sentencen and in this case we can paraphrase the sentence above somewhat such that
+
+> There is one and only one King of France, and whatever is King of France is a philosopher
+
+Using our knowledge of logic we may identify three distinct premises we can symbolze as follows. 
+
+K2a: There is at least one King of France\
+K2b: There is at most one King of France\
+K2c: Whatever is King of France is a philosopher
+
+1) In the first sentence notice that we in logical form can write it as $\exists x Kx$. This in Frege's terminology also means we are instantiating the concept "King of France", again not speaking about it's existence perse. 
+2) The second sentence is interesting, it actually introduces the identity symbol and we write $\forall x \forall y Kx \land Ky \rightarrow y = x$
+3) The third sentence have the notion of "every" which means we use the universal quantifier. We may write "for every x such that x is king of france, x is a philosopher" such that $\forall x Kx \rightarrow Px$
+To combine the whole thing to express the statement above we write:
+$$
+\exists x (Kx \land \forall y (Ky \rightarrow y=x) \land Px)
+$$
+This can be read as "There is atleast one *x* such that *x* is $K$, and for any *y* such that *y* is $K$, then *y* is identical with *x* and *x* is $P$".
+
+The payoff here philosophically is that the sentence is meaningful even if the *object* is non-existing. We are not talking about objects, but some **logical structure** of the concepts they evoke. We only need to understand 
+
+1) The concepts "King of France" and "Philosopher" 
+2) The relevant logical concepts in this case quantifers, conjunction, conditional and identity. 
+This statement can be true or false thus meaningful and we can say things about it even if no object fall under the concept. Even if we don't know any object that is refered to we can evaluate it to true or false, because we can express it using logic. 
+
+For example "the King of France" is not a name at all, it's an quanfitable sentence in disguise just as "The average British woman have 1.9 children". 
+
+**Speaking about things that do not exists**\
+Frege and Russell established models for analytical philosophers which subsequently were built upon. Russells theory resolved the paradox and contradiction which he found in Frege's work that hold his name. The paradox arises from the fact that a concept like "is a class that is not a member of itself" should not exists. Definite descriptions could contribute to the meaning of a sentence in which it appears without having meaning in itself. Phrases such as "the King of France" or "the class of objects that are not self identical" may not refer to anything, byt we can still make meaningful statements by using them, statements that are ether true or false. 
+
+Like Frege, Russell approached mathematics with logic and similar to Frege's work on arithmetic he reduced geometry to logic. Russell's paradox refer to a contradiction he found in Frege's work arising from attempting to form a class determined by the conept "is a class that is not a member of itself". We could deny that there is such a class, but this violates the principle that for every concept there is a class of things that fall under it. 
+
+According to Russell there was a hiearchy of classes and the only genuine objecsts are those at the base of the hiearchy. If the classes are not genuine objects, then the problem of any of them having contradictory properties evaporates. Russell still wants to argue that numbers are classes, but if they are logical fictions, then does this not mean that numbers do not exists? 
+
+Let's try go back to some simple statement like "My wife has three children". That is sensible if you 
+
+1. Understand what i am saying by knowing who my wife is (or grasping the claim to have a wife)
+2. Knowing what it is to have three children and understanding that i am claiming that what it is to have three children applies to my wife
+The statement is true if indeed i have a wife and she has three children. 
+
+Consider instead the claim: The average British woman has 1.9 children. This statement is different. First of all there is no such person as the average British woman, and even if there were 1.9 children is impossible. We could reexpress this as: The total number of children of British women divided by the total number of British women equals 1.9
+
+This makes it more clear what we need to know to work out whether the claim is true. We need to know how many British women there are, as well as how many children each of them has. In this case we need to know something about *every* British woman, not just one woman. 
+
+Notice that this is actually a claim about all British women. "The average British woman" or "The average Chinese woman" are *logical fictions* that not exists but provide convenient way of talking. 
+
+We can also talk of classes such as: The class of horses is a subclass of the class of animals. What Russell's view provides is that we could rephrase as follows: Anything that falls under the concept "horse" falls under the concept "animal". This is a claim about concepts and not classes. We may express this as: 
+$$
+\forall x(Hx \rightarrow Ax)
+$$
+It makes it clear that aif anything instantiates the first concept, then it also instantiates the second. We only need to suppose that concepts exist not classes as well. Given how closely connected classes and concepts are, we can always translate talk of classes into talk of their corresponding concepts. Concepts are "ontologically prior" to the classes they determine. It is this idea that lies behind Russell's claim that classes are logical fictions or constructions. Talk of classes is "constructed" out of our talk of concepts, in a similar way to how talk of "the average woman" is constructed out of our talk of actual women. What is really meant about the statement is that all horses are animals. 
+
+**So how can we speak of what does not exists?**\
+Russell provided such way with his theory of descriptions and Frege likewise. The key idea is that statements about objects not existing are assertions about concepts. If you say that unicorns do not exist, you really say that the concept "unicorn" is not instantiated and claming that the present King of France is a philosopher really means that the concept "king of France" is uniquely instantiated and whatever falls under this concept also falls under the concept "philosopher" So we can speak of what does not exist by using appropate concepts. 
+
+According to Russell, classes and hence numbers do not exist. They are logical fictions, but we can make sense of them nevertheless by analysing statements about them in an appropiate way once again "reducing" them to assertions about concepts. 
+
+Beaney, Michael. Analytic Philosophy: A Very Short Introduction (Very Short Introductions) (p. 40). OUP Oxford. Kindle Edition. 
+
+## So do you know what i mean?
+
+Listening to people speak or any other form of communication reveals something that at the surface may seem unimportant, but which philosophical thinkers show is not. Those processes of communicating messages often include some reassuring question "do you know what i mean?" or more indirect forms such as  "so to say", "roughly speaking", "somehow", "sort of", " you know". We try all of these "hedges" and use analogies, metaphors or illustrations while we struggle with the language or with our thoughts to articulate and express. 
+
+So how do we articulate ourselves more clearly and how do we absorb *truly* what others mean? This is actually something that analytical philosophy aims to equip us with. We've seen a couple of examples such as speaking about things that do not exists and understand more truly what that means. For example Frege explained that to say "unicorns do not exists" is to say or be understood as "that the first-level concept "unicorn" falls within the second-level of "being instantiated". Russell had a similary construct his theory of description which dealt with the paradox in Frege's work named after Russell himself. 
+
+More precisely Russell's interpretation of the sentence "The King of France is a philosopher" was turned into the sentence "The concept "King of France" is uniquely instantiated and whoever satisfies this description also instantiates the concept "philosopher". The thing here is that this can be represented using *logic* and evaluate to truth and false which means any sentence can formally be analyzed. 
+
+**Interpretive analysis**\
+Analytical philosophy seeks clarity in expression and meaning. Do we really think in an analytical way when we express or digest messages? For example what would someone think of thoughts when expressing the sentence introduced in last chapter "The present king of France is a philosopher"?
+
+Are they intrepreting it analytically as Russell's interpretation such that the concept "king of France" is uniquely instantiated whatever instantiates this concept also instantiates the concept "Philosopher". 
+
+![](images/analytical-philosophy.svg){fig-alt="Sketch"}
+Once we see this, we become very honest and clear in what we understand and what we mean. We no longer just read something and hope that we got the message. We interpret things analytically. 
+
+It's very rare that someone would give the Russells analysis of what they understood or what they meant, this requires study of theory of descriptions. 
+
+> "What interpretive analysis typically offers are richer conceptual resources to elucidate that meaning" p. 46
+
+**Sense and reference**\
+A sense according to Frege expresses a "mode of determination" or "mode of presentation of a reference". His most famous example was that Venus could be *refered* to us in the morning, as and in the evening as "Phosphorus" and "Hesperus" respectively. Thus he distinguished between sense and reference. What this provided was what philosophers called true and informative definitions. The form "A is B" means that "A" and "B" must have the same reference for the definitions to be correct but different senses for it to be informative. Another example is "H<sub>2</sub>O is water". Water and H20 refer to the same substance and it's informative since they have different senses. 
+
+But something more may be needed. If we go back to the analysis of "Unicorns do not exists" it would be misleading to describe his interpretation as just two ways of saying the same thing. HIs interpretation using concepts is not sense and refernce but merely a sharpening and refinement of the sense "Unicorns do not exists" using analytical resources. 
+
+**So do you know what i mean?**\
+Now with with notion dividing ‘meaning’ into ‘sense’ and ‘reference’ we can find to ways in which you can be said not to know what I mean. For example even when you understand the senses of the expressions I use: when you do not know what the reference is of at least one of those expressions. If I say ‘My friend is coming’, for example, you may well ask ‘Who do you mean?’ if you do not know to whom I am referring.
+
+Beaney, Michael. Analytic Philosophy: A Very Short Introduction (Very Short Introductions) (p. 54). OUP Oxford. Kindle Edition. 
+
+**Can good be defined?**\
+What is "good", that was the sort of ethical or moral philosophical questions that George E. Moore investigated alongside Russell. Is it "that which we desire to desire?"  
+
+## Are there limits to what we can say or think?
+
+The phrase _“You can’t say that”_ is usually understood pragmatically rather than logically. It often means: you cannot say something if you want to keep your job, gain funding, give a good presentation, or win a match (Beaney, p. 56). In such cases, the limits are imposed by our interests, goals, or social contexts.
+
+The philosophical question addressed in this chapter is different: **are there logical limits to what we can say or think?** If such limits exist, then there is an immediate difficulty: we cannot straightforwardly _state_ those limits, since doing so would require us to step beyond them. This motivates the idea that some things cannot be _said_ but may nevertheless be _shown_.
+
+**Language as the starting point**\
+Since saying and thinking are expressed in natural language, it is natural to begin by examining language itself. Frege and Russell provide an important background. For Frege, the most basic form of thought involves applying a **first-level concept** to an **object**. For example:
+
+> “Messi is a footballer”  
+> can be symbolized as:  
+> Fm
+
+Here, _Messi_ is an object, and _is a footballer_ is a concept.
+
+Not all predicates apply to all objects. While a person can play football, a television cannot. But saying “This TV cannot play football” is not simply false — it is conceptually misguided. The predicate _plays football_ does not meaningfully apply to electronic devices at all. This is an example of a **category mistake**, closely related to Frege and Russell’s insistence that objects are not concepts, and concepts are not objects.
+
+**Saying and showing**\
+Russell’s theory of types aimed to prevent paradoxes by restricting how we can speak about classes and classes of classes. A class cannot be a member of itself, and strictly speaking, even saying that a class is _not_ a member of itself is meaningless. The distinction itself cannot be captured as an ordinary factual statement.
+
+## Wittgenstein
+
+Ludwig Wittgenstein was deeply influenced by Frege and Russell and shared their conviction that logic reveals the underlying structure of thought. From the beginning, his central concern was **what can meaningfully be said**, and—equally importantly—**what cannot**. This concern places him at the heart of the question in Beaney’s Chapter 4: whether there are limits to what we can say or think, and how those limits manifest.
+
+**Language as a Picture of Reality**\
+In his early work, Wittgenstein held that language, when properly analyzed, mirrors the structure of reality. A meaningful proposition **pictures a possible state of affairs**: it represents objects as standing in determinate relations. If the pictured arrangement obtains, the proposition is true; if it does not, the proposition is false.
+
+On this view, language and reality share a common **logical form**. This form cannot itself be stated in language; rather, it is exhibited by the way meaningful sentences are constructed. Logical analysis aims to strip away surface grammar to reveal this underlying form.
+
+**Sense, Nonsense, and the Limits of Language**\
+A proposition has **sense** if and only if it represents a possible state of affairs. Some strings of words are grammatical yet fail to do this. Wittgenstein distinguishes:
+
+- **Sensical propositions**: picture possible states of affairs (e.g. “Messi is a footballer”).
+- **Senseless propositions**: tautologies and contradictions. They say nothing about the world, but they **show** the logical structure of language (e.g. “It is raining or it is not raining”).
+- **Nonsense**: attempts to say what cannot be represented at all, even though they may look grammatical (e.g. category mistakes or metaphysical claims).
+
+Metaphysics, ethics, aesthetics, and philosophy itself fall outside what can be _said_ on this early view. Statements about the soul, the meaning of life, or the ultimate structure of reality do not picture possible states of affairs and therefore lack sense. They are not false; rather, they are **unsayable**.
+
+This leads to Wittgenstein’s famous conclusion:
+
+> “Whereof one cannot speak, thereof one must be silent.”
+
+The role of philosophy, therefore, is not to produce metaphysical theories but to **clarify language**, exposing when we are tempted into nonsense. Once this clarification is complete, philosophy should, in a sense, disappear.
+
+**Saying and Showing**\
+A crucial distinction in the _Tractatus_ is between **saying** and **showing**.
+
+- What can be **said** are propositions that describe how things stand in the world.
+- What can only be **shown** are features of language and logic themselves—such as logical form, the distinction between objects and concepts, or the validity of rules of inference.
+
+For example, the claim “Objects are not concepts” cannot be meaningfully said, because any attempt to state it treats concepts as objects within a domain, thereby undermining the very distinction it tries to express. Yet the distinction is **shown** by the grammar of language itself: names occupy argument positions, while concept‑words appear as predicates. Language, when used correctly, already displays this structure.
+
+**Later Wittgenstein (Philosophical Investigations) from Logical Form to Use**\
+In his later work, Wittgenstein came to reject the idea that all meaningful language shares a single underlying logical form. Instead of seeing language as a rigid mirror of reality, he began to emphasize **use**. The meaning of a word is not fixed by reference to objects alone, but by how the word is used within a practice. 
+
+He introduces the idea of **language‑games**. A game is something with rules, and language games are rule‑governed activities in which words acquire their meaning through their role in human life. The language of science, law, child‑rearing, storytelling, and everyday conversation all operate according to different rules. There is no single essence common to all language; instead, there is a network of overlapping similarities.
+
+**Forms of Life and Context**\
+Language‑games are embedded in **forms of life**—the shared human activities and practices that give words their point. We can't just use words like we want to do like humpty dumpty does, but actually we can shape and sculp more than we think with language. What counts as a meaningful or appropriate sentence depends on the context in which it is used. A statement made in a courtroom, by a child, or in a scientific paper belongs to a different language‑game, even if the same words are involved.
+
+The meaning of a word comes from being used, and there are many ways of using words in contexts and so the meaning depend on the language game. 
+
+**Philosophical confusion as misuse of language**\
+On the later view, philosophical problems arise when language is torn from the contexts in which it normally functions. Metaphysical puzzlement is often the result of extending a word beyond the language‑game that gives it meaning. Philosophy’s task is therefore therapeutic: to remind us how words are actually used, and thereby to dissolve confusion.
+
+**Continuity and Contrast**\
+Despite the dramatic shift, there is continuity between early and later Wittgenstein. In both periods, he resists traditional metaphysics and sees philosophy not as a theory‑building enterprise but as an activity of clarification. The difference lies in where the limits are located:
+
+- **Early Wittgenstein**: limits are fixed by logical form; what lies beyond them is unsayable.
+- **Later Wittgenstein**: limits are internal to particular language‑games; confusion arises when we ignore the rules of use.
+    
+In both cases, Wittgenstein challenges the idea that philosophy discovers deep metaphysical facts. Instead, it reveals the boundaries of sense by examining how language works.
+
+## **What is it to say something?**
+
+Wittgenstein develops this insight further. He distinguishes **names** from **concept-words**. A name like _Messi_ refers to an object, whereas a concept-word must appear in predicate position, as in “x is a footballer.” This grammatical asymmetry reflects a deeper logical distinction. Language itself _shows_ the difference between objects and concepts; it cannot coherently _state_ it. For early Wittgenstein, meaningful sentences **picture possible states of affairs**. A sentence is true if the pictured state of affairs obtains, and false if it does not. Importantly, a sentence must ultimately connect with reality: its constituent names must refer to objects that exist.
+
+A sentence like “The King of France is a philosopher” fails not because it is false, but because its apparent structure masks a failure of reference. Proper analysis reveals that there is no object for “the King of France” to refer to. At the most fundamental level, language must be grounded in “logical atoms” of reality.
+
+**Sense and senselessness**\
+According to Wittgenstein, a sentence has a sense if and only if it pictures a possible state of affairs. The sentence "No concepts are objects" lacks sense in Wittgensteins view because it does not picture a possible state of affairs. 
+
+Consider an argument 
+	 it is raining
+	 If it is raining, then there are clouds in the sky
+	 There are clouds in the sky
+This is an perfect *valid* inference where the conclusions follows logically from the premises. We can write it in symbolic form as 
+	 P
+	 P -> Q
+	 ∴ Q
+This is one of the most basic rules of inference and how science and good arguments are built and is called *modus ponens*. If the argument is compared to a house built of bricks, then the rules of inference are like the mortar that holds the bricks together and not the bricks themselves. Wittgensteing dinstinguishes between senselessness and nonsense. Logical propositions are senseless, they are not nonsense since they *show* something. 
+
+**Can nonsense show anything?**\
+We can produce nonsense by violating grammatical rules such as "peanutted aquamarines sloshes rebarbative", but philosophers are interested in nonsense that occurs even when sentence are perfectly grammatical. For example "My TV is playing football", playing football is not a predicate that applies to electronic devices. Sentences such as "No concepts are objects" is disguised nonsense. 
+
+**Is metaphysics nonsense?**\
+Metaphysics traditionally investigates the most fundamental categories of thought, such as object, existence, substance, space, and time. Logical empiricists, influenced by Wittgenstein, argued that many metaphysical statements are meaningless. They distinguished:
+
+- **Analytic propositions** (true by meaning alone)
+- **Synthetic propositions** (true or false depending on the world)
+    
+Only synthetic propositions, they argued, genuinely describe reality, and such propositions must in principle be verifiable by experience. Since metaphysical claims are neither analytic nor empirically verifiable, they were dismissed as nonsense.
+
+**So are there limits to what we can say or think?**\
+There are indeed limits to what we can say or think, and while there may be difficultires in saying what they are, they can certainly be shown by carefully elucidating the complex working of language. 
+
+## Recall questions {.unnumbered}
+
+::: {.callout-note collapse="true" icon=false}
+## 1. What is a class?
+
+A class is the objects which falls under some concept such as "footballs" is the set/class of all footballs.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 2. What is a concept according to Freges terminology?
+
+A concept is something which puts a context to something like counting. He realized that counting had to be accompanied with some concept. For example the concept of "This book" or "Pages of this book". Each of these can be seen as a property and the number of pages or number of books are then a property of the property such that "The concept of this book" has the property of "1 instance". He called this first order concept and second order concepts in that the first level concepts refer to an actual object and the second one may describe it.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 3. What did Frege do about sets?
+
+Frege's extension of concepts is what he called a class or set. For every concept there is a set of objects that fall under it. For example the concept of "cars" is something that each car object fall under.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 4. When we make an exist claim what level of concept are we then attributing?
+
+We are attributing a second-level concept to a first-level concept.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 5. How can we talk about things that do not exists?
+
+By not instantiating their concept.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 6. What does it mean to know something?
+
+It means you know what object is refered to, what it means to fall under the concept which is claimed and to understanding that the claim says that what is refered to fall under that concept.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 7. Suppose someone says "Pegasus is winged" under Russells view, how would you paraphrase the sentence to avoid treating Pegasus as referring name?
+
+"There is some concept "Pegasus" such that this concept has the property "Is winged"
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 8. The sentence "The King of France is bald" is false, not meaningless, why does Russell consider it false and not mere truth-valueless?
+
+He consider it not meaningless because the concept King of France can be understood as well as the concept of "bald" and so we can speak about it conceptually.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 9. Is this sentence $∃x(Kx∧∀y(Ky→y=x)∧Px)$ a necessary or contingent truth?
+
+It's contigent truth depending on if there exists atleast some K, in this case if it stands for objects that fall within the concept "King of France" then it's false.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 10. Consider the claim that "Dragons do not exists" equivalent to $¬∃xDx$. What must be true in every interpretation for this sentence to come out true?
+
+For every x it is not the case that there is some x which falls within the concept of "dragon".
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 11. Where does Frege and Russell disagree?
+
+Russell procudes the theory of descriptions which uses quantifiers and logic to make sense of it and assign truth values to it. Frege on the other hand make no such attempt to assign truth or false to sentence that refer non-existing objects, he accepts that sometimes thoughts fail to have truth values.
+:::

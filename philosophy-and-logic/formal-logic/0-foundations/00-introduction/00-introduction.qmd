@@ -1,0 +1,32 @@
+---
+title: "Introduction"
+number-sections: false
+review: []
+---
+
+Logic is a discipline with origins in ancient Greece, at least in the Western intellectual tradition. As an exercise, we might ask why systematic logical thought emerged there. This period was marked by highly developed spoken and written language, which likely enabled sustained public debate and philosophical reflection. Argumentation appears to have been part of everyday intellectual life.
+
+The Greeks were also deeply curious about the natural world and human reasoning. They sought not merely to argue, but to understand how arguments themselves could be analyzed and evaluated. This gave rise to an interest in what follows from what — that is, in valid inference. One of the earliest formal frameworks for studying such reasoning was the **syllogism**, developed most prominently by Aristotle.
+
+Although other schools, such as the Stoics, contributed to early logic, the figures most closely associated with its foundations are Socrates, Plato, and especially Aristotle. Aristotle systematized what is now called **syllogistic logic**, a method for analyzing arguments based on structured linguistic forms.
+
+A syllogism is an argument composed of categorical statements that relate classes or properties. For example:
+
+- No pure water is burnable.
+- Some Cuyahoga River water is burnable.  
+    ∴ Some Cuyahoga River water is not pure water.
+    
+
+This illustrates how conclusions can follow from general structural relations rather than specific subject matter.
+
+For many centuries, Aristotelian logic remained largely dominant, though it was refined by medieval scholars. Aristotle himself possessed an encyclopedic intellect and wrote across a vast range of subjects, including biology, zoology, astronomy, physics, politics, and the arts. His work on logic proved especially influential because it introduced systematic methods for achieving clarity and precision in reasoning.
+
+It was not until the Renaissance that sustained innovation in logic re-emerged in Europe. This period, marked by renewed scientific inquiry, brought increased scrutiny to inherited frameworks, including syllogistic reasoning. The eventual development of modern logic showed that even logic itself evolves over time.
+
+At its core, logic concerns what follows from what. In other words, it studies the structure of rational inference. One way to appreciate this is by contrasting it with irrationality. Most people can recall moments where they later questioned something they said or did. With time, reflection, or new information, their judgments shift. Emotions, intuition, cognitive bias, or ignorance may have influenced the original decision.
+
+Such instability illustrates a key feature of irrationality: beliefs and actions that change unpredictably across contexts. Logic, by contrast, aims at stability. It provides tools for evaluating reasoning in ways that remain consistent across time and perspective.
+
+For this reason, logic plays a foundational role in science. Scientific inquiry depends on the ability to derive reliable conclusions from shared premises. Logic helps establish common ground and ensures that conclusions follow from evidence in a disciplined way. By practicing logic, we learn to transform vague or confused thinking into clear and structured arguments. Combined with critical thinking and an awareness of fallacies, it becomes a powerful tool for understanding and communication.
+
+In this section, we will focus on **formal logic**, which studies the structure of reasoning independently of content. Later, we will broaden the discussion to include critical thinking and informal reasoning.

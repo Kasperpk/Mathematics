@@ -1,0 +1,21 @@
+---
+title: "Reflections"
+number-sections: false
+---
+
+Axioms are statements that are considered to be true serving as a premise or starting point for fruther reasoning and arguments. The ancient Greeks developed alot of early ideas on about rules of inference and syllogism. They understood that some assumptions or hypothesises have to be made for deductions to be made and from them we can begin to derive new knowledge and make arguments. For example the Greek mathematicians drew common sense facts from experience and made postulates such as
+
+1. It is possible to draw a straight line from any point to any other point
+2. It is possible tot extend a line segment continiously in both directions
+3. It is possible to describe a circle with any center and any radius
+... and so on
+
+However some of the postulates made by Greek mathematicians didn't held for example for hyperbolic geometry. This has taught mathematicians that it is useful to regard postulates as purely formal statements, and not as facts based on experience. Modern mathematics pioneered by Alessandro Padoa, Mario Pieri and Guiseppe Peano introduce 
+
+For example *a* + 0 = a is an axiom. It's quite self-evident that, that is true. 
+
+What we can say is that when we built up understanding of our world from first principles like this we are using axioms otherwise we would end in infinite loops. In essence we are building up our knowledge base as we learn more and more, we go from anything is possible to smaller sets of models. 
+
+![](images/kb.svg){fig-alt="Sketch"}
+
+We can add more to our knowledge base if we seek it out and add more formulas. For example if you know that it is raining and someone says, "its also snowing" you would have learned something and added that to your knowledge base. Typically we are not having black and white scenarios that we can either say true or false, we can built or knowledge base so that we can increase our probability of either falsify or proclaim something is true. 

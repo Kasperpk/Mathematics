@@ -32,7 +32,7 @@ We can summarize this in a table
 
 At this point we have no data to help us decide and so we might fall back to something as simple as minimax which in this case would be $a_2$ because it can at maximum produce a regret of 2. However this is not a very sophisticated way of dealing with the decision problem, although it is the most sophisticated thing we can do with the information we have.
 
-Now let's instead introduce experiments into the decision problem which is the way scientist would do in order to make their claims. The question is what kind of experiment could help indicate what the true state of nature here is? A crystal ball would mean the regret would always be 0 which is a 2-point gap from the regret of 2 in the minimax strategy.
+Now let's instead introduce experiments into the decision problem which is the way scienctist would do in order to make their claims. The question is what kind of experiment could help indicate what the true state of nature here is? A crystal ball would mean the regret would always be 0 which is a 2-point gap from the regret of 2 in the minimax strategy.
 
 Carefully designing experiments is one of the most important tasks we have as decision theorists. In this example we could imagine that a 2-week trial period could be one. This could be a trial period where the two companies merge and try to see whether it will work out. However this has to be without legally making the takeover, but by trying to invite eachother to meetings and otherwise consider what would it actually mean to merge the two companies.
 
@@ -61,25 +61,25 @@ These strategies are as follows.
 
 What we can do now is to calculate the action probabilities. First we position ourselves in a state of nature and we ask what is the probability under each strategy that we can take. Consider for example strategy $s_1$. In this strategy we take $a_1$ no matter how the trial period has been. That means the probability of taking this action in each state is 1.
 
-| State $\theta$     | $L(a_1)$ | $L(a_2)$ | $P(a_1)$ | $P(a_2)$ | Average loss     |
-|------------------|---------|---------|---------|-----------|-----------------------------------|
-| Successfull merge  | 0        | 2        | 1        | 0        | $1 \times 0 = 0$ |
-| Unsuccesfull merge | 3        | 0        | 1        | 0        | $1 \times 3 = 3$ |
+| State $\theta$     | $L(a_1)$ | $L(a_2)$ | $P(a_1)$ | $P(a_2)$ |   Average loss   |
+|---------|:-------:|:-------:|:----------:|:---------------:|:-----------------:|
+| Successfull merge  |    0     |    2     |    1     |    0     | $1 \times 0 = 0$ |
+| Unsuccesfull merge |    3     |    0     |    1     |    0     | $1 \times 3 = 3$ |
 
 This leads to an average loss of 0 and 3. For strategy $s_2$ we have that
 
 | State $\theta$ | $L(a_1)$ | $L(a_2)$ | $P(a_1)$ | $P(a_2)$ | Average loss |
-|-----------------|---------|---------|---------|---------|--------------------------------------|
+|---------|:-------:|:-------:|:-------:|:-------:|:---------------------------:|
 | Successfull merge | 0 | 2 | 0.7 | 0.3 | $0.7 \times 0 + 0.3 \times 2 = 0.6$ |
 | Unsuccesfull merge | 3 | 0 | 0.35 | 0.65 | $0.35 \times 3 + 0.65 \times 0 = 1.05$ |
 
 | State $\theta$ | $L(a_1)$ | $L(a_2)$ | $P(a_1)$ | $P(a_2)$ | Average loss |
-|----------------|---------|---------|---------|---------|---------------------------------------|
+|---------|:-------:|:-------:|:-------:|:--------:|:-------------------------:|
 | Successfull merge | 0 | 2 | 0.3 | 0.7 | $0.3 \times 0 + 0.7 \times 2 = 1.4$ |
 | Unsuccesfull merge | 3 | 0 | 0.65 | 0.35 | $0.65 \times 3 + 0.35 \times 0 = 1.95$ |
 
 | State $\theta$ | $L(a_1)$ | $L(a_2)$ | $P(a_1)$ | $P(a_2)$ | Average loss |
-|-----------------|---------|---------|---------|---------|---------------------------------------|
+|---------|:-------:|:-------:|:-------:|:--------------:|:--------------------:|
 | Successfull merge | 0 | 2 | 0 | 1 | $0 \times 0 + 1 \times 2 = 2.4$ |
 | Unsuccesfull merge | 3 | 0 | 0 | 1 | $0 \times 3 + 1 \times 0 = 0$ |
 

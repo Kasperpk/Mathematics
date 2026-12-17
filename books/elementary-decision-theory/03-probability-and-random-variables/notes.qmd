@@ -6,79 +6,71 @@ review: []
 ---
 
 #decision-theory #chapter-3\
-In the first chatper ([1 Introduction](../01-introduction/notes.qmd)) we got an introduction to how decision theory is related to science and in particularly statistics. In the second chapter [2 Data processing](../02-data-processing/notes.qmd) the foundation for statistical data processing was introduced, preparing for further establishing the connection between decision theory and statistics. In this chapter we continue down that trail of thought. We study concepts from statistics further which makes sense since this branch of mathematics studies uncertainty through probability theory. In essence we can view a decision problem as a stochastic problem involving probability and statistics has developed the language for dealing which such phenomenon. That is why we built the understanding of probability and random variables as a building block of scientific decision making. It i used to calculate the most optimal actions. 
+In the first chatper ([1 Introduction](../01-introduction/notes.qmd)) we got an introduction to how decision theory is related to science and in particularly statistics. In the second chapter [2 Data processing](../02-data-processing/notes.qmd) the foundation for statistical data processing was introduced, preparing for further establishing the connection between decision theory and statistics. In this chapter we continue down that trail of thought. We study concepts from statistics further which makes sense since this branch of mathematics studies uncertainty through probability theory. In essence we can view a decision problem as a stochastic problem involving probability and statistics has developed the language for dealing which such phenomenon. That is why we built the understanding of probability and random variables as a building block of scientific decision making. It i used to calculate the most optimal actions.
 
 ## Probability in the contractor example
 
-In the first chapter the contractor used a scienctific method and designed an experiment to indicate the state of nature. He asked customers directly what their amp usage was and their answer was qualitative data which turned out to be useful. Although useful it was unfortunately not a crystal ball that could uniquely determine the state of nature.  
+In the first chapter the contractor used a scienctific method and designed an experiment to indicate the state of nature. He asked customers directly what their amp usage was and their answer was qualitative data which turned out to be useful. Although useful it was unfortunately not a crystal ball that could uniquely determine the state of nature.
 
-Instead it could according to the contractor and his observations indicate the true state of nature. For example he worked out that if the true amp-usage of a household was 15-amp then there would be 50% chance they would answer 10-amp and 50% chance they would answer 12-amp. 
-$$P(\text{response} = \text{10 amp} \mid \text{needs 15 amp}) = \tfrac12$$
-This means by designing this experiment the contractor now instead of being completely ignorant of the real amp-usage of the house would have some indication which could be expressed in terms of probability and randomness particularly a conditional probability. Obviously making such assumption that there is 50% chance of get the response of 10 and 12 amp is something that relies on subjective judgement which in itself can be uncertain. 
+Instead it could according to the contractor and his observations indicate the true state of nature. For example he worked out that if the true amp-usage of a household was 15-amp then there would be 50% chance they would answer 10-amp and 50% chance they would answer 12-amp. $$P(\text{response} = \text{10 amp} \mid \text{needs 15 amp}) = \tfrac12$$ This means by designing this experiment the contractor now instead of being completely ignorant of the real amp-usage of the house would have some indication which could be expressed in terms of probability and randomness particularly a conditional probability. Obviously making such assumption that there is 50% chance of get the response of 10 and 12 amp is something that relies on subjective judgement which in itself can be uncertain.
 
-By training this statistical thinking it can be honed. This enable one to become more used to think in terms of probability and seeing how things occuring around them behave like stochastic processes. It also helps one understand how new information can update previously held beliefs. Probabality sort of become the connective tissue that allows us to make progress on the decision process scientifically as we should. 
+By training this statistical thinking it can be honed. This enable one to become more used to think in terms of probability and seeing how things occuring around them behave like stochastic processes. It also helps one understand how new information can update previously held beliefs. Probabality sort of become the connective tissue that allows us to make progress on the decision process scientifically as we should.
 
-::: {.callout-note}
-
+::: callout-note
 ## In the chapter-1 contractor problem, where *exactly* did a probability enter the calculation?
 
 In the response-frequency (likelihood) table $P(z \mid \theta)$. Combined with a strategy, it produced *action* probabilities; those weighted the entries of the loss table into an average loss. Remove the probabilities and there is no average-loss table to compare strategies with.
 :::
 
-Now we will take a look at some of the most fundamental concepts in statistics which helps us hone this ability to think of uncertainty in a sophisticated way. This is going to help us when solving decision problems of all sorts. As decision theoriest and scientist i have to be comfortable with uncertainty and to work with probabilities. This is much like Sherlock Holmes would work. He would observe things and events and together in this head compute the probability of which person was guilty. In essence he is a bayesian thinker and scientist. 
+Now we will take a look at some of the most fundamental concepts in statistics which helps us hone this ability to think of uncertainty in a sophisticated way. This is going to help us when solving decision problems of all sorts. As decision theoriest and scientist i have to be comfortable with uncertainty and to work with probabilities. This is much like Sherlock Holmes would work. He would observe things and events and together in this head compute the probability of which person was guilty. In essence he is a bayesian thinker and scientist.
 
-With this introduction we are going to look at. 
+With this introduction we are going to look at.
 
-1. What a random variable is
-2. What a probability distribution is
-3. What probability density is
-4. What a population and sample is
+1.  What a random variable is
+2.  What a probability distribution is
+3.  What probability density is
+4.  What a population and sample is
 
 ## 2. Random variables, discrete and continious
 
-The first thing we will study is the random variable and classical statistics meaning of probability. A random variable is events and things which we don't know the outcome of. The example given in the book is Mr. Sharp who buys a novelty dice (one green, one red) and plays craps: roll both, add the two upward faces. So a random variable is something like the sum of two dice throws. 
-$$X = \text{sum of the two faces showing.}$$
-$X$ is not known before the roll — and we can consider an experiment a roll which produces an outcome we can observe. **A number determined by the outcome of an experiment is a *random variable*.** 
+The first thing we will study is the random variable and classical statistics meaning of probability. A random variable is events and things which we don't know the outcome of. The example given in the book is Mr. Sharp who buys a novelty dice (one green, one red) and plays craps: roll both, add the two upward faces. So a random variable is something like the sum of two dice throws. $$X = \text{sum of the two faces showing.}$$ $X$ is not known before the roll — and we can consider an experiment a roll which produces an outcome we can observe. **A number determined by the outcome of an experiment is a *random variable*.**
 
 We can write each outcome as an ordered pair `(green, red)`. Sharp notices the sum is **seven about 30% of the time**. He's tempted to say $P(X = 7) = 0.3$.
 
-We can also try to reason about what a fair pair of dice would yield. Since there are two dice each with 6 possible outcomes the combination of two dice can be $6^2$ or 36 outcomes. We can list them in order from  `(1,1), (1,2), …, (6,6)` and so on. In general we would expect if the dice is fair that the outcomes are equally likely for those 36 different combinations. Now if we want to probability that the sum is 7 then we have to think logically how many times this actually could occur? That is the general idea of probabiliy that it is linked to the frequency with which it could occur. 
-$$(1,6),\ (2,5),\ (3,4),\ (4,3),\ (5,2),\ (6,1)$$
+We can also try to reason about what a fair pair of dice would yield. Since there are two dice each with 6 possible outcomes the combination of two dice can be $6^2$ or 36 outcomes. We can list them in order from `(1,1), (1,2), …, (6,6)` and so on. In general we would expect if the dice is fair that the outcomes are equally likely for those 36 different combinations. Now if we want to probability that the sum is 7 then we have to think logically how many times this actually could occur? That is the general idea of probabiliy that it is linked to the frequency with which it could occur. $$(1,6),\ (2,5),\ (3,4),\ (4,3),\ (5,2),\ (6,1)$$
 
 so $P(X = 7) = \dfrac{6}{36} = \dfrac16 \approx 16.7\%$ — **not 30%.** This could indicate that Sharp's dice is loaded.
 
-::: {.callout-note}
-
+::: callout-note
 ## Why must the 36 outcomes be *ordered* pairs — why isn't `(1,6)` the same as `(6,1)` here?
 
 They're distinct physical results (green shows 1 & red shows 6, vs. green 6 & red 1). Each equally likely outcome contributes $\tfrac1{36}$; treating `(1,6)` and `(6,1)` as one event would undercount the ways to make a seven.
 :::
 
-::: {.callout-note}
-
+::: callout-note
 ## Two kinds of number, one definition
 
 $\tfrac16$ is a *theoretical* probability, derived from a symmetry assumption ("well balanced"). $0.3$ is an *empirical* one, read off observed frequency. The frequency definition is what makes them comparable — both are claims about the same long-run proportion.
 :::
 
-The two examples of coin tosses or dials leads to the concept in statistics of discrete and continious random variables. An unknown outcome like the weight of a child is a continious random variable as it can be any continious value. We expect it to be in a certain range because of the many experiments there has been measured. On the other hand the Roll of a dice is discrete since there are a set of isolated points. 
+The two examples of coin tosses or dials leads to the concept in statistics of discrete and continious random variables. An unknown outcome like the weight of a child is a continious random variable as it can be any continious value. We expect it to be in a certain range because of the many experiments there has been measured. On the other hand the Roll of a dice is discrete since there are a set of isolated points.
 
-|                       | Discrete                                           | Continuous                   |
-| --------------------- | -------------------------------------------------- | ---------------------------- |
-| Possible values       | separated (isolated points)                        | fill an interval             |
-| Examples              | dice sum $X \in \{2, \dots, 12\}$; number of heads | dial position $X \in [0, 1]$ |
-| Probability lives on… | individual values                                  | intervals only               |
+|   | Discrete | Continuous |
+|------------------|-----------------------------------|--------------------|
+| Possible values | separated (isolated points) | fill an interval |
+| Examples | dice sum $X \in \{2, \dots, 12\}$; number of heads | dial position $X \in [0, 1]$ |
+| Probability lives on… | individual values | intervals only |
 
 ## 3. Probability distributions
 
-Now that we understand what a random variable is and how probability is related to the number of ways the random variable can turn out to be in that state we can move on to probabality distributions. The probability distribution of a random variable either discrete or continious is a rule that assigns a probability to a outcome of $X$. 
+Now that we understand what a random variable is and how probability is related to the number of ways the random variable can turn out to be in that state we can move on to probabality distributions. The probability distribution of a random variable either discrete or continious is a rule that assigns a probability to a outcome of $X$.
 
-For example the child weights mentioned above is likely to be normal distributed as many continious random variables seem to be in the natural world. 
+For example the child weights mentioned above is likely to be normal distributed as many continious random variables seem to be in the natural world.
 
-In the coin example ($X$ = number of heads on a nickel + penny) can either turn out to be `(H,H), (H,T), (T,H), (T,T)` → $X = 2, 1, 1, 0$. This discrete random variable therefore can be described to have the following distribution. 
+In the coin example ($X$ = number of heads on a nickel + penny) can either turn out to be `(H,H), (H,T), (T,H), (T,T)` → $X = 2, 1, 1, 0$. This discrete random variable therefore can be described to have the following distribution.
 
 | Outcome            | Probability |
-| ------------------ | ----------- |
+|--------------------|-------------|
 | $X = 0$            | $1/4$       |
 | $X = 1$            | $1/2$       |
 | $X = 2$            | $1/4$       |
@@ -89,29 +81,28 @@ In the coin example ($X$ = number of heads on a nickel + penny) can either turn 
 
 We can think of the probability as the number of ways a certain thing can turn out to be true. For example the probablity that $X = 1$ is one half because it can turn out to be this in 2 ways out of 4. In the same way the probability of child weights are centered around some mean because there are more ways that this can happen given our biology.
 
-Let's look at some other probability distritbutions. For example the toss of two dices. The random variable the sum of the toss can be anywhere from 2 to 12 and the probability of each different outcomes is again the number of ways each of them can turn out to be. For example there is only 1 way that the sum can be 2. So the probability of that is very low. On the other hand there is quite high probability that the sum can for example be 7 because there are 6 ways this can happen. So again probability is linked to the number of ways a certain random variable can turn out to be that outcome. 
+Let's look at some other probability distritbutions. For example the toss of two dices. The random variable the sum of the toss can be anywhere from 2 to 12 and the probability of each different outcomes is again the number of ways each of them can turn out to be. For example there is only 1 way that the sum can be 2. So the probability of that is very low. On the other hand there is quite high probability that the sum can for example be 7 because there are 6 ways this can happen. So again probability is linked to the number of ways a certain random variable can turn out to be that outcome.
 
 **Ideal dice example** ($X$ = sum). The full distribution (completing the pattern the draft starts):
 
 | $x$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+|------|------|------|------|------|------|------|------|------|------|------|------|
 | $P(X = x)$ | $\tfrac1{36}$ | $\tfrac2{36}$ | $\tfrac3{36}$ | $\tfrac4{36}$ | $\tfrac5{36}$ | $\tfrac6{36}$ | $\tfrac5{36}$ | $\tfrac4{36}$ | $\tfrac3{36}$ | $\tfrac2{36}$ | $\tfrac1{36}$ |
 
 From it: $P(X = 2, 3, \text{ or } 12) = \tfrac{1+2+1}{36} = \tfrac{4}{36}$, and $P(X = 7 \text{ or } 11) = \tfrac{6+2}{36} = \tfrac{8}{36}$ — for a discrete variable, **the probability of a set of values is the sum of the individual probabilities.**
 
-Another example is the ideal dial. Here we have not a discrete random variable but a continious one. In that case we work with interval of outcomes so given that this dial is ideal we get the following uniform distribution we can say where each outcome is equally likely. 
+Another example is the ideal dial. Here we have not a discrete random variable but a continious one. In that case we work with interval of outcomes so given that this dial is ideal we get the following uniform distribution we can say where each outcome is equally likely.
 
-| Restriction | Probability |
-|---|---|
-| $0.4 \le X \le 0.6$ | $0.2$ |
+| Restriction                                    | Probability          |
+|------------------------------------------------|----------------------|
+| $0.4 \le X \le 0.6$                            | $0.2$                |
 | $0.29 \le X \le 0.31$ or $0.79 \le X \le 0.81$ | $0.02 + 0.02 = 0.04$ |
-| $a \le X \le b$ (one interval) | $b - a$ |
-| union of disjoint intervals | sum of their lengths |
+| $a \le X \le b$ (one interval)                 | $b - a$              |
+| union of disjoint intervals                    | sum of their lengths |
 
 You can't list every restriction on the dial, but the method is completely determined.
 
-::: {.callout-note}
-
+::: callout-note
 ## For the ideal dial, what is $P(X = 0.5)$ exactly?
 
 $0$. A single point is an interval of length $0$. **For a continuous random variable, every individual value has probability zero** — only intervals carry probability. (Implied by "probability = length"; worth stating outright.)
@@ -119,12 +110,11 @@ $0$. A single point is an interval of length $0$. **For a continuous random vari
 
 ## The cumulative distribution function (cdf)
 
-Instead of listing every possible outcome of a distribution we can summarize or pack things into a function. The **cdf** $F$ packs the entire distribution into one function:
-$$F(a) = P(X \le a).$$
+Instead of listing every possible outcome of a distribution we can summarize or pack things into a function. The **cdf** $F$ packs the entire distribution into one function: $$F(a) = P(X \le a).$$
 
 **Coin.** $F(a) = 0$ for $a < 0$; $\tfrac14$ for $0 \le a < 1$; $\tfrac34$ for $1 \le a < 2$; $1$ for $a \ge 2$.
 
-```
+```         
  F(a) = P(X ≤ a)            two fair coins, X = number of heads
  1.00                       +==============
                             |
@@ -140,11 +130,11 @@ $$F(a) = P(X \le a).$$
    the jump at each value x  equals  P(X = x)
 ```
 
-When we have a discrete random variable like the number of heads with two fair coins tossed we see that the cumulative distribution function have these jumps. When we instead have a continious random variable the distribution function will rise smoothly. 
+When we have a discrete random variable like the number of heads with two fair coins tossed we see that the cumulative distribution function have these jumps. When we instead have a continious random variable the distribution function will rise smoothly.
 
 **Dial.** $F(a) = 0$ for $a \le 0$; $F(a) = a$ for $0 \le a \le 1$; $F(a) = 1$ for $a \ge 1$.
 
-```
+```         
  F(a) = P(X ≤ a)            fair dial, X uniform on [0, 1]
  1.00                                   +------
                                   ,-'
@@ -158,17 +148,13 @@ When we have a discrete random variable like the number of heads with two fair c
    a continuous cdf RISES SMOOTHLY, no jumps
 ```
 
-::: {.callout-note}
-
+::: callout-note
 ## The one fact that unifies discrete and continuous
 
-**A rise in the cdf is a probability.** In particular
-$$P(a \le X \le b) = F(b) - F(a) \quad(\text{the height climbed between } a \text{ and } b).$$
-Coin: $F$ jumps by $\tfrac12$ at $a = 1$, so $P(X = 1) = \tfrac12$. Dial: $F$ climbs by $0.02$ from $0.29$ to $0.31$, so $P(0.29 \le X \le 0.31) = 0.02$.
+**A rise in the cdf is a probability.** In particular $$P(a \le X \le b) = F(b) - F(a) \quad(\text{the height climbed between } a \text{ and } b).$$ Coin: $F$ jumps by $\tfrac12$ at $a = 1$, so $P(X = 1) = \tfrac12$. Dial: $F$ climbs by $0.02$ from $0.29$ to $0.31$, so $P(0.29 \le X \le 0.31) = 0.02$.
 :::
 
-::: {.callout-note}
-
+::: callout-note
 ## You're handed only the cdf *graph* of some mystery $X$. How do you read off (a) $P(X = 3)$ and (b) $P(2 < X \le 5)$?
 
 (a) The size of the vertical **jump at 3** (zero if the graph is continuous there). (b) $F(5) - F(2)$ — the height gained between $2$ and $5$.
@@ -178,20 +164,18 @@ Coin: $F$ jumps by $\tfrac12$ at $a = 1$, so $P(X = 1) = \tfrac12$. Dial: $F$ cl
 
 When we think about probability distributions most of us actually think of the density. While the cdf works for every $X$ but isn't the most vivid picture of *where the probability is*. The **density** shows that directly — and it looks different in the two cases.
 
-The random variable *number of heads* in a coin toss can be described by the function$f(x) = P(X = x).$. For this coin toss the number of heads  a discrete random variable has the following possible isolated values.$f(0) = \tfrac14,\; f(1) = \tfrac12,\; f(2) = \tfrac14$. The density has to sum to one $\sum_x f(x) = 1$.
+The random variable *number of heads* in a coin toss can be described by the function$f(x) = P(X = x).$. For this coin toss the number of heads a discrete random variable has the following possible isolated values.$f(0) = \tfrac14,\; f(1) = \tfrac12,\; f(2) = \tfrac14$. The density has to sum to one $\sum_x f(x) = 1$.
 
-Visually we can graph the probabiliy density as follows. 
+Visually we can graph the probabiliy density as follows.
 
 ![](images/exercise-2-5.png)
 
 - Any restriction: $P(X \in A) = \sum_{x \in A} f(x)$.
 - Link to the cdf: $F(a) = \sum_{x \le a} f(x)$, and $f(x)$ is the jump of $F$ at $x$.
 
-$P(X = x) = 0$ for every $x$, so a spike picture is useless. Instead use a curve $f(x) \ge 0$ whose **total area is 1**, where **area — not height — is probability**:
-$$P(a \le X \le b) = \int_a^b f(x)\,dx = \text{area under } f \text{ between } a \text{ and } b.$$
-**Dial:** $f(x) = 1$ for $0 \le x \le 1$, and $0$ otherwise. The probability distribution is uniform beacuse each outcome has 1 way of occuring as the dial spins. The height is not equal to the probability instead the area under the curve is. 
+$P(X = x) = 0$ for every $x$, so a spike picture is useless. Instead use a curve $f(x) \ge 0$ whose **total area is 1**, where **area — not height — is probability**: $$P(a \le X \le b) = \int_a^b f(x)\,dx = \text{area under } f \text{ between } a \text{ and } b.$$ **Dial:** $f(x) = 1$ for $0 \le x \le 1$, and $0$ otherwise. The probability distribution is uniform beacuse each outcome has 1 way of occuring as the dial spins. The height is not equal to the probability instead the area under the curve is.
 
-```
+```         
  f(x)                       continuous "probability density"
  1.0   +=================+          height is NOT a probability
        |                 |          AREA is:  P(0.4 ≤ X ≤ 0.6) = 0.2  (shaded strip)
@@ -202,14 +186,13 @@ $$P(a \le X \le b) = \int_a^b f(x)\,dx = \text{area under } f \text{ between } a
 
 - Link to the cdf: $f$ is the **slope** of $F$, and $F(a) = \int_{-\infty}^{a} f(x)\,dx$. Where $F$ is steep, probability is dense.
 
-::: {.callout-note}
-
+::: callout-note
 ## What's mine vs. the book here
 
 Chernoff & Moses stay at the area/graph level at this stage. The $\int$ notation and "$f = F'$" are just the calculus statement of their line "a rise in the cdf corresponds to probability" — included because you've done the calculus and it makes the discrete/continuous parallel exact:
 
-| | discrete | continuous |
-|---|---|---|
+|   | discrete | continuous |
+|------------------------|------------------------|------------------------|
 | density | $f(x) = P(X = x)$ | $f(x) =$ curve, $F'(x)$ |
 | probability of a set | $\sum f(x)$ | $\int f(x)\,dx$ |
 | normalisation | $\sum_x f(x) = 1$ | $\int_{-\infty}^{\infty} f(x)\,dx = 1$ |
@@ -217,32 +200,31 @@ Chernoff & Moses stay at the area/graph level at this stage. The $\int$ notation
 
 ## Populations and random samples
 
-The North Phiggins is a community where when an inhabitant is asked a question, we assume they always answer truthfully. A clothing manufacturer might request a marketing research company for information about waist measurements of married women. A statistician is asked to carry out a survey. The statistician takes a random sample of 100 waist measurements from the *population* of waist meassurments of the 643 married women in North Phiggins. He then summarizes this data according to [2 Data processing](../02-data-processing/notes.qmd) and finds the mean and standard deviation. When doing sampling like this it is important that it is random. It could be random sampling with replacement or without replacement for example. 
+The North Phiggins is a community where when an inhabitant is asked a question, we assume they always answer truthfully. A clothing manufacturer might request a marketing research company for information about waist measurements of married women. A statistician is asked to carry out a survey. The statistician takes a random sample of 100 waist measurements from the *population* of waist meassurments of the 643 married women in North Phiggins. He then summarizes this data according to [2 Data processing](../02-data-processing/notes.qmd) and finds the mean and standard deviation. When doing sampling like this it is important that it is random. It could be random sampling with replacement or without replacement for example.
 
 - A **population** is the complete collection of values a random variable can produce, *together with* their probabilities. In this book "the population", "the distribution of $X$", and "the random variable $X$" are three names for one object.
 - Concretely: the dice define a population of sums; a machine's daily output defines a population of "defective / not"; the contractor's customers who truly need 15-amp form a population of responses that is 50% "10 amp", 50% "12 amp".
-- A **random sample of size $n$** is $X_1, X_2, \dots, X_n$: the results of $n$ repetitions of the experiment, carried out **independently** and under **similar circumstances**, so each $X_i$ has the population's distribution and no $X_i$ influences another.
+- A **random sample of size** $n$ is $X_1, X_2, \dots, X_n$: the results of $n$ repetitions of the experiment, carried out **independently** and under **similar circumstances**, so each $X_i$ has the population's distribution and no $X_i$ influences another.
 
 Exercises 3.1 and 3.2 each drew a random sample of size 100 from an ideal population; $m_n / n$ was a *statistic* computed from the sample, and it approached the population probability. **That is the entire engine of statistics in miniature.**
 
-::: {.callout-note}
-
+::: callout-note
 ## How does this hook back onto decision theory?
 
-The unknown **state of nature $\theta$ selects which population you face** (chapter 1: $\theta$ fixed the response-frequency row). You never observe $\theta$ — you observe a random sample. A **strategy** turns that sample into an action. Statistics is the study of how well a sample can pin down the population that produced it. See [1 Introduction](../01-introduction/notes.qmd).
+The unknown **state of nature** $\theta$ selects which population you face (chapter 1: $\theta$ fixed the response-frequency row). You never observe $\theta$ — you observe a random sample. A **strategy** turns that sample into an action. Statistics is the study of how well a sample can pin down the population that produced it. See [1 Introduction](../01-introduction/notes.qmd).
 :::
 
-##  The normal population
+## The normal population
 
 - A great many populations met in practice — measurement errors, biological measurements, and especially **averages of random samples of almost anything** — share one bell shape: the **normal** (Gaussian) population.
+
 - It is pinned down by exactly **two numbers**: the mean $\mu$ (where it's centred) and the standard deviation $\sigma$ (how spread out it is). Written $N(\mu, \sigma^2)$.
-- Density:
-  $$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}$$
-  symmetric about $\mu$, with tails that approach but never touch $0$.
+
+- Density: $$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}$$ symmetric about $\mu$, with tails that approach but never touch $0$.
 
 - Rules of thumb: about **68%** of the probability lies within $\mu \pm \sigma$, about **95%** within $\mu \pm 2\sigma$, about **99.7%** within $\mu \pm 3\sigma$.
 
-```
+```         
                      .-''-.
                    .'      '.          μ ± 1σ  ≈ 68%
                   /          \         μ ± 2σ  ≈ 95%
@@ -254,14 +236,13 @@ The unknown **state of nature $\theta$ selects which population you face** (chap
 
 - **Standardisation:** $Z = \dfrac{X - \mu}{\sigma}$ has the *standard* normal population $N(0, 1)$. One table of its cdf then answers questions about every normal population.
 
-::: {.callout-note}
-
+::: callout-note
 ## Past the chapter
 
 The reason the normal keeps reappearing is that **the average of a random sample is approximately normal even when the population isn't** (the central-limit idea). Chernoff & Moses develop the behaviour of sample means later; here it's just the informal motivation for giving the normal its own section.
 :::
 
-##  Sets and functions
+## Sets and functions
 
 A retrospective consolidation: we've been using sets and functions all along without naming them.
 
@@ -271,27 +252,26 @@ A retrospective consolidation: we've been using sets and functions all along wit
 
 Sets already met in this book:
 
-| # | Set | |
-|---|---|---|
-| 1 | $\{\theta_1, \theta_2, \theta_3\}$ | states of nature |
-| 2 | $\{a_1, a_2, a_3\}$ | available actions |
-| 3 | $\{s_1, \dots, s_5\}$ | strategies |
-| 4 | $\{z_1, z_2, z_3, z_4\}$ | possible observations |
-| 5 | all real numbers | |
-| 6 | $\{1, 2, 3, \dots\}$ | positive integers |
-| 7 | pairs $(x, y)$ of numbers | points of the plane |
+| \#  | Set                                |                       |
+|-----|------------------------------------|-----------------------|
+| 1   | $\{\theta_1, \theta_2, \theta_3\}$ | states of nature      |
+| 2   | $\{a_1, a_2, a_3\}$                | available actions     |
+| 3   | $\{s_1, \dots, s_5\}$              | strategies            |
+| 4   | $\{z_1, z_2, z_3, z_4\}$           | possible observations |
+| 5   | all real numbers                   |                       |
+| 6   | $\{1, 2, 3, \dots\}$               | positive integers     |
+| 7   | pairs $(x, y)$ of numbers          | points of the plane   |
 
 **Set-builder notation:** $\{x : 3 \le x \le 4\}$ is the interval $[3, 4]$; the letter is a dummy ($\{y : 3 \le y \le 4\}$ is the same set).
 
-::: {.callout-note}
-
+::: callout-note
 ## Function
 
 A **function** is a rule pairing **each** element of one set (the *domain* $A$) with exactly one element of a second set $B$. Written $f : A \to B$; $f(x)$ is the element of $B$ paired with $x$. Represented by a **table** when $A$ is finite, otherwise by a **formula** or a **graph**.
 :::
 
 | Function | Rule | Domain → values |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | $f_1$ | number of heads | $\{(H,H),(H,T),(T,H),(T,T)\} \to 2, 1, 1, 0$ |
 | $f_2$ | the strategy $s_1$ | $\{z_1, \dots, z_4\} \to$ actions |
 | $f_3$ | average loss of $s_1$ | $\{\theta_1, \theta_2, \theta_3\} \to 1,\ 3.5,\ 4$ |
@@ -300,15 +280,13 @@ A **function** is a rule pairing **each** element of one set (the *domain* $A$) 
 
 So: $f_1((H,H)) = 2$, $\; f_2(z_2) = a_1$, $\; f_3(\theta_3) = 4$, $\; f_4(0.5) = 0.25$.
 
-::: {.callout-note}
-
+::: callout-note
 ## $f_1$ is described as a random variable *and* as a function. Reconcile that.
 
 **A random variable *is* a function** — specifically a function from the set of experimental outcomes to the set of numbers. "$X$" and "$f_1$" name the same object; $X$ emphasises the randomness of the input, $f_1$ emphasises the rule. $f_4$ ($x \mapsto x^2$) can't be written as a finite table because $[0,1]$ has infinitely many elements — it's given by a formula or approximated by a graph.
 :::
 
-::: {.callout-note}
-
+::: callout-note
 ## Draft slip
 
 Your draft says "$f_4$ = the square of the given number" but then twice writes $f_4(x) = x^3$, while giving $f_4(0.5) = 0.25$. Both the words and the value say $f_4(x) = x^2$; the "$x^3$" looks like a typo, corrected above.
@@ -319,25 +297,23 @@ Your draft says "$f_4$ = the square of the given number" but then twice writes $
 - Let $S$ = the set of **all possible outcomes** of an experiment (the *sample space*).
 - An **event** $E$ is a subset of $S$. Tossing a nickel and penny: $E_1 = \{(H,T), (T,H)\}$ is the event "exactly one head".
 
-::: {.callout-note}
-
+::: callout-note
 ## Probability, one more time
 
-Let $E \subseteq S$. As the experiment is repeated many times under similar circumstances, the proportion of trials whose outcome lies in $E$ tends to a number. That number is the **probability of $E$**, written $P(E)$.
+Let $E \subseteq S$. As the experiment is repeated many times under similar circumstances, the proportion of trials whose outcome lies in $E$ tends to a number. That number is the **probability of** $E$, written $P(E)$.
 :::
 
 So $P$ is itself a **function**: from the subsets of $S$ to the real numbers in $[0, 1]$. This function is *the probability distribution for the experiment*.
 
-This reframes the whole chapter: **"a restriction on $X$" is really an event** — the subset $\{$outcomes for which $X$ meets the restriction$\} \subseteq S$ — and "$P(X = 7)$" is shorthand for $P$ of that subset.
+This reframes the whole chapter: **"a restriction on** $X$" is really an event — the subset $\{$outcomes for which $X$ meets the restriction$\} \subseteq S$ — and "$P(X = 7)$" is shorthand for $P$ of that subset.
 
-::: {.callout-note}
-
+::: callout-note
 ## "$P(X = 7) = \tfrac16$" for fair dice. Write the event as a subset of $S$, and say how large it is relative to $S$.
 
 $S$ = the 36 ordered pairs `(green, red)`. The event is $\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\}$ — 6 of the 36 equally likely outcomes, hence probability $\tfrac{6}{36} = \tfrac16$.
 :::
 
-**Simplification of reality.** Probability is the way we make models about the true randomness or true way things are. For example Sharp can't literally roll "indefinitely under similar circumstances": after some billions of rolls the dice are worn and the circumstances have changed. This doesn't stop the model being useful — it just means "probability" is an idealisation we're choosing to apply. 
+**Simplification of reality.** Probability is the way we make models about the true randomness or true way things are. For example Sharp can't literally roll "indefinitely under similar circumstances": after some billions of rolls the dice are worn and the circumstances have changed. This doesn't stop the model being useful — it just means "probability" is an idealisation we're choosing to apply.
 
 ## Related
 
@@ -350,11 +326,11 @@ $S$ = the 36 ordered pairs `(green, red)`. The event is $\{(1,6),(2,5),(3,4),(4,
 
 #flashcards
 
-What is a random variable?:: A random variable is a thing, an event like a throw of a coin or the outcome of a football match or the outcome of a text message. It's not something we know with certainty but we might try to assign probabilities to the different outcomes. If we know them exact the uncertainty is random, if we don't the uncertainty is due to ignorance of the state of nature. 
+What is a random variable?:: A random variable is a thing, an event like a throw of a coin or the outcome of a football match or the outcome of a text message. It's not something we know with certainty but we might try to assign probabilities to the different outcomes. If we know them exact the uncertainty is random, if we don't the uncertainty is due to ignorance of the state of nature.
 
-What is probablity?:: Probability can emperically be considered the long-run frequency or count of ways that some thing can occur in some number of trails or experiments. For example in the long run a fair coin would show up heads around half of the time. 
+What is probablity?:: Probability can emperically be considered the long-run frequency or count of ways that some thing can occur in some number of trails or experiments. For example in the long run a fair coin would show up heads around half of the time.
 
-Some things  we cannot put a probability to emperically, however we can still use the idea to estimate or guess. For example what is the chance that my car will be stolen? That we cannot make thousands of experiments of, particularly if we are in a new neighborhood. We can ask other people, observe around us and through that make some estimate. This is related to Bayes theorem as he describes a *priori* which can be statistically emperical or subjectively observed and then with new information we can update our beliefs. For example if our car gets stolen after parking it 100 days we upgrade our belief of the probability that my car gets stolen. 
+Some things we cannot put a probability to emperically, however we can still use the idea to estimate or guess. For example what is the chance that my car will be stolen? That we cannot make thousands of experiments of, particularly if we are in a new neighborhood. We can ask other people, observe around us and through that make some estimate. This is related to Bayes theorem as he describes a *priori* which can be statistically emperical or subjectively observed and then with new information we can update our beliefs. For example if our car gets stolen after parking it 100 days we upgrade our belief of the probability that my car gets stolen.
 
 State the frequency definition of probability used in this chapter.:: $P(\text{event}) = p$ means: as the experiment is repeated many times under similar circumstances, the proportion of trials in which the event occurs tends to get very close to $p$.
 

@@ -1,0 +1,37 @@
+---
+title: "Constructing proofs"
+number-sections: false
+review: []
+---
+
+Constructing proofs is the main objective of logic and natural deduction systems. In this section we will see how we can apply the rules learned above to do just that. There are two main strategies that one can follow to construct proofs which are to start from the end, what we want to show is true and then asks what conditions needs to hold for that. This is called working  backwards. Alternatively we can start from what we know or what we setup as premises and work forwards. In practice it will many times be a combination of both that does the trick. Let's look at this more closely now.
+
+**Working backwards**\
+When we work backwards we start by stating the goal at the bottom of the proof and we ask ourselves what rules would produce this goal. As an example if you want to make the proof that some sentence is conditional on another then, then  we'll need to have the final line using the conditional introduction, so we could write at the final line. 
+
+![](images/constructing-proofs.svg){fig-alt="Sketch"}
+Working backwards from there such a proof entails that we need to assume E and derive F from that at some point in that subproof.
+
+![](images/conditional-introduction.svg){fig-alt="Sketch"}
+Again there could be any number of lines between E and the proof of F.\
+Moving on we could work backwards from the conclusion of the disjunction between two sentences. It's quite relaxed when introducing the disjunction. If we have proven say E, we can combine it with any random sentence letter and the disjunction, as it is necessarily true that E or (insert sentence letter here) is true. Imagine you want to end up proving either E or F. The rule to adhere to here is that you just have to prove either of them, so either of these two proofs are valid. 
+
+![](images/disjunction-introduction.svg){fig-alt="Sketch"}
+
+I will cover one more example here of working backwards, here from some negation say of the sentence letter F. To reach this conclusion we may need some contradiction. To reach a contradiction we may assume some sentence at line *n* and at some point in that subproof derive a contradiction, say at line *k*. 
+
+![](images/negation-introduction.svg){fig-alt="Sketch"}
+This would then allow us to end up with the introduction of the negation for F shown at line *k* + 1. 
+
+**Working foward**\
+Working forwards instead builds the proof from premises or assumptions that have been made earlier, which could be from previous backwards work. Let's consider the example where we start with some some basic conjunction premise. By the rules of the natural deduction system we've seen so far we may work forward and derive the atomic sentences by elimination. 
+
+![](images/working-fowards-conjunction.svg){fig-alt="Sketch"}
+To work forward from disjunction is a little more complex. If we have the premises that either or E and G then we cannot from that work forward and prove E or G individually. However if we can prove some third sentence is conditional on either E or G, then that sentence must be true. Thirdly working forwards from a conditional means the antedecant needs to be proved in order to apply the elimination rule. Below is an example of a forward working proof that starts from the premises on lines 1-3. Those three premises lead to the conclusions that B must be true based on the conditional elimination rule, which means C must be true. If we consider that A means it's raining, B means the ground gets wet and C means that the traffic slows down, then we have a very reasonable argument and proof from our forward working natural deduction.\
+*(Not carried over: Forward working proof)*\
+**Putting the strategies to work**\
+In some cases the only starting point may be some conclusive statement. On other occasions we may have access to some premises only and thus our main strategy is to work forward to see where we can get from those. Thirdly there may be access to both premises and a conclusion and the crux is then to bridge those two points using the rules of the system. Let's investigate a little bit more. Consider the following example where we have two proofs and a conclusion. Here the strategy may be to work backwards from the proof and assume the antecedant as well as deriving the consequent (written in green). From there we can work forwards from the assumption of A and conclude both B and C given the premises. This leads us to the subproof we want and the final conclusion can be introduced with the conditional. 
+
+![](images/proof-exercise-1.svg){fig-alt="Sketch"}
+
+In this example we may start with the premise A V B and work backwards from the conclusion that B V A. From the first premise we can assume A which then let's us introduce another disjunction B V A. If we follow along we can also assume B and that let's us derive B V A which then let's us use disjunction elimination rule. 

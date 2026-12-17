@@ -1,0 +1,133 @@
+---
+title: "Propositional logic"
+number-sections: false
+review: []
+---
+
+I mentioned earlier that logicians have invented a distinct language to work the topic of logic and that language has it's roots in syllogistic logic. Propositions are the building blocks for reasoning such as when we state that the fridge is empty or the window is leaking wind and as we shall see we can combine the propositions to form more complex compounds. Natural language have constructs such as questions, exclamations or commands. These are not propositions because we can't evaluate them to true or false which we have to do for every statement. Let's see an example. We can constructs argument such as that introduced in the beginning and we would do that by forming the following atomic sentences:
+
+B: "The butler did it"\
+G: "The gardener did it"
+
+Notice that the original argument use the words "either, or" this is a disjunctive connective in our truth-functional language that can be used to form compound sentences. Putting everything together we can write a symbolic version. The first two lines are the premises which are established and the third line uses three dots which means *therefore*.
+$$
+\begin{array}{l}
+1.\; B \lor G \\
+2.\; \lnot B \\
+\therefore\; G
+\end{array}
+$$
+What we have here is an **inference** where it's claimed that the proposition $G$ follows from the previous propositions that we can call premises. This argument is very simple, but in practice they can be very complex and the order may not be mixed and matched as we have seen. 
+
+The *logical connectives* are used to form more complex sentence from simple atomic ones. In general we have the following set of logical connectives
+
+| Logical connective | Name          | What is means             |
+| ------------------ | ------------- | ------------------------- |
+| ⌐                  | negation      | "it is not the case that" |
+| Ʌ                  | conjunction   | "Both.. and"              |
+| ∨                  | disjunction   | "Either.. or"             |
+| →                  | conditional   | "If.. then.."             |
+| ↔                  | biconditional | "if... and only if..."    |
+
+Let me reiterate the sentence that we symbolized using TFL
+
+"Either the butler, or the gardener did it.\
+The butler didn't do it.\
+... The gardener did it. "
+
+Notice how we can use the disjunctive symbol for the first premise and the negation for the second premise. 
+
+We can establish some basic rules about what a TFL sentence is. The way we can do that is by using an **inductive definition** that specifies a base element and how we can recursively break down a sentence until we are left with the atomic elements. We call that a **well-formed formula** but If we're not ending up with at a single sentence letter at the end then it's not a TFL sentence. For example the compound sentence ‘¬(P ∧ ¬(¬Q ∨ R))’ may or may not be an TFL sentence. Starting from the **main logical operator** we consider if ‘(P ∧ ¬(¬Q ∨ R))’ is a sentence. This is a sentence if both ‘P’ and ¬(¬Q ∨ R))’ are sentences. The former 'P' is a sentence and the latter is if (¬Q ∨ R)) is a sentence. That is if both ¬Q and R are sentences. Since these are valid atomic sentences, then we can conclude that the original compound sentence is a valid TFL sentence. The analysis starts from the **main logical operator**  in this case was first the negation and then recursively breaks it down until the leaf of the tree is met. 
+
+**Avoiding ambiguity**\
+We are not always lucky that people will speak or write sentences that exactly use the words related to logical connectives. It may sound something like "Provided that $x$ then i think that $y$ could be true". This is sort of a if-then statement in disguise. Some further examples may include "Your car will start ony if you have fuel" This may be stated as "If and only if you car has fuel will it start" which is something we can readily express in TFL. We saw in the previous section exactly that paraphrasing can help us to make it more obvious what is stated. When we express an English sentence in TFL we are not translating it perse because a lot of subtleties are not captured in TFL such as sarcasm, emphasis or the way the sentence is expressed. Instead, we are symbolizing the sentence. For example the sentence "I play football often" is just symbolized wth one sentence letter *F*. This is because there is no connective introduced in the sentence. We would like to remove details when it comes to symbolzing the argument something that is very useful when we want to focus on the structure and not so much on content. In TFL and formal logic in general that is exactly the point of interest so we try to avoid expression that can have double meanings by for example using separate sentence letters to rule out any ambiguity.  
+
+## Propositional logic and truth tables
+
+The connection between mathematics and logic reached new heights in the mid 19th century with Georges Booles work with the most notably being "The Mathematical Analysis of Logic" (1847) and "An investigation of the Laws of Thought" (1854). His ideas were further developed by the logician and mathematician Charles Pierce who for example invented the truth tables (Anellis, I. H, 2011). A truth table essentially summarize the relationships of a logical statement that can evaluate to true or false. If you have ever studied digital systems you would be familiar with truth tables and much in the same way as we can understand the behavior of electronic circuits modeling logic, we can use the truth tables to analyze any TFL expression. If we consider the simplest proposition, one where we have a single sentence letter such as $A$ to stand for "A circle has a 360 degree angle". Here that can be true or false which we may represent as 1,0 or T,F. Using a truth table to represent it we can see the two possible outcomes of A below. 
+
+| A   |
+| --- |
+| T   |
+| F   |
+
+Table 1. Truth table of sentence letter A.
+
+If we instead had the sentence $B$ stand for "it's not raining today" we can then extend the truth table to evaluate B and the negation which then gives a logical diagram for all the possible truth values.
+
+| B   | ⌐B  |
+| --- | --- |
+| T   | F   |
+| F   | T   |
+
+Table 2. Truth table of sentence letter B and it's negation.
+
+We can express any sentence and TFL expression using truth tables. For example we may have the expression then $A \land B$ which then can have the possible truth values shown in table 3. 
+
+| A   | B   | A Ʌ B |
+| --- | --- | ----- |
+| T   | T   | T     |
+| F   | T   | T     |
+| T   | F   | T     |
+| F   | F   | F     |
+
+Table 3. Truth table for discjunction between A and B. 
+
+| A   | B   | A ↔ B |
+| --- | --- | ----- |
+| T   | T   | T     |
+| F   | T   | F     |
+| T   | F   | F     |
+| F   | F   | T     |
+
+Table 4. Truth table for biconditional of A and B. 
+
+The truth of compound sentences depends on the truth of the individual sentences and that is why it can be helpful to state them alongside to help see how the connectives then evaluate them. Earlier we introduced the notion of necessary truth and necessary falsity, these have their own semantics in TFL. Whenever some expression evaluates to true on every valuation in it's truth table it's said to be a **tautology**. For example the sentence "*it is raining or it's not raining*" is a necessary truth. If we let R be "*It is raining*", Then we could represent the truth table as shown in table 5.
+
+| R   | ⌐R  | R Ʌ ⌐R |
+| --- | --- | ------ |
+| T   | F   | T      |
+| F   | T   | T      |
+
+Table 5. Truth table disjunction between R and negated R. 
+
+When every valuation is false, the sentences is necessary false and the semantic used to describe this is **contradiction**. Two expressions are **logically equivalent** if and only if they produce the same truth value on **every** valuation.  In other words, there is no valuation in which they differ. Another important semantic relation is **entailment**. In truth-functional logic (TFL), we use the turnstile symbol “⊨” to express this.
+
+We write:
+$$
+Γ⊨φ\Gamma
+$$
+to mean that there is **no valuation** that makes every sentence in the set Γ true while making φ false. If Γ⊨φ, then whenever the premises are true, the conclusion must also be true. This is the notion of **semantic validity**.
+
+**Complex truth tables**\
+The truth tables we have seen so far have been quite simple as there have been a maximum of two logical connectives and two statements and *valuate* every row in the truth table has been nonproblematic so far. The truth is that the tables can grow complex quite quickly as with every distinct letter $n$ there will be $2^n$ possible combinations. That means any additional sentence letter will doubles the number of lines that the truth table needs to evaluate. Quite clearly this quickly becomes impractical. For example already with ten letters the truth table has 1024 lines. Consider for example the sentence "If we go to the park, then there will be a lot of people or the rain will come soon". We symbolize that as $(P \rightarrow A) \lor R$. One way to then write out the truth table is to do it is shown below which is the least compression version you can think of. What we can see is that there are now eight possible combinations and i had i introduced another sentence letter the table would double. 
+
+| P   | A   | R   | P   | →   | A   | V   | R   |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T   | T   | T   | T   | T   | T   | T   | T   |
+| T   | T   | F   | T   | T   | T   | T   | F   |
+| T   | F   | T   | T   | F   | F   | T   | T   |
+| T   | F   | F   | T   | F   | F   | F   | F   |
+| F   | T   | T   | F   | T   | T   | T   | T   |
+| F   | T   | F   | F   | T   | T   | T   | F   |
+| F   | F   | T   | F   | T   | F   | T   | T   |
+| F   | F   | F   | F   | T   | F   | T   | F   |
+
+Table 6. Truth table for three sentence letter expression
+
+We may compress the table above to not reiterate the the sentence letter multiple times. While it requires us to hold some calculations in our head for a while it may be more easy on the eyes. 
+
+| P   | A   | R   | P → A | (P → A) V R |
+| --- | --- | --- | ----- | ----------- |
+| T   | T   | T   | T     | T           |
+| T   | T   | F   | T     | T           |
+| T   | F   | T   | F     | T           |
+| T   | F   | F   | F     | F           |
+| F   | T   | T   | T     | T           |
+| F   | T   | F   | T     | T           |
+| F   | F   | T   | T     | T           |
+| F   | F   | F   | T     | T           |
+
+Table 7. Truth table for three sentence letter expression compressed version
+
+Truth tables gives us an mechanistic way to make complete that shows what possible evaluations. We can use truth tables to analyze more complex formulas and natural language reasoning step by step by symbolizing the expression and check the logical propoerties. The argument is valid if there is no row where all the premises are true and the conclusion false. We can also test if an TFL expression is a tautology, contradiction or contigent by looking at the final column. In the case shown in table 6 and 7 there is one possible state where the sentence is false and therefore it's a contingent. It's also possible to test if two sentence are logically equivalent, which is when they have the same truth value for every row in their truth table. These are some great features of truth tables however there are a few things that motivate us to develop another system. In addition to growing rapidly it is also the case that functional logic do not pay attention to the actually content and the soundness of the messages. The only concern is whether the arguments are valid in it's form such that it is not the case that the premises could be true and the conclusion false. That is what lead to the development or invention of **natural deduction system** which we are going to look at next. 

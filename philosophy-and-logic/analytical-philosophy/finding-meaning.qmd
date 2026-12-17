@@ -1,0 +1,35 @@
+---
+title: "Finding meaning"
+number-sections: false
+review: []
+---
+
+Listening to people speak or any other form of communication reveals something that at the surface may seem unimportant, but which philosophical thinkers show is not. Those processes of communicating messages often include some reassuring question "do you know what i mean?" or more indirect forms such as  "so to say", "roughly speaking", "somehow", "sort of", " you know". We try all of these "hedges" and use analogies, metaphors or illustrations while we struggle with the language or with our thoughts to articulate and express. 
+
+So how do we articulate ourselves more clearly and how do we absorb *truly* what others mean? This is actually something that analytical philosophy aims to equip us with. We've seen a couple of examples such as speaking about things that do not exists and understand more truly what that means. For example Frege explained that to say "unicorns do not exists" is to say or be understood as "that the first-level concept "unicorn" falls within the second-level of "being instantiated". Russell had a similary construct his theory of description which dealt with the paradox in Frege's work named after Russell himself. 
+
+More precisely Russell's interpretation of the sentence "The King of France is a philosopher" was turned into the sentence "The concept "King of France" is uniquely instantiated and whoever satisfies this description also instantiates the concept "philosopher". The thing here is that this can be represented using *logic* and evaluate to truth and false which means any sentence can formally be analyzed. 
+
+Analytical philosophy seeks clarity in expression and meaning. Do we really think in an analytical way when we express or digest messages? For example what would someone think of thoughts when expressing the sentence introduced in last chapter "The present king of France is a philosopher"?
+
+Are they intrepreting it analytically as Russell's interpretation such that the concept "king of France" is uniquely instantiated whatever instantiates this concept also instantiates the concept "Philosopher". 
+
+![](images/analytical-philosophy.svg){fig-alt="Sketch"}
+Once we see this, we become very honest and clear in what we understand and what we mean. We no longer just read something and hope that we got the message. We interpret things analytically. 
+
+It's very rare that someone would give the Russells analysis of what they understood or what they meant, this requires study of theory of descriptions. 
+
+> "What interpretive analysis typically offers are richer conceptual resources to elucidate that meaning" p. 46
+
+**Sense and reference**\
+A sense according to Frege expresses a "mode of determination" or "mode of presentation of a reference". His most famous example was that Venus could be *refered* to us in the morning, as and in the evening as "Phosphorus" and "Hesperus" respectively. Thus he distinguished between sense and reference. What this provided was what philosophers called true and informative definitions. The form "A is B" means that "A" and "B" must have the same reference for the definitions to be correct but different senses for it to be informative. Another example is "H<sub>2</sub>O is water". Water and H20 refer to the same substance and it's informative since they have different senses. 
+
+But something more may be needed. If we go back to the analysis of "Unicorns do not exists" it would be misleading to describe his interpretation as just two ways of saying the same thing. HIs interpretation using concepts is not sense and refernce but merely a sharpening and refinement of the sense "Unicorns do not exists" using analytical resources. 
+
+**So do you know what i mean?**\
+Now with with notion dividing ‘meaning’ into ‘sense’ and ‘reference’ we can find to ways in which you can be said not to know what I mean. For example even when you understand the senses of the expressions I use: when you do not know what the reference is of at least one of those expressions. If I say ‘My friend is coming’, for example, you may well ask ‘Who do you mean?’ if you do not know to whom I am referring.
+
+Beaney, Michael. Analytic Philosophy: A Very Short Introduction (Very Short Introductions) (p. 54). OUP Oxford. Kindle Edition. 
+
+**Can good be defined?**\
+What is "good", that was the sort of ethical or moral philosophical questions that George E. Moore investigated alongside Russell. Is it "that which we desire to desire?"  

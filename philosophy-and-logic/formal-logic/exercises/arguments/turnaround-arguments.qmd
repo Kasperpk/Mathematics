@@ -1,0 +1,19 @@
+---
+title: "Turnaround arguments"
+number-sections: false
+---
+
+In logic one of the ways we can argue against something said is by making a counter argument. This is just one example where the premises are true but the conclusion false. For example consider the argument "if it rains, the ground gets wet", it rains therefore the ground is wet. One day when it rains i can show that the ground is not wet for example i stand under cover and thus i have made an counter argument. 
+
+a **turnaround** argument is one that end up disproving itself. Consider for example the three statements below. 
+
+A. There are no universal duties.\
+B. Everyone ought to respect the dignity of others.\
+C. If everyone ought to respect the dignity of others, then there are universal duties.
+
+Already by intution we can see that these three statements are somewhat incompatible. But let's symbolize it formally. We have the three premises: $\neg A$ , $B$  and $B \rightarrow A$. We can derive the contradiction as follows
+
+$B$\
+$A$  (conditional elimination from the third premise)\
+$\neg A$ (reiterating the first premise)\
+Here we land at a contradiction which means the statement is really a turnaround argument. 

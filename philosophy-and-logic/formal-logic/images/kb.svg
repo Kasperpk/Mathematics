@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-337.5 -421.7 530.6 164.0" width="531" height="164">
+<rect x="-337.5" y="-421.7" width="530.6" height="164.0" fill="#ffffff"/>
+<text x="-294.5" y="-388.7" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="20.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">Let KB = {Rain V Snow, Traffic}</text>
+<ellipse cx="-115.0" cy="-321.2" rx="74.5" ry="47.5" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<ellipse cx="-1.5" cy="-324.7" rx="88.0" ry="49.0" fill="#ffec99" stroke="#1e1e1e" stroke-width="0.5" opacity="1.0"/>
+<ellipse cx="-68.0" cy="-324.7" rx="46.5" ry="33.0" fill="#a5d8ff" stroke="#1971c2" stroke-width="0.5" opacity="1.0"/>
+<text x="-67.9" y="-321.0" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1971c2" text-anchor="middle" opacity="1.0">M(KB)</text>
+<text x="-321.5" y="-312.1" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">M(Rain V Snow)</text>
+<text x="97.3" y="-323.1" font-family="Segoe Print, Comic Sans MS, sans-serif" font-size="16.0" fill="#1e1e1e" text-anchor="start" opacity="1.0">M(Traffic)</text>
+</svg>

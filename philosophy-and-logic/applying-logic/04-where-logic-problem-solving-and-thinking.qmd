@@ -1,0 +1,128 @@
+---
+title: "Where logic, problem solving and thinking clearly"
+number-sections: false
+review: []
+---
+
+#logic #decision-theory #applying-logic
+
+::: {.callout-note}
+
+## Thesis
+
+Logic — formal or decision-theoretic — only ever operates *after* premises exist. It tells you what follows from a loss function; it never tells you where the loss function came from. That prior step has a name too, in the same tradition: the *logic of discovery*, as distinct from the *logic of justification* that formal logic and decision theory actually perform. Analytical philosophy and critical thinking are the pillars that reach into the discovery side. Inner work is what does it for the values nobody else can hand you.
+:::
+
+```{mermaid}
+flowchart LR
+    subgraph D["Discovery — plausible reasoning"]
+        I["Imagine futures, live, reflect"]
+        AP["Analytical philosophy turned inward:<br/>'do I actually know what I mean by this?'"]
+    end
+    I --> AP --> P["Premises / values<br/>(a loss function, a belief, a stated goal)"]
+    subgraph J["Justification — demonstrative reasoning"]
+        CT["Critical thinking:<br/>audit the premise for bias, borrowed opinion"]
+        FL["Formal logic / decision theory:<br/>what validly follows, given this"]
+    end
+    P --> CT --> FL --> C["Conclusion / action"]
+```
+
+## 1. Logic's own declared boundary
+
+Your own foundations note puts it plainly: *"At its core, logic concerns what follows from what."* That's been logic's boundary since Aristotle — given $P$ and $P \rightarrow Q$, conclude $Q$. Where $P$ came from was never logic's question. It still isn't, in decision theory: given a loss table, compute the strategy that minimizes average loss. Where the loss table came from — what you actually value — is handed to the theory as an input, not produced by it.
+
+This isn't a gap in logic. It's logic correctly declining a job that was never its job.
+
+## 2. Two phases, not one: discovery and justification
+
+Pólya's own vocabulary already splits this in two. **Plausible reasoning** is what you do while searching for a plan — heuristic, allowed to guess, allowed to backtrack, judged by whether it's fruitful rather than whether it's certain. **Demonstrative reasoning** is what you do once you have a candidate — rigorous, no guessing, judged by validity alone. Formal logic and decision theory live entirely on the demonstrative side. Discovery is the other half of reasoning, not a lapse from it.
+
+::: {.callout-note}
+
+## Where does this put "figuring out what you actually value"?
+
+Squarely in discovery. Imagining yourself at 40 and noticing whether a future feels alive or hollow is plausible reasoning about your own loss function — exploratory, allowed to be wrong, revised as you go. It looks nothing like a proof, because it isn't trying to be one yet.
+:::
+
+## 3. Two kinds of unknown inside a decision
+
+Chapter 1 of *Elementary Decision Theory* only ever has one kind of unknown: the **state of nature** — a fact about the external world (which wire gauge a house needs). The loss table itself is never in question; the contractor already knows what counts as a cost to him.
+
+Big, identity-shaping decisions usually aren't missing a fact about the world. They're missing the loss table itself — a **state of self** not yet decided. No experiment on the outside world touches that; only lived reflection does.
+
+| Where the uncertainty actually lives | Example | What resolves it |
+|---|---|---|
+| A fact about the world | Which wire gauge, which restaurant, which route | External data — decision theory's machinery applies directly |
+| A fact about yourself, not yet decided | What "depth" requires of you, what you actually want from another person | Inner work — imagined futures, lived experience, reflection |
+
+Your own ch.1 notes already state the general principle, just about population frequencies rather than values: *"if the relative frequencies... are known, a good strategy is easily selected. In the absence of that knowledge, choice is inherently difficult."* Swap "relative frequencies" for "what I actually want" and the sentence still holds — which is exactly why *clarifying values first* can make a decision stop being hard *before* anything gets computed.
+
+## 4. Analytical philosophy, turned inward
+
+"Do you know what you mean?" is the question your Frege/Russell notes ask of *other people's* claims — paraphrase until the vagueness is gone, find out what's actually being asserted. There's no reason that technique only works pointed outward. "Depth," "essence," "inner peace" are exactly the kind of hedge-words — like "sort of," "you know," "roughly speaking" — that analytical philosophy exists to dissolve. Turned on your own vocabulary instead of an author's, the same paraphrase move is a real technique for inner work, not a metaphor for it.
+
+## 5. Some of it may only be shown, not said
+
+Push the paraphrase far enough on some value-words and it may not fully resolve — and that's worth taking as information rather than failure. Your Wittgenstein notes distinguish what can be **said** (a proposition with sense) from what can only be **shown** (displayed by how something is used, not stated). Moore's open-question argument makes a related point about "good" resisting definition. It's a live possibility that what depth or essence amount to for you was never going to finish as a clean premise — it's demonstrated by how you live, not stated as a sentence you arrive at and then file away. That's not a defeat for clarity; it's Wittgenstein's own map predicting exactly where the limit sits.
+
+## 6. The standing example
+
+Working backwards from an imagined self twenty, thirty, forty years out — and landing on building a life around depth, inner peace, and meeting other people from the essence rather than the surface — is a state-of-self decision in exactly this sense. The imagined futures were the experiment; the felt reaction to each one (alive vs. hollow) was the data; and the reason it keeps getting *less* hard rather than more is the same reason the contractor's problem gets easy once the frequencies are known — the loss table is what was actually uncertain, and it's the thing getting resolved.
+
+## 7. Summary
+
+| Phase | Job | Tool |
+|---|---|---|
+| **Discovery** | Produce the premises, values, hypotheses in the first place | Pólya's plausible reasoning; analytical philosophy turned inward; inner work |
+| **Handoff** | Make sure what got produced is actually yours, not borrowed, not fear, not someone else's authority | Critical thinking / healthy skepticism |
+| **Justification** | Check what validly follows once the premises are fixed | Formal logic; decision theory |
+
+## Related
+
+- [00 Introduction](../formal-logic/0-foundations/00-introduction/00-introduction.qmd) — logic's own declared scope: what follows from what
+- [1 Introduction](../../books/elementary-decision-theory/01-introduction/notes.qmd) — Elementary Decision Theory ch.1: states of nature, loss tables, strategies
+- [Analytical philosophy](../analytical-philosophy/analytical-philosophy.qmd) — sense/reference, saying vs. showing, Moore on "good"
+- [03 Healthy skepticism](03-healthy-skepticism.qmd) — auditing premises for bias before trusting them
+- *02 Decision making* — the standing note this elaborates
+- [Logic critical thinking and analytical philosophy](../overview.qmd) — the vault's map, updated to include this
+
+***
+
+## Recall questions {.unnumbered}
+
+
+::: {.callout-note collapse="true" icon=false}
+## 1. What does logic actually study, and what does it explicitly leave out?
+
+What follows from premises (validity) — not where the premises came from. That's been its declared scope since Aristotle.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 2. What is the difference between the logic of discovery and the logic of justification?
+
+Discovery is how you arrive at a hypothesis, premise, or value — heuristic, exploratory, allowed to guess and revise. Justification is checking whether what follows from it is valid — rigorous, no guessing allowed.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 3. In Pólya's terms, what is "plausible reasoning" as opposed to "demonstrative reasoning"?
+
+Plausible reasoning is used while searching for a plan and is judged by whether it's fruitful; demonstrative reasoning is used once you have a candidate and is judged by validity alone.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 4. What are the two kinds of unknown a decision can have?
+
+A fact about the world (the state of nature — resolved by external data) or a fact about yourself not yet decided (your own values — resolved by inner work, not more external data).
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 5. What does it mean to turn analytical philosophy's "do you know what you mean?" inward?
+
+Applying the same paraphrase-until-precise technique used on other people's vague claims to your own value-words, instead of assuming they're already clear because they're yours.
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 6. Why might some values only be "shown" and never fully "said"?
+
+Per Wittgenstein's saying/showing distinction and Moore's open-question argument on "good" — some things may resist final propositional statement and instead be demonstrated by how you live, which is a limit logic predicts rather than a failure of clarity.
+:::

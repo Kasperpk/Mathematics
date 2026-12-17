@@ -1,0 +1,55 @@
+---
+title: "Logic critical thinking and analytical philosophy"
+number-sections: false
+---
+
+In this piece of work we are going to be looking at ways of using our brain when it comes to forming and analyzing arguments. We will be looking at formal logic which is the sub-discipline of philosophy that have taking this cognitive process very seriously something which has been fundamental for scientific progress. We will also be looking at less formal but just as important skill of building our common sense and becoming aware of some innate biases and flaws that affects behaviors and judgements. I am headlinging this critical thinking as it is often refered to. Finally we are going to look at some other philosophical ideas that make up analytical philosophy. Together these three are forming the foundation for our later study in science but also just our way of being in the world. 
+
+Studying logic, critical thinking and analytical philosophy we develop our inner detective. We highten our awareness of what goes on around us. We may start to question status quo, think more creatively daring to go outside the habitual patterns and creatively solve problems.   
+
+### Formal logic
+
+Logic is a sub-discipline of philosophy that concerns itself with analysing the state of affairs and appreciates a good argument. logic breaks down arguments and tries to find meaning of it all.\
+[Formal logic](formal-logic/0-foundations/00-introduction/00-introduction.qmd)
+
+### Critical thinking
+
+Critical thinking is what keeps the *inputs* to an argument honest — awareness of our own biases, heuristics and the levers (authority, social proof, anchoring, commitment) that others use to steer our judgment before formal logic ever gets a chance to check the reasoning. This grew into its own section below.\
+[Applying logic](applying-logic/01-applying-logic.qmd)
+
+### Philosophical ideas
+
+Philosophical as it is, logic also connects us to some deeper thoughts and questions such as "What are numbers?" "How can we talk about things that don't exists?" or "Are we really having free will?" thus it opens doors to new pathways and perspectives.\
+[Analytical philosophy](analytical-philosophy/analytical-philosophy.qmd)
+
+### Decision making — a species of problem, not a separate subject
+
+A decision is a problem of a particular shape: the unknown is *which action to take*, and the right action depends on some *state of nature* you don't know for certain. That's the same unknown/data/condition structure any problem has — decision theory is just what you get when you make that one problem-shape rigorous, the way formal logic is what you get when you make "is this argument any good?" rigorous.
+
+The other three pillars above each do a specific job on a decision problem, not a vague "related" job:
+
+- **Analytical philosophy** checks that the concepts you're reasoning with — *loss*, *rational*, *state of nature* — are even well-formed before you compute with them.
+- **Critical thinking** audits the *inputs* — e.g. a subjective loss estimate — for the biases and influence-levers catalogued above, before any strategy gets built on them.
+- **Formal logic** checks that the conclusion ("this strategy beats that one") actually follows from the premises (the loss table, the probabilities) — the same validity-check it runs on any argument.
+
+Worked formally in [Elementary Decision Theory](../books/elementary-decision-theory/01-introduction/notes.qmd); the standing placeholder for this topic is *Decision making*. On where this machinery's own boundary sits — and what picks up on the other side of it — see *Where logic ends and inner work begins*.
+
+### Putting things together
+
+In many cases we have to combine the ideas from all of the above to skillfully turn "mushy thinking into clear arguments" (Gensler) and also to engage skillfully with the information we are presented in natural conversations or through other mediums such as books, talks, articles, documentaries and so on. 
+
+**Foundation for mathematics and scientific thought**\
+Science is tied to logic very closely. We find out something and hypothesize over that and try to disprove or prove it, then we learn some more and perhaps have to adjust this point of view. Mathematics also turns out to be very useful because we can express logic through logic and set theory developed in the 19th century was the cornerstone of the development of logic founded in mathematics. On the other hand the ideas of logic are fundamental for mathematics. In mathematics we are trying to make claims and understand the world describing it both abstract concepts and the phyiscal world using sophisticated manipulation of real numbers and symbols. Those claims follow rigorous methods also called theorems have to rely on precise and rigorous methods to construct proofs. These rules are founded in logic where the central matter is whether there is a logical relationship between assumptions or premises  and whatever conclusion may follow. As mentioned the ancient Greeks introduced these concepts to the western part of the world and their mathematical postulates are examples of how they used logic in mathematics. With that i want to make the postulate that to really appreciate the field of mathematics as a science and to see the beauty, effort and *meaning* behind what we known we ought to approach our learning with foundations in logic. The beauty of mathematics may become visbible to you once you see that every argument or theorem have been built from these rules and some have had profound impact on the advancement of society.\
+Logic develops essential skills in law, education, business, computer science, mathematics and everyday life. Logic helps us think more clearly to articulate ourselves better and logically so we can better form arguments with supported conclusions. 
+
+## How we can analyze arguments
+
+i mentioned earlier that arguments can be complicated and challenging to identify and understand. It's therefore natural that it's something we need to practice as with most difficult things. In this section we are going to go abit deeper into what kind of things we can do to cultivate our analytical ability to break down arguments. The first technique suggested by the authors Irving  M. Copi and Carl Cohen i introduced earlier is *paraphrasing*. 
+
+### Paraphrasing
+
+### Complex argumentative passages
+
+Most of the arguments used as examples in the preceeding chapters have been fairly simple. In reality 
+
+We now have some tools that allows us to produce our own arguments in writing or speech and to analyze the work of others. Formal logic gives us ways of analyzing argument structures using propositions, quantifiers, connectives and natural deduction rules that explains what is valid. Critical thinking equip us with curiosity, common sense and an attitude that looks at the content of the statements presented. We ought to understand the meaning of the concepts introduced in the statements before we can then tell if the premises and conclusions is also sound. Finally analytical philosophy equip us with new perspectives and ideas on how to think creatively and openly about the things we hear, see and read. Now it's just about practice. Practice everyday by analyzing the arguments you make and decision you take on behalf of them. Do the same with the conversations you have whether professional or personal. Don't take anything personal or to serious, mistakes are to be savoured. 

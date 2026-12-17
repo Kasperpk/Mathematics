@@ -1,0 +1,18 @@
+---
+title: "Conclusions"
+number-sections: false
+---
+
+What we now have is some tools to that can help judge arguments we see, it could be in everyday life, mathematics or science. We also have a way of constructing our own arguments such that they are both valid and sound. I've become now a detective that can use these concepts to better form my own judgements and built my own reasoning. We may have now a general algorithm for constructing or analyzing arguments
+
+1. Identify premises and conclusions (perhaps rearrange, paraphrase and diagram to find hidden and unhidden assumptions and understand the structure of the argument)
+2. intuitively appraise it and use common sense and critical thinking
+3. Symbolize and apply natural deduction rules to see if the inference is valid or what would make the inference valid 
+4. Point out inconsistencies in reasoning or behave in according with logical and stable foundations (what would still hold true months from now)
+
+So what do we do from here? Formal logic as we have studied here is one practice that can hone ones ability to think with clarity. This is useful in almost every aspect of life both for discerning truth from false, solving problems of all sorts and in general being more intelligent.\
+ Now it is just time to practice making arguments, proofs and using the rules. 
+ 
+Another leg is the concept is critical thinking. Studying and reading about critical thinking helps us see the traps and fallacies that our inborn nature holds and is a nice complement to formal logic. To practice these two things we need to constructs proofs, think about what we do everyday and what the logic is behind our actions. How do we articulate ourselves more clearly. We can practice critizing our own arguments by providing counter examples, where the premises are true and the conclusions are false. Study articles, debates and make your own written work about a topic of your interest. As an example the book has the phrase "It is sunny. So i should take my sunglasses" (page 6). The premis here is that it is sunny and **therefore** i should take my sunglasses is the conclusion. Try next time you are making some conclusion to think crtically about the logic and premises of how you make that conclusion, are you making it on a sound basis?
+
+Practice this day by day by questioning interrogatively such as the five why's technique until we come to the root of the argument. One may say that critical thinking and healthy skepticism is sort of logic applied to everyday tasks and arguments. 

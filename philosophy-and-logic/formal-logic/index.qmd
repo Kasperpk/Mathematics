@@ -1,0 +1,55 @@
+---
+title: "Formal logic"
+description: "Arguments, propositional and first-order logic, natural deduction, the modal family, and meta theory."
+number-sections: false
+toc: false
+---
+
+My notes on formal logic, following mainly *forall x: Calgary* (see the bibliography page). To restudy, start with the [recall questions](recall-questions.qmd).
+
+## Notes
+
+- **Foundations**
+  - **Introduction**
+    - [Introduction](0-foundations/00-introduction/00-introduction.qmd)
+  - **Arguments**
+    - [What is an argument](0-foundations/01-arguments/00-what-is-an-argument.qmd)
+    - [Identifying arguments](0-foundations/01-arguments/01-identifying-arguments.qmd)
+    - [The valid argument](0-foundations/01-arguments/02-the-valid-argument.qmd)
+    - [Analyzing and building arguments](0-foundations/01-arguments/03-analyzing-and-building-arguments.qmd)
+    - [Inductive and deductive arguments](0-foundations/01-arguments/04-inductive-and-deductive-arguments.qmd)
+- **Formal logic**
+  - [Propositional logic](1-formal-logic/01-propositional-logic.qmd)
+  - [Natural deduction](1-formal-logic/02-natural-deduction.qmd)
+  - [Constructing proofs](1-formal-logic/03-constructing-proofs.qmd)
+  - [First-order-logic](1-formal-logic/04-first-order-logic.qmd)
+- **Modal family**
+  - [Modal logic](2-modal-family/06-modal-logic.qmd)
+  - [Belief logic](2-modal-family/07-belief-logic.qmd)
+- **Applied logic**
+  - [Ethical logic](3-applied-logic/08-ethical-logic.qmd)
+- **Meta theory**
+  - [Meta theory](4-meta-theory/09-meta-theory.qmd)
+- [Conclusions](10-conclusions.qmd)
+- [Biblography](11-biblography.qmd)
+- [Recall questions](recall-questions.qmd)
+- [Reflections](reflections.qmd)
+
+## Exercises
+
+- **Arguments**
+  - [Contructing arguments](exercises/arguments/contructing-arguments.qmd)
+  - [Turnaround arguments](exercises/arguments/turnaround-arguments.qmd)
+- **Formal logic**
+  - **First-Order-Logic**
+    - [First order logic](exercises/formal-logic/first-order-logic/first-order-logic.qmd)
+  - **Natural deduction**
+    - [Natural deduction](exercises/formal-logic/natural-deduction/natural-deduction.qmd)
+  - **Propositional logic**
+    - [Exercises](exercises/formal-logic/propositional-logic/exercises.qmd)
+  - **Syllogistic logic**
+    - [Syllogistic logic](exercises/formal-logic/syllogistic-logic/syllogistic-logic.qmd)
+- **Sketches**
+  - [Logic log](exercises/sketches/logic-log.qmd)
+- **Understanding and meaning**
+  - [Meaning or meaningless](exercises/understanding-and-meaning/meaning-or-meaningless.qmd)

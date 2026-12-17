@@ -1,0 +1,41 @@
+---
+title: "What is an argument"
+number-sections: false
+review: []
+---
+
+The focus of study in logic is *arguments*. We can define an argument as 
+
+*a series of sentences, statements or propositions, where some are premises and one is the conclusion and where the premises are intended to give a reason for the conclusion*.
+
+We encounter these all the time in our lifes. They come in many forms such as the very rigours mathematical proof and the casual everyday arguments. Such arguments could serve one of different functions. For example some might try to persuade, others to justify, and still others to clarify understanding. 
+
+Here are some examples from everyday life where we might encounter an argument. 
+
+1. A salesperson may construct arguments to influence decisions and bring about an effect in the world through convincing or persuading. That might not necessarily mean the argument is giving good reasons, but instead the purpose might be to convince. 
+
+2. A person might use an argument to *justify* some decision they have. You might have a friend that thinks about buying a car. Then you might say - "you can buy a Mustang because x,y,z". In that sense you are trying to justify the decisions with good reasons. 
+
+3. A scientist constructs arguments to support a theory. 
+
+4. A philosopher may use arguments to explore conceptual possibilities. 
+
+5. A mathematical proof might help explain how axioms and mathematical things ties together. 
+
+6. A physicist might explain how natural phenomena works to explain why a gulf club is light or why a solid is sinking in a liquid.
+
+The study of logic centers around the argument and how the argument reasons about what follows from what. We are interested in chains of thought—whether written, spoken, or internal—that form sequences of statements in which some are offered as reasons for another. This structure is what we call an **argument**.
+
+To understand arguments clearly, it helps to distinguish what they are not. In everyday language, arguments are often associated with disagreement or conflict. Anthony Weston, in _A Rulebook for Arguments_, notes that arguments are sometimes seen as unpleasant verbal battles with little constructive value. In logic, however, an argument has a very different meaning. It is, as Weston defines it, “a set of reasons or evidence (premises) in support of a conclusion.”
+
+In this sense, arguments are not acts of aggression but tools of understanding. They allow us to justify claims, explain reasoning, and clarify disagreements. When discussions devolve into repetition or hostility, they cease to function as arguments in the logical sense and instead become unproductive exchanges.
+
+It is also important to distinguish arguments from other uses of language. Not every collection of sentences forms an argument. For example:
+
+- Expressive statements: “I am hungry.”
+- Commands: “Answer the phone!”
+- Questions: “How are you?”
+    
+These are meaningful uses of language, but they are not arguments because they are not attempts to support a conclusion with reasons. The first step in studying logic, therefore, is learning to recognize arguments in speech, writing, and thought.
+
+Particularly he describes how there is a *conjecture* or general accepted opinion that AI will have *some* role in the world of mathematics where the word some can range from very little to very much. He then goes on to argue that there is not much scientific evidence yet for the strength of this some. He then goes on to have a working hypothesis or assumption, something we can do in logic to think about the consequences.

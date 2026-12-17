@@ -1,0 +1,216 @@
+---
+title: "Syllogistic logic"
+number-sections: false
+---
+
+Sollogystic logic is what the Greek philosophers Aristotle, Plato and Socrates developed. It's a form of logic which newer forms like propositional logic and higher-order logics are founded on. 
+
+What we wan't to do is to read the arguments that come and use first intuition, then symbolize it with logic and do a validity test. This is how we can practice our logical reasoning. Sometimes our intuition will be right, but sometimes it's going to disagree with the test. 
+
+The author uses something called the star test to evaluate the truth of syllogistic arguments. Later when we introduce propositional logic we will introduce truth tables for that and later again natural deduction rules. 
+
+Let's work on the first example. From Dr Martin Luther King.\
+All segregation laws degrade human personality.\
+All laws that degrade human personality are unjust.\
+∴ All segregation laws are unjust. 
+
+Intuitively when i read this, i find it quite valid. I can also use set theory to try and understand this problem. For example it seems that the laws that seggregate are members of the set of things which degrade human personality. Yet again all the things that degrade human personality, including the laws of seggregation is a subset of the set of things that are unjust. 
+
+![](images/set-theoretic-representation-of-argument.svg){fig-alt="Sketch"}
+Therefore that the set $S$ is a subset of $U$ seems valid inference.  The star test confirms my intuition as every capital letter is starred only once and there is only one starred letter on the right hand side. 
+
+All $S^*$ is $D$\
+All $D^*$ is $U$\
+∴ All $S$ is $U^*$ 
+
+Some books are products of culture.\
+Some books express objective truths.\
+∴ Some products of culture express objective truths.
+
+We first look at the statements and let
+
+B: Books\
+C: Products of culture\
+O: Objective truths
+
+Some B are C\
+Some B are O
+	Some C are O
+
+This argument is **invalid** and we can for example see that if we use a venn diagram to and view these objects as sets. It's clear that we are not guaranteed that the set of C and O overlap even if they are overlapping with the set B. 
+
+![](images/venn-diagram-description.svg){fig-alt="Sketch"}
+In english language we can understand this as we may have a novel, which is a product of culture but do not represent objective truths. We may also have the textbook of mathematics which expresses objective truths, but wont be considered a product of culture. 
+
+If we express this in predicate logic with the following FOL sentences: 
+
+$\exists x(B(x) \land C(x))$\
+$\exists y(B(y) \land O(y))$\
+$∴ \exists(C(x) \land O(x))$ 
+
+Here we have some $x$ in the first predicate but it's in no way related to the $y$ of the second premise. To make the conclusion we would need an **identity** that proves that these two objects are equal, but we can't do that. 
+
+But what would make this valid? We would need another premise for example such as all books are products of culture. This is an good exercise because that makes me think what can make certain arguments valid, understanding how to find truths.
+
+$\forall x(B(x) \rightarrow C(x))$\
+$\exists y(B(y) \land O(y))$ 
+		$B(a) \land O(a) \;\text{(∃-elimination)}$
+		 $B(a) \;\text{(∧ -elimination)}$ 
+		 $O(a) \;\text{(∧ -elimination)}$ 
+		 $B(a) \rightarrow C(a)  \;\text{( ∀-elimination from 1)}$
+		 $C(a) \;\text{(→-elimination from 4 and 6)}$
+		 $C(a) \land O(a) \;\text{(∧-introduction from 7 and 5)}$	
+$∴ \exists(C(x) \land O(x)) \;\text{(∃-introduction from 8)}$ 
+
+Another approach could be to make the premise that all books express objective truths. This means the $O$ set and the $B$ set would overlap completely and consequently also with $C$. 
+
+Some products of culture are books.\
+All books express objective truths.\
+∴ Some products of culture express objective truths.
+
+Consider the argument below. 
+
+Dr Martin Luther King believed in objective moral truths (like “Racism is wrong”).\
+Dr Martin Luther King disagreed with the moral beliefs of his culture.\
+No people who disagree with the moral beliefs of their culture are absolutizing the moral beliefs of their own culture.\
+∴ Some who believed in objective moral truths aren’t absolutizing the moral beliefs of their own culture.
+
+- $B(x): x$ believes in objective moral truths
+- $D(x): x$ disagrees with the moral beliefs of their culture
+- $A(x): x$ absolutizes the moral beliefs of their own culture
+
+Let $m$ = Martin Luther King
+
+If we think about it we can go then for the natural deduction which tries to establish that $∃x(B(x)∧¬A(x))$
+
+Then we can write the following premises.
+
+- $B(m)$
+- $D(m)$    
+- $∀x(D(x)→¬A(x))$
+- $D(m)→¬A(m)$ 
+- $\neg A(m)$
+- $B(m) \land \neg A(m)$ 
+- $∃x(B(x)∧¬A(x))$
+
+This argument is actually quite interesting. We find out from this deduction that Martin Luther King is believes in moral truths. We also have the premise that he disagrees with the moral beliefs of his culture. Then there comes the premise that for all people if that person disagree with the moral beliefs of his culture then he does no absolute the moral beliefs of their own culture. Which means Martin Luther King did belief in moral truths and weren't abosolutizing the moral beliefs of his own culture, so there is indeed atleast one person such taht that is the case.
+
+This argument is _good_ because:
+
+- It mixes **singular terms** with **universal claims**
+- The universal premise does _not_ mention the conclusion’s main predicate
+- The conclusion is existential, so only **one witness** is needed
+- The reasoning turns on **identity preservation** (same person throughout)
+
+This is exactly the kind of argument that trains you to:
+
+> track _who_ has _which_ properties — and why.
+
+The arguments we meet can sometimes be tricky to  identity and correctly represent. For example the sentences below could just as well have been said as "All collies are dogs", which we can easily symbolize as all $C$ is $D$. 
+
+* Only dogs are collies 
+Such a structure as "only" allows us to replace it with "all" if we reverse the terms over which they apply. 
+
+* "Nothing is a collie unless it's a dog" 
+
+Many times our trained mind needs to perhaps paraphrase sentences or otherwise absorb the different structures. 
+
+**Deriving conclusioons**\
+In this part we will try to derive some conclusions based on an argument. 
+
+## Idiomatic arguments
+
+So far the arguments we have analysed have followed a typical structure and all of the premises have been quite clearly stated. In real arguments key premises may be omitted or only hinted at. And it may be hard to pick out the premises and conclusion. It often takes hard work to reconstruct a clearly stated argument from a passage. In this exercise we will try to identify the argument, symbolize it and evaluate whether it is valid or not. 
+
+**First argument**
+
+* "You couldn’t have studied! The evidence for this is that you got an F– on the test."
+The conclusion comes first in this argument. The premise is that "you got an F- on the test." We can symbolize that as follows:\
+$y$ is $F$\
+∴$y$ is not $S$ 
+
+This is very obviously not valid, both intuitively both also using formal analysis such as the star analysis. 
+
+**Second argument**
+
+* "God can’t condemn agnostics for non-belief. For God is all-good, anyone who is all-good respects intellectual honesty, and no one who does this condemns agnostics for non-belief."
+
+Intuitively when i read this it's seems both valid and sound. When i analyze it more formally it also does come out as valid using the star test. Remember here i don't have the rules of natural deduction since i am still working with syllogistic logic.
+
+$g$ is $G$\
+All $G^*$ is $I$\
+All $I^*$ is not $C^*$\
+∴ $g$ is not $C$ 
+
+**Third argument**\
+Only what is under a person’s control is subject to praise or blame. Thus the consequences of an action aren’t subject to praise or blame, since not all the consequences of an action are under a person’s control.
+
+All $C^*$ is $S$\
+Some $A$ is not $C$\
+∴ All $A$ is not $S$
+
+Intuitively this does not really make sense. Since the premises is that some consequences of actions are not under control, does not mean all. The star test confirms the intuition and we have an invalid argument. We can use a Venn diagram as well and we can see that the set of all actions that are under a persons control is subject to praise or blame. But since the premises is that only some actions are under a persons control, then we cannot known if some lies within it aswell and thus intersect with the set $S$. 
+
+![](images/venn-diagram-for-analysis-for-argument.png)
+**Fourth argument**\
+No synthetic garment absorbs moisture.\
+So no synthetic garment should be worn next to the skin while skiing.
+
+So reading this the conclusion comes in the second statement following the premise that no synthetic garment absorbs moisture. We can't really infer this conclusion because it would need a premise that being it's necessary to absorb moisture when skiing or something like that. 
+
+No $S^*$ is $A^*$\
+No $S$ is $W$ 
+
+The $W$ comes out of nowhere in this statement which means it's not a valid inference at all. 
+
+**Fifth argument**\
+Not all human concepts can be derived from sense experience. My reason for saying this is that the idea of “self-contradictory” is a human concept but isn’t derived from sense experience. 
+
+This one is a little bit harder to symbolize and my intuition says that this is actually valid. Because if the idea of self-contradictory is a human concept but not derived from sense experience, then indeed all C is not D. Here i decided to introduce the conclusions with "Some", where if i had used All, not it wouldn't have passed the star test. 
+
+$i$ is $C$\
+$i$ is not $D^*$\
+Some $C^*$ is not $D$
+
+**Sixth argument**\
+Analyses of humans in purely physical-chemical terms are neutral about whether we have inner consciousness. So, contrary to Hobbes, we must conclude that no analysis of humans in purely physical-chemical terms fully explains our mental activities. Clearly, explanations that are neutral about whether we have inner consciousness don’t fully explain our mental activities.
+
+First let me restructure argument\
+Analyses of humans in purely physical-chemical terms are neutral about whether we have inner consciousness. Clearly, explanations that are neutral about whether we have inner consciousness don’t fully explain our mental activities. So, contrary to Hobbes, we must conclude that no analysis of humans in purely physical-chemical terms fully explains our mental activities.
+
+All $A^*$ is $N$\
+All $N^*$ is not $F^*$\
+No $A$ is $F$ 
+
+Seems valid from the argument and it's structure as well given the star test passes. However it's a bit complicated what is said here and it seems that there are some hidden assumptions. 
+
+**Seventh argument**\
+Only what is based on sense experience is knowledge about the world. It follows that no mathematical knowledge is knowledge about the world.
+
+All $K$ is $B$\
+No $M$ is $K$ 
+
+This intuitively is wrong and when i try to symbolize it, it also does not pass the star test. 
+
+**Eight argument**\
+Not all the transistors in your radio can be silicon. After all, every transistor that works well at high temperatures is silicon and yet not all the transistors in your radio work well at high temperatures.
+
+All $T^*$ is $S$\
+All $R^*$ is not $S^*$\
+All $R$ is not $T$ 
+
+Seems valid but i am not sure i symbolized it correctly. It's abit tricky.
+
+## Recall questions {.unnumbered}
+
+::: {.callout-note collapse="true" icon=false}
+## 1. What does it mean that an instance of letter is distributed?
+
+an instance of a letter is distributed if it occurs just after "all" or anywhere after "no" or "not".
+:::
+
+::: {.callout-note collapse="true" icon=false}
+## 2. Whe the star test?
+
+It's an invention by the author where you underline the distributed letters that are premises and underline non distributed letters in the conclusion. Then you star the premise letters that are distributed and the conclusion letters that arent. The syllogism is valid in and only if every capital letter is starred exactly once and there is exactly one star on the right-hand side.
+:::

@@ -1,0 +1,57 @@
+---
+title: "The valid argument"
+number-sections: false
+review: []
+---
+
+The simple argument introduced consist of three sentences in total, two simple premises and a conclusion. The philosophical debate is then whether the conclusion is logically following from the premises. The most important feature about arguments for students of logic is whether arguments are **valid**. Disregarding the content for a while the validity depends solely on whether the conclusion is a consequence of the premises. We shall see later what that more precisely means, but for now we understand it as when "*it is not the case that the conclusion could be false when the premises are true*". 
+
+A consequence of that also means one could write a perfectly valid sentence that is gibberish such as
+
+Fettucine is a pasta\
+Pasta grows on trees\
+therefore.. Fettucine grows on trees. 
+
+Given the premises that fettucine is a pasta and that pasta grows on trees the conclusion is perfectly valid. 
+
+- An argument is valid if and only if the conclusion is a consequence of the premises.
+- An argument is invalid if and only if it is not valid (i.e., it has a counterexample). (p. 10)
+
+As the above example shows, logical validity does not hold sentences accountable for the context and thus in that way it differs from **soundness**. Consider for example the hypothetical argument that
+
+Banjos are either **animals** or **kitchen appliances**.\
+Banjos are **not** kitchen appliances.\
+∴ Banjos are **animals**.
+
+This argument is perfectly **valid**, even though the conclusion is obviously false. Its validity comes entirely from the **form** of the argument, not from the actual content. The conclusion follows from the premises, and the structure itself is a classically valid pattern:
+
+- A is either X or Y.
+- A is not Y.
+- ∴ A is X.
+    
+The truth of the statements doesn’t matter — the _logical form_ guarantees the conclusion if the premises are true. Statements here can be about anything, mathematics, physics, data and analytics, personal decision makings and so on.
+
+Now consider an argument whose conclusion _happens to be true_, but whose **form is invalid**:\
+Copenhagen is in Denmark.\
+Tokyo is in Japan.\
+∴ Rome is in Italy.
+
+Even though the conclusion is true, the argument is _not valid_. The premises give no information that would force the conclusion to follow. We can imagine a counterexample: if Rome suddenly became an independent city-state, the conclusion would become false while the premises would remain true. That shows the inference is invalid.
+
+This illustrates the key point:
+
+> **Validity is not about whether the statements are actually true, but about whether it is _possible_ for all the premises to be true while the conclusion is false.**
+
+If such a situation is possible, the argument is **invalid**. If no such situation is possible, the argument is **valid**—regardless of how bizarre or false the content might be.
+
+This can seem unsettling at first just because of how absurd the argument above sounds. However there may be some soundness to it after all. Things in the world can change and our understanding of it certainty does. When we abstract those details away we can stay focused on **structures** of arguments instead of content. Obviously when it comes to making scientific claims, engaging in political debates or everyday conversations in general we are not only interested in the validity, in the sense of the word that logicians use. At that level of abstraction **soundness** is just as important because a **sound** argument is one that is both valid and where the premises are indeed true. That's why we try to built sound arguments and this requires work to establish quality premises. By applying skepticisms and critical thinking we aren't jumping to conclusions to fast. We take a step back and are "open to think" acknowleding also that in many cases we can only "perhaps" belive the conclusion if the premises are obviously true or there is good reason to believe them. Very rarely can we say something with certainty and instead we are approximating and hypothesising. For example many sciences live with this truth, that what we know now is only approximations and we try to find evidence in support of or against it to develop the science. In everyday life we are also often relying on best guesses and our arguments are only as good as the premises. Using critical thinking the argument about pasta will be denied as the second premis is obviously wrong, pasta don't grow on trees after all. 
+
+Logic provides an intellectual tool to better reason and understand flaws or strengths in ones own or others reasoning. For example when Barack Obama in 2008 was running for candidate there was discussion as to whether we would see the "Bradley effect" his wife Michelle Obama argumented in an interview that 
+
+Barack Obama is the Democratic nominee.\
+If there’s going to be a Bradley effect, then Barack wouldn’t be the nominee because the effect would have shown up in the primaries.\
+∴ There isn’t going to be a Bradley effect.
+
+What we have here is a valid argument where the of the consequent of an conditional is proven false, therefore the antedecant must also be false, a completely valid conclusion. Once you are able to identify this, you can see that the argument now centers around whether or not the "Bradley effect" had shown up in the primaries or not. To disprove the conclusion you would have to dismiss that premise and say that the effect would not appear in the primaries but in the final election. 
+
+Valid and good arguments are build on logical reasoning. Forming good arguments means basing them on well established facts or being honest about the ignorance. It's closely related to problem solving as problem solving also is an exercise in logical step-by-step reasoning. Learning to form arguments using logic is also something that helps think critically on the arguments i encounter during my work and everyday life as i go about it. 

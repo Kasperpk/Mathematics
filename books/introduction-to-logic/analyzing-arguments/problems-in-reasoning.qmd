@@ -1,0 +1,6 @@
+---
+title: "Problems in reasoning"
+number-sections: false
+---
+
+In reasoning we advance from some premises to conclusions. We construct arguments in our everyday life deciding how to act, judging conduct of others, defending our moral or policitcal convictions and so on. Skill in devising good arguments is of enourmous value and can be improved with practice. Ancient games like chess and Go exercise this skill and other commercial games do as well like Mastermind or Clue. Detectives and jurors are the masters of reasoning and thinking clearly. Sherlock Holmes used creative recombination of information and attention to detail to solve problems and mysteries. 

@@ -1,0 +1,63 @@
+---
+title: "Ethical logic"
+number-sections: false
+review: []
+---
+
+Till now we have studied formal logic in the form of propositional and first-order logic. We've seen some deviations that relaxes some of the assumptions of formal logic. This have provided us some ways of dealing with common everyday practical applications where beliefs and uncertainty are a natural part. The idea of modality i find very useful and important. Because as i go about my day i try to built my knowledge base from factual understanding while being flexible and creative enough to consider what could have been or what could be true. I am looking for consistency in my decisions so that i don't look back minutes, days, months, years later and think i should have done something differently. Science is helpfui for building my knowledge base as does critical thinking and analysis of arguments. That's why i am looking to understand facts and concepts while investigating my own biases, beliefs and moral stances. For example if i had the belief that all black people should be discriminated, then if i was black i should accept being descriminated as well. Understanding how our beliefs and morals are shaped by our culture can help us look at it critically and regain social and moral justice. Genlser writes\
+"The most important part of practical reason is the golden rule. As we decide how to act toward others, we ought as far as practically possible to be vividly aware of the relevant facts (especially about how our action affects the other person and what it would be like to be treated that way), avoid falsehoods (about this), and be consistent (so we don’t treat another as we’re unwilling that we be treated in the same situation)." (p. 424)
+
+**Consitent beliefs**\
+Therefore i ought to 1) avoid inconsitent beliefs and we may write this formally for example with the following two sentences.\
+$\neg ◇(A \land B) \rightarrow \neg(u:A \land u:B))$  
+
+$\square (A \rightarrow B) \rightarrow \neg (u:A \land \neg u:B))$ 
+
+which says that If $A$ is inconistenst with $B$ then don't combine believing $A$ and $B$ and that if A logically entails B, then don't combine believing A with not believing B. 
+
+**Ends and means**\
+Ends and means are important. We have many goals and desires including food, shelther, health, companionship and meaningfulness. The second important principle is that is to act keep my means in harmony with my ends. So if i desire health i should act in relation to that end with the right means which can require sacrifice. Gensler writes
+
+“Attain this end” entails “If taking this means is needed to attain this end, then take this means.”\
+∴ Don’t combine wanting to attain this end, believing that taking this means is needed to attain this end, and not acting to take this means. 
+
+"Practical reason has us try understand our goals, investigate how to satisfy them, satisfy ends-means consistency, and reject ends or means that lead us to violate golden-rule consistency" (p. 425). I like this passage alot and it's the value or goal driven approach where we have to act in service of our goals. 
+
+**Following the moral compass**\
+The third principle is that we should follow the moral compass we have. If we believe something is morally right then we should adhere to that. The golden rule requires us to switch places and step into the other person's shoes. This is also related to "How to win friends and influence people" as we emphasize with our peers and people around us. 
+
+## The golden rule
+
+The golden rule is to "Treat others as you want to be treated". We can use this question "am I willing that if I were in the same situation then this be done to me?" to guide us towards finding our stance and belief on something. It's often misunderstood that you have to ask if you would want to be treated this way if you were in the same situation. Consider for example a child then who did something which they are not supposed to do because it could be dangerous then rephrase the question. If you imagine being the child being punished you would not want that, because the child does not know about electricity and that a punishment can be life saving. Sometimes we need to act against what others want. We may need to stop a baby from putting fingers into outlets, fail a student who dosen't work, defind ourselves against an attacker or leave friend who no longer serves us. We can act against what others want by this rule as long as "were now **willing that if** we were in their situation then we be treated similarly". 
+
+"Am I willing that if I were in the same situation as little Will then I be punished?"\
+This can take creativity and imagination to see things in a new light and to understand others perspectives. This leads to the KITA test which is a way to reach GR consistency. 
+
+![](images/kita-test.png)
+
+Imagine some person who shocks others with electricity because she thinks it is pleasant. Because of misinformation she right now acts according to GR because of flaws in her desires. Therefore we need knowlegde and imagination and use reason against the flawed desire. Give her a small shock so she can feel that it's not good for example will lead her to not shock others if she will be GR consistent. Another example from Gensler is a person who hates herself and wants others to hate her, so she hates others because that is how she want to be treated. Here we again need to combine this rule with knowledge, imagination and healthy self-love. We can try to reason against Mona's flawed desire of not liking herself but helping her understand the good parts of herself so she can see herself as good and in a more balanced way. If she sees herself with love, she will see others with love as well. 
+
+Based on all of this we can incorporate these ideas into our logical framework. Gensler describes how that means to be conscientious and impartial and that when we act we can imagine someone we cared about and "act only as you're willing for anyone to act in the same situation, regardless of where or when you imagine yourself or others" (p.433). Consistency is rationality and it promotes useful for ourselves and others around us. 
+
+GR. Treat others only as you consent to being treated in the same situation. 
+
+Don’t combine acting to do A to X with being unwilling that if you were in the same situation then A be done to you.
+
+Don’t combine (1) accepting “Do A to X” with (2) not accepting “For some univer sal property F, F is the complete description in universal terms of my-doing-A-to X, and, in any actual or hypothetical situation, if X’s-doing-A-to-me is F, then X may do A to me.”\
+∼(u:Aux • ∼u:(∃F)(F*Aux • █(FAxu ⊃ MAxu)))*\
+Here are symbolizations of two related ideas (§14.2)
+
+Impartiality: Make similar evaluations about similar actions, regardless of the individuals involved. 
+
+Don’t accept “Act A is permissible” without accepting “Any act exactly or relevant ly similar to act A is permissible.” 
+
+Don’t accept “Act A is permissible” without accepting “For some universal proper ty F, act A is F and, in any actual or hypothetical situation, any act that is F is permissible.”\
+∼(u:RA • ∼u:(∃F)(FA • █(X)(FX ⊃ RX))) 
+
+Formula of universal law: Act only as you’re willing for anyone to act in the same situation – regardless of imagined variations of time or person.
+
+Don’t combine acting to do A with not being willing that any similar action be done in the same situation. 
+
+Don’t combine (1) accepting “Do A” with (2) not accepting “For some universal property F, F is the complete description in universal terms of my doing A, and, in any actual or hypothetical situation, any act that is F may be done.”
+
+When i read this i somehow feel more relaxed and grounded. I should perhaps reread this again soon and bring it into my life abit more. 

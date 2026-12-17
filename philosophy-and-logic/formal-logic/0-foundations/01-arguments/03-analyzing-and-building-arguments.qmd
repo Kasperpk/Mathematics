@@ -1,0 +1,22 @@
+---
+title: "Analyzing and building arguments"
+number-sections: false
+---
+
+In the chapters that follow, we will study **formal logic**, which analyzes arguments using symbolic systems. Formal logic introduces precise notions such as:
+
+- Joint possibility and impossibility
+- Necessary and contingent truths
+- Logical equivalence
+    
+For example:
+
+1. The car is blue.
+2. The car is blue or not blue.
+3. The car is both entirely blue and entirely red.
+
+The first statement is **contingent**—it may be true or false depending on the world. The second is a **necessary truth**, true in all circumstances. The third is **necessarily false**, assuming a single-colored car.
+
+These distinctions illustrate the increasing precision that formal methods bring to the study of reasoning.
+
+In the next chapter, we begin this transition by introducing propositional logic, the first fully formal system we will explore.

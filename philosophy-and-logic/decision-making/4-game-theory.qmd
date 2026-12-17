@@ -1,0 +1,12 @@
+---
+title: "Game theory"
+number-sections: false
+---
+
+Decision theory is built around understanding how a single decision maker ought to decide against uncertainty of the state of "nature". This means that the uncertainty is assumed to come from the ignorance about the true state of nature. In game theory the decision problem involves one or more interactive agents who react in response to eachother's actions. Uncertainty now comes from how the other players will reach and interact based on what one player decides to do. In decision theory we work with utility, regrets and Bayes actions.
+
+In game theory and interactive decision utility is still the main guidepost when it comes to choosing the optimal action. However the states of nature centers around considering what other rational players will likely do. In this kind of decision problem the optimal action is about everyone else's move.
+
+In such a multi-agent setting *players* as we might call them can act in multiple ways. Alot of industrial behavior has been analyzed using these ideas. For example what are the reasons and motivations for pricing wars and how do these interactive games tend to settle at what is called a Nash equilibrium. The Nash equilibrium is a state where both players cannot do better and it's where some interactive games move towards.
+
+There are a lot of interesting concepts to study in interactive games. A popular example is the prisoner's dilemma. In this game the players have to guess what the other people would do knowing that the other person is thinking the same. In interactive games players can cooperate if they have a joint goal. We can also analyze how different players bargain based on their ability to increase the payoff of the coalition as a whole.

@@ -1,0 +1,13 @@
+---
+title: "Introduction to Logic"
+author: "Copi and Cohen"
+description: "Analyzing arguments."
+number-sections: false
+toc: false
+---
+
+Irving M. Copi and Carl Cohen, *Introduction to Logic*.
+
+- **Analyzing arguments**
+  - [Complex argumentative passages](analyzing-arguments/complex-argumentative-passages.qmd)
+  - [Problems in reasoning](analyzing-arguments/problems-in-reasoning.qmd)
