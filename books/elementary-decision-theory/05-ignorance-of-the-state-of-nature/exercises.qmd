@@ -122,25 +122,19 @@ Suppose that there is rain in North Phiggins about 2/3 of the days. Then the exp
 
 For example strategy $s_1$ would have a expected loss of $\frac 1 3 \times 0 + \frac 2 3 \times 5$ because in this strategy going out without rain coat is chosen always. So that will be an expected loss of $3 \frac 1 3$.
 
-If we look at $s_{15}$ we can do a similar algorithm.
+We can go through all of the strategies and find the weighted expected loss with the priors. With this base rate probability distribution we can reason that a strategy which minimizes the loss when it rains would fare quite well. So for example $s_{18}$ could do well. Let's calculate the expected loss.
 
-1.  Look at the strategy based on observations of the random variable X. Here $a_2$ is chosen if we observe $x_1$ or $x_2$. If we observe $x_3$ action $a_3$ is chosen. So here we first look at what the strategy says we do given the observations we see. Here the indicator is the only information.
-2.  Look at each state of nature and what the chances are of observing different information and thereby the chances of different actions
-3.  Compute the expected loss under each state of nature given probabilities for the actions under each state and the expected loss for those combinations.
+$\frac 1 3 \times 1.80 + \frac 2 3 \times 2.2 = 2.06$
 
-So for $a_{15}$. As mentioned $a_2$ is chosen if we observe $x_1$ or $x_2$. If we observe $x_3$ action $a_3$ is chosen. That is the plan given information observed.
+This is substantially below the one for $s_1$ and is a much better strategy. In terms of geometrical solutions we can put the loss in the states on each axis and plot in each pure strategy. Then we can create a line which a slope of $-1.2$ and push it upwards until we hit the first point. That point will be the pure strategy or mixture that provides the smallest loss with this prior.
 
-Starting with the state of nature that it is sunny. We know from observation or atleast it is our prior about how things work that there is $0.60 + 0.25 = 0.85$ that we observe $x_1$ or $x_2$ in that state which means we choose $a_2$ 0.85 of the time. It also means that there is going to be 0.15 percentage of the time where $a_3$ is chosen even though it will be sunny. This yields an expected loss of $0.85 \times 1 + 0.15 \times 3 = 0.85 + 0.45 = 1.30$ under that state.
+![](images/sketch-exercse-5-4.svg){fig-alt="Exercse 5.4"}
 
-Similarly if the state of nature is rain, we see there is $0.20 + 0.30 = 0.5$ chance of observerving $x_1$ and $x_2$ so half of the time it rains the indicator indicates fair wheather or dubious. I think we need a better indicator over here. It also means there is 0.5 chance of taking $a_2$ because that is what the strategy tells. In that case the loss is 3. There is then 0.50 chance of putting on all the rain gear which is a loss of 2. Together that provides an expected loss of $0.5 \times 3 + 0.5 \times 2 = 2.5$
+The expected loss is straight line and the three values 1, 1.5 and 2 give the three parallel lines we see here. The slope is here $-1/2$. Every point is equally good so we can slide the line until the last point of contact with the risk set. It stops at the vertex which is the best pure strategy.
 
-Now given that we are informed with the base rate of probability distribution for this discrete random variable we can calculate the expected loss as $\frac 1 3 \times 1.30 + \frac 2 3 \times 2.5 = 2.1$ which is quite lower than for the strategy $a_1$ so we would prefer this one. That makes sense since it rains more than its sunny so always going out without rain jacket seems like a wrong move.
+**Exercise 5.7**
 
-In terms of geometrical solutions we see here every strategy becomes a point.
-
-![](images/sketch-exercse-5-4.svg){fig-alt="Exercse 5.4"} The expected loss is stragiht line and the three values 1, 1.5 and 2 give the three parallel lines we see here. The slope is here $-1/2$. Every point is equally good so we can slide the line until the last point of contact with the risk set. It stops at the vertex which is the best pure strategy.
-
-Exercise 5.7 Represent in set notation the lines through:
+Represent in set notation the lines through:
 
 a)  The points (2.2) and (4.4)\
     Let $S$ be the set of points (2,2) and (4,4). Then S = {(2,2),(4,4)
@@ -330,7 +324,7 @@ Minimax strategy: $\tfrac34 s_5 + \tfrac14 s_6$, i.e. "punish if he barely eats;
 ### Summary
 
 | Question | Answer |
-|----------------------|--------------------------------------------------|
+|-----------------------|-------------------------------------------------|
 | Pure strategies | 8, evaluated in the Part 1 table |
 | Admissible (pure) | $s_1, s_6, s_5, s_8$; $s_3$ only until mixtures are allowed |
 | Bayes strategy | $s_8$ / $s_5$ / $s_6$ / $s_1$ as $w$ crosses $8/13$, $6/7$, $8/9$ |
