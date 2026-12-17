@@ -9,18 +9,16 @@ review: []
 
 > In general a good strategy is to "*use the data available to guess the state of nature and then take the action which would be good if the guess is correct*" (p.164)
 
-This chapter relaxes the assumption that the only form of uncertainty is randomnness. That is that we know the true and exact rules of how random variables behave.
+This chapter relaxes the assumption that the only form of uncertainty is randomness. That is that we know the true and exact rules of how random variables behave. This is closer to the reality of most practical decision problems. We are going to try to solve these problem using ideas we have been building up so far. Having studied probability theory in more detail we can begin to handle the uncertainty we face everyday with more grace and sophistication. Because even if we don't have access to large samples of data it dosen't mean that we can obtain better results by thinking statistically.
 
-In this first example we will look at a simplified decision problem. There will be one observation with three possible values and only three possible actions. This will yield 27 possible strategies.
+Let's first start of with an example again a simplified decision problem. There will be one observation with three possible values and only three possible actions. This will yield 27 possible pure strategies.
 
-Mr. Nelson has to decide whether he wears a fair wheater outfit, one with a raincoat and one with a raincoat and one with raincoat, boots, umbrella and rain hat. The data he has is a rain indicator which can indicate 1) fair, 2) dubious and 3) foul. It states how often rainy days are preceded by indications of fair, dubious and foul and how often clear days are preceded by these indications.
-
-Let's describe this decision problem formally
+In this problem we meet Mr. Nelson. He has to decide whether he wears a fair weather outfit, one with a raincoat and one with a raincoat and one with raincoat, boots, umbrella and rain hat. The decision matters because he face different outcomes depending on the actual state of nature which is the weather and in this simplified problem there are two possible realities.
 
 $\theta_1$: Today is a sunny day\
 $\theta_2$: Today is a rainy day
 
-There are three available actions
+And to restate we have had the three following actions
 
 $a_1$: Wear fair-wheater outfit\
 $a_2$: Wear outfit with raincoaat\
@@ -33,11 +31,11 @@ Mr. Nelson, having been informed of how heavily it rains and considering the bur
 | $\theta_1$ (no rain) | 0     | 1     | 3     |
 | $\theta_2$ (rain)    | 5     | 3     | 2     |
 
-Being a reasonable person Mr. Nelson plans to base his decision on the wheather indicator. So his experiment is rather trivial "observe the indicator before dressing". The random variable $X$ is observed and can assume one of three values
+Being a reasonable person Mr. Nelson plans to base his decision on information. His experiment is rather trivial "observe the indicator before dressing". The indicator observed can assume one of three values
 
-$x_1$: Fair wheater indicated\
+$x_1$: Fair weather indicated\
 $x_2$: Dubious\
-$x_3$: Foul wheather indicated
+$x_3$: Foul weather indicated
 
 The probability distribution of $X$ depends on the state of nature. The probabilities are given here
 
@@ -46,7 +44,7 @@ The probability distribution of $X$ depends on the state of nature. The probabil
 | $\theta_1$ | 0.60  | 0.25  | 0.15  |
 | $\theta_2$ | 0.20  | 0.30  | 0.50  |
 
-In an ideal world the indicator would be one that would indicate $x_1$ with 1 if it was sunny and $x_3$ with 1 if it was rainy day. However unfortunately Mr. Nelson does not have access to that good observations and information. Instead the weather indicator has the following probability distribution. If it's a rainy day, then with 60% probability it will also indicate that. With 25% it indicates dubious weather and with 15% probability it indicates fould weather.
+In an ideal world the indicator would be one that would indicate $x_1$ with 1 if it was sunny and $x_3$ with 1 if it was rainy day. However unfortunately Mr. Nelson does not have access to that good observations and information. Instead the weather indicator has the following probability distribution. If it's a rainy day, then with 60% probability it will also indicate that. With 25% it indicates dubious weather and with 15% probability it indicates foul weather.
 
 Because of this uncertainty he sometimes find himself improperly dressed.
 
@@ -54,7 +52,7 @@ But Mr. Nelson can't just stay indoors all day. He has a job to do and errands t
 
 ![](images/strategies-1.jpg)
 
-For example always leaving with fair-wheater outfit no matter what the indicator says is $s_1$. This strategy completely ignores the data and corresponds to the absent minded who forgets to look at the indicator. Also $s_{22}$ is really the contrarian which actually goes directly against what the wheater indicator indicates.
+For example always leaving with fair-weather outfit no matter what the indicator says is $s_1$. This strategy completely ignores the data and corresponds to the absent minded who forgets to look at the indicator. Also $s_{22}$ is really the contrarian which actually goes directly against what the weather indicator indicates.
 
 How we evaluate these strategies is to compute the expected loss of utility $L(\theta, s)$ corresponding to each state of nature and each strategy $s$.
 
@@ -64,11 +62,11 @@ We can see for example $s_1$ which always takes $a_1$ will yield an expected los
 
 Let's look at another strategy $s_5$. In this strategy we take $a_2$ if $X = x_1$ which has a probability of 0.60. We take action $a_2$ if $X = x_2$ or $x_3$ which has a probability of $0.25 + 0.15 = 0.40$. Thus we take actions $a_1$ and $a_2$ which yields losses of 0 and 1 with probability $0.60$ and $0.40$ while $a_3$ is taken with probability 0. This yield an expected loss of $(0.60)\times 0 + (0.40)\times 1 = 0.4$. In the same way we can compute all the other expected losses.
 
-For example to find out the expected loss of utility when $\theta_2$ occurs we see that through the wheater indicator there is $0.80$ chance that the indicator will then be either $x_2$ or $x_3$ which he will take $a_2$ which has an expected loss of 3. With $0.20$ chance he takes $a_1$ where the expected loss is 5. In total the expected loss is $0.20 \times 5 + 0.80 \times 3 = 3.40$
+For example to find out the expected loss of utility when $\theta_2$ occurs we see that through the weather indicator there is $0.80$ chance that the indicator will then be either $x_2$ or $x_3$ which he will take $a_2$ which has an expected loss of 3. With $0.20$ chance he takes $a_1$ where the expected loss is 5. In total the expected loss is $0.20 \times 5 + 0.80 \times 3 = 3.40$
 
 So to find the expected loss of utility for states of nature given strategies means figuring out the probability of different losses based on the actions taken under certain observations.
 
-A desireable strategy is one where both expected losses are low. Particularly if we don't know the frequency with which $\theta_1$ or $\theta_2$ occurs. We can plot the expected losses and see that $s_1$, $s_2$, $s_5$, $s_6$, $s_9$, $s_{15}$, $s_{18}$ and $s_{27}$ are really the only ones to be seriosly considered. All the others are *inadmisslbe* beacuse they are dominated by the others.
+A desirable strategy is one where both expected losses are low. Particularly if we don't know the frequency with which $\theta_1$ or $\theta_2$ occurs. We can plot the expected losses and see that $s_1$, $s_2$, $s_5$, $s_6$, $s_9$, $s_{15}$, $s_{18}$ and $s_{27}$ are really the only ones to be seriously considered. All the others are inadmissible because they are dominated by the others.
 
 ![](images/expected-loss-points-for-strategies-1.jpg)
 

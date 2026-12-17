@@ -338,6 +338,17 @@ In other words we instead maximize $E(u(X))$ which requires the entire distribut
 
 In this chapter we have assumed that we know the probability distributions and that they are true. In the next chapter we will relax this assumption.
 
+## Mean and variance
+In earlier chapters on data processing we looked at ways of inspecting different properties of a dataset and among them the mean and variance. In that chapter we considered the *sample* mena and variance. The same properties can be computed for whole populations. 
+
+1. The mean of $X$ by $E(X)$
+2. The variance of $X$ by $E(X - \u_x)^2$ 
+3. The standard deviation of $X$ by $\sigma_x$
+
+The mean is a measure of the center of the distribution of $X$ and $\sigma_x$ is a measure of the tendency of $X$ to vary. The smaller, the less variability in the variable. 
+
+
+
 ## Recall questions {.unnumbered}
 
 Answer each one out loud or on paper before opening it.
