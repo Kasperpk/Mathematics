@@ -95,4 +95,28 @@ Keeping every decision problem to just a few actions and observations is just no
 
 When we solve problems like this we go a little bit away from using strategies although it is still useful to think about strategies and therefore not necessarily a step that should be skipped passed. It's just not not feasible to evaluate all of them when dealing with most practical decision problems.
 
-Now let's apply these ideas here. Imagine we have
+Now let's apply these ideas here. First we want to work with some *a priori* probability. That is we make some assumption about the general distribution of the state of nature. That is we have to think what would be the general probability before we have observed anything. We could work with the hypothesis that it's generally a 50/50 of whether such mergers go well or not. By doing this we set the prior to 50%. Lets first reconstruct the table with the conditional probabilities and the priors to the right.
+
+| State $\theta$                 | $z_1$ | $z_2$ | w   |
+|--------------------------------|-------|-------|-----|
+| Successfull merge $\theta_1$   | 0.7   | 0.3   | 0.5 |
+| Unsuccesfull merge $\theta_2$  | 0.35  | 0.65  | 0.5 |
+
+Then from that we can calculate the weighted conditional probabilities or we can also say *a posterior* probabilities. These are when we have observed after the 2-week trial we can update the prior beliefs we had with the new information collected.
+
+|   | $z_1$ | $z_2$ |
+|-------------------------------|--------------------------------|-----------------------------|
+| $w_1$ $f(z|\theta_1)$ | $0.7 \times 0.5 = 0.35$ | $0.15$ |
+| $w_2$ $f(z|\theta_1)$ | $0.175$ | $0.325$ |
+| $f(z)$ | $0.525$ | $0.475$ |
+| $w_1$ | $\frac {0.35} {0.525} = 0.66$ | $\frac {0.15} {0.475} = 0.316$ |
+| $w_2$ | $\frac {0.175} {0.525} = 0.33$ | $\frac {0.325} {0.475} = 0.684$ |
+
+We are now in a position to solve the no-data problem. We do this by finding the bayes action which is the action that minimizes risk.
+
+|   | $a_1$ | $a_2$ |
+|------------------------|-------------------------|-----------------------|
+| $z_1$ | $0.66 \times 0 + 0.33 \times 3 = 1$ | $0.66 \times 2 + 0.33 \times 0 = 1.32$ |
+| $z_2$ | $0.316 \times 0 + 0.684 \times 3 = 2.052$ | $0.316 \times 2 + 0.684 \times 0 = 0.632$ |
+
+So now we can calculate the bayes risk. That is the
