@@ -78,11 +78,11 @@ In fact the set of points representing strategies is the smallest convex set con
 
 But what is the right strategy for this decision problem?
 
-First of all we can confine ourselves to the set of admissible strategies. Next we have at this point we have made no assumptions about the frequency with which $\theta_1$ or $\theta_2$ occurs. In this case it seems desirable to minimize the expected loss of both states of nature since that would reduce loss regardless of what the true state of nature is.
+Everytime i have to decide i have to evaluate them in terms of its consequences which measured as expected loss of utility. This is the measure stick for all decisions. That is the overall guidepost for decision making. It is knowing ones utility.
 
-So first. Take one of the admissible strategies. So at this point $s_{18}$ might seem like a reasonable choice. I could also let it be up to the toss a coin to choose between two strategies and make a *randomized* strategy. For example choosing between $s_6$ and $s_{15}$ by tossing a coin then $s_6$ will be selected with probability $\frac 1 2$ and expected loss of utility 0.70 at $\theta_1$ and expected loss of utility at 2.90 at $\theta_2$. For strategy $s_{15}$ the expected loss would be 1.3 and 2.5. Graphically this strategy is in the midpoint between $s_6$ and $s_{15}$.
+Now in this decision problem above we assume that Mr. Nelson has a utility function. As we have evaluated all strategies based on the information from the weather indicator we can confine ourselves to the set of admissible strategies. Next we have at this point made no assumptions about the frequency with which $\theta_1$ or $\theta_2$ occurs. In this case it seems desirable to minimize the expected loss of both states of nature since that would reduce loss regardless of what the true state of nature is. So we are now choosing between one of the admissible strategies that we have come to. From the look at it at this point $s_{18}$ might seem like a reasonable choice. I could also let it be up to the toss a coin to choose between two strategies and make a *randomized* strategy. For example choosing between $s_6$ and $s_{15}$ by tossing a coin then $s_6$ will be selected with probability $\frac 1 2$ and expected loss of utility 0.70 at $\theta_1$ and expected loss of utility at 2.90 at $\theta_2$. For strategy $s_{15}$ the expected loss would be 1.3 and 2.5. Graphically this strategy is in the midpoint between $s_6$ and $s_{15}$.
 
-However the major leap of improvement in decision making comes from our ability to generate and or collect information and data. We will see how this can help us
+However the major leap of improvement in decision making comes from our ability to create experiments, generate and or collect information and data. We will see how this can help us
 
 1.  Establishing a prior as a degree of belief
 2.  Create experiments that can update our initial belief and prior into posteriors so that with each new bit of information our beliefs are updated.
@@ -117,8 +117,6 @@ In this example the coordinates are at (30/14, 30/14) which mixes strategies $s_
 
 ![](images/minimax-points-for-various-sets.jpg)
 
-##  {#sec-regret}
-
 ## Regret
 
 Another way to think about solving a decision problem is to minimze expected regret. For example what would you regret the most? Writing to a girl that you love her in the possibility that you find together or the pain of getting rejected?
@@ -140,8 +138,6 @@ We can show the solution graphically althought we can see that atleast $s_6$ see
 ![](images/regret-graphical-representation.jpg)
 
 In real world scenarios we might not really have access to some sort of probability distribution that describes the randomness of the states of nature.
-
-## 
 
 ## Three or more states of nature {#sec-three-or-more-states-of-nature}
 
