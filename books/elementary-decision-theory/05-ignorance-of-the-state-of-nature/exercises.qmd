@@ -324,7 +324,7 @@ Minimax strategy: $\tfrac34 s_5 + \tfrac14 s_6$, i.e. "punish if he barely eats;
 ### Summary
 
 | Question | Answer |
-|-----------------------|-------------------------------------------------|
+|-----------------------|------------------------------------------------|
 | Pure strategies | 8, evaluated in the Part 1 table |
 | Admissible (pure) | $s_1, s_6, s_5, s_8$; $s_3$ only until mixtures are allowed |
 | Bayes strategy | $s_8$ / $s_5$ / $s_6$ / $s_1$ as $w$ crosses $8/13$, $6/7$, $8/9$ |
