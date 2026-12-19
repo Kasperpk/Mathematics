@@ -146,9 +146,9 @@ c)  The points (6,1) and (4,4)\
     Let $S$ be the set of points (6,1) and (4,4). Then S = {(6,1),(4,4)}
 
 **Exercise 5.27**\
-Mr. Nelson i reliably informe that it rain 40% of the time in North Phiggins. Locate the appropiate Bayes strategy graphically. This means that there is a prior $w = 0.4$ and we have to find the pointwhich minimizes $L(s) = (1-w)L(\theta_1, s) + wL(\theta_2, s)$. Given that the weight here is slightly towards not raining then it seems plausible to find a strategy which minimizes loss when it's dry. For example $s_6$ would have the following $0.6 \times 0.7 + 0.4 \times 2.9 = 0.42 + 1.16 = 1.58$
+Mr. Nelson i reliably inform that it rain 40% of the time in North Phiggins. Locate the appropiate Bayes strategy graphically. This means that there is a prior $w = 0.4$ and we have to find the point which minimizes $L(s) = (1-w)L(\theta_1, s) + wL(\theta_2, s)$. Given that the weight here is slightly towards not raining then it seems plausible to find a strategy which minimizes loss when it's dry. For example $s_6$ would have the following $0.6 \times 0.7 + 0.4 \times 2.9 = 0.42 + 1.16 = 1.58$
 
-To plot it graphically we can start with the convex set we already have and draw a straight line which we do by reexpressing the bayes strategy in to the familar form of straight lines.
+To plot it graphically we can start with the convex set we already have and draw a straight line which we do by re-expressing the Bayes strategy in to the familiar form of straight lines.
 
 So we can write the whole expression in the form 0.6·L₁ + 0.4·L₂ = c where every strategy with the same Bayes risk lies on.
 
@@ -324,7 +324,7 @@ Minimax strategy: $\tfrac34 s_5 + \tfrac14 s_6$, i.e. "punish if he barely eats;
 ### Summary
 
 | Question | Answer |
-|-----------------------|------------------------------------------------|
+|------------------------|------------------------------------------------|
 | Pure strategies | 8, evaluated in the Part 1 table |
 | Admissible (pure) | $s_1, s_6, s_5, s_8$; $s_3$ only until mixtures are allowed |
 | Bayes strategy | $s_8$ / $s_5$ / $s_6$ / $s_1$ as $w$ crosses $8/13$, $6/7$, $8/9$ |
