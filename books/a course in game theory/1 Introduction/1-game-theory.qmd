@@ -8,4 +8,68 @@ The theory of mixed strategy equilibrium has been used to explain "the tongue le
 
 So a range of concepts and theories have been developed to study these interactive decision problems that occurs in all walks of life.
 
-Like decision theory. Game theory uses mathematics to express its ideas formally. However, the game theoretical ideas that we discuss are not *inherently* mathematical.
+Like decision theory. Game theory uses mathematics to express its ideas formally. However, the game theoretical ideas that we discuss are not *inherently* mathematical. Mathematics "makes it easy to define concepts precisely, to verify the consistency of ideas, and to explore the implications of assumptions." (p. 2). Making the mathematical models of a decision makes it a mathematical interest however in this book game theory and decisions will be considered a social science where the "aim is the understand the behavior of interacting decision-makers".
+
+## Games and solutions
+
+In game-theory we describe these interactive strategic interactions as *games*. These games "includes the constraints on the actions that the players *can* take and the player's interests, but does not specify the actions that the players *do* take."
+
+A solution to a game "is a systematic description of the outcomes that may emerge in a family of games."
+
+Game theory suggests some reasonable solutions to specific classes of games and examine their properties.
+
+### Noncoorperative and cooperative games
+
+We can classify a game as non-cooperative or cooperative. A non-cooperative game is one where the sets of possible actions of individual players are primitives. In a cooperative game the sets of possible *joint* actions are primitives. Most research have been devoted to studying non-cooperative games however that is not to tell anything about the relative importance of each.
+
+### Strategic games and extensive games
+
+Another distinction we can make is that of strategic games and extensive games. A strategic game is a one-off situation where players make their decisions once and for all simultaneously. In an extensive game we can follow a sequence of events and this order of events also allows each player to take into account the actions of the other player that has been taking before.
+
+### Games with perfect and imperfect information
+
+The third distinction that we make is between the models where the participants are fully informed and models where players are not fully informed.
+
+## Game theory and the theory of competitive equilibrium
+
+In economics there is this theory of competitive equilibrium. "*Game theoretic reasoning takes into account the attempts by each decision-maker to obtain, prior to making his decision, information about the other player's behavior, while competitive reasoning assumes that each agent is interested only in some environmental parameters (such as prices), even though these parameters are determined by the actions of all agents.*" (p. 3).
+
+## Rational behavior
+
+In the models we use and study in decision theory and game theory we assume that the decision makers are "rational". Rational in the "sense that he or she is aware of alternatives, forms expectations about any unknowns, has clear preferences, and chooses an action deliberately after some process of optimization". In the absence of uncertainty the following elements are in a model of rational choice.
+
+- A set *A* of actions from which the decision-maker makes a choice.
+
+- A set *C* of possible *consequences* of these actions
+
+- A *consequence function* $g: A \rightarrow C$ that associate a consequence with each action.
+
+-  A *preference relation* on the set $C$.
+
+In this model the "*rational decision maker* chooses and action $a^*$ that is feasible (belongs to the set $B$) and optimal in the sense that $g(a^*) >g(a)$ for all $a \in B$. However in many practical situations there is uncertainty involved in the decision. For example in a classic non-interactive game there can be uncertainty about
+
+- Ones preferences and consequently the utility function
+
+- The actions available
+
+- The possible states of nature
+
+- The design of experiments
+
+- The probabilities with which we assume certain priors and conditional probabilities in the model
+
+In an interactive game there can be uncertainty about
+
+- The objective parameters of the environment
+
+- Imperfect information about events that happen
+
+- Uncertain about actions of the other players are not determined
+
+- Uncertainty about the reasoning of the other players
+
+Modeling decision making under uncertainty means using probability theory and assuming some distribution of outcomes. Then the solution is to maximize the expected value of the utility. "*If the stochastic connection between actions and consequences is not given we assume that the decision maker behave as if he or she has in mind a subjective probability distribution that determines the consequence of any action.*"
+
+The decision maker is assumed to have a "state space", that is some possible states of nature and a probability over each and a function which maps how much utility each possible action would yield in the state space.
+
+These assumptions have also been criticized but nonetheless they are not discussed here.
