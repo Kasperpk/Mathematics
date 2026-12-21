@@ -1,0 +1,79 @@
+"In this part we study a model of strategic interaction known as a *strategic game* or, in terminology of Von Neumann and Morgenstein a "game in normal form" " (p. 10)
+
+The first solution that we will look at for a strategic game is the Nash equilibrium. This is a steady-state solution where each player's decisions depends on the knowledge of the equilibrium.
+
+## Strategic games
+
+"A strategic game is a model of interactive decision-making in which each decision-maker chooses his plan of action once and for all, and these choices are made simultaneously."
+
+We model it as follows
+
+- A finite set of *N* players
+
+- A nonempty set of $A_i$ actions for each player $i \in N$
+
+- For each player $i \in N$ a *preference relation* on the set of action profiles. An action profile is referred to as $a = (a_j)_{j \in N}$ as an *outcome* and denote the set $X_{j \in} N A_j$ of outcomes by $A$
+
+Where if the set $A_i$ of actions of every player $i$ is finite then the game is *finite*.
+
+This high level of abstraction allows it to be applied to a wide variety of situations. The player could be an individual or any other decision-making entity like a government, board of directors, the leadership of a revolutionary movement or even a flower or an animal.
+
+The set of available actions contains no restrictions. It could be a few elements or complicated plans that cover a variety of contingencies. However the range of application of the model is limited by the requirement that we associate with each player a preference relation. For example the preference relation may simply reflect the player's feelings about the possible outcomes or, in the case of an organism that does not act consciously, the changes of its reproductive success.
+
+The preference relation of a player $i$ in a strategic game can be represented by a **payoff function** or utility function. In strategic games we refer to them as payoffs rather than utility. It is convenient to represent the payoffs as table. For example if there are 2 players and they have two actions each then we can show the possible outcomes in a 2 by 2 grid. Shown here below we see that if player 1 takes action $T$ and player 2 takes action $L$ then the payoffs to each player is $w_1$ and $w_2$.
+
+![](images/paste-1.png)
+
+The strategic game we model here is independent of future games and thus we ignore intertemporal strategic links. However we interpret with the fact in mind that a player can think about how similar games have been played in the past, but still he or she is only interested in the instantaneous payoff from this single game.
+
+The actions are taken simultaneously that means no player is informed about the choice of any other player prior to making their own decision.
+
+## Nash equilibrium
+
+The most commonly used solution to a strategic game is the Nash equilibrium. It "captures a *steady state* of the play of a strategic game in which each player holds the correct expectation about the other players' behavior and acts rationally". To reach Nash equilibrium it must be that no player has a better action and briefly no player can profitably deviate, given the actions of the other players.
+
+We call the set-valued function $B_i$ the **best-response function** of player $i$.
+
+## Examples
+
+The classic game the "Battle of the Sexes" is one in which players wish to coordinate their behavior, but have conflicting interests. If we consider a couple that want to go to a concert of music by either Bach or Stravinsky. There are two steady states. They might both choose *Bach* or always choose *Stravinsky*.
+
+(Battle of Sexes)
+
+![](images/paste-2.png)
+
+This situation one will typically find themselves to cooperate while they might have had higher utility being by themselves. Instead if they could turn the game into a real coordination game they could increase their utility by finding a concert of which they agree to be the most desirable one.
+
+(A coordination game)
+
+![](images/paste-3.png)
+
+In this case both players have mutual interest in reaching the equilibrium, however the Nash equilibrium does not rule out the inferior equilibrium outcome (Mahler, Mahler).
+
+(The *Prisoner's Dilemma*)
+
+In this classic game two players are put into separate cells. Here if they both confess, each will be sentenced to three years of prison. If only one of them confess, he will be freed and used as witness against the other, who will receive a sentence of four years. If neither confesses, they will both be convicted of a minor offense and spend one year in prison. Choosing a convenient payoff representation is seen here below.
+
+![This is a game in which there are gains from cooperation - the best outcome for the players is that neither confess - but each player has an incentive to be a "free rider". Whatever one player does, the other prefers *Confess* to *Don't confess* so that the game has a unique Nash equilibrium (Confess, Confess).](images/paste-4.png)
+
+(Hawk-Dove)
+
+Two animals are fighting over some prey. Each can behave like a dove or like a hawk. The best outcome for each animal is that in which ti acts like a hawk while the other acts like a dove. The worst outcome is that where they both act like a hawk. Each player prefer to act hawkish if the opponent is dovish and dovish if the other player acts hawkish.
+
+![](images/paste-5.png)
+
+(Matching Pennies)
+
+Each of two people chooses either Head or Tail. If the choices differ, person 1 pays person 2 a dollar; if they are the same, person 2 pays person 1 a dollar. Each person cares only about the amount of money that he receives. Such a game, in which the interests of the players are diametrically opposed, is called "strictly competitive". The game *Matching Pennies* has no Nash equilibrium.
+
+![](images/paste-6.png)
+
+The notion of strategic games encompasses interactive games and situations which are much more complex than these described in the examples above.
+
+(Auctions)
+
+Another classic example is that of an auction. Here an object is to be assigned to a player which bids the most. Player $i$'s valuation of the object is $v_i > v_2 > v_n > 0$. The mechanism used to assign the object is a (sealed-bid) auction. The players simultaneously submit bids and the object is given to the player with the lowest index among those who submit the highest bid, in exchange for a payment. In a first price auction the payment that the winner makes is the price that he bids.
+
+## Existence of a Nash equilibrium
+
+Not every strategic game has a Nash equilibrium, as the game *Matching Pennies* shows. The conditions under which the set of Nash equilibria of a game is nonempty have been investigated extensively. We now present an existence result that is one of the simplest of the genre. T

@@ -1,3 +1,5 @@
+Disclaimer: Notes in this section are not always in quotation marks but are the authors words from the book "a course in game theory" by Osbourne and Rubinstein.
+
 > "Game theory is a bag of analytical tools designed to help us understand the phenomena that we observe when decision-makers interact."
 
 As with the decision problems in decision theory we assume that agents in interactive decision problems decide based on some exogenous objective such as utility. Decision makers that act accordingly to what brings them most utility (with the information they have) are considered to be rational. In interactive games these decision makers take into account the other decision maker's behaviors.
@@ -44,7 +46,7 @@ In the models we use and study in decision theory and game theory we assume that
 
 - A *consequence function* $g: A \rightarrow C$ that associate a consequence with each action.
 
--  A *preference relation* on the set $C$.
+- A *preference relation* on the set $C$.
 
 In this model the "*rational decision maker* chooses and action $a^*$ that is feasible (belongs to the set $B$) and optimal in the sense that $g(a^*) >g(a)$ for all $a \in B$. However in many practical situations there is uncertainty involved in the decision. For example in a classic non-interactive game there can be uncertainty about
 
@@ -73,3 +75,14 @@ Modeling decision making under uncertainty means using probability theory and as
 The decision maker is assumed to have a "state space", that is some possible states of nature and a probability over each and a function which maps how much utility each possible action would yield in the state space.
 
 These assumptions have also been criticized but nonetheless they are not discussed here.
+
+## Bounded rationality
+
+When we make models of interactive games and decision problems we might ignore the existence of ability. As an example the author's describe how chess when analyzed formally is a quite uninteresting game because there is only one optimal action and thus a game of chess because trivial once the algorithm is solved. However currently "it is impossible to do so and it may be impossible for a human to implement such a strategy. Thus while the abstract model of chess allows us to deduce a significant fact about the game, at the same time it omits the most important determinant of the outcome of an actual play of chess: the players' abilities".
+
+Part of the science of decision making and game theory have begun tackling the fascinating challenge of "asymmetries in abilities and perceptions of a situation" which is a key element particularly to the outcomes of interactive games. These are models which include "bounded rationality".
+
+\
+What is a nash equilibrium?
+
+A nash equilibrium is a steady-state solution to a interactive game where two or more players cannot gain a better payoff by deviating from the current decision they are making.

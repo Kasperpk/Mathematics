@@ -349,12 +349,12 @@ For example, for the original b point we have to solve $0.9 \times Q + 0.1 \time
 
 The results so far:
 
-| Point          | Weight on (6,1) | Weight on $Q$ | $Q$                                          |
-|----------------|-----------------|---------------|----------------------------------------------|
-| a = (3, 3)     | 0               | 1             | (3, 3)                                       |
-| b = (2.6, 2.1) | 0.1             | 0.9           | (20/9, 20/9) $\approx$ (2.22, 2.22)          |
-| c = (4, 3.5)   | 0.1             | 0.9           | (34/9, 34/9) $\approx$ (3.78, 3.78)          |
-| d = (4, 7/3)   |                 |               | to redo, see below                           |
+| Point | Weight on (6,1) | Weight on $Q$ | $Q$ |
+|--------------|--------------|--------------|------------------------------|
+| a = (3, 3) | 0 | 1 | (3, 3) |
+| b = (2.6, 2.1) | 0.1 | 0.9 | (20/9, 20/9) $\approx$ (2.22, 2.22) |
+| c = (4, 3.5) | 0.1 | 0.9 | (34/9, 34/9) $\approx$ (3.78, 3.78) |
+| d = (4, 7/3) |  |  | to redo, see below |
 
 ::: callout-warning
 ## To redo: point d
@@ -473,7 +473,7 @@ Plot each strategy as the point $\big(L(\theta_1, s),\, L(\theta_2, s)\big)$. Th
 $s$ dominates $s^*$ when it is at least as good under both states and strictly better under one, i.e. it lies weakly to the *lower-left* of $s^*$.
 
 | Strategy | Point | Status |
-|------------------|------------------|------------------------------------|
+|-------------------|-------------------|------------------------------------|
 | $s_1$ | $(1,\ 4)$ | admissible (nothing has a smaller $L(\theta_1)$) |
 | $s_6$ | $(1.1,\ 3.2)$ | admissible |
 | $s_3$ | $(1.4,\ 1.6)$ | not dominated by any *pure* strategy, but see below |
@@ -543,7 +543,7 @@ Minimax strategy: $\tfrac34 s_5 + \tfrac14 s_6$, i.e. "punish if he barely eats;
 ### Summary
 
 | Question | Answer |
-|-------------------------|-----------------------------------------------|
+|-------------------------|----------------------------------------------|
 | Pure strategies | 8, evaluated in the Part 1 table |
 | Admissible (pure) | $s_1, s_6, s_5, s_8$; $s_3$ only until mixtures are allowed |
 | Bayes strategy | $s_8$ / $s_5$ / $s_6$ / $s_1$ as $w$ crosses $8/13$, $6/7$, $8/9$ |

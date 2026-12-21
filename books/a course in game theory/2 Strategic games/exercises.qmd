@@ -1,0 +1,24 @@
+### Exercise 18.2
+
+Formulate a first price auction as a strategic game and analyze it's Nash equilibrium. In particular, show that in all equilibrium player 1 obtains the object.
+
+### Understanding the problem
+
+In this problem we are trying to formulate a interactive game of the price auction form. This interactive game form is one where a set of players values an object. The object is assigned to the player who values it the highest.
+
+Each player bid simultaneously.
+
+Formulation of the game.
+
+- Players $(N)$: The set of bidders $\{1,2,...,n\}$
+
+- Actions $(A_i)$ : Each player action is a the set of non-negative bids \$\[0, \inf\]\$
+
+- Payoff function
+
+  \
+  \$\\(u\_{i}(b)=\\begin{cases}v\_{i}-b\_{i}&\\text{if\\ }b\_{i}=\\max \_{j\\in N}b\_{j}\\text{\\ and\\ }b\_{k}\<b\_{i}\\text{\\ for\\ all\\ }k\<i\\\\ 0&\\text{otherwise}\\end{cases}\\\$
+
+Since the first price auctioning favors the low index then player 1 will always win if the bid is equal. We assume that players know their own valuation but not the other players.
+
+![](images/paste-7.png)
