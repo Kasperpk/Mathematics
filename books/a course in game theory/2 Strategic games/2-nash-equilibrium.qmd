@@ -74,6 +74,12 @@ The notion of strategic games encompasses interactive games and situations which
 
 Another classic example is that of an auction. Here an object is to be assigned to a player which bids the most. Player $i$'s valuation of the object is $v_i > v_2 > v_n > 0$. The mechanism used to assign the object is a (sealed-bid) auction. The players simultaneously submit bids and the object is given to the player with the lowest index among those who submit the highest bid, in exchange for a payment. In a first price auction the payment that the winner makes is the price that he bids.
 
+A *second price auction* the payment that the winner makes is not the bid itself, but the highest bid among those who do not win. So let's say player 1 bids 3000 and player 2 bids 2500 then the winner is player 1 who will pay 2500.
+
+(A way of attrition)
+
+Two players are involved in a dispute over an object. The value of the object to player $i$ is $v_i > 0$. Time is modeled as a continuous variable that starts at 0 and runs indefinitely. Each player chooses when to concede the object to the other player; if the first player to concede does so at time $t$, the other player obtains the object at that time. If both players concede simultaneously, the object is split equally between them, player $i$ receiving a payoff of $v_i/2$. Time is valuable: until the first concession each player loses one unit of payoff per unit of time.
+
 ## Existence of a Nash equilibrium
 
-Not every strategic game has a Nash equilibrium, as the game *Matching Pennies* shows. The conditions under which the set of Nash equilibria of a game is nonempty have been investigated extensively. We now present an existence result that is one of the simplest of the genre. T
+Not every strategic game has a Nash equilibrium, as the game *Matching Pennies* shows. The conditions under which the set of Nash equilibrium of a game is nonempty have been investigated extensively. We now present an existence result that is one of the simplest of the genre. T
