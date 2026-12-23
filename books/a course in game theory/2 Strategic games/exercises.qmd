@@ -84,25 +84,25 @@ Formulation of the game.
 
   where $j$ denotes the other player.
 
-### Nash equilibria
+In this game where the actions are an infinite space we cannot really draw a payoff matrix and easily evaluate all strategies. So to find the Nash equilibria is to instead to think and see if we can narrow it down to a few specific cases. Here we consider 4 cases to find the Nash equilibria.
 
 Let $(t_1, t_2)$ be a pair of actions. In the examples player 1 values the object at $v_1 = 10$ and player 2 at $v_2 = 12$. Every pair falls in exactly one of the five cases below.
 
-**Case 1: $t_1 = t_2$.** Player 1 gets $v_1/2 - t_1$. By conceding slightly later instead, player 1 obtains the whole object and still only pays for the time until player 2 concedes, so the payoff becomes $v_1 - t_2$. That is higher by $v_1/2 > 0$, so this is not an equilibrium.
+**Case 1:** $t_1 = t_2$. Player 1 gets $v_1/2 - t_1$. By conceding slightly later instead, player 1 obtains the whole object and still only pays for the time until player 2 concedes, so the payoff becomes $v_1 - t_2$. That is higher by $v_1/2 > 0$, so this is not an equilibrium.
 
 Example: at $(4, 4)$ the payoffs are $(10/2)-4 = 1$ and $(12/2)-4 = 2$. If player 1 concedes slightly after 4 instead, the payoff is $10-4 = 6$.
 
-**Case 2: $0 < t_1 < t_2$.** Player 1 concedes first and gets $-t_1 < 0$. By deviating to $t_1 = 0$ player 1 still concedes first but gets $0$, so this is not an equilibrium.
+**Case 2:** $0 < t_1 < t_2$. Player 1 concedes first and gets $-t_1 < 0$. By deviating to $t_1 = 0$ player 1 still concedes first but gets $0$, so this is not an equilibrium.
 
 Example: at $(3, 7)$ player 1 gets $-3$ and player 2 gets $12-3 = 9$. Conceding immediately gives player 1 a payoff of $0$ instead of $-3$.
 
-**Case 3: $0 < t_2 < t_1$.** This is case 2 with the players swapped. Player 2 gets $-t_2 < 0$ and can get $0$ by deviating to $t_2 = 0$, so this is not an equilibrium.
+**Case 3:** $0 < t_2 < t_1$. This is case 2 with the players swapped. Player 2 gets $-t_2 < 0$ and can get $0$ by deviating to $t_2 = 0$, so this is not an equilibrium.
 
 Example: at $(7, 3)$ player 2 gets $-3$ and would rather concede immediately.
 
 Cases 1 to 3 cover every pair in which nobody concedes at time 0, plus the pair $(0, 0)$. None of them is an equilibrium, so **in every Nash equilibrium one of the players concedes immediately**. The two remaining cases show which of these pairs are equilibria.
 
-**Case 4: $0 = t_1 < t_2$.** Player 1 gets $0$ and player 2 gets $v_2$.
+**Case 4:** $0 = t_1 < t_2$. Player 1 gets $0$ and player 2 gets $v_2$.
 
 - Player 1 has three kinds of deviation. Conceding at a time $t_1'$ with $0 < t_1' < t_2$ gives $-t_1' < 0$. Conceding at $t_2$ gives $v_1/2 - t_2$. Conceding after $t_2$ gives $v_1 - t_2$, which is the largest of the three. So player 1 has no profitable deviation exactly when $v_1 - t_2 \le 0$, that is $t_2 \ge v_1$. At $t_2 = v_1$ the deviation gives exactly $0$, which is not an improvement, so the inequality is weak.
 - Player 2 gets $v_2$ at any time $t_2' > 0$ and $v_2/2$ at $t_2' = 0$, so player 2 has no profitable deviation.
@@ -111,10 +111,25 @@ So this is an equilibrium if and only if $t_2 \ge v_1$.
 
 Example: at $(0, 15)$ player 1 gets $0$, and outlasting player 2 would give $10 - 15 = -5$. Player 2 gets $12$ and cannot do better.
 
-**Case 5: $0 = t_2 < t_1$.** This is case 4 with the players swapped, so it is an equilibrium if and only if $t_1 \ge v_2$.
+**Case 5:** $0 = t_2 < t_1$. This is case 4 with the players swapped, so it is an equilibrium if and only if $t_1 \ge v_2$.
 
 Hence $(t_1, t_2)$ is a Nash equilibrium if and only if either $0 = t_1 < t_2$ and $t_2 \ge v_1$, or $0 = t_2 < t_1$ and $t_1 \ge v_2$.
 
-![](images/paste-8.png)
-
 This kind of war of attrition game is seen in many practical aspects of life. For example two players a house seller and house buyer, war, business, love and anywhere in between.
+
+## Exercise 19.1 A location game
+
+A location game is a form of strategic game. In this exercise the problem statement is as follows.
+
+> \
+> Formulate this situation as a strategic game, find the set of Nash equilibria when n = 2, and show that there is no Nash equilibrium when n = 3.
+
+In this game we have the following
+
+- Players with n = 2 we have \[Player 1, Player 2\]
+
+- Actions whether to become a political candidate and if so where to position.
+
+- The payoff and preference relation for which each player prefers to be the winning candidate than to tie for first place, prefers to tie for first place than to stay out of the competition, prefers to stay out of competition than to enter and lose. So $v_w > v_t > v_o > v_l$. So one can say only if the player wins or tie for the win does it makes sense to enter as a political candidate. It's also worth noting that if the $k$ candidates tie for a win they receive a fraction of the votes $\frac 1 k$.
+
+We can reason about what will happen. Suppose a player decides to enter the competition and become a political candidate. Then if the other person does not enter, this player will win the competition while the other person loses. This is not a steady-state equilibrium because the other player could enter the competition and position themselves to receive $\frac 1 2$ of the votes and tie for a win. This would be a Nash equilibria since none of the players can profit from changing their action.
