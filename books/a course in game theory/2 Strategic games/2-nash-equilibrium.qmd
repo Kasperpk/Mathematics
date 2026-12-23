@@ -38,13 +38,13 @@ We call the set-valued function $B_i$ the **best-response function** of player $
 
 The classic game the "Battle of the Sexes" is one in which players wish to coordinate their behavior, but have conflicting interests. If we consider a couple that want to go to a concert of music by either Bach or Stravinsky. There are two steady states. They might both choose *Bach* or always choose *Stravinsky*.
 
-(Battle of Sexes)
+*(Battle of Sexes)*
 
 ![](images/paste-2.png)
 
 This situation one will typically find themselves to cooperate while they might have had higher utility being by themselves. Instead if they could turn the game into a real coordination game they could increase their utility by finding a concert of which they agree to be the most desirable one.
 
-(A coordination game)
+*(A coordination game)*
 
 ![](images/paste-3.png)
 
@@ -84,8 +84,24 @@ Two players are involved in a dispute over an object. The value of the object to
 
 Each of $n$ people chooses whether or not to become a political candidate, and if so which position to take. There is a continuum of citizens, each of whom has a favorite position; the distribution of favorite positions is given by a density function $f$ on \[0,1\] with $f(x) > 0$ for all $x \in [0,1]$. A candidate attracts the votes of those citizens whose favorite positions are closer to his position than to the position of any other candidate; if $k$ candidates choose the same position then each receives the fraction $\frac 1 k$ of the votes that the position attracts. The winner of the competition is the candidate who receives the most votes. Each person prefers the unique winning candidate than to tie for first place, prefers to tie for first place than to stay out of the competition, and prefers to stay out of the competition than to enter and lose.
 
-## Existence of a Nash equilibrium
+### Existence of a Nash equilibrium
 
 Not every strategic game has a Nash equilibrium, as the game *Matching Pennies* shows. The conditions under which the set of Nash equilibrium of a game is nonempty have been investigated extensively.
 
 The existence of a Nash equilibrium is helpful for us because it means we understand that it has a steady-state solution and we have an idea of how the game will play out. It also helps us in general understand real-world phenomenons, what the right actions might be and what will be good actions. To show that a game has a Nash equilibrium it suffices to show that there is a profile $a^*$ of actions such that $a^*_i \in B_i(a^*_i)$ for all $i \in N$.
+
+### Strictly competitive games
+
+In a strictly competitive game the players have preferences which are diametrically opposed. We can assume for convenience in this section that the names of the players are "1" and "2". (i.e. $N = \{1,2\}$.
+
+A strategic game is strictly competitive if for any $a \in A$ and $b \in A$. The two players' rankings of every possible outcome are exact mirror images. This means whenever Player 1 prefers outcome $a$ over $b$, Player 2 must prefer $b$ over $a$.
+
+It is also sometimes called a $zerosum$ because if we represent the preference relation for each player as $u_1$, $u_2$ then we have that $u_1 + u_2 = 0$. In other words we say that player $i$ *maxminimizes* if he chooses an action that is best for him on the assumption that whatever he odes, player $j$ will choose her action to hurt him as much as possible.
+
+### Bayesian games: Strategic Games with Imperfect Information
+
+We frequently wish to model situations in which some of the parties are not certain of the characteristics of some of the other parties. The model of a Bayesian game, which is closely related to that of a strategic game, is designed for this purpose.
+
+The primitives for a Bayesian game is also to have a set of $N$ players and a profile $A_i$ of sets of actions. The uncertainty about each other is modeled by introducing a set $\Omega$ of possible "states of nature" each of which is a description of all the players' relevant characteristics. It's assumed to be infinite. Each player $i$ has a *prior belief* about the state of nature given by a probability measure $p_i$ on $\Omega$. In any given play of the game some state of nature $\omega \in \Omega$ is realized.
+
+We model the players' information about the state of nature by introducing a profile of *signal functions* being the signal that player $i$ observes, before choosing his action, when the state of nature is $\omega$.

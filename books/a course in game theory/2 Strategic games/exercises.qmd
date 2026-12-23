@@ -133,3 +133,27 @@ In this game we have the following
 - The payoff and preference relation for which each player prefers to be the winning candidate than to tie for first place, prefers to tie for first place than to stay out of the competition, prefers to stay out of competition than to enter and lose. So $v_w > v_t > v_o > v_l$. So one can say only if the player wins or tie for the win does it makes sense to enter as a political candidate. It's also worth noting that if the $k$ candidates tie for a win they receive a fraction of the votes $\frac 1 k$.
 
 We can reason about what will happen. Suppose a player decides to enter the competition and become a political candidate. Then if the other person does not enter, this player will win the competition while the other person loses. This is not a steady-state equilibrium because the other player could enter the competition and position themselves to receive $\frac 1 2$ of the votes and tie for a win. This would be a Nash equilibria since none of the players can profit from changing their action.
+
+## Exercise 20.2 
+
+Show that each of the following four conditions is necessary for Kakutani's theorem.
+
+- $(i)$ $X$ is compact.
+
+- $(ii)$ $X$ is convex.
+
+- $(iii)$ $f(x)$ is convex for each $x \in X$
+
+- $(iv)$ $f$ has a closed graph.
+
+Define a preference relation over $A$ to be $quasi-concave$ on $A_i$ if for every $a^* \in A$ the set $\{a_i\ \in A_i:(a^*_{-i}, a_i) > a^*\}$.
+
+### Understanding the problem
+
+This problems comes in continuation of the Lemma 20.1 (Kakutani’s fixed point theorem) on page 20.
+
+It says Let $X$ be a compact convex subset of $R^n$ and let $f:X → X$ be a set-valued function for which
+• for all x ∈ X the set $f(x)$ is nonempty and convex
+• the graph of $f$ is closed (i.e. for all sequences ${x_n}$ and ${y_n}$ such
+that $y_n ∈ f(x_n)$ for all $n$, $x_n → x$, and $y_n → y$, we have $y ∈ f(x))$.
+Then there exists $x∗ ∈ X$ such that $x∗ ∈ f(x∗)$.
