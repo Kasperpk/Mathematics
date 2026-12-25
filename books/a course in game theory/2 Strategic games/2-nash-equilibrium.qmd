@@ -102,6 +102,67 @@ It is also sometimes called a $zerosum$ because if we represent the preference r
 
 We frequently wish to model situations in which some of the parties are not certain of the characteristics of some of the other parties. The model of a Bayesian game, which is closely related to that of a strategic game, is designed for this purpose.
 
-The primitives for a Bayesian game is also to have a set of $N$ players and a profile $A_i$ of sets of actions. The uncertainty about each other is modeled by introducing a set $\Omega$ of possible "states of nature" each of which is a description of all the players' relevant characteristics. It's assumed to be infinite. Each player $i$ has a *prior belief* about the state of nature given by a probability measure $p_i$ on $\Omega$. In any given play of the game some state of nature $\omega \in \Omega$ is realized.
+The primitives for a Bayesian game is also to have a set of $N$ players and a profile $A_i$ of sets of actions. The uncertainty about each other is modeled by introducing a set $\Omega$ of possible "states of nature" each of which is a description of all the players' relevant characteristics. It's assumed to be finite. Each player $i$ has a *prior belief* about the state of nature given by a probability measure $p_i$ on $\Omega$. In any given play of the game some state of nature $\omega \in \Omega$ is realized. We model the players’ information about the state of nature by introducing a profile $(τ_i)$ of signal functions, $τ_i(ω)$ being the signal that player $i$ observes, before choosing his action, when the state of nature is $ω$. Let $T_i$ be the set of all possible values of $\tau_i$, we refer to $T_i$ as the set of *types* of player *i*. We assume that $p_i(\tau_i^{-1}(t_i)) > 0$ for all $t_i \in T_i$. IF player $i$ receives the signal $t_i \in T_i$ then he deduces that the state is in the set $\tau_i^{-1}(t_i)$; his *posterior belief* about the state that has been realized assigns to each state $\omega \in \Omega$ the probability $p_i(\omega)/p_i(\tau_i^{-1}(t_i))$ if $\omega \in \tau_i^{-1}(t_i)$ and the probability zero otherwise (i.e. the probability of $\omega$ conditional on $\tau_i^{-1}(t_i))$. As an example, if $\tau_i(\omega) = \omega$ for all $\omega \in \Omega$ then player $i$ has full information about the state of nature. Alternatively, if $\Omega = X_{i \in N}T_i$ and for each player $i$ the probability measure $p_i$ is a product measure on $\Omega$ and $\tau_i(\omega) = \omega_i$ then the players' signal are independent and player $i$ does not learn from his signal anything about the other players' information.
 
-We model the players' information about the state of nature by introducing a profile of *signal functions* being the signal that player $i$ observes, before choosing his action, when the state of nature is $\omega$.
+#### Worked examples: signals and posterior beliefs
+
+To make the paragraph above concrete, look at one player only. No actions and no payoffs yet, just what he knows.
+
+There are three states, $\Omega = \{a, b, c\}$, and player 1 has the prior
+
+$$p_1(a) = \tfrac12, \qquad p_1(b) = \tfrac13, \qquad p_1(c) = \tfrac16.$$
+
+Two symbols that are easy to mix up:
+
+- $\tau_1$ is a *function*. A state goes in, a signal comes out.
+- $T_1$ is a *set*: all the signals player 1 could ever see. A single signal is written $t_1$.
+
+Because $\tau_1$ is a function, each state gives exactly one signal, for sure. So the signal function already tells us the chance of each signal in each state: it is either 1 or 0.
+
+**Example 1: partial information.** Let $\tau_1(a) = x$ and $\tau_1(b) = \tau_1(c) = y$, so $T_1 = \{x, y\}$.
+
+| state | signal player 1 sees |
+|-------|----------------------|
+| $a$   | $x$                  |
+| $b$   | $y$                  |
+| $c$   | $y$                  |
+
+Suppose player 1 sees $y$. Reading the table backwards, the states that give $y$ are $b$ and $c$. That set is what the book calls $\tau_1^{-1}(y)$:
+
+$$\tau_1^{-1}(y) = \{b, c\}.$$
+
+Careful with the direction: "if the state is $c$ he sees $y$" is true, but "if he sees $y$ the state is $c$" is not, because $b$ gives $y$ too.
+
+The posterior is the prior of the state divided by the prior of all states that give the same signal:
+
+$$
+\frac{p_1(b)}{p_1(\{b,c\})} = \frac{1/3}{1/3 + 1/6} = \frac23,
+\qquad
+\frac{p_1(c)}{p_1(\{b,c\})} = \frac{1/6}{1/3 + 1/6} = \frac13,
+$$
+
+and state $a$ gets probability $0$, because $a$ never gives the signal $y$. So the posterior is $(0, \tfrac23, \tfrac13)$.
+
+This is exactly the book's formula $p_i(\omega)/p_i(\tau_i^{-1}(t_i))$. It also shows why the book assumes $p_i(\tau_i^{-1}(t_i)) > 0$: that is the number we divide by.
+
+With the prior $(\tfrac12, \tfrac14, \tfrac14)$ instead, the same steps give $(0, \tfrac12, \tfrac12)$. Here $b$ and $c$ come out equal only because their priors are equal. The signal rules states out; the prior decides how the remaining states share the probability.
+
+**Example 2: full information.** Let $\tau_1(\omega) = \omega$ for all $\omega \in \Omega$. The left side is the signal, the right side is the state, so the signal *is* the state.
+
+| state | signal player 1 sees |
+|-------|----------------------|
+| $a$   | $a$                  |
+| $b$   | $b$                  |
+| $c$   | $c$                  |
+
+If the state is $b$, he sees $b$, and only $b$ gives that signal, so $\tau_1^{-1}(b) = \{b\}$ and
+
+$$\frac{p_1(b)}{p_1(\{b\})} = \frac{1/3}{1/3} = 1.$$
+
+The posterior is $(0, 1, 0)$. The prior cancels: whatever he believed before, the signal tells him everything.
+
+**Example 3: no information (still to do).** Write down a signal function $\tau_1$ on the same three states that tells player 1 nothing at all. What is the posterior after he sees his signal?
+
+As in a strategic game, each player cares about the action profile; in addition he may care about the state of nature. Now, even if he knows the action taken by every other player in every state of nature, a player may be uncertain about the pair (*a*, $\omega$) that will be realized given any action that he takes, since he has imperfect information about the state of nature. Therefore we include in the model a profile of preference relations over *lotteries* on $A \times \Omega$ (where, as before, $A = x_{j \in N}A_j$. To summarize, we make the following definition.
+
+![](images/paste-9.png)
