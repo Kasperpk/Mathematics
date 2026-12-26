@@ -230,7 +230,7 @@ Having worked through all three examples it is worth pausing to observe what the
 Table 16. Summary comparison of the three ingestion methods
 
 | Method | Require credentials | Data freshness | Best suited for |
-|----------------|----------------|----------------|-----------------------|
+|-----------------|-----------------|-----------------|----------------------|
 | Database connector | Yes (usually) | Live or near-live | Transactional & operational data |
 | REST API | Often (key or token) | Live | External & operational data |
 | Flat file (CSV/Excel) | No | Point-in-time snapshop | Reference, enrichment, ad-hoc data |
