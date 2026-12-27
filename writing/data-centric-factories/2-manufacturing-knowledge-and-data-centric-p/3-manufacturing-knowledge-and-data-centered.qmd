@@ -23,7 +23,7 @@ The code below creates a local SQLite database, defines two tables with a relati
 
 code example 2.1: creating a local SQLite database with company and dividend tables
 
-```         
+``` python
 import sqlite3
 import pandas as pd
 
@@ -94,7 +94,7 @@ With the database in place we can now connect to it and extract data using a SQL
 
 code example 2.2: connecting to the database and extracting data into a pandas DataFrame
 
-```         
+``` python
 # The connection string for SQLite is simply the path to the .db file
 # For other databases this would look like:
 #   PostgreSQL:  'postgresql://user:password@host:5432/dbname'
@@ -123,7 +123,7 @@ print(df)
 
 output: resulting DataFrame printed to console
 
-```         
+``` python
      pay_date  cash_amount currency ticker           company_name      sector
 0  2025-04-07         0.81      USD    MRK      Merck & Co., Inc.  Healthcare
 1  2025-03-13         0.83      USD   MSFT  Microsoft Corporation  Technology
@@ -137,86 +137,59 @@ The output of the resulting query is the very first look into what we inserted i
 
 ### Ingesting data with a REST API
 
-Instead of inserting data into a self-created database we could instead go and search for a existing provider of this information. In some cases we will find an existing provider while in other cases we have to generate our own data. Following the idea of investing and dividends a search on the internet might lead you to a website like *massive.com* which provide a free API-key and endpoints that for example allows one to fetch the historical dividend for publicly traded companies in the US. For this project we will use this data source and find the data for a couple of public companies in the US.
+Instead of inserting data into a self-created database we could instead go and search for a existing provider of this information. In some cases we will find an existing provider while in other cases we have to generate our own data. As discussed earlier, a great deal of data today is made available through APIs. Rather than giving you direct access to a database, the provider exposes one or more **endpoints** — specific URLs you can call to request particular data objects. The response typically comes back as a **JSON** object, which is a structured text format that Python can easily parse. To keep this example fully reproducible we will use Massive, which provides a free API-key that requires no registration and allows one to fetch the dividend pay outs for publicly traded companies in the US. Despite being free it is a well-designed API with a clear endpoint structure and is used in real production applications.
 
-As discussed earlier, a great deal of data today is made available through APIs. Rather than giving you direct access to a database, the provider exposes one or more **endpoints** — specific URLs you can call to request particular data objects. The response typically comes back as a **JSON** object, which is a structured text format that Python can easily parse. To keep this example fully reproducible we will use Massive, which provides a free API-key that requires no registration. Despite being free it is a well-designed API with a clear endpoint structure and is used in real production applications.
+Say we are following the companies Johnson & Johnson, Merck & Co and Microsoft Corporation. Then by knowing the tickers we can make a list of tickers and loop over them as each call the the API needs the ticker code and is otherwise similar. The data is then appended to a dividends list so that each ticker is stored in the same list.
 
-Say we are following the companies Johnson & Johnson, Merck & Co and Microsoft Corporation.
-
-We will request historical daily temperature data for a city — a type of time-series that is structurally very similar to financial or operational data you might encounter in an organizational context.
-
-code example 2.3: installing the requests library and calling the Open-Meteo API
-
-```         
-# requests is not in the standard library — install once with:
-pip install requests pandas
-import requests
+```{python}
 import pandas as pd
-import json
-# Build the request URL
-# The base URL identifies the API, the path identifies the endpoint,
-# and the query string carries our parameters
+import requests
 
-base_url = 'https://archive-api.open-meteo.com/v1/archive'
-params = {'latitude': 52.52, 
-          'longitude': 13.41, 
-          'start_date': '2024-01-01',
-          'end_date':   '2024-03-31',
-          'daily': 'temperature_2m_max,temperature_2m_min',    
-          'timezone': 'Europe/Berlin'}
+tickers = ['MRK', 'JNJ', 'MSFT']
 
-# Send the HTTP GET request
+dividends = []
 
-response = requests.get(base_url, params=params)
+for ticker in tickers:
+    url = f"https://api.massive.com/stocks/v1/dividends?ticker={ticker}&limit=100&sort=ticker.asc&apiKey={api_key}"
+    response = requests.get(url=url)
+    data = response.json()['results']
+    dividends.append(data)
 
-# Inspect the status code before proceeding
-# 200 means the request was accepted and data was returned
 
-print('Status code:', response.status_code)
+for ticker in dividends:
+    for row in ticker:
+        ticker = row['ticker']
+        pay_date = row['pay_date']
+        cash_amount = row['cash_amount']
+        currency = row['currency']
 
-# Parse the response body as JSON
+        cursor.execute(
+        'INSERT INTO dividends (ticker, pay_date, cash_amount, currency) VALUES (?,?,?,?)',
+        (ticker, pay_date, cash_amount, currency))
 
-json_data = response.json()
+        conn.commit()
+
+conn.close()
 ```
 
-code example 2.4: transforming the JSON response into a structured DataFrame
+After the extract part of the little program here has run we can run the ingestion part. There are many ways to go from here. A reasonable option is to persist the data in a database or our self-hosted data warehouse that we created earlier. In this example we just insert each dividend record into the dividend table we created. By persisting the data we have access to it again tomorrow or later even after we close the program or the computer. Typically ingestion is not a one-off job but something that happens reoccuringly. New data is generated in the source system as a result of real-world events, the same way that a factory needs new material inputs every minute, hour or day. As developers we have to make some choices at this early stage. Typical choices are whether to ingest data in incremential fashion and at what rate. Typically new data may be ingested once a day in batches and either adds to the existing by using a incremental ingestion pattern or reloading full data amount and often overwriting the existing. This depends on many factors. The data freshness is both a matter of what is technologically and financially possible but also whether the use-cases benefit from having data updated in frequent intervals as opposed to more classic batch loading.
 
-```         
-# The JSON response has a nested structure.
-# We navigate to the 'daily' key which contains our time-series data.
+The difference between the ingestion i am making here and enterprise setups is a few. First most of the time the data that organizations are accessing require authentication. That means there has to be some type of credentials provided which is more than just a free api key. Common authentication types are client credentials or OAuth where a token needs to be generated first. The token is then often added to the header of the *HTTP* request however it typically differs across APIs. In this example we also only extract a few selected tickers and these are defined in a simple python list. In the real world this would probably be a much larger set of data and the definition of how to extract each might be defined in a different structure rather than a simple list.
 
-daily = json_data['daily']
-df = pd.DataFrame({'date': daily['time'], 
-                   'temp_max': daily['temperature_2m_max'],   
-                   'temp_min': daily['temperature_2m_min'],})
-df['date'] = pd.to_datetime(df['date'])
-print(df.head())
-```
+When working with large volumes of API data, production pipelines have to handle a wide range of APIs which have their own specifics such as ways of paginating authenticating and so on.
 
-output: first five rows of the resulting DataFrame
+### Working with flat files
 
-```         
-        date  temp_max  temp_min
-0 2024-01-01       7.3       3.4
-1 2024-01-02       7.2       2.5
-2 2024-01-03      10.6       7.2
-3 2024-01-04       7.2      -2.2
-4 2024-01-05       0.9      -0.7
-```
-
-**What changes in production**\
-Most organizational APIs require authentication. The most common mechanisms are an API key (passed as a query parameter or in a request header) or an OAuth 2.0 bearer token. In either case you would add it to the params dictionary or to a headers dictionary passed to requests.get(). The rest of the code is unchanged. When working with large volumes of API data, production pipelines typically loop through paginated responses, writing each page to storage before requesting the next. Pagination details vary by provider but the pattern — request, parse, store, advance — is consistent.
-
-### Ingesting data from flat files
-
-Not all data arrives through a live connection. A significant and often underestimated share of organizational data exists in flat files: CSVs emailed between departments, Excel workbooks maintained by individual analysts, extracts downloaded from systems that offer no API. Dismissing this as informal or low quality misses the point — in many organizations flat files carry security mappings, reference data, or enrichment tables that simply do not exist anywhere else. In this example we continue from where we left off in example one. We will export our extracted data to a CSV file — simulating a scenario where an analyst has taken a database extract and passed it on — and then re-ingest that file into a new DataFrame, as would happen if a downstream team received it.
-
-Code example 2.5: exporting a DataFrame to CSV and reading it back
+A significant and often underestimated share of organizational data exists in flat files: CSVs emailed between departments, Excel workbooks maintained by individual analysts, extracts downloaded from systems that offer no API. Dismissing this as informal or low quality misses the point. In many organizations flat files carry security mappings, reference data, or enrichment tables that simply do not exist anywhere else. There are many ways of working with flat files. Traditional data warehouse solutions offer ingestion through importing flat files. The same is true for the newer data platform solutions. Programming languages like Python also easily supports working with flat files. For example there are libraries that can convert dataframes into excel files and libraries that can read excel files as dataframes..
 
 **Code example 2.6: reading an Excel file — the pattern is nearly identical**
 
-```         
-# pip install openpyxl  (required for .xlsx support)<br><br>import pandas as pd<br><br># Writing to Excel<br><br>df.to_excel('dividend_extract.xlsx', index=False, sheet_name='Dividends')<br><br># Reading from Excel — note the sheet_name parameter<br><br>df_excel = pd.read_excel('dividend_extract.xlsx', sheet_name='Dividends')<br><br>print(df_excel.head())
+``` python
+# pip install openpyxl 
+
+df.to_excel('dividend_extract.xlsx', index=False, sheet_name='Dividends')
+df_excel = pd.read_excel('dividend_extract.xlsx', sheet_name='Dividends')
+print(df_excel.head())
 ```
 
 **What changes in production**\
@@ -231,14 +204,14 @@ Having worked through all three examples it is worth pausing to observe what the
 Table 16. Summary comparison of the three ingestion methods
 
 | Method | Require credentials | Data freshness | Best suited for |
-|------------------|------------------|------------------|--------------------|
+|------------------|------------------|------------------|-------------------|
 | Database connector | Yes (usually) | Live or near-live | Transactional & operational data |
-| REST API | Often (key or token) | Live | External & operational data |
-| Flat file (CSV/Excel) | No | Point-in-time snapshop | Reference, enrichment, ad-hoc data |
+| REST API | Often (key or token) | Live | Transactional & operational data |
+| Flat file (CSV/Excel) | No | Point-in-time snapshot | Reference, enrichment, ad-hoc data, small data volumes |
 
 #### Data transformation
 
-We have now seen three ways of collecting data and like technologies for ingestion and storage there exists a broad range of data transformation options. Current options include utilizing programmatic capabilities of high-level programming languages like Python or Java. Another classic tool which many people are comfortable using is SQL, a dedicated language to write expressions that transform data. Knowledge factories embed these tools into them for example including interactive developer environment that supports all of the above languages. There also exists many low-code options such as the very accessible options from Microsoft PowerQuery tool in Excel and Power BI. The choice of transformation tool again comes down to picking the most appropriate tool for the job. A low-code solution like PowerQuery generally lacks the ability to version control and productionalize which means it's difficult to maintain and collaborate on. Most enterprises uses a blend of tools. They make the most of their transformations using professional tools that support multi developer environments, version control enabling seamless deployment of code and other artifacts across environments. For some smaller use cases they may use the low-code options for example to ingest local files that closes some gaps in the data that resides in the systems that make up the IT-infrastructure. To make data fit for purpose and puzzling together dimensional models typically require some transformations that implement business logic. I will show a few common operations as i go through some worked examples here.
+We have now seen three ways of completing the first implementation phase of building a data product. We ingested data into a self-hosted SQL lite database with manual inserts, programming and API. We also covered a small note on working with flat files which is another option when building a data product. The ingested data is currently in a raw format. Typically we benefit from working and shaping the data in some way. The transformations might happen directly in the source or at the first step where the extraction is done however most often we are applying transformation along the way after the data has been sourced. As developers of data products we have many tools at our disposal. High-level programming languages like Python or Java contain loads of tools that Another classic tool which many people are comfortable using is SQL, a dedicated language to write expressions that transform data. Knowledge factories embed these tools into them for example including interactive developer environment that supports all of the above languages. There also exists many low-code options such as the very accessible options from Microsoft PowerQuery tool in Excel and Power BI. The choice of transformation tool again comes down to picking the most appropriate tool for the job. A low-code solution like PowerQuery generally lacks the ability to version control and productionalize which means it's difficult to maintain and collaborate on. Most enterprises uses a blend of tools. They make the most of their transformations using professional tools that support multi developer environments, version control enabling seamless deployment of code and other artifacts across environments. For some smaller use cases they may use the low-code options for example to ingest local files that closes some gaps in the data that resides in the systems that make up the IT-infrastructure. To make data fit for purpose and puzzling together dimensional models typically require some transformations that implement business logic. I will show a few common operations as i go through some worked examples here.
 
 Let's return to the example of the financial data that has been ingested and continue with the raw data coming from the API. When you look at the raw data ingested it may for the trained eye allow you to catch the information, but for the most part it will be much better to have a table structure such as that in table 14. To solve this we need to transform the data. The important information to extract is the pay date and cash amount. To transform the raw data, we may inspect it a little further such as running the type() command on the JSON object. This command reveals that the data structure is a dictionary or json object a complex data structure which often is the output of an API call.\
 code example 1.3: showing the type of the JSON data output
@@ -316,6 +289,21 @@ dividend_table
 7   2023-07-10  0.73
 8   2023-04-10  0.73
 9   2023-01-09  0.73
+```
+
+Next a dataframe is created which is build by iterating over the list of dividend extracts for each ticker that is covered. Then we transform the "pay_date" column to a date time and make a object which is grouped by each year and ticker where we sum the adjusted cash amount.
+
+```{python}
+df = pd.DataFrame([row for rows in dividends for row in rows])
+df['pay_date'] = pd.to_datetime(df['pay_date'])
+
+annual = (df.assign(year=df['pay_date'].dt.year)
+          .groupby(['ticker', 'year'])['split_adjusted_cash_amount'].sum()
+          .unstack('ticker')
+          )
+
+annual.plot(kind='bar', subplots=True, layout=(1,3), sharey=False, legend=False, figsize=(12,3))
+
 ```
 
 #### Core data transformations
