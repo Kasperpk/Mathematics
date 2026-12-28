@@ -238,100 +238,57 @@ Table 16. Summary comparison of the three ingestion methods
 
 #### Data transformation
 
-We have now seen three ways of completing the first implementation phase of building a data product. We ingested data into a self-hosted SQL lite database with manual inserts, programming and API. We also covered a small note on working with flat files which is another option when building a data product. The ingested data is currently in a raw format. Typically we benefit from working and shaping the data in some way. The transformations might happen directly in the source or at the first step where the extraction is done however most often we are applying transformation along the way after the data has been sourced. As developers of data products we have many tools at our disposal. High-level programming languages like Python or Java contain loads of tools that can transform data. The most classic tool is SQL. SQL is in some sense the language of data. Enterprise solutions embed these tools such as including interactive developer environment that supports all of the above languages. For those users who are not used to or keen on learning how to program there also exists many low-code options. For example the very accessible options from Microsoft PowerQuery tool in Excel and Power BI. The choice of transformation tool again comes down to picking the most appropriate tool for the job. A low-code solution like PowerQuery generally lacks the ability to version control and productionalize which means it's difficult to maintain and collaborate on. Most enterprises uses a blend of tools. They make the most of their transformations using professional tools that support multi developer environments, version control enabling seamless deployment of code and other artifacts across environments. For some smaller use cases they may use the low-code options for example to ingest local files that closes some gaps in the data that resides in the systems that make up the IT-infrastructure. To make data fit for purpose and puzzling together dimensional models typically require some transformations that implement business logic. I will show a few common operations as i go through some worked examples here.
+We have now seen three ways of completing the first implementation phase of building a data product. We ingested data into a self-hosted SQL lite database with manual inserts, programming and API. We also covered a small note on working with flat files which is another option when building a data product. The ingested data is currently in a raw format. Typically we benefit from working and shaping the data in some way. The transformations might happen directly in the source or at the first step where the extraction is done however most often we are applying transformation along the way after the data has been sourced. In this example it was decided to divide the processing into a raw and product step and therefore we begin by creating two tables in the data warehouse. Now in order to work more with the data the program `DBeaver` to work with the data. DBeaver is a software that is a UI on top of a database and it allows one inspect the data and engage with the database in a more user friendly way. We could have continued to use the same Pythonic way of working with the data warehouse but from here we will write commands in DBeaver. First we create two tables holding the product ready data. The companies table will be no different than the companies table. The dividend table will trim the raw data size by selecting only a subset of the columns from the raw table.
 
-Let's return to the example of the financial data that has been ingested and continue with the raw data coming from the API. When you look at the raw data ingested it may for the trained eye allow you to catch the information, but for the most part it will be much better to have a table structure such as that in table 14. To solve this we need to transform the data. The important information to extract is the pay date and cash amount. To transform the raw data, we may inspect it a little further such as running the type() command on the JSON object. This command reveals that the data structure is a dictionary or json object a complex data structure which often is the output of an API call.\
-code example 1.3: showing the type of the JSON data output
-
-```         
-type(json_data)
-dict
+```{sql}
+CREATE TABLE IF NOT EXISTS product_companies (
+	ticker TEXT NOT NULL,
+	name TEXT NOT NULL,
+	sector TEXT NOT NULL
+)
 ```
 
-Listing 3.2 Python code to show the data type of the json_data object
-
-Dictionaries are storing data in key-value pairs and in this case the data is nested through multiple levels. That it's nested can be seen that the first key 'result' contains a list data structure and inside that list the information about each dividend payment is held as a dictionary. To access for example the most recent dividend payment one can write the code shown in code example 1.4
-
-code example 1.4: Python code to access the latest dividend amount from the json data structure
-
-```         
-json_data['results'][0]['cash_amount'] # returns the latest dividend cash amount
-0.81
+```{sql}
+CREATE TABLE IF NOT EXISTS product_dividends (
+	ticker TEXT NOT NULL,
+	pay_date DATE NOT NULL,
+	split_adjusted_cash_amount REAL, 
+	currency TEXT,
+	distribution_type TEXT
+)
 ```
 
-We’re going to need to loop through each of the list items in the result key and extract the keys “cash_amount” and “pay_date”. First I store the list of dividend recordings in a new variable dividend_list. Then I create an empty dictionary that will hold the pairs of dates and cash amounts. Finally a loop over the dividend list is initiated and the keys are used to extract the right values of the individual dividends. 
+With the two product tables in place we can load them from the raw layer. The companies need no reshaping, so this load is a straight copy. The table is emptied first, which means the load can be run again without the same companies ending up in the table twice.
 
-code example 1.5: Python code to extract the history of dividends and store it in a dictionary data structure
+```{sql}
+DELETE FROM product_companies;
 
-```         
-# list of dividends
-dividend_list = json_data['results']
-
-# data structure to store dividend payments and key-value pairs {'PayDate': {cash_amount}}
-
-dividends = {}
-
-for dividend in dividend_list:
-  pay_date = dividend['pay_date']
-  cash_amount = dividend['cash_amount']
-  dividends[pay_date] = cash_amount
+INSERT INTO product_companies (ticker, name, sector)
+SELECT
+	ticker,
+	name,
+	sector
+FROM raw_companies;
 ```
 
-The data stored in the dividends dictionary after end runtime is shown in code example 1.6.
+The dividends need a few more considerations. First we decided to look back in history only to 2020 and so there is not reason to bring the entire history into the next layer.
 
-code example 1.6: Output from displaying the dividend_list dictionary
+```{sql}
+DELETE FROM product_dividends;
 
-```         
-{'2025-04-07': 0.81,
- '2025-01-08': 0.81,
- '2024-10-07': 0.77,
- '2024-07-08': 0.77,
- '2024-04-05': 0.77,
- '2024-01-08': 0.77,
- '2023-10-06': 0.73,
- '2023-07-10': 0.73,
- '2023-04-10': 0.73,
- '2023-01-09': 0.73}
-```
-
-That is what we want. Now the thing is just to turn this into a tabular format with the headers: pay date and cash amount. The library pandas can help one transform dictionaries into a dataframes, a temporary table. In order to obtain the desired result I use the *from_dict()* function and add an index column such that the pay date and cash amount columns can be created. Finally the result is printed out and is shown in code example 1.7. It has the desired table format we can begin to analyze. This table shows a descending order of dividend payments and from that we can see that dividends have been paid out in regular quarterly intervals with increases both from 2023 to 2024 and from 2024 to 2025. 
-
-code example 1.7: Dictionary output to dataframe using python and the pandas library
-
-```         
-dividend_table = pd.DataFrame.from_dict(dividends, orient='index')
-dividend_table = dividend_table.reset_index()
-dividend_table = dividend_table.rename(columns={0: 'Cash Amount'})
-dividend_table = dividend_table.rename(columns={'index': 'Pay date'})
-
-dividend_table
-    Pay date    Cash Amount
-0   2025-04-07  0.81
-1   2025-01-08  0.81
-2   2024-10-07  0.77
-3   2024-07-08  0.77
-4   2024-04-05  0.77
-5   2024-01-08  0.77
-6   2023-10-06  0.73
-7   2023-07-10  0.73
-8   2023-04-10  0.73
-9   2023-01-09  0.73
-```
-
-Next a dataframe is created which is build by iterating over the list of dividend extracts for each ticker that is covered. Then we transform the "pay_date" column to a date time and make a object which is grouped by each year and ticker where we sum the adjusted cash amount.
-
-```{python}
-df = pd.DataFrame([row for rows in dividends for row in rows])
-df['pay_date'] = pd.to_datetime(df['pay_date'])
-
-annual = (df.assign(year=df['pay_date'].dt.year)
-          .groupby(['ticker', 'year'])['split_adjusted_cash_amount'].sum()
-          .unstack('ticker')
-          )
-
-annual.plot(kind='bar', subplots=True, layout=(1,3), sharey=False, legend=False, figsize=(12,3))
+INSERT INTO product_dividends (ticker, pay_date, split_adjusted_cash_amount, currency, distribution_type)
+SELECT
+	ticker,
+	pay_date,
+	split_adjusted_cash_amount,
+	currency,
+	distribution_type
+FROM raw_dividends
+WHERE pay_date > '2020-01-01'
 
 ```
+
+There could be many other steps of transformations and typically there is. It could be casting data, adding new columns and so on. As developers we have a broad range of tools available for this work. The classic tool is to use SQL which in some sense is the language of data. High-level programming languages like Python also contain loads of tools that can transform data. Enterprise solutions embed these tools such as including interactive developer environment that supports these languages. For those users who are not used to or keen on learning how to program there also exists many low-code options. For example the very accessible options from Microsoft PowerQuery tool in Excel and Power BI. The choice of transformation tool again comes down to picking the most appropriate tool for the job. A low-code solution like PowerQuery generally lacks professional version control and deployment which means it's difficult to maintain and collaborate on. Most enterprises uses a blend of tools. They make the most of their transformations using professional tools that support multi developer environments, version control enabling seamless deployment of code and other artifacts across environments. For some smaller use cases they may use the low-code options for example to ingest local files that closes some gaps in the data that resides in the systems that make up the IT-infrastructure.
 
 #### Core data transformations
 
@@ -404,31 +361,39 @@ From a data engineering perspective, the emphasis at this stage is on accessibil
 - Tables or views follow naming and modeling conventions (e.g., star schema),
 - Security and privacy rules are enforced 
 
-What may we imagine doing with our financial data of historical dividend payments? We may consider plotting it visually, something that often is very generous to the human eye. The following code example 1.12 produces a plot using python code and two excellent libraries matplotlib and seaborn. Figure 3.2 shows the subsequent plot.
+What may we imagine doing with our financial data of historical dividend payments? A starting point may be interactive querying on the data as we now can ask questions directly using SQL. For example we could ask the question how much dividend did MRK pay out in 2025? Such a question can be written as a SQL query in DBeaver and we get the answer promptly.
 
-code example 1.12: Python code to plot dividend history data
-
-```         
-from matplotlib import pyplot as plt
-import seaborn as sns
-def _plot_series(series, series_name, series_index=0):
-  palette = list(sns.palettes.mpl_palette('Dark2'))
-  xs = series['Pay date']
-  ys = series['Cash Amount']
-  
-  plt.plot(xs, ys, label=series_name, color=palette[series_index % len(palette)])
-
-fig, ax = plt.subplots(figsize=(10, 5.2), layout='constrained')
-df_sorted = dividend_table.sort_values('Pay date', ascending=True)
-_plot_series(df_sorted, '')
-sns.despine(fig=fig, ax=ax)
-plt.xlabel('Pay date')
-_ = plt.ylabel('Cash Amount')
+``` sql
+SELECT SUM(split_adjusted_cash_amount) AS total_cash_dividend
+FROM product_dividends
+WHERE ticker = 'MRK'
+  AND pay_date >= '2025-01-01'
+  AND pay_date <  '2026-01-01'
 ```
 
-![](images/plot-of-dividend-history-using-python.png) Figure 3.2 plot of dividend history data made using python
+![](images/paste-3.png)
 
-To increase the information value one may combine this with other types of financial information and extract it to a spreadsheet or the like to create other types of graphics and visuals. In recent years, the idea of data activation has emerged, particularly within reverse ETL workflows. Here, curated data is not only analyzed but also sent back into operational systems (like CRMs or marketing platforms) to directly influence business processes in real time. This closes the loop between insight and action, turning data into a truly operational asset.
+We could also sit with the question such what did each company pay out in total in 2025. The answer for that also comes out promptly with a SQL query.
+
+``` sql
+SELECT ticker, SUM(split_adjusted_cash_amount) AS total_cash_dividend
+FROM product_dividends
+WHERE pay_date >= '2025-01-01'
+AND pay_date < '2026-01-01'
+GROUP BY ticker
+```
+
+![](images/paste-5.png)
+
+Now what might be even more sophisticated and generous to the human eye are visualizations. There are many types of software programs which allows one to visualize data. A classic example is Power BI. I connected my SQLite data warehouse to Power BI by downloading a OBCD driver for SQLite. This allows me to open the data warehouse through Power BI, accessing my data and creating visualizations on it. The first visualization i wanted to make creates an overview of the cash amounts paid out each year since 2021. What we can see is that each company have typically raised the cash amount each year and Microsoft overtook MRK in 2025. We can also see that Johnson & Johson have been paying out a larger cash amount per share in the whole period rising from around 1 USD to 1.3 in 2026.
+
+![](images/paste-6.png)
+
+There are many other questions and information we might try to get insights into from visualizations. For example a simple pivot table that summarizes across years and company to show the total amount of dividend paid might be of interest.
+
+![](images/paste-7.png)
+
+In order to increase the information value way have to think of ways to enrich our analysis and this might mean integrating the data with other types of financial information or create other types of graphics and visuals. In recent years, the idea of data activation has emerged, particularly within reverse ETL workflows. Here, curated data is not only analyzed but also sent back into operational systems (like CRMs or marketing platforms) to directly influence business processes in real time. This closes the loop between insight and action, turning data into a truly operational asset.
 
 ### More data on the menu
 
