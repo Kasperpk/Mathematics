@@ -1,0 +1,20 @@
+---
+title: "The structure of trust building"
+subtitle: "Notes on Maister, Green and Galford, *The Trusted Advisor*"
+number-sections: false
+review: []
+---
+
+Building trust is a core thing for me. The last chapter introduced trust and how trust-based relationships can be built and the immense benefits of them. Now that we have gone through the core of being a trusted advisor. That is to work on trust, giving advice and building relationships. We will now look into the first skill of trust and the process of building that more in-depth.
+
+In this part we look closer into trust building starting with the **trust equation**.
+
+## The trust equation
+
+In this chapter, we offer a model - expressed in the familiar form of an equation. It shows how trust is built of different elements. There are many dimensions to trust.
+
+The trust building equation helps understand different components or elements of building trust. It's a way of describing it mathematically.
+$$
+Trust = \frac {Credibility + Reliability + Intimacy} {Self-orientation}
+$$
+Trust is about *integrity* and being whole and undivided. Similar on the inside as outside. Congruent with the things i say, feel and do and my inner values.

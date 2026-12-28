@@ -1,0 +1,84 @@
+---
+title: "Framing the issue"
+subtitle: "Notes on Maister, Green and Galford, *The Trusted Advisor*"
+number-sections: false
+review: []
+---
+
+"Framing is the act of crystallizing and encapsulating the client's complex issues (and emotions) into a problem definition that, in an objective manner, provides both insight and a fresh way of thinking about the problem."
+
+In general we tend to spend way to little time on understanding a problem and defining a good problem statement. Framing is usually the most difficult part but also the most rewarding. It means we solve the right problems and we find intelligent and creative solutions to them.
+
+"Framing involves identifying (and enunciating) the essence of the issues at hand, usually something that is hidden, critical, fundamental, or all three. Identifying (and surfacing) the core “gut” issue in a client situation will usually involve an emotional aspect, in addition to the purely rational component."
+
+![](images/engaging-listening-framing.svg){fig-alt="Sketch"}
+
+For example I've had a conversation with Dennis. He talks about the integration with TARGIT to Claude and in general his interest for AI is strong. They want to create a budget solution and he built an html file with some data entry points to see how it adjust the expected revenue and net income. I've listened to this and setup a meeting. Because what he want is to roll an application like this out to the sales units so they can do budgeting for their brands in their region.
+
+So he is interested in using the best technology to support their work in finance.
+
+**Rational framing**\
+"Most consultants are especially prone to believing that their clients are buying their brilliance and insights... It's easy to forget that in the *middle* step is the process of trust creation. The most brilliant, incisive insight will fall on deaf ears if trust has not been created".
+
+It's about drawing a diagram, sketching out a process or approach, generating a list and in general distilling a complex issues down. Formal models help us manage complexity and simplify problem statements.
+
+**Emotional framing**\
+What's even more important is the emotional part. That is when ideas, conversations and relationships flow freely. That is when trust-based relationships are created where people can be exactly as they are and relax. This is really where the trusted advisor differentiates. By being able to emotional connect (intimacy) and the benefits of this relationship is immense.
+
+"Emotional framing is first and foremost about the courage to take a personal risk and surface hidden emotions." In this case the friend or clients emotions are the ones of focus.
+
+DAVID: Fred, I’m concerned that we are not getting all of the issues out on the table. Is there a complexity about doing this program at this firm that I’m not aware of?
+
+FRED: Well, you seem to be saying that if one of our most powerful partners doesn’t do this new thing, then someone will have to tackle him until he gets into compliance.
+
+DAVID: That’s exactly what we are all saying, I think. If exceptions are made to this standard for “big hitters,” then it won’t be credible as a firm-wide standard to everyone else. Does anyone disagree with that?
+
+FRED: But who’s going to go and talk to this guy? I can’t imagine telling our biggest rainmaker that he’s got to change!
+
+DAVID: I have an opinion, but before I give it, do you want to say who you think should have the responsibility?
+
+FRED: I suppose it should be the managing partner.
+
+TOM: Oh, I’ll do it, but I need to know that the rest of the executive committee is solidly behind me. I can’t do it, and won’t do it, if one or more of you break ranks. Do I have your full support? Will you all back me up if we go forward with this?
+
+FRED: We’ll back you up, Tom. But to be candid, you’ve never done such a thing before.
+
+DAVID: Can I jump back in? None of you have done this before, and that’s the point. We’re here to discuss whether you want to do things differently from now on. You don’t have to go through with this if you don’t want to. But, as Fred has helped us understand, this is as much about having the courage and determination to see this through as it is about whether or not the plan is a good one. Shall we explore what it will really require from each of you?
+
+What progress would they have made if those important issues had not been raised. You have to raise them. It's about solving not only technical aspects but also the very real emotions that surrounds any kind of work, problem or decision.
+
+"It's about framing the clients emotions (not ours)" effectively i can see myself as a client as well and not communicate it personally.
+
+**Naming and claiming**
+
+1. An acknowledgment of the difficulty of raising the issue
+2. An acceptance of the responsibility for raising it
+3. A direct statement of the issue itself
+
+Some call it the "elephant in the room" or things that everyone knowns but no one will say it. "Using emotional framing is the equivalent of dynamiting a stream that has  become clogged up to the point of dysfunction." (p.151)
+
+Say it. Emotional framing is about taking risk. It requires some courage to say something that people are generally afraid to say. Have the courage to treat the emotional signals that client was sending as objective facts, rather than as judgments about her.
+
+We often see blaming as a result of people not being able to do the naming and claiming upfront. It get pint up and truly in the way of effectively framing the issue.
+
+An advisor spending any energy blaming a client (or almost anyone else) is wasting energy that could be focused on doing something useful for the client.
+
+By systematically telling the truth and eliminating blame from his or her repertoire, a trusted advisor can maneuver toward full ownership of a blame-free problem statement that can be acted upon, evaluated, and transcended.
+
+When we discuss examples such as those given above, we find that people can get every example we mention, but when describing their own “elephant” situations, they feel that “My situation is different. There’s a lot at stake here; it’s not play.”
+
+No, it’s not play. That’s why we all have to accept it as central to our roles as advisors. The essence of it is moving from a defensive or blaming attitude to an attitude of taking responsibility. Being willing to move from blame to responsibility feels risky. Why should I give up the security of being able to blame someone else for difficult situations? Ironically, naming and claiming is a technique for accepting responsibility that actually reduces personal risk.
+
+1. It’s probably just me, but…
+2. I must have been tuned out for a moment, I’m sorry, you were saying…
+3. I’m sure you covered this before, but…
+4. I’m sorry to interrupt, but I just can’t get this out of my head about…
+5. You’ve probably thought of this already…
+6. I wish I knew, but I just don’t know how to handle this concern…
+7. I realize you have a strong preference for XYZ, but…
+8. I’m probably thinking about this all wrong, but…
+9. I’m not sure if this is on point, but it occurs to me…
+10. I may not have understood this right, so bear with me,…
+11. I don’t know exactly how to say this, so I hope you’ll help me when I wonder…
+12. I’m not sure if I’m being inappropriate in bringing this up, but…
+13. I hope you’ll forgive me for not knowing quite how to say this, but…

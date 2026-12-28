@@ -18,5 +18,10 @@ __pycache__/
 /listings.json
 **/*-listing.json
 
+# Customer and interview notes: what clients and interviewees told me. They are built into the
+# site on this machine but are not pushed. Delete these lines to put them under version control.
+/business/data-lab/03-marketing/customers/
+/business/data-lab/03-marketing/marketing/interviews/
+
 # Temporary file Excel keeps next to an open workbook
 ~$*.xlsx

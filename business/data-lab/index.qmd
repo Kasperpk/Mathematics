@@ -1,0 +1,60 @@
+---
+title: "Data lab"
+description: "Practising business as a science in my own company: the theory of the firm, strategy, marketing, offers and the consulting business."
+number-sections: false
+---
+
+This is the page to open first when coming back to the subject. Everything here was brought over from the folder *Data lab practice of business as a science* in the Obsidian vault *Science of business* as it was written.
+
+## Main results
+
+Not summarised yet.
+
+## Notes
+
+- **The theory of the firm**
+  - [The theory of the firm](01-the-theory-of-the-firm/1-the-theory-of-the-firm.qmd)
+- **Management and strategy**
+  - [Capital and resource allocation](02-management-and-strategy/capital-and-resource-allocation.qmd)
+  - [Motivating workers and work environment](02-management-and-strategy/motivating-workers-and-work-environment.qmd)
+  - [Strategy](02-management-and-strategy/strategy.qmd)
+- **Marketing**
+  - **Content**
+    - [Spark versus python](03-marketing/content/spark-versus-python.qmd)
+  - **Marketing**
+    - [Marketing approach](03-marketing/marketing/0-marketing-approach.qmd)
+    - [Buyer personas](03-marketing/marketing/1-buyer-personas.qmd)
+- **Entrepreneurship**
+  - [Entrepreneurship](04-entrepreneurship/04-entrepreneurship.qmd)
+- **The consulting business**
+  - [The consulting business](05-the-consulting-business/01-the-consulting-business.qmd)
+- [Customers](03-marketing/customers/index.qmd) and [interviews](03-marketing/marketing/interviews/index.qmd): see below
+- [Sketches](sketches.qmd): drawings and pictures from the vault that no note used
+
+## Customer and interview notes
+
+The customer profiles and the buyer interview hold what clients and interviewees told me. Their two folders are listed in `.gitignore`, so they are part of the site when it is built on this machine but are not pushed to GitHub.
+
+## Chapters to draw on
+
+- Maister, Green and Galford, [*The Trusted Advisor*](../../books/the-trusted-advisor/index.qmd): the notes the vault kept under *The consulting business*
+- Revella and Kraus, [*Buyer Personas*](../../books/buyer-personas/index.qmd)
+- Hormozi, [*\$100M Offers*](../../books/100m-offers/index.qmd)
+
+## Nudges
+
+The vault's *Capture* folder held 108 time-stamped prompts from 7 October to 27 November 2026. Each had the same five empty fields (situation, whose decision was running on bad information, what I did, what changed, what was hard) and none was filled in, so those pages were not brought over. The prompts rotated through five questions:
+
+- Have I earned the right to be critical yet?
+- Self-orientation is the one that sinks me, and the hardest to notice in myself.
+- Am I making myself useful, or just available?
+- Have I listened enough to have earned this advice?
+- Am I jumping to the solution before I've heard the problem?
+
+## Connections
+
+The theory behind these notes is under [The science of business](../the-science-of-business/index.qmd). The technical side of the work is under [The science of data](../../data-science/the-science-of-data/index.qmd).
+
+## Open questions
+
+What I do not yet understand goes here.

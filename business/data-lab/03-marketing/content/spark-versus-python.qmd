@@ -1,0 +1,51 @@
+---
+title: "Spark versus python"
+number-sections: false
+---
+
+Theme: Optimizing data engineering workloads
+
+In this blog we explore the trade-offs between running data engineering workloads using the spark engine versus native python approaches. The distributed computing engine behind the spark project is often the go-to when it comes to moving and transforming data throughout the data cycle. However we went into the Data Lab to test whether there can be situations where alternatives might perform better or just as well when it comes to resource usage and running time.
+
+We started on our own data, a simple pipeline extracting data from our finance system through an available API. Initially we had a setup including persisting metadata configurations as a delta table running as a PySpark notebook. The setup also included a generic notebook that ingest the raw data from the API landing them as *json*, *xml* or whatever format the API returned without any transformations.
+
+We wanted to make an experiment in the Data Lab where instead of running the code on spark clusters we would use native *Python* versions of notebooks. Spark was motivated by finding ways to work with large data payloads with thousands and millions of records but that is not always the reality we work with. Particularly when it comes to early stages of the data engineering lifecycle we might work with small files extracted on a daily basis which then later are combined and merged into the existing data records we have. Distributing work across multiple worker nodes might not be worth the overhead with these smaller files and that was what we wanted to test.
+
+As data *nerds* we proud ourselves of making these types of experiments so our solutions design always are chosen on the basis of tested conditions and not just because, "that is what everyone else is doing". So let's look at the results.
+
+Our pipeline had twelve different endpoints, with some of them having dependencies. For example we load the invoice endpoints before we invoice details because we need the list of invoice numbers to pass as parameters in the *URL* we send to get the details. Here is a little snippet of what this pipelines looks like
+
+![](images/pipeline-extractling-data.png)
+
+When we then look at the running time for this pipeline we can see that it takes around 4 minutes starting at 1:40:57 PM and finishing the last pipeline at 1:44:48 approximately.
+
+![](images/pipeline-running-time.png)
+
+The alternative was built in a similar fashion but the notebook was modified to run using Python native libraries like pandas and PyArrow. To read and write from and to our OneLake lakehouses a few libraries had to be imported as well as some code changes where required to make the migration. Below is a snippet from our notebook with the modules and libraries we imported for this migration.
+
+```
+import base64
+import json
+import notebookutils
+import adlfs
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+import requests as req
+from azure.core.credentials import AccessToken
+from azure.storage.filedatalake import DataLakeFileClient
+from datetime import datetime, timedelta
+import time
+```
+
+Another change we made was to the orchestration. Instead of orchestrating the pipeline using fabric pipelines we instead used the *notebookutils* run multiple notebooks capabilities on a defined *DAG*. The reason for this was that if we used pipelines we would have to start up a Python session with each notebook activity which usually takes around 1 minute. That would defeat the purpose as we would end up well above the 4 minute benchmark.
+
+The result can be seen in the screenshot here below. The entire pipeline took 2 minute and 7 seconds. Shaving of close to 2 minutes of running time is substantial for a small pipeline like this. If you have 10 of these API extracting pipelines that becomes 20 minutes. Similarly if you have workloads that are running live updates throughout the day extracting data from the systems speed is an important factor.
+
+![](images/native-python-running-time.png)
+
+Then also comes the resource usage. Our Python notebooks use a CPU with 2 cores and 16 GB RAM. For our *spark* notebooks we use a small cluster with 4 cores and 28 GB memory.
+
+Workloads in the data engineering world are not all equal and that means a single engine might not be optimal for all the kinds of jobs we want to accomplish. Choosing spark is probably never a complete miss when it comes to data but that does not mean it's designed to perform well on every kind of task that we encounter as data engineers.
+
+If you're building your data platform and want to optimize by using the right tools for the job you're welcome to contact us at datalab@thesmalldatalab.com

@@ -1,0 +1,35 @@
+---
+title: "The consulting business"
+number-sections: false
+---
+
+The core part right now of data lab is the consulting business. A consulting business is one that deliver professional services which could be in the form of expert advice, guidance and problem solving. The consulting services often lie within one of the following types of areas.
+
+* Management and strategy: High-level corporate decision making support.
+* Operations: Streamlining operations and processes
+* IT & Digital: Managing software upgrades and digital transitions
+* Human resources & marketing: Improve hiring, training and brand messaging
+
+Examples of such services include
+
+* Reviewing current business processes and practices, finding weak points
+* Adding helpful inputs into strategies which are actionable steps and plans to reach business objectives
+* Performing actual work solving complex problems that requires expertise.
+
+As we are within the IT & Digital at the core focusing on the *data science* discipline in businesses.
+
+*We/i need to be experts in this discipline, the software that supports it and the processes that ensures or increases success in this area.*
+
+That's what should guide daily actions. In this section we will look at what the core of the operations are in this business.
+
+We will understand
+
+## Building relationships
+
+Another key skills other than building trust is to built relationships. When building relationships focus on
+
+1. Make an impact on our business, don't just be visible
+2. Do more things "on spec" (i.e, invest your time on preliminary work in new areas)
+3. Spend more time helping us think, and helping us develop strategies
+4. Lead our thinking. Tell us what our business is going to look like five or ten years from now
+5. Jump on any new pieces of information we have, so you can stay up-to-date on what's going on in our business. Use our data to give us an extra level of analysis. Ask for it, don't wait for us to give it to you.

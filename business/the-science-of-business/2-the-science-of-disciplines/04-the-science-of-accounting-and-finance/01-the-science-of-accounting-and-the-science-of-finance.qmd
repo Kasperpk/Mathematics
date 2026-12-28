@@ -1,0 +1,69 @@
+---
+title: "The science of accounting and the science of finance"
+number-sections: false
+---
+
+Accounting and finance is two distinct disciplines but are also interrelated. Accounting is a discipline that concerns with recording past transactions whereas finance providing strategic financial input for future investment, financing and dividend decisions. Some key concepts in accounting are
+
+1. Double-entry book-keeping systems
+2. Joint-stock companies
+3. Cost accounting
+4. Professionalization of accountancy
+
+Accounting as a concept have existed for a long time and have grown into a very foundational discipline in business with international standards GAAP.
+
+We can divide accounting into external accounting which is for the public and authorities to see. This helps provide a clear picture of the business as it stands and reports on important aspect through income, balance sheet and cash flow statements. Then there is internal accounting which keeps track of specific important parts of the company which is not needed to be reported externally. The rise of technology and data science have caused this second part to grow a lot which also have let to the rise of the term management accounting. We may use some of the ideas of financial accounting towards other important areas to monitor in a business. It's important to monitor sales and major financial items reflected on the income statement, balance sheet and cash flows. However as we also have been introduced to, these measures are generally the result of how the businesses ability in other areas. The quality of capital allocation shows up in these figures. That's why finance is so interrelated because it's the discipline that tries to find out how to allocate capital. Management should focus on developing the business model and value proposition and how they treat employees, customers and partners.
+
+(Good insight namely to look at business more fundamentally. How they act towards their stakeholders and how they allocate capital in order to create long-term value) (NKT)
+
+**The science of accounting in the practice of business**\
+Accounting can in some sense be seen as scientific as it tries to "make sense of the economic performance of individuals or groups who are responsible for the utilization of economic resources" (p. 96). In that sense it provides feedback on how well companies are at allocating capital, time and resources which is the most important thing for any business.
+
+## The science of finance
+
+Finance is perhaps the second or most interesting topic i find in all of business. This discipline makes scientific and evidence-based methods to which firms make their most important decisions of how to allocate resources. It cannot be more important than this. Finance professionals raise funds, manage cash positions, help increase acceptance of the present value, and select capital investment projects. "The financial manager has emerged as the key player in the overall effort of a company to create value", they use models and analysis and understand economics and market dynamics. For example they understand how economic policy will alter interest rates and how that affect investment decisions.\
+If we take a social angle on this we can say that we are all finance managers of our own life's, deciding what to spend our time on and we can use many of the ideas of this discipline to do this more sophisticated.
+
+### Capital budgeting
+
+I find capital budgeting to be a very interesting topic as it's the scientific method for capital allocation for organizations and individuals. Businesses and individuals have scarce resources and can only do so much with their time, energy and money and so we want to decide on what to do. In many cases we can perhaps find these answers using common sense or using our well develop intuition and experience. However capital budgeting provides us with a scientific way to think about these questions. So we should use our intuition and common sense and perhaps be aided by these tools. The tools are *payback method*, *net present value* and *internal rate of return*. The payback method answers the question of "how many years does it take to recover the initial investment?" Imagine we have estimated the following cash flows
+
+| Project               | Year 0 | Year 1 | Year 2 | Year 3 | Year 4 | PB  |
+| --------------------- | ------ | ------ | ------ | ------ | ------ | --- |
+| Project A             | (1000) | 400    | 400    | 400    | 400    |     |
+| Cumulative cash flows | (1000) | (600)  | (200)  | 200    |        | 2.5 |
+| Project B             | (1000) | 600    | 500    | 300    | 200    |     |
+| Cumulative cash flows | (1000) | (400)  | 100    |        |        | 1.8 |
+| Project C             | (1000) | 200    | 300    | 500    | 600    |     |
+| Cumulative cash flows | (1000) | (800)  | (500)  | 0      |        | 3   |
+| Project D             | (1000) | 400    | 400    | 400    | 400    |     |
+| Cumulative cash flows | (1000) | (600)  | (200)  | 200    |        | 2.5 |
+
+Using the payback method we see that it will take 2,5 years to get our initial investment back and then it begins to generate profits for project A. We try to calculate when do the cumulative cash flow reach zero. In this way we can rank the projects in terms of payback period and here project B wins.
+
+The payback method have a few drawbacks namely it does not consider time value of money which is an important concept. The net-present value method addresses these drawbacks but also makes some more complicated formulas. Consider the spreadsheet below. Here we have project with some estimated cash flows like before. We now also have a discount rate which is the rate of return we would expect or require to get on a similar investment.
+
+![](images/npv-capital-budgeting.png)
+
+Each cash flow is expressed in terms of the present value, that is what it would require us to put aside today to achieve that cashflow in the given period. The sum of all these present value cash flows is the net present value. As a general rule we can accept projects with a NPV > 0 and reject ones that have NPV < 0. These calculations can be very complex as we have to consider all the costs and benefits some of which are direct and others are indirect so it will be an exercise in estimation. Now with multiple projects we also choose the one with the highest NPV if there are multiple ones above zero.
+
+**The profitability index** is a nice extension to the NPV calculation methods and it divides the present values with the investment amount. For the project A we divide the present values for years 1 and beyond with the initial investment and get the value 1,20.
+
+![](images/profitability-index.png)
+
+With unequally sized investments the profitability index adds a lot of insights to NPV.
+
+**Internal rate of return (IRR)**\
+By setting the NPV to zero we can solve for the discount rate and that is the IRR which is a measure of the rate of return on the project.
+
+![](images/irr-calculations.png)
+
+The **cross-over rate** is the discount rate which the NPV ranking flips when comparing two projects. For example it may be different given the cash flows which projects has the highest NPV under different discount rate assumptions.
+
+We can use a combination of all the three methods to get a more comprehensive picture of what projects we should choose.
+
+By doing these we become more sharp on what makes projects profitable and we can focus on exactly controlling those variables to make sure we get benefits.
+
+## Investment and CapEx
+
+How do companies and individuals figure out how much they are willing to invest? some companies choose a certain amount or proportion of their revenue or free cash flow that they generate. There may be strategies that then divide the CapEx budget among different types of projects such as those that tries to master and improve current processes and others which are related to new, innovative and rethinking projects. It makes sense to divide these perhaps 50/50 as these are two areas that are important business while it can be flexible in certain scenarios.

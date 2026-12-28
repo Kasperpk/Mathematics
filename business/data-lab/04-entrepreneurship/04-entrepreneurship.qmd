@@ -1,0 +1,56 @@
+---
+title: "Entrepreneurship"
+number-sections: false
+---
+
+This document translates the buyer research in 02 Buyer interviews and insights and 03 Central themes of buying into concrete, high-value offers for Data Lab.
+
+The purpose is not to invent clever packages in isolation. The purpose is to use the science of marketing, buyer personas, entrepreneurship, and Alex Hermozi's offer design to build offers that buyers feel confident saying yes to.
+
+The standard to remember:
+
+> The organization that does the best job of making a buyer feel confident and secure in their buying decision usually wins the business.
+
+And Hermozi's warning:
+
+> Differentiate so there is no substitute, rather than competing on price.
+
+There is a million data consultancy agencies who all look the same. They offer the same and it's commoditized. Let's try to use the offer generation technique from Alex Hermozi.
+
+**List dream outcomes**
+
+* Data is foundation for the business
+* The business thrives on data because it gets to the right people and the right time
+* Our decisions in the business are confident because we have data to back up our claims
+* Our business functions well because we have well informed systems that constantly learn and adapt in response to the changing environment
+* Data is becoming a business asset
+* Our business is growing as a result of better decision making and intelligent processes
+
+**List of problems**
+
+* Our data is of poor quality
+* We cannot collect data that we need for decision making
+* Data is not put to productive use because it's too slow and not integrated well enough into the operations
+* Our employees do not look for data to help them in their work
+* There is simply not enough resources in time or money to progress on this project
+* There is not solution out there to what we want
+* It's too expensive to hire consultants
+* We don't have anyone who can maintain the data systems
+* It's not worth the money to build data platforms
+
+That's where we need to have a proven way of creating a data strategy and going for it in the right way by getting all the surrounding things in order. How can we get there? That is a good question. Okay let's consider we go in and help companies define a data strategy and move from that vision to implementation step-by-step. We go in and help with that where we can use
+
+1) Data strategy
+2) Use-cases (thinking like a data scientist), requirements gathering, BI personas, data models, entity propensity models
+3) Implementation using efficient algorithms and great architectural designs which fulfills the needs of the organization.
+4) Cultural shifts and organizational learning transformations
+5) Data quality and DataOps.
+
+We may consider this to be a marketing exercise but it is also a strategic one that builds the foundation for a business. One way to view customers is through microeconomic theory which theorize that firms have a utility function of trying to maximize the output and profit. This comes from maximizing revenue and reducing costs and there are many ways to do this. Currently the business model centers around the idea that businesses can use data to run and manage operations and gain competitive advantages and necessities. This is something i have unfolded more in my work on data science, another evolving business discipline that has come with technological advancement.
+
+Helping organizations succeed with data can for example be guided by the data-driven operating model which is a framework for doing that. That model consist of some different aspects including things like.
+
+* Organizational culture that empowers data and understand it's role
+* Proper technical choices and architectures
+* Maintainable and robust solutions that are operating that follow good design practices such as software development, dimensional modelling, SCD while minimizing costs.
+* Data quality foundation and general data management that governs and put data in line with strategic business objectives.

@@ -1,0 +1,137 @@
+---
+title: "What i can do to stand out"
+number-sections: false
+---
+
+From all my work with buyer personas i begin to see more clearly what it is that buyers are interested in. I am going to reiterate something here.
+
+> "The organization that does the best job of making a buyer feel confident and secure in their buying decision usually wins the business."
+
+I have identified some things that are important that i keep building on
+
+* My ability to corporate and work as a team
+* My ability to work deep, learn (using the brain and being in diffused and focus mode)
+* Communicate openly, transparent and regularly with people
+* Being able to understand the context of the business and contribute directly. Make an effort to understand their unique place and don't be afraid to go in and talk about business with them. Ask them what they use this for, engage in rich conversations, be a valuable team player.
+* Building high-quality technical solutions that addresses key operational and strategic priorities in the business.
+
+## My development direction from here
+
+I would like to grow in all the directions above. Most importantly is also to develop my technical abilities so i can bring unique solutions to complex problems. The direction that seems most durable is not to become "just" a consultant selling hours. It is to become a technical operator who can diagnose, design, build, and explain systems that make a business run better.
+
+That means I should continue building depth in:
+
+- data engineering
+- AI-enabled workflow automation
+- business diagnostics and value framing
+- communication and trust-building
+- architecture judgment
+
+If I become genuinely strong across that combination, I will be difficult to replace because I will not only produce code. I will reduce uncertainty for the buyer and increase their confidence that the decision is safe and worthwhile.
+
+### 1. Core data engineering excellence
+
+This is the foundation. Without this, AI and automation become brittle.
+
+Capabilities to deepen:
+
+- data modeling for analytics and operations: dimensional modeling, SCD2, conformed dimensions, event modeling where relevant
+- pipeline engineering: PySpark, SQL, batch and near-real-time pipelines, testing, observability, error handling
+- platform delivery: Databricks, Microsoft Fabric, orchestration, CI/CD, infrastructure discipline, asset bundles / deployment workflows
+- data quality and trust: validation, lineage, documentation, monitoring, reproducibility
+
+Why the market values this:\
+Because most businesses do not first need flashy AI. They need data that is available, reliable, and structured well enough that automation and AI can safely sit on top of it.
+
+### 2. AI automation that solves operational work
+
+This is where I can become more distinctive.
+
+Instead of treating AI as a vague trend, I should become good at applying it to concrete operational problems such as:
+
+- document and email handling
+- classification and routing of incoming work
+- extraction of structured data from unstructured sources
+- copilots for internal processes and knowledge access
+- workflow automation where LLMs are used as one component in a controlled system
+
+Capabilities to deepen:
+
+- API-based automation and workflow design
+- LLM application patterns: prompt design, tool use, retrieval, structured outputs, evaluation
+- guardrails and reliability: human-in-the-loop design, fallbacks, logging, testing
+- process mapping so I can identify where automation actually creates value rather than just adds novelty
+
+Why this matters:\
+Kamille's point about email orders being manually converted into production overviews is exactly the kind of real problem where AI automation can create value. The value is not "we used AI." The value is fewer manual steps, fewer errors, faster flow, and time freed up for higher-value work.
+
+### 3. Quantifying value before building
+
+This is probably the most underdeveloped capability and one of the most important.
+
+If buyers struggle to justify investment, then I need to become unusually good at:
+
+- estimating cost of inaction
+- quantifying hours lost, error rates, rework, and delays
+- framing opportunity cost in a simple way
+- linking technical improvements to operational and financial outcomes
+
+This is not secondary to the engineering. It is part of the engineering value.
+
+If I can say:
+
+> "This workflow costs roughly 900 hours per year, creates avoidable errors, and delays decision-making by two days. Here is the smallest automation that can remove 40 percent of that."
+
+then I am no longer just a builder. I am helping the buyer make a decision with confidence.
+
+### 4. Build-for-handoff delivery
+
+This directly addresses the biggest fear in the interviews: dependency.
+
+I should treat the following as part of the product, not as extras:
+
+- documentation
+- knowledge transfer
+- modular design
+- standard technologies
+- transparent architecture decisions
+- clear runbooks and ownership handoff
+
+This matters because many technical people stand out by being the only one who understands the system. I should aim for the opposite. I should stand out by making advanced work understandable and maintainable.
+
+### 5. Buyer-aware communication
+
+This is a capability too, not just a personality trait.
+
+The market is full of technically competent people who are weak at communication, discovery, and commercial understanding. If I can combine technical seriousness with clear, calm, useful communication, I become more valuable in every setting.
+
+That means getting better at:
+
+- asking better discovery questions
+- writing short updates in plain language
+- tailoring proposals and recommendations to the specific situation
+- explaining tradeoffs clearly
+- speaking to operations, management, and technical teams without changing the substance
+- positive and easy to be around and deep connection so the engagements feel nice
+
+## Proof I need to build so this is believable
+
+The market does not reward claims. It rewards demonstrated credibility.
+
+So if this is the direction, I need proof assets that support it:
+
+1. mini case studies showing before, intervention, and after
+2. architecture write-ups explaining why a solution was designed the way it was
+3. examples of quantified value, even if approximate
+4. examples of documentation and handoff material
+5. content that shows I understand the buyer's world in their own language
+
+Even internal work can be turned into evidence if it is framed correctly.
+
+## The deeper purpose of this operating system
+
+This operating system should help me do three things at once:
+
+1. Build capabilities that are rare and commercially relevant
+2. Create proof that I understand real business pain and can solve it
+3. Communicate in a way that makes buyers feel more confident, clear, and safe

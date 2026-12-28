@@ -1,0 +1,33 @@
+---
+title: "Reliability"
+subtitle: "Notes on Maister, Green and Galford, *The Trusted Advisor*"
+number-sections: false
+review: []
+---
+
+Reliability is another component which is part of trust.
+
+*"Reliability is about whether clients think i am dependable and can be trusted to behave in consistent ways"*
+
+Reliability has explicit action orientation. It links words and deeds, intention and action. This is what distinguishes it from credibility. It's the "*repeated experience of links between promises and actions"* (p. 98).
+
+Delivering on time and spec is something that increases reliability. Not over delivering because that makes it again look like it's about me, which it is not. We consider something like
+
+* Time it takes to return an email
+* Whether meetings are kept or cancelled and well prepared
+* How well to-do lists are completed.
+
+There is also a more emotional aspect of it. That is about whether things are done in a manner that the client prefer or to which they are accustomed. (Again this depends on my skill to listen and listen to what differs for exactly this client) It is "*the repeated experience of expectations fulfilled"*. A will as a good advisor find or create opportunities to demonstrate reliability.
+
+How does reliability play out in professional services?\
+Advisors who rate the highest on reliability will not just deliver their work on time and on spec. Nor will they simply be consistent, even at a level of excellence. They will also be expert at a variety of small touches that are aimed at client-based familiarity. Sending meeting material in advance is one example; staying current on client events and names is another.
+
+> The biggest leverage for reliability enhancement probably lies in the emotional realm. The more a provider can do to understand and relate to the usually unconscious norms of the client, the more the client will feel at ease and experience a sense of reliability.
+
+**How to create reliability**
+
+1. Make specific commitments to your client around small things: getting that article by tomorrow, placing the call, writing the draft by Monday, looking up a reference. And then deliver on them, quietly, and on time.
+2. Send meeting materials in advance so that the client has the option of reviewing them in advance, saving meeting time for substantive discussions.
+3. Make sure meetings have clear goals, not just agendas, and ensure the goals are met.
+4. Use the client’s “fit and feel” around terminology, style, formats, hours.
+5. Reconfirm scheduled events before they happen. Announce changes to scheduled or committed dates as soon as they change.

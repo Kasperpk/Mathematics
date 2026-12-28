@@ -1,0 +1,73 @@
+---
+title: "Recall questions: the trusted advisor"
+number-sections: false
+review: []
+---
+
+From the flashcards in the Obsidian vault. Answer each one before opening it.
+
+## Recall questions {.unnumbered}
+
+::: {.callout-note collapse="true" icon=false title="1. What are the four elements that enhance trust?"}
+Credibility, reliability, intimacy, and a low level of self-orientation.
+:::
+
+::: {.callout-note collapse="true" icon=false title="2. Why is self-orientation the trust element to watch closest?"}
+It's the one that sinks me, and the hardest to notice in myself.
+:::
+
+::: {.callout-note collapse="true" icon=false title="3. What's the problem I've caught myself doing as soon as I hear a problem statement?"}
+Jumping straight to the solution before I've actually heard the problem.
+:::
+
+::: {.callout-note collapse="true" icon=false title="4. What has to happen before I'm allowed to be critical with a client?"}
+I have to earn the right to be critical first.
+:::
+
+::: {.callout-note collapse="true" icon=false title="5. What must precede giving advice, according to my own notes?"}
+Acts of understanding and respect — to be heard, I must first listen.
+:::
+
+::: {.callout-note collapse="true" icon=false title="6. Am I making myself useful, or just available — what's the difference?"}
+Useful means proactively contributing; available just means waiting to be asked. A salesperson can't aggressively wait for the phone to ring.
+:::
+
+::: {.callout-note collapse="true" icon=false title="7. Name three concrete signs of excessive self-orientation in a conversation."}
+Finishing the other person's sentences, giving answers too quickly, and naming other clients or reciting my qualifications.
+:::
+
+::: {.callout-note collapse="true" icon=false title="8. Name three concrete signs of low self-orientation."}
+Letting the client fill the silence, using open-ended questions, and not answering until I've earned the right to.
+:::
+
+::: {.callout-note collapse="true" icon=false title="9. Name three concrete ways to build reliability with a client."}
+Make small specific commitments and quietly deliver on time, send meeting materials in advance, and reconfirm scheduled events before they happen.
+:::
+
+::: {.callout-note collapse="true" icon=false title="10. What does creating intimacy with a client require?"}
+Courage — for both me and the client.
+:::
+
+::: {.callout-note collapse="true" icon=false title="11. Who has to make the first move toward a deeper relationship?"}
+Me. One of us has to go first, and it's me.
+:::
+
+::: {.callout-note collapse="true" icon=false title="12. What are the five steps of the trust-building process, in order?"}
+Engage, Listen, Frame, Envision, Commit.
+:::
+
+::: {.callout-note collapse="true" icon=false title="13. What should I believe is more important than technical mastery, as a trusted advisor?"}
+A continued focus on problem definition and resolution, over content mastery.
+:::
+
+::: {.callout-note collapse="true" icon=false title="14. What are the three parts of \"earning the right\" to give advice?"}
+Understanding the client's situation, understanding how they feel about it, and convincing them I understand both.
+:::
+
+::: {.callout-note collapse="true" icon=false title="15. What's the golden rule guiding how I treat clients?"}
+Treat others as I wish to be treated.
+:::
+
+::: {.callout-note collapse="true" icon=false title="16. What do anxious, uncertain clients want most, more than a technical answer?"}
+Reassurance — someone who will calm their fears and inspire confidence.
+:::

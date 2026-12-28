@@ -1,0 +1,61 @@
+---
+title: "The science of business"
+description: "Business through the social science lens: economics, the theory of the firm, entrepreneurship, accounting and finance, management, marketing and operations."
+number-sections: false
+---
+
+This is the page to open first when coming back to the subject. Everything here was brought over from the Obsidian vault *Science of business* as it was written. The notes follow Craig and Moore, *The Science of Business*, discipline by discipline, with my own thinking mixed in.
+
+## Main results
+
+Not summarised yet. Summarising each discipline on this page, each result linked to the note or chapter that works it out, is still to do.
+
+## Notes
+
+- **Building blocks of business as a science**
+  - [The social science lens](1-building-blocks-of-business-as-a-science/01-the-social-science-lens.qmd)
+- **The science of disciplines**
+  - **The science of economics**
+    - [The science of economics](2-the-science-of-disciplines/01-the-science-of-economics/01-the-science-of-economics.qmd)
+    - [Supply and demand](2-the-science-of-disciplines/01-the-science-of-economics/02-supply-and-demand.qmd)
+    - [Macroeconomics](2-the-science-of-disciplines/01-the-science-of-economics/03-macroeconomics.qmd)
+  - **The theory of the firms**
+    - [The theory of the firm](2-the-science-of-disciplines/02-the-theory-of-the-firms/01-the-theory-of-the-firm.qmd)
+  - **The science of entrepreneurship**
+    - [The science of entrepreneurship](2-the-science-of-disciplines/03-the-science-of-entrepreneurship/01-the-science-of-entrepreneurship.qmd)
+  - **The science of accounting and finance**
+    - [The science of accounting and the science of finance](2-the-science-of-disciplines/04-the-science-of-accounting-and-finance/01-the-science-of-accounting-and-the-science-of-finance.qmd)
+  - **The science of management**
+    - [The science of management](2-the-science-of-disciplines/05-the-science-of-management/01-the-science-of-management.qmd)
+    - [Masterclass in management by Warren Buffet and Charlie Munger](2-the-science-of-disciplines/05-the-science-of-management/02-masterclass-in-management.qmd)
+  - **The science of marketing**
+    - [The science of marketing](2-the-science-of-disciplines/06-the-science-of-marketing/01-the-science-of-marketing.qmd)
+    - **Buyer personas**
+      - [What i can do to stand out](2-the-science-of-disciplines/06-the-science-of-marketing/02-buyer-personas/5-what-i-can-do-to-stand-out.qmd)
+      - [My content plan](2-the-science-of-disciplines/06-the-science-of-marketing/02-buyer-personas/6-my-content-plan.qmd)
+      - [Reflections](2-the-science-of-disciplines/06-the-science-of-marketing/02-buyer-personas/reflections.qmd)
+  - **The science of operations**
+    - [The science of operations](2-the-science-of-disciplines/07-the-science-of-operations/the-science-of-operations.qmd)
+    - [Applying algorithmic thinking](2-the-science-of-disciplines/07-the-science-of-operations/02-applying-algorithmic-thinking.qmd)
+- **Practicing business science**
+  - [Practicing the science of business habitual entrepreneurs](3-practicing-business-science/practicing-the-science-of-business-habitual-entrepreneurs.qmd)
+  - [Science of management in practice with Warren Buffet and Charlie Munger at Berkshire Hathaway](3-practicing-business-science/science-of-management-in-practice-at-berkshire-hathaway.qmd)
+- **Analysis, interpretation and refinement**: the note *Conclusion Science theory and practice* was empty in the vault and is still to write
+- [Sketches](sketches.qmd): drawings and pictures from the vault that no note used
+
+## Chapters to draw on
+
+- Revella and Kraus, [*Buyer Personas*](../../books/buyer-personas/index.qmd)
+- Cialdini, [*Influence*](../../books/influence/index.qmd)
+- Hormozi, [*\$100M Offers*](../../books/100m-offers/index.qmd)
+- Rumelt, [*Good Strategy Bad Strategy*](../../books/good-strategy-bad-strategy/index.qmd)
+- Goldratt, [*The Goal*](../../books/the-goal/index.qmd)
+- Maister, Green and Galford, [*The Trusted Advisor*](../../books/the-trusted-advisor/index.qmd)
+
+## Connections
+
+The manuscript [Business science](../../writing/business-science/index.qmd) is where these notes are being written up: its pages on the social science lens, economics and the theory of the firm grew out of the notes here. How I put the ideas to work in my own company is under [Data lab](../data-lab/index.qmd).
+
+## Open questions
+
+What I do not yet understand goes here.

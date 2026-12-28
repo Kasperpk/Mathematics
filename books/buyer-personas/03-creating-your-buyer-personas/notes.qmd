@@ -1,0 +1,63 @@
+---
+title: "Creating your buyer personas"
+subtitle: "Notes on Revella and Kraus, *Buyer Personas*"
+number-sections: false
+review: []
+---
+
+## Mining the interviews for buying insights
+
+Once we have the interviews transcribed and completed we are obviously not done here. We might get a stronger sense about what the buyers *need to know and experience to feel confident buying from you*. They talk about challenges and circumstances that make them look for a solution like ours and the outcomes expected. They reveal fears, concerns and requirements. They disclose all the steps, resources, and people involved in their buying decision. We need to understand this deeply so we can design our offer and marketing material correctly.
+
+The mining process is much like that of how Sherlock Holmes might investigate a mystery. We want to systematically analyze the stories and combine them to create a single narrative that represents the mindset of a group of buyers that think alike.
+
+#### Step 1: Mark up your interview transcripts
+
+Read through the transcripts and mark any sections that answers one of the five rings of buying insights. You can use the following abbreviations to mark the text
+
+*PI*: Priority initiative - the buyer told something about what could trigger or motivate looking for our solutions
+
+*DC*: Decision criteria - the buyer speaks about what kinds of things they would evaluate our solution on.
+
+*SF*: Success factors - the buyer speaks about what their dream outcome is or the why behind their decision to work with us and what they would like to achieve.
+
+*BJ*: Buyer's journey - the buyer describe who was involved in the decision and what the buyer did to evaluate their options
+
+**Key insight** It can be difficult to distinguish success factors from decision criteria. The shorthand is to think of success factors as the why behind the solution, the things they hope change after the purchase and things they would like to achieve often sometimes related to the priority initiative.
+
+Here is an example which shows how the first three sentences are decision criteria answering the *what* question (scanning time) and the last sentence capturing the *why* which is a success factor.
+
+We looked at the time for the sequences – how long it takes for each individual one. For example, for a brain MRI, Company D takes 12 minutes versus Company B who takes 14 minutes. Those small nuances and their algorithms are important. They change the timing, and it allows for different numbers of procedures to be done in a day, which plays a large role in our overall workflow and revenue.
+
+#### Step 2: Organize the story based on buying insights
+
+Now it's time to synthesize and aggregate the stories which aims to come up with insights for each of the five rings. For example we should have three to five different points within each of them so the top three or five ways buyers are triggered into buying a solution like ours, the top three to five *why* and success factors and so on. This could be done in a spreadsheet or solutions like that.
+
+#### Step 3: Summarize the main point of each quotation
+
+#### Step 4: Select buyer quotes for each buying insight
+
+## Communicating buying insights for impact
+
+Once we have the insights collected, the next step is to communicate the buying insights on your spreadsheet in a format that helps your company align its strategies with what you've learned. Here we can summarize the findings for example in accordance with the five rings of buying insights, showing the priority initiatives, decision criteria, perceived barriers, success factors and buyer journey.
+
+A **buyer profile** helps summarize and communicate key characteristics of the buyers you interviewed to develop your buying insights. This profile describes the market segment, role and who they report to, their education, responsibilities for decision.
+
+![](images/buyer-persona-profile.png)
+
+### Extracting the top themes that will resonate with buyers
+
+From our work this far and by the end of this process i will begin to understand what buyers care about rather than observing the mindset from distance. It means i can step into their shoes and know
+
+* what their top concerns are
+* what they need to achieve through this purchase to deem it successful.
+
+This is because i have listened to them carefully, read transcripts and immersed myself in the mindset by analyzing the results.
+
+What we can do now from the aggregate list of buyer insights we have presented is to look for patterns across the quotes and insights. Try to find things that connect with a central buyer need that rise above the rest in terms of importance to buyers. These are the top themes we think are most important for buyers as they look for a solution and evaluate their options. With these top themes identified we can go ahead and act on as this knowledge provides insights into the exact things i need to do for buyers to feel confident and assured in their buying decisions.
+
+## Conducting survey results to enhance buying insights
+
+We can make a survey around the insights we have found according to the five rings of buyer insights. For example we can ask about certain things that is the biggest reason they would consider a solution like ours, the top things that are important success factors for them, top things that are evaluation criterias and top percieved barriers.
+
+The first question is then an open one where they can put in as many as they want and the second answer list some of the ones we have identified through interviews and make the respondent say how important they are from 1-10.

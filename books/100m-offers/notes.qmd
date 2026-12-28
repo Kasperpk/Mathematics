@@ -1,0 +1,146 @@
+---
+title: "Alex Hermozi"
+subtitle: "Notes on Hormozi, *\\$100M Offers*"
+number-sections: false
+review: []
+---
+
+Reading Alex Hermozi book \$100 million dollar is exactly about this topic of creating what he calls a **grand slam offer**. He writes that how it combine "*attractive promotion, value proposition, a premium price and unbeatable guarantee with a money model*" (p. 25). This opening chapter really sets the scene about what it means to differentiate so there is no substitute in the market instead of competing on price.
+
+He further elaborates that "*if you play the same game that everyone else does, you'll get the same results everyone else does (mediocre)*", which is true in life and in business.
+
+**Key insight**: differentiate so there is no substitute in the market instead of competing on price
+
+The next chapter he opens up with a story of friend who was selling to the newspaper market. Although he tried everything and built a grand slam offer the business struggled. This was because the market was declining which there is not much to do about. His friend made the right strategic decision and pivoted the business into manufacturing masks just when coronavirus was spreading. This is an example of excellent management and resource orchestration. This is why this is essentially management what i am discussing here. Therefore his advice is as we have seen "*find a market in desperate need of your abilities. You need to find it. And then when you do, you will capitalize, all while wondering what took you so long*". This is the theory of the firm at the core. The important thing here Hermozi writes is that "*we are not trying to create demand*", that is we are not trying to force anything down the throat of customers. Instead by understanding them, also a key point in [The art and science of buyer personas](../buyer-personas/01-the-art-and-science-of-buyer-personas/notes.qmd) we are "*trying to channel it*" and that's a very important distinction. "*if there is no market, no one in need of your abilities, then nothing that follows will work*".
+
+Now we're going ahead and understand how we can create a offer so good that we can charge millions for it.
+
+# Creating your offer in 5 steps
+
+The next thing in Hermozi's book is about creating the offer. This is really interesting. Hermozi uses a three step process and it's generally in line with what i have studied about buyer personas. Although Hermozi does not explicitly name one-on-one interviews he does describe a process of emphasizing with buyers.
+
+**step 1** identify the dream outcome which speaks exactly to the motivations and triggers which is the priority initiatives and also success factors. This is where the Oasis Lagoon was very good at doing this in the beginning of the buying journey where they created a nice website of pictures that spoke directly to the customers dream outcomes of relaxing nicely at a pool on a vacation.
+
+**step 2** list problems to get there. Now what's next are all the perceived barriers but also priority initiatives which are all the motivations and triggers there are for them as they
+
+**step 3** solutions lists. Now it's time to apply our divergent thinking and actually develop capabilities in our offer to solve as many high important problems and barriers perceived we can. Be creative and use design thinking.
+
+**step 4** operationalize the "how" of the solutions list\
+The next things Hermozi advocates for is to "*Cut, Cut, Cut*" as he says as he introduces the chapter *trim & stack*. In this chapter we discuss the how which is thinking about all the ways i could solve the problems identified. This is the most important step because this is what i am going to *deliver*. Think about anything i could do. Think creatively and openly. So much so they would feel stupid saying no.
+
+Let's take an example. Problem: Hiring consultants is too expensive, not clear enough what they will work on and how it creates value.
+
+a. Price is lower than hiring internal employees - i compare with the average salary i the area, divide by a normal work month and i bill myself 10% lower than that.\
+b. We define a specific clear goal or task with definition of done. We use a week on auditing so it's totally clear what i will produce\
+c. We calculate the ROI in terms of hours saved, productivity increased or value from better decisions and learning over time. I have a personal calculator sheet where we can put in our estimates
+
+This is just a list of solutions for a single problem and it's really about being creative and doing this for all the *perceived* problems there are for prospective *buyers*. Hermozi really emphasize being creative here. Can we do one-on-one, small groups or one-to-many. How much can we make it do it yourself, do it with them or do it for you. Can we make content in audio, video or written? If my customers paid 10x my price, what would i provide?
+
+**Key insight**: Stretch your mind to find solutions that are widely creative and addresses directly the five buying insights and communicate it directly so it resonates with them.
+
+Keep solving problems until you have solved all of them. Find a way.
+
+**step 5** trim and stack\
+In this next step we are going to focus on those 20% of the offer that create 80% of the value and build capabilities there.
+
+**step 5b** is to bundle those solutions together for a complete solution that solves all the important problems. It makes us differentiate because we are addressing perceived barriers in a way that competitors cannot. We have unique capabilities to address all concerns and deliver exceptional value.
+
+To make it more scalable we supply an unlimited number of consultants at the same price and who can do the same things. They operate as internal people and are committed to your project for as long as you need. We will never put them on other projects.
+
+![](images/hermozi-and-buyer-persona.svg){fig-alt="Sketch"}
+
+Here is the method summed up and compared to the buyer's persona. They are similar in many ways but also different. In general it is about standing in the shoes of the buyers and making myself useful.
+
+# Enhancing the offer
+
+The first idea that Hermozi shares is to understand the role of scarcity in creating continuous demand being able to charge a higher price. This is about presenting the offer we have created in a way that stimulates demand by using
+
+1. Scarcity to decrease supply to raise prices and demand through perceived exclusiveness
+2. Use urgency to increase demand by decreasing the action threshold of a prospect
+3. Use bonuses to increase demand and perceived exclusivity
+4. Use names to re-stimulate and expand awareness of my offer to target audience
+
+**Scarcity**\
+Specialized consultants can be paid millions of dollars to solve problems worth tens of millions to clients. The clients pay for all the experience and expertise that expert has an void the cost of errors (time and money). "*They skip the bad stuff and go straight to the good stuff more quickly and for less money than it would cost to figure it out on their own.*" (p. 103)
+
+Creating scarcity is about building rare and unique capabilities to solve the kinds of problems that are highly important. Scarcity can then be enhanced with the way the offer is presented by for example creating a limited offer which can help overcome buyer indecision. It could be making the offer to a limited amount of customers, for a limited time and or limited amount of bonuses.
+
+**Urgency**\
+Another leverage point is to create urgency. For example by writing that if you sign up today, you get in right away or you get some bonus - rather than if you wait signing up. Secondly you could write that someone dropped out and there is a few spots back. Use bonus-based urgency.
+
+**Bonuses**\
+Using bonuses is another way to enhance the offer. The idea that Hermozi is describing is that "*a single offer is less valuable than the same offer broken into it's component parts and stacked as bonuses*" (p. 115). By stacking bonuses we are "*increasing the prospect's price-to-value discrepancy by increasing the value delivered instead of cutting the price*" (p. 115). So you anchor a price at say 5000,- and then stack bonuses on top of that until the offer simple seems to good to pass up on.
+
+If a buyer rejects it's okay to agree with them and then add a bonus. We can now use all the solutions we have identified and stack them as bonuses at the perfect time by presenting them one at a time. By going through the idea generation earlier we have made sure we understand how the bonus relates to some priority initiative or success factor. We have to speak directly to that, preferably using case studies to back up our claims. Remember to ascribe a price tag to the bonus.
+
+We might combine the offer enhancing ideas so we both create urgency, scarcity, and compelling name. For example *only people who sign up for XZY program will have access to my bonus # 1, 2, 3 that are never for sale or available anywhere else other than through this program*. Or this one *if you buy today, i will add in XYZ bonus that normally cost 1000 for free. And I'll do that because i want to reward action takers.*
+
+There are many creative ways to build and enhance the offer. Hermozi describes some more advanced level bonuses where you partner up with other businesses and bundle some of their services into ours. This both increases the value of our offer and they get exposure to our clients. That could example be partnering up with cycling, running or things like that.
+
+**Guarantees**\
+The hurdle of customer inaction can be met for example through making guarantees. This is because the risk associated with a purchase is often a perceived barrier. Hermozi spent a whole chapter on this offer enhancing method and describe four types of guarantees.
+
+1. Unconditional
+2. Conditional
+3. Anti-guarantee
+4. Implied guarantee
+
+Of course there can be people who take advantage of it but in general the effect is positive on the overall profits and sales. An unconditional guarantee is a promise to pay back if they are not satisfied with the product or service no matter the results. The conditional guarantee is if you can be framed like the following *if you don't obtain x you will get your money back.* These kinds of guarantees can be stacked so for example "*by the first 60 days you'll make 100.000 and by 90 days 200.000 as long as you do the following 1,2,3 things*" this is how to create a guarantee. That could be a full refund, partial refund, pay for another program.
+
+Hermozi describes a conditional personal service guarantee as one of the strongest which is essentially "I work with you one-on-one, free of charge until you reach X objective result". But we can add conditions so for example they have to follow our way of doing things and participate in workshops where we do XYZ.
+
+It could also be a revenue sharing model so you basically get compensated with how much revenue you generate. It could be 10% of revenue or 20% of revenue. This creates a team effort feeling and aligns your interests entirely.
+
+The key is to address the perceived barriers that we have identified and make guarantees around it to reverse those fears. The more specific and creative the guarantee the better.
+
+**Naming**\
+Finally we can use naming to really get a million dollar offer. For example it could be *data magic* or *business process magic*. The naming can speak directly to them in their language and describe exactly a success factor they want.
+
+* *Organizational intelligence foundation*
+* *Business process improvement*
+* *Manual process overhaul program*
+
+Hermozi's formula is to make the MAGIC headline, which is make a magnet reason, announce the avatar, give them a goal, indicate the time interval, complete with a container word. So the first step is to make a magic reason why.
+
+* Data strategy
+* Data maturity lift program
+* AI installation
+
+It's important that i believe in the thing i am serving which i do when i can see the value it provides is tangible. Then it's about giving them a goal.
+
+* Become more intelligent
+* Get your processes right
+* Free up time for more important work
+* Get your data flowing
+* AI first
+* Flourishing with AI
+* Make your organization learn faster with data and AI
+* Operational excellence program
+
+Then introduce a time interval sort of as an implied guarantee such as 21 day, 3 month, 90 days. Finally use a container word to complete the offer and that it is a bundle. Examples are challenge, blueprint, bootcamp, intensive, program, experience, masterclass, fast track, sprint, launch, system, meetup, transformation, game plan, deep dive, workshop, solution.
+
+* 90 days automation program
+* Eliminate manual processes 3 month program
+* Data-driven deep-dive
+* Data-driven - 3 month AI augmentation
+* 90 day make your data flow experience
+* Set AI free in 30 days
+* Free summer AI bootcamp
+
+## Great ideas and inspiration from Hermozi
+
+From Hermozi's 100 million dollar offer book i have taken a lot. I've learned that we must not be a commodity in the market place, why picking a normal or growing market matters and why niching is where the riches are. I've learned why i should charge a lot of money by bringing a lot of value and how it attracts the right customers. I've learned how to create value by crafting a high-quality offer by following the five steps outlined. I've learned how to enhance the offer by using scarcity, urgency, bonuses, guarantees and naming the offer in a way that resonates with the buyers. This is the Grand Slam Offer.
+
+That is really the theory of existence for any firm, to have a product or service that truly is fulfilling desires and are useful to buyers, which is why spending time understanding them is the foundation for any business.
+
+In addition to this book, Hermozi is putting up content on youtube where he teaches lessons related to business and entrepreneurship. Here i am going to refer to some of those pieces of advice and learnings.
+
+One of the things he says are that when we start out with a new business venture for example we often have the wrong focus, we focus on the high-life we have seen others live and not on the grind and massive action it takes to get there. We cannot use advice from them if they are not saying we should get up everyday and try to do the hard thing, something which they may have forgotten.
+
+Hermozi also says that getting the **outlier results require outlier action** and so he was told as a kid to have balance, but we got to work so much that we may feel like this is wrong or we get comments from others who's ego we are hurting. So i will keep working so hard.
+
+* Outlier results require outlier actions - do the things and do it in incredible volume
+* Be unreasonable - ask why can't we do this? go against industry standards and mediocrity pull and use design thinking to make up desired futures where everyone wins
+* Focus on the 1/100 or 1/1000 customer who is willing to pay large sums for large value.
+
+I keep studying Alex Hermozi as he is one of the greatest mentors i find when it comes to entrepreneurship and business in general. One of the messages he has for example in this video [The #1 Reason Young People Stay Poor](https://www.youtube.com/watch?v=-wnnwCqGeNc) where he explains how the going for the "secure" pay in the beginning is a major mistake. This is exactly also what Robert Kiyosaki speaks about in his books particularly rich dad, poor dad that we are driven by fear and greed which means we stop learning. If we can say no to the pay check and focus on learning we have so much more ahead of us and that is what i am going to try and do. Next week i will be trying to sell myself in as a consultant in a couple of firms here in Aarhus. The thing is i am not really sure what i want to do with my life and that's kind of a bummer. I am not sure if i want to be a techie or data person because i am not even sure they are value able and if so how they really are valuable.

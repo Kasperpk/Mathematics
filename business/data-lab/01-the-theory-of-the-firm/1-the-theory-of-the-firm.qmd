@@ -1,0 +1,14 @@
+---
+title: "The theory of the firm"
+number-sections: false
+---
+
+Data Lab was originally born with the theoretical ambition help business with their data science activities. Here i use the word data science to refer to all the kinds of activities related to using data within a business. Typically IT and data departments are responsible for the technical side of managing IT systems that generate data, collecting the data and processing it. That's the traditional way of working with data in organizations something which have gone through several eras starting with the first data warehouses in the 1980s to the more novel data platform technologies which uses cloud capabilities, distributed computing and come with AI/ML features.
+
+This is usually the technical foundation of generating, collecting and producing data assets. Data lab was born to help performing those activities which requires technical understanding of working with different software solutions that can accomplish the work. For example ingestion methods, transformation tools, storage and serving of data. Some solutions try to box everything into one single location such as Databricks or Microsoft Fabric. However there is a large collection of solutions and software solutions that can be mixed and matched to accomplish that. These tools are distinguish for example by their low/high code interfaces, capabilities, price and so on.
+
+In addition to working with the tools it's also important to be able to work with the data. Succeeding with data is a discipline which organizations are prioritizing. It requires more than just the technical abilities to perform the ingestion, transformation and so on. By itself this creates little value. Data is the organizational asset only when it's integrated into work systems in the business that productively use the data. It means understanding how to create value from the data and turn it into assets. A deep understanding of data modeling and design thinking are very important in this process. Should Data Lab help with this? well there is an advisory part of our job that fall into this category and we use these concepts as we work on creating highly valuable data solutions and products.
+
+The theoretical foundation for Data Lab is not standing still. It needs to move with market demands and by innovation from within our company. For the moment this remain the core business model to supply services within the data science discipline in businesses.
+
+However as we move we are constantly looking for ways to extend the business and we will freely allocate capital towards the most productive uses.

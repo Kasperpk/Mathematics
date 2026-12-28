@@ -8,7 +8,7 @@ number-sections: false
 
 In a terminal, from the repository folder:
 
-```
+```         
 quarto preview
 ```
 
@@ -24,7 +24,7 @@ Notes open in the Visual Editor, which shows headings, tables, maths and picture
 ## Where things go
 
 | Kind of thing | Folder | Rule |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | Notes on a book | `books/<book>/<chapter>/` | A book has exactly one home. `notes.qmd` holds the notes, `exercises.qmd` or `exercises.ipynb` the worked problems. |
 | A subject | `<discipline>/<subject>/` | Subjects sit inside their discipline, for example `mathematics/07-probability-and-statistics/`. The subject page summarises the main results by linking into the books, and is where I develop the ideas further myself. |
 | My own writing | `writing/<manuscript>/` | Drafts and manuscripts. Not part of the review queue. |
@@ -35,17 +35,17 @@ A folder is created only when there is something to put in it, and a page appear
 
 ## Taking notes on a chapter
 
-1. Copy `books/_template/notes.qmd` to `books/<book>/<chapter>/notes.qmd`.
-2. Write the notes as numbered blocks: definitions, results, examples. The template shows each pattern.
-3. End with a section called *Recall questions*: five to ten questions with the answers folded away.
-4. Add the page to the sidebar in `_quarto.yml` and a row to the book's `index.qmd`.
-5. Put it in the review queue: `python tools/review.py add books/<book>/<chapter>/notes.qmd`
+1.  Copy `books/_template/notes.qmd` to `books/<book>/<chapter>/notes.qmd`.
+2.  Write the notes as numbered blocks: definitions, results, examples. The template shows each pattern.
+3.  End with a section called *Recall questions*: five to ten questions with the answers folded away.
+4.  Add the page to the sidebar in `_quarto.yml` and a row to the book's `index.qmd`.
+5.  Put it in the review queue: `python tools/review.py add books/<book>/<chapter>/notes.qmd`
 
 ## Adding a drawing
 
-1. In the file explorer, create an empty file `images/<name>.excalidraw.svg` next to the note. It opens as a drawing board.
-2. Draw and save.
-3. Insert it in the note like any other picture: `![Caption](images/<name>.excalidraw.svg)`
+1.  In the file explorer, create an empty file `images/<name>.excalidraw.svg` next to the note. It opens as a drawing board.
+2.  Draw and save.
+3.  Insert it in the note like any other picture: `![Caption](images/<name>.excalidraw.svg)`
 
 To change the drawing later, open the same file again. The picture in the note follows.
 
@@ -53,17 +53,18 @@ To change the drawing later, open the same file again. The picture in the note f
 
 Calculate in Excel and let the note show the result, so a number is never typed twice.
 
-1. Save the workbook next to the note. The first row of the range becomes the header. Maths such as `$a_1$` can be typed straight into a cell.
-2. In the source view, add a block that names the workbook, the sheet and the range:
+1.  Save the workbook next to the note. The first row of the range becomes the header. Maths such as `$a_1$` can be typed straight into a cell.
 
-   ```
-   ::: {#tbl-loss excel="workbook.xlsx" sheet="Sheet1" range="A1:F3"}
+2.  In the source view, add a block that names the workbook, the sheet and the range:
 
-   Caption of the table
-   :::
-   ```
+    ```         
+    ::: {#tbl-loss excel="workbook.xlsx" sheet="Sheet1" range="A1:F3"}
 
-3. Save the note, then press `Ctrl+Shift+B`. The table appears inside the block.
+    Caption of the table
+    :::
+    ```
+
+3.  Save the note, then press `Ctrl+Shift+B`. The table appears inside the block.
 
 After changing the workbook, save it in Excel and press `Ctrl+Shift+B` again. The tables are also refreshed each time the site is built. Changes typed into the table itself are overwritten, so change the workbook instead.
 
@@ -73,10 +74,10 @@ There is a worked example in [solving a decision problem](philosophy-and-logic/d
 
 ## Restudying
 
-1. Open [Review](review.qmd). Take the top row under *Due*, or under *Not started* when nothing is due.
-2. Answer the recall questions before opening them, then redo one exercise without looking at the old solution.
-3. If the chapter has no recall questions yet, restudying it means writing them, and turning the text into numbered blocks as in [chapter 4 of Elementary Decision Theory](books/elementary-decision-theory/04-utility/notes.qmd).
-4. Record it: press *Copy command* on that row and run the command in the terminal.
+1.  Open [Review](review.qmd). Take the top row under *Due*, or under *Not started* when nothing is due.
+2.  Answer the recall questions before opening them, then redo one exercise without looking at the old solution.
+3.  If the chapter has no recall questions yet, restudying it means writing them, and turning the text into numbered blocks as in [chapter 4 of Elementary Decision Theory](books/elementary-decision-theory/04-utility/notes.qmd).
+4.  Record it: press *Copy command* on that row and run the command in the terminal.
 
 Each time a page is recorded, its next date moves further out: 2 days after the first time, then 7, 16, 35, 75 and 150 days.
 
@@ -89,7 +90,7 @@ Link to a specific definition or result in a book instead of copying it: `[text]
 ## Writing patterns
 
 | To write | Type |
-|---|---|
+|------------------------------------|------------------------------------|
 | Inline maths | `$u(P)$` |
 | A definition | `::: {#def-name}` then `## Title`, the statement, and `:::` |
 | A reference to it on the same page | `@def-name` |

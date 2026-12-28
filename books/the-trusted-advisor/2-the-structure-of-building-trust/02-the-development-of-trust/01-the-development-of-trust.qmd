@@ -1,0 +1,14 @@
+---
+title: "The development of trust"
+subtitle: "Notes on Maister, Green and Galford, *The Trusted Advisor*"
+number-sections: false
+review: []
+---
+
+The goal of this chapter is to look at the trust-building process for which there are five-steps.
+
+* Engage
+* Listen
+* Frame
+* Envision
+* Commit

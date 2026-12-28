@@ -1,0 +1,20 @@
+---
+title: "Buyer Personas"
+author: "Adele Revella and Jim Kraus"
+description: "Four parts and recall questions, as written in Obsidian."
+number-sections: false
+toc: false
+---
+
+| Part | Notes |
+|---|---|
+| 1 The art and science of buyer personas | [Notes](01-the-art-and-science-of-buyer-personas/notes.qmd) |
+| 2 Interviewing for buying insights | [Notes](02-interviewing-for-buying-insights/notes.qmd) |
+| 3 Creating your buyer personas | [Notes](03-creating-your-buyer-personas/notes.qmd) |
+| 4 Aligning your strategies to win more business | [Notes](04-aligning-your-strategies-to-win-more-business/notes.qmd) |
+
+To restudy, start with the [recall questions](recall-questions.qmd).
+
+The notes were brought over from the Obsidian vault *Science of business* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+This book is drawn on in the subjects [The science of business](../../business/the-science-of-business/index.qmd), where my own reflections on it are, and [Data lab](../../business/data-lab/index.qmd).

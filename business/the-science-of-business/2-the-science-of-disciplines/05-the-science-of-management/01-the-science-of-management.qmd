@@ -1,0 +1,106 @@
+---
+title: "The science of management"
+number-sections: false
+---
+
+Management is the discipline within the science of business that centers the other disciplines and that's why this area is perhaps most importantly a social science. The authors here groups the study into the classical and behavioral perspective of management in order to "improve our understanding of what managers do". (p. 120).
+
+In todays business environment the idea of specialization has meant that pure management is more a science of coordinating efforts towards a shared goal and vision. It's about allocating resources that makes the strategic directions, designing organizations with design and systems thinking, motivating workers with leadership and doing all of this under uncertainty. It's the executive function that Buffet and Munger made a masterclass in for decades and Berkshire who understood capital allocation and how to motivate and manage people by showing them respect and letting them run their business.\
+Henri Fayol a French engineer who managed mining activities developed a general theory managerial administration where he introduced big picture for how managers should spend their time. These five interest areas are almost what i described above.
+
+1. Planning by drafting strategies and objectives to determine the stages of their plans and the technology necessary to implement
+2. Organizing efforts and provide the resources to execute said plan, including raw materials, tools, capital and human resources
+3. Command by utilizing authority and a thorough understanding of long-term goals to delegate tasks and make decisions for the betterment of the organization. (i would probably now call it inspire, but there is still some people who prefer more command style leadership)
+4. Co-ordination: High-level managers must work to integrate all activities to facilitate organizational success. Communication is key to success in this component.
+5. Monitoring: Managers must compare the activities of the personnel to the plan of action, this is including the evaluation of management'
+
+Let's begin by looking at one of the first major tasks which is organizational design which is a science of how to give the best possible conditions to be a well functioning enterprise.
+
+# Organizational design
+
+Max Weber produced some of the earliest work on how to design organizations when he introduced the *bureaucracy* theory of management. He advocated that there should be
+
+1. Division of labor and specialization
+Which allowed each discipline to focus on a specific area and make enough trial and error in that to build capabilities and learning. That's why organizations grow because it means each individual can specialize so deeply as to create and build the most value over time. I believe this is a very solid advice because also as Alex Hermozi speaks about but also Cal Newport, focusing on one ting let's us have enough time to into a state of deep work where we can transform that into something valuable. Especially as companies have become more complex and knowledge work has replaced manual labor this idea is even more important.
+
+2. Hierarchy of authority
+Which attempts to ensure disciplines compliance and coordinated effort. He also proposed that there should be a system of rules and regulations which is consistent again as a help for coordinating activities and "promoting uniformity and stability of employee action."
+
+3. A system of promotion according to seniority, achievement or both
+Which is dependent on the judgment of superiors. By creating a career plan and orientation for the employee this help retain loyal employees.
+
+4. Clear guidelines
+That helps people understand that they are judged and promoted on merit and performance rather than on immeasurable qualities, it will lead to fewer management levels.
+
+Weber explained how this created a great organization design as "division of labor creates expertise and expertise with impersonal orientation creates rational decisions. The hierarchy of authority then ensures disciplined compliance to directives and together with rules and regulations, a well-coordinated system of implementation, uniformity, and stability in the operation of the organization."
+
+![](images/a-simplified-model-of-bureaucracy.png)
+
+His theory focuses on rationalization, rules and expertise for an organization as a whole. He categorized economic activity by its degree of rationality and linked each to types of authority exercised in its pursuit. *Rational-legal authority* where management is based on a set of logically consistent, abstract rules that apply to all persons, without partiality. *Traditional authority* rest upon customs and traditions rather than on a set of developed rules and authority is exercised in a personal rather than impersonal manner and resides not in the office but in the individual.
+
+Henri Fayol developed 14 principles of management which laid foundations for administrative theory. He viewed upon organizations top-down and developed some principles to motivate and get the most out of workers. His 14 principles where
+
+1. Division of work as also acknowledged by Max Weber it creates room for trial and error, and deep work necessary to gain expertise.
+2. Authority so that managers can give orders and also take the responsibility that comes with that. The manager's intelligence, experience and value should command respect.
+3. Discipline which is related to Weber's rules and regulations that creates uniformity and consistency
+4. Unity of command which means the workers should only get commands from one authority and not conflicting with other demands.
+5. Unity of direction which means there should be a shared goal and direction for which everyone follows
+6. Collective interest over individual interest. Actually I've seen this before and i agree with it very much. It's unscientific management to think in self-interest. That's why i want to just think about making others good and serving my company, always being loyal and giving it my best.
+7. Remuneration is the idea that compensation should be fair and be done towards "well-directed effort".
+8. Centralization which refers to a balance between central decision making and room for individuals to influence their own decisions and be heard.
+9. Scalar chain which states that employees should know where they stand in the organization's hierarchy and who to speak to within a chain of command.
+10. Equity: Managers should be fair to all employees through a "combination of kindliness and justice." Only then will the team "carry out its duties with... devotion and loyalty."
+11. Fayol suggested the now-familiar organization chart as a way for employees to see this structure clearly.
+12. Stability of Tenure of Personnel. Organizations should minimize staff turnover and role changes to maximize efficiency. If people are secure and good at their jobs, they are happier and more productive.
+13. Initiative employees should be encouraged to develop and carry out plans for improvement. As Fayol wrote, "At all levels of the organizational ladder, zeal and energy on the part of employees are augmented by initiative."
+14. Esprit de Corps organizations should strive to promote team spirit, unity, and morale.
+
+Speaking of organizational design. More contemporary work has been done such as *The art and practice of the learning organization* which focused particularly on designing organizations that are continuously learning, something which Max Weber acknowledged through division of labor. The main hypothesis of that book is that "The organizations that will truly excel in the future will be the organizations that discover how to tap people's commitment and capacity to learn at all levels in the organization" (p. 4).
+
+To cultivate a learning organization the author claims that five capabilities need to be present including systems thinking, personal mastery, mental models, shared vision and team learning.
+
+Systems thinking provides the integrative logic of the learning organization. Rather than viewing problems as isolated events, it frames organizations as dynamic systems composed of interdependent elements, feedback loops, and delayed effects. This lens prevents local optimizations and instead focuses attention on structural causes of behavior. In organizational design terms, systems thinking shifts attention from individual performance to patterns of interaction — how incentives, information flows, and mental models jointly shape outcomes.
+
+Personal mastery refers to the disciplined pursuit of individual learning and clarity of purpose. In a learning organization, individuals continuously refine their personal vision, confront reality objectively, and expand their capacity to act. Importantly, Senge frames personal mastery not as individual development alone but as a structural prerequisite: organizations cannot learn faster than their members The authors suggest we should "focus on what we want in life and what really matters to us rather than focus on what we don't want".
+
+Senge, Peter M.. The Fifth Discipline: The art and practice of the learning organization: Second edition (Century business) (p. 7). Random House. Kindle Edition.
+
+"For a learning organization, "adaptive learning" must be joined by "generative learning", learning that enhances our capacity to create" this is in line with what i have previously read about science of management and Chris Argyris seminal work on learning organizations. He and his coworkers proposed an approach to *research that focuses on generating knowledge useful in solving practical problems*.
+
+# Information technology is introduced
+
+Organizational design focus on how the organization should be designed to produce good outcomes. That means having division of labor and specialized knowledge, balance between authority and autonomy, chain of commands through a hierarchy, equal treatment of employees,  efforts to retain employees and customers, and to have systems and rules in place to ensure stability and continuity. These are very good guidelines and principle for managing day-to-day operations and designing organizations and what should happen inside them.
+
+As organizations scaled and digitized, the complexity of their internal systems began to exceed what traditional organizational design frameworks could capture. Performance increasingly depended on invisible structures: data models, system boundaries, integration patterns, and platform dependencies. This gave rise to enterprise architecture as a discipline concerned not with authority structures but with the structural coherence of capabilities, information, and technology. One of the earliest attempts to formalize this structural perspective was the Zachman Framework (1987), which proposed a schema for describing an enterprise across multiple perspectives (planner, owner, designer, builder) and abstractions (data, function, network, people, time, motivation). Unlike traditional organizational charts, Zachman treated the enterprise as an architectural artifact that could be modeled and designed. Subsequent frameworks such as TOGAF expanded this architectural view, providing methodologies for designing and governing enterprise architectures. These frameworks offer high-level maps of the structural building blocks of modern organizations, including business capabilities, information domains, application landscapes, and technology infrastructure.
+
+![](images/ea.png)
+
+A new set of professional disciplines have emerged to help management design the organizational puzzle pieces and these are often very divided to have particular expertise.
+
+![](images/architecture-functions.png)
+
+# Motivating and managing people
+
+The behavioral perspective of management regards management more as a task of motivating workers. This research i think complements more so than replaces the traditional perspective. We may blend the ideas of building relationships with how to facilitate high quality management practices. In general i prefer the golden rule which states that we should "*I should act towards others as i would be willing to treated in the same situation*" and i hope i can bring that into my everyday life more and more. Maslow's hierarchy of needs is similarly often used when it comes to understanding worker and job satisfaction. It explains how managers may provide employees with more satisfaction. Employee goal setting and team involvement became part of management toolkit to help employees reach their personal goals aligned with professional ones. Mary Parker Follet pioneered something called lateral processes within hierarchical organizations where she considered that managers should enable not dictate and that authority is inferior to integrative collaboration and workers is more than machine. The "human factors" approach to management encourages managers to understand how psychological characteristics can improve or hinder employee performance.
+
+Managing people can be an obstacle, particularly as the organization grows. Good leaders are able to motivate a group which then can motivate and influence the rest by bringing the values and ideas aligned with leadership. These seminal thinkers introduced above have laid some groundwork for more contemporary work and that is something we will have a look at now.
+
+**Russell Ackoff**\
+Ackoff made academic contributions primarily in operations research in which he focused on how systems thinking relates to human behavior. "individual systems are purposive" he said "knowledge and understanding of their aims can only be gained by taking into account the mechanisms of social, cultural and psychological systems" (p. 124). He therefore incorporated a systems thinking view of organizations and how it's a system of smaller subsystems that each have their own purpose which they try to align with the greater purpose.
+
+**Chris Argyris**\
+Chris Argyris is known for his seminal work on learning organizations. He and his coworkers proposed an approach to research that focuses on generating knowledge useful in solving practical problems.
+
+**W. Edwards Deming**\
+Edwards Deming is known for his work on Total Quality Management (TQM) where his advocacy to Plan-Do-Study-Act cycle along with 14 points have significantly influenced management also outside manufacturing which it was initially intended towards. He is also known for saying "without data you are just another person with an opinion"
+
+**Peter Drucker**\
+Drucker is one of the most important figures in management science and management theory. He coined the term "Knowledge Worker" which i think was one of the main motivations for the emergence of behavioral and employee satisfaction focuses in more contemporary management science. He considered knowledge worker productivity as the next frontier of management. He introduced multidisciplinary ideas into the role of management and saw managers as responsible for "for the common good" and they should understand their role in society as a whole. He discounted the command-and-control model and asserted that companies work best when they are decentralized. In that way he aligned with Buffets view that capital allocation is important and that corporations tend to produce to manage products, hire employees they don't need (when outsourcing or using contractors would be better) and expand into economic sectors they should avoid. His view of workers and knowledge workers as assets and not liabilities in modern economy and so it was really important to him to understand this by managers. He therefore liked the hybrid management model that incorporates both traditional and behavioral perspectives.
+
+Managers must prepare people to perform and to give them the freedom to do so. He also mandated that a company's primary responsibility is to serve it's customers, and argued that profit is not the primary goal, but rather an essential condition for the company to continue to exists to serve customers in sustainable ways. Drucker believed that great companies could stand among mankind's noblest inventions.
+
+I need to assimilate all these ideas and develop my own philosophy for management. Like other sciences things keep getting studied and evolved. Particularly science of management have developed from administration to strategic management and organizational theory. Organizational theory studies design of organizations internally with focus on behavioral and human resource management. Managerial strategy is more focused on capital allocation and directing the company so perhaps more traditional view of authority.
+
+# Effective resource allocation and strategy
+
+One of the most interesting aspects of management in my opinion is strategy and resource orchestration. Again i must mention my great mentors Buffet and Munger even though they don't know it, they have inspired me to a great extend.

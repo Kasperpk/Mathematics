@@ -1,0 +1,28 @@
+---
+title: "Buyer personas"
+number-sections: false
+---
+
+As mentioned a fundamental part of our marketing approach is to connect with potential buyers. That is the basis for why our business exists. Our goal is to translate those insights into strategies on how to develop our offer and communication.
+
+From interviews documented on our own platform we have found some things that resonate deeply with our potential buyers. Because what are the needs actually in the market right now?
+
+We can start with the general thing. Most businesses are working with data and making the *data science* discipline a greater part of their organization. That has been a general tendency for decades as technology have opened up greater opportunities. Succeeding with this discipline has been a great challenge to solve for a large part of businesses as technology has moved fast. That is where many data and tech consultancies have been formed to specialize in this.
+
+We have talked to several business people with roles such as operations managers, BI managers and the like to better understand what their priorities are and particularly around data. We built our studies around *five rings of insight*.
+
+![](images/five-buying-insights.png)
+
+We then try to use that to become the Lagoon Oasis referring the example in the book.
+
+![](images/buying-decision-example.svg){fig-alt="Sketch"}
+
+In that story the Lagoon Oasis ends up becoming the preferred option for the author as he tries to find a hotel for his family trip. The Lagoon Oasis ticks all the boxes as they understand the buyers journey. First they provide adequate pictures and videos on the website they resonate with the buyers dream outcome. Then they have positive feedback and reviews as well as answering to negative ones. They also makes it easy for the buyer to compare against competitors. In general they *make themselves useful* which is a very important aspect.
+
+![](images/lagoon-oasis-buyer-insights-process.png)
+
+Following up with that they deal with all the worries and perceived barriers that the author has as they answer his call and make themselves useful after having asked all the questions he has. Then they offer to design and tailor the trip for their specific needs. In that way they bring the buyer through the entire journey by making themselves useful.
+
+> The organization that does the best job of making a buyer feel CONFIDENT and SECURE in their buying decision usually wins the business
+
+By making ourselves useful this is how we do this.

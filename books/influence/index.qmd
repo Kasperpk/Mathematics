@@ -1,0 +1,17 @@
+---
+title: "Influence"
+author: "Robert Cialdini"
+description: "Chapters 4 to 6, as written in Obsidian."
+number-sections: false
+toc: false
+---
+
+| Chapter | Notes |
+|---|---|
+| 4 Social proof | [Notes](04-social-proof/notes.qmd) |
+| 5 Authority | [Notes](05-authority/notes.qmd) |
+| 6 Scarcity | [Notes](06-scarcity/notes.qmd) |
+
+The notes were brought over from the Obsidian vault *Science of business* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+This book is drawn on in the subject [The science of business](../../business/the-science-of-business/index.qmd).

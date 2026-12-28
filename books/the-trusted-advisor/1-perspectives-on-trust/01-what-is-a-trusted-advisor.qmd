@@ -1,0 +1,276 @@
+---
+title: "What is a trusted advisor"
+subtitle: "Notes on Maister, Green and Galford, *The Trusted Advisor*"
+number-sections: false
+review: []
+---
+
+> Trust increases when one party (the ‘ “truster”) takes a risk by trusting the other, and the other party (the ‘ “trustee”) proves themselves to be trustworthy.
+
+To build trust *you must learn to play the proactive, risk-taking role of the truster as well as that of trustee*.
+
+That is why a sales person can not "aggressively wait for the phone to ring". I have to make myself useful and be willing to be proactive and take risks.
+
+*You don't get to employ your advisory and technical skills until you can get someone to trust your enough to share their problems with you*.
+
+Trust as well as expertise is important.
+
+In the buyer personas book one of the core messages was that.
+
+> The organization that does the best job of making a buyer feel CONFIDENT and SECURE in their buying decision usually wins the business
+
+In the same way or in other words *the more the client trust me, the more they will*
+
+* Reach for advice
+* Be inclined to accept and act on my recommendations
+* Bring me in on advanced, complex, strategic issues
+* Treat me as i wish to be treated
+* Respect me
+* Share more information that helps me help them, and improves the quality of the service i provide
+* Pay my bills without question
+* Refer me to their friends and business acquaintances
+* Forgive me when i make a mistake
+* Protect me when i need it (even from their own organization)
+* Warn me of dangers that i might want to avoid
+* Be comfortable and allow me to be comfortable
+* Involve me early when their issues begin to form, rather than later in the process (or maybe even call me first)
+* Trust my instincts and judgements (including those about other people such as my colleagues and theirs).
+
+This is the goal of our professional relationships at data lab. Even imagine having a person that advice me on matters of my business, career or even personal life. What would that person say to me here? Here are some common traits, we often find with trusted advisors.
+
+1. Seem to understand us, effortlessly and like us
+2. Are consistent (we can depend on them)
+3. Always help us see things from fresh perspectives
+4. Don't try to force things (it's our decision)
+5. Help us think things through (it's our decision)
+6. Don't substitute their judgement for ours
+7. Don't panic or get overemotional (they stay calm)
+8. Help us think and separate logic from our emotion
+9. Criticize and correct us gently
+10. Don't pull their punches (we can rely on them to tell us the truth)
+11. Are in it for the long haul (the relationship is more important than the current issue)
+12. Give us reasoning (to help us think), not just their conclusions
+13. Give us options, increase our understanding of those options, give us their recommendations, and let us choose
+14. Challenge our assumptions (help us uncover false assumptions we've been having)
+15. Act like a real person, not someone in a role
+16. Are reliably on our side and always seem to have our best interest at heart
+17. Remember what we tell them (without notes)
+18. Are always honorable (they don't gossip about others to us, and we trust their values)
+19. Help us put our issues in context, often through the use of metaphors, stories, and anecdotes (few problems are completely unique)
+20. Have a sense of humor to diffuse (our) tension in tough situations
+21. Are smart (sometimes in ways we're not)
+
+The golden rule guides me throughout life which is to *"treat others as i wish to be treated"*. How can i demonstrate to the client that i posses these traits, or how can i learn these traits?
+
+**Basic skills of trusted advisors**
+
+1. Earning trust
+2. Giving advice effectively
+3. Building relationships
+
+## What is a trusted advisor
+
+I've begun seen this shift in myself as i have studied problem solving. I am focusing more on my ability to solve problems in general and not just within a specific technical area.
+
+This is important to me to keep in my head because most people don't spend enough time at the problem understanding and definition phase, asking questions and follow motivation of desirable problems to solve. This mindset that i am training helps me see that AI is not good to use and that i need to solve the setup/architecture before i just go ahead and generated tons of garbage. It has also helped me understand what my vision is for my life. To be a spiritual master, living in the present and perhaps guiding other people.
+
+I've seen myself asking more questions until i could understand something and not just go with AI which is turning of my brain. I need to stop doing that because it is not good for me.
+
+*Identifying and spending adequate time on solving desirable and important problems*
+
+Stepping in to the role of the trusted advisor is much deeper than just technical expertise as described above. As a trusted advisor i am a valued resource in terms of "ability to put issues into context and provide perspective. We begin to offer advice proactively and to identify issues in their organizational context".
+
+![](images/roles-in-client-advisor-relationship.png)
+
+"The trusted advisor is the person the client turns to when an issue first arises, often in times of great urgency: a crisis, a change, a triumph, or a defeat." (p. 8) It requires personal courage, the will and the skills to raise difficult issues, to communicate empathy and understanding, and the ability to genuinely entertain different and difficult ideas.
+
+![](images/types-of-relationships.png)
+
+In this relationship type i am trust-based. This is deeply interpersonal.
+
+## Pinnacle relationships
+
+As mentioned above there are different levels of relationships. As i move towards trust-based relationships the relationship becomes more deeply interpersonal and the focus shift. The focus is on the client as an individual and energy is spent on understanding the client as a person and the client gets a safe haven for tough issues which creates a win-win for both parties.
+
+"The trusted advisor acts variously as a mirror, a sounding board, a confessor, a mentor, and even, at times, the jester or fool." (p. 11).
+
+> "It’s important to have someone who you totally trust, who is totally committed, who shares your vision, and yet who has a little bit different set of skills and who also acts as something of a check on you. Some of the ideas you run by him, you know he’s going to say, “Hey, wait a minute, have you thought about this and that? Someone who got that kind of brilliance is that it not only makes business more fun, but it really leads to a lot of success.”
+
+Thus the ability to listen emphatically and focus on the other person is at the top of the list of traits of the trusted advisor.
+
+"There are no limits to the depth to which a trusting relationship can go, other than those imposed by the advisor and the client."
+
+"The way to be as rich as Bill Gates is to care more about writing code than about being rich. And the way to be a great advisor is to care about your client."
+
+Common attributes of trusted advisors
+
+1. Have a predilection to focus on the client, rather than themselves. They have:
+* enough self-confidence to listen without prejudging
+* enough curiosity to inquire without supposing an answer
+* A willingness to see the client as coequal in a joint journey
+* enough inner confidence to subordinate their own ego
+1. Focus on the client as an individual, not as a person fulfilling a role
+2. Believe that a continued focus on problem definition and resolution is more important than technical or content mastery.
+3. Show a strong “competitive” drive aimed not at competitors, but at constantly finding new ways to be of greater service to the client.
+4. Consistently focus on doing the next right thing, rather than on aiming for specific outcomes.
+5. Are motivated more by an internalized drive to do the right thing than by their own organization’s rewards or dynamics.
+6. View methodologies, models, techniques, and business
+7. Believe that both selling and serving are aspects of professionalism.
+8. Believe that there is a distinction between a business life and a private life, but that both lives are very personal (i.e., human).
+
+## The benefits of being a trusted advisor
+
+In a trusting relationship, the advisor is able to employ the most prized individual skills and powers (listening, reasoning, problem solving, and imagining) and apply them to subjects that truly matter.
+
+Finally, one of the most significant rewards of a trusted advisor relationship, for both client and advisor, is that in such a relationship the individuals are allowed to be fully who they are. The members of the relationship do not expend energy protecting themselves, and both can be open with information about their lives, their strengths, and their weaknesses. They share information and ideas, feel comfortable with themselves, and have great access to their emotions and inspirations. Above all, this means we as advisors have the greatest chance to tune our advice and our service offerings to the real and whole needs of our clients.
+
+**Important mindset for trust**
+
+6. Ability to focus on the other person
+7. Self-confidence
+8. Ego strength
+9. Curiosity
+10. Inclusive professionalism
+11. Principled behavior
+12. A long-term perspective
+
+**Elements that enhance trust**
+
+1. Credibility
+2. Reliability
+3. Intimacy
+4. A low level of self-orientation, or focus on oneself
+
+**Threats to client focus**
+
+1. Selfishness
+2. Self-consciousness
+3. A need to appear on top of things
+4. A desire to look intelligent
+5. A to-do list on our mind that is a mile long
+6. A desire to jump to the solution
+7. A desire to win that exceeds the desire to help the client
+8. A desire to be right
+9. A desire to be seen to be right
+10. A desire to be seen as adding value
+11. Fears of various kinds: fear of not knowing, of not having the right answer, of not appearing intelligent of being rejected
+
+**The five-step trust building process**
+
+1. Engage: Uses language of interest and concern
+2. Listen: Uses language of understanding and empathy
+3. Frame: Uses language of perspective and candor
+4. Envision: Uses language of possibility
+5. Commit: Uses language of joint exploration
+
+**Skills required for the five-step trust process**
+
+1. Engaging requires the skill of being credibly
+2. Listening requires an ability to understand another human being
+3. Framing requires creative insight and emotional courage
+4. Envisioning requires a spirit of collaboration and creativity
+5. Commitment requires the ability to generate enthusiasm and sometimes the ability to manage down overenthusiasm
+
+**Approaches to engagement**
+
+1. Approaches that demonstrate concern about competitive developments
+2. Approaches that signal an understanding of career challenges facing a particular individual
+3. Approaches that might offer a solution to a specific managerial issue
+4. Approaches that demonstrate continuity and development
+
+**Building trust during the engagement process**
+
+1. Keep clients in the loop regarding your progress
+2. Tell the truth and not what the client wants to hear
+3. Love your work
+4. Make sure that your answer is not a purely technical one
+5. Don’t ask for follow-on work too quickly
+
+**The quick impact list to earn trust**
+
+1. Listen to everything Empathize (for real)
+2. Note what they’re feeling
+3. Build that shared agenda
+4. Take a point of view, for goodness’ sake!
+5. Take a personal risk
+6. Ask about a related area
+7. Ask great questions
+8. Give away ideas
+9. Return calls and emails unbelievably fast
+10. Relax your mind
+
+**Tactics to build trust on the assignment**
+
+1. Involve the client in the process through:
+   - brainstorming sessions
+   - giving the client tasks to perform
+   - giving the client options and letting the client choose
+   - keeping the client informed on what's going to happen, when and why
+2. Making reports and presentations more useful, easier to pass on by
+   * getting the client to instruct us on format and presentation
+   * providing a summary so the client can use it internally without modification
+   * having all reports read by a non-project person to ensure readability and comprehension prior to delivery
+   * providing all charts, tables and summaries in soft copy for internal client use
+3. Helping the client use what we deliver by
+   * coaching the client in dealing with others in client organization
+   * empowering the client with reasoning steps
+   * advising on tactics/politics of how results should be shared inside client organization
+   * writing progress summaries in a way that the client can use internally without modification
+4. Making meetings more valueable by
+   * establish a specific agenda and goals prior to meeting
+   * sending information and reports in advance, saving meeting time for discussion, not presentation
+   * finding out attendees in advance and researching them
+   * establishing next steps for both sides
+   * dictating a summary of all meetings and significant interactions and copying the client the same day or next day
+   * checking afterward to confirm that goals were met
+5. Being accesible and available by
+   * notifying in advance when we know we're going to be unavailable
+   * making it easy to know where we are and when we'll be back ensuring that our teams know the names of all clients and names of all client team members involved in the relationship
+   * working at getting clients comfortable with our "junior" personnel, so they can be available when we're not
+
+**Sayings to relax my mind**
+
+* It's about the client
+* Who am i thinking about?
+* What is the client feeling about this?
+* The answer is a better question
+* The problem is rarely what the client said it was at first.
+* I am not the center of the universe
+* Who am i serving by my present approach?
+* Assigning blame will trap me; taking responsibility will empower me.
+* It's a "we" game, not a "me" game
+* What am i afraid of here?
+* Knowing the truth is better than not knowing it.
+* You can hope for what might be, but don't wish for what can't be
+* A point of view doesn't commit you for life
+* Don't ever, ever tell a lie or even share the truth.
+
+**More tips**
+
+* Notice a feeling in yourself and comment on it.
+* Make a commitment and then deliver on it - not over-deliver or under-deliver, just deliver.
+* Don't answer a question the first time the client asks it; ask for clarification
+* Say something revealing about yourself, but not manipulatively
+* Make a facial expression of empathy, even if it's just scrunching up your face and saying "ouch" in an appropriate setting
+* Reach out to notice, and acknowledge, something that has been held back in or about the other person
+
+**Top things to remind myself**
+
+* I don't have to prove myself every ten seconds
+* I have a right to be here in this room; i can add value without worrying about it
+* Shut up and repeat again and again: "Really? And then what happened?"
+* Also again and again: "Gee, what's behind that?"
+* Is my pulse racing? Why? Why not say so, and say why, out loud?
+* Have i learned the right yet to give an answer?
+* Am i trying in any way to win an argument? Turn it back into a conversation.
+* Take responsibility for the emotional outcome
+* Don't blame anybody for anything anytime
+* More value is added through problem definition than through problem answer
+* Just because the client asks a question doesn't mean that's the right question to answer
+* Don't be insecure. Say to yourself. "Hey, if i don't know the answer, and i'm a pro, then this is a really neat question; let's go into it!"
+* Is my gut telling me something's wrong? My gut's usually right. Let's talk about it.
+
+**Two final suggestions**
+
+* Call your client, now!
+* Tell someone who matters to you just how much they are appreciated - and do it today.

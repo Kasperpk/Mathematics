@@ -1,0 +1,142 @@
+---
+title: "Aligning your strategies to win more business"
+subtitle: "Notes on Revella and Kraus, *Buyer Personas*"
+number-sections: false
+review: []
+---
+
+Now that we have gone through the whole process of collecting insights from customers, the next things come to putting those to productive use. These insights can and should guide us as a business, as we establish our offer and theory of existence as a business. It's one of the critical elements of business and very fundamental. In line with Alex Hermozi's work on how to create offers, he spends adequate time understanding customers perspective and creating offers that they would feel stupid saying no to.
+
+![](images/theory-of-the-firm.svg){fig-alt="Sketch"}
+
+The insights we get from our effort to emphasize with people and buyers is that we can build our business to exactly solve those needs. It effects, what we do, how we do it and what is communicated to the external.
+
+## Decide what to say to buyers
+
+As we study the mindset and reality of prospective buyers we become more aware of what actually will resonate with them. That means we can speak directly to them in an engaging way.
+
+**Key insight**: Running a businesses means having customers to serve and we must start with them. With the perspective of the buyers in mind we can adjust our messaging to bring the buyers authentic voice and offer them exactly what they want.
+
+"*Will anyone have the confidence to inform the meeting that the head of radiology is far more interested in hearing about your MRI machine's magnet strength relative to other brands and models in the market?*" (p. 170).
+
+Its about
+
+1. Finding the intersection between what you want to say (your capabilities) and what the buyer wants to hear (their needs, goals, and concerns). This intersection is the sweet spot because it reveals where the buyer aligns with our capabilities.
+2. Develop short messaging and content ideas
+
+The suggestion here is to create a workshop where the goal of this workshop is to define and choose the content that will then appear in the product, service and solution messaging, basically in all places where we communicate with our buyers or prospective buyers. At the end we have five to six message themes plus the content you need to develop short positioning statement or elevator pitch.
+
+First  you list the (10) capabilities that you *think* are the most important for the customers. Next you list the ones you have discovered through the buyer insights interviews. These are the ones you have derived from the buyer insights headlines from the buyer persona.
+
+It often takes a long time to get clear about this and the moderator of this meeting will have to interrupt to go against the automatic thinking about all the awesome benefits delivered by the solutions under discussion (*as i read through this i really think critically about what we are serving. Is it really that good?*) and what would mean it is really good. The moderator takes the buyers perspective and points out all the benefits which they already know all about, such as yes data driven can be good and so on. The moderator needs to be persuaded and convinced at the end.
+
+**Key insight** this exercise is the first step toward eliminating conventional, generic and jargon-laden messages.
+
+Focus on getting more specific and detailed by keep asking "can you be more specific about the benefits in your message directly address my concerns?"
+
+If the messaging is too general or doesn't' sound convincing the moderator should counter "That is not persuasive to me. I don't believe you." On the contrary when the messaging is refined to include details the buyer is looking for, the moderator should reinforce the process in the buyer's voice by injection.
+
+![](images/decide-what-to-say-to-buyers.png)
+
+At the end of the meeting we will try to identify one, two or three compelling bullet points that directly address each of the buyer's expectations. These are the *capabilities that tell the buyer that your approach to solving their problem is an ideal match for their needs*.
+
+**Ranking against competitors**\
+The second important take away from the analysis above is to compare how you rank on the capabilities against competitors on the things that buyers rank.
+
+1. Impossible: You competitors cannot claim this capability
+2. Difficult: Your competitors can make this claim, but if you have a chance to tell your full story, you can clearly demonstrate your superiority
+3. Easy: Your competitors can readily match this capability
+
+This analysis will motivate and inspire the team to make more of our capabilities move from 3 to 2 to 1.
+
+It's also important to then work on those that are most important to customers and create an competitive advantage there as opposed to less important ones and message it clearly in non-generic ways.
+
+So we have the capabilities that rank highest for the customers and then how we rank against competitors. The ones in the A rank for customers are the ones that are most important for us to work with and create compelling content and messaging around.
+
+# Adjust strategies to deliver knowledge and experience buyers want
+
+We now have the top things in each of the five rings of buyer insights, that is priority initiative, success factors, perceived barriers and decision criteria. These are the buyers most important requirements and **i should have prominent and unique capabilities to address them as well as content that shows it.**
+
+One thing is messaging, the other thing is we can use this to create strategy and develop our offer. A single thread cuts through all of this work that we are trying to do here and how we can use the buyer's insights.
+
+> The organization that does the best job of making a buyer feel CONFIDENT and SECURE in their buying decision usually wins the business.
+
+These are the insights we exactly try to obtain from the work we are doing here, by understanding and spending time with our *buyers*. Alex Hermozi talks a lot about how we can use this for several leverage points with his value creating formula.
+
+One of the great benefits of the buyer persona exercise is that we get to create a deep connection with buyers as we *speak their language* and make them feel heard, understood and respected. This can help us generate million dollar offers. Hermozi's *value equation* is shown here below and it expresses the *dream outcome* that is success factors and the perceived likelihood is how well we can reduce barriers that are perceived.
+
+![](images/the-value-equation-alex-hermozi.png)
+
+As Hermozi writes 'it's up to the business owners to communicate the value with clarity and design offers that does so.
+
+## Speak to the buyers pains early on in the buying journey
+
+When we communicate we should speak to priority initiatives early on which is we should speak right to their priorities. With our deep insights and connections with buyers are we be able **to talk to buyers in a way that resonate** and deeply connects with them. They will feel that this could be a mutual beneficial growing relationship because they feel understood and respected. This is how we can overcome customer inaction by developing this connection where we can directly address their paint points, doubts, anxiousness and what motivate them out of (preference of status quo).
+
+Because of the buying insights i can speak to them with clarity, depth and nuance that is tough to compete with.
+
+**Key insight** we want to speak to priority initiatives early on in the journey. That means at the point of contact that could be the website, sales pitches, conference stands and blog posts.
+
+## Build buyer trust and confidence through success factors
+
+The priority initiatives are the things that motivate buyers to do business with us and the success factors are then on the other hand the results they want on the other end. Like speaking to the pain points and things that motivate and trigger them we should also early on in the buyer journey speak to their dream outcomes and success factors so they can quickly understand feel confident i can bring them what they need.
+
+Develop *through leadership on the benefits of buying your solution and how specific features can enable a buyer to achieve the outcomes they care about most*.
+
+**Key insight:** "*Make the linkage from features to success factors as clear and direct as you can so buyer's don't have to figure out the connection themselves.*"
+
+Build case studies and customer references so they can point to that and say, that is exactly what we want to have. This helps them overcome anxiety that something could go wrong, a huge reason for inaction. The case studies help demonstrate how customers have achieved the same outcomes they are looking for. Include details about my specific capabilities and solution features and how they overcome obstacles that buyers are concerned about, so they have confidence.
+
+Try to make specific and measurable performance improvements which helps overcome the preference for status quo where buyers don't perceive enough value to make the investment.
+
+Make sure you have this understood so you can speak directly to it and customers can clearly see it.
+
+## Differentiate through perceived barriers
+
+The perceived barriers reveal everything that prevents buyers from considering my solutions. That could be that they think competitors have a better solution. These are factors that leave people undecided (inaction) or choosing an alternative. This is an opportunity to differentiate our solution or product.
+
+This is where i believe Hermozi's ideas of converging thinking is extremely useful. Because some customers might be afraid of locking into one vendor. We may be able to guarantee that it won't happen by making sure at least one people in their company signs of that they can manage it, before that is signed of we won't leave you. Another perceived barrier is that it's not worth the weight in gold - it's cheaper to develop inhouse because it keeps the solutions and knowledge there where internal employees might be cheaper and can do the same things.
+
+What could i do to remove that perceived barrier there is using divergent thinking? Make some free things, for example we help with things for free. To make the risk less - could it be every 30 hour of consulting is free? or we let the customer tick of how many hours we have worked with them. There is a lot of brainstorming i believe could be done here.
+
+Again using case studies to show real claim of how we did things.
+
+## Answer important buyer questions through decision criteria
+
+Decisions criteria are the most important things that the buyers will evaluate my solutions on. Make it clear how we address all the criteria and turn the investment into a success criteria. Make sure our content answers the questions and things that buyers evaluate our solution on.
+
+Shine a light on what differentiate us best and how we deliver exceptional capabilities on those that they evaluate on. Provide as much detail as possible about how i will address every decision criteria through my value proposition (offer), messages, and longer-form marketing mechanisms (blogs, white papers, recurring messages etc.). Show my capabilities in terms of all the decision criteria and how it will enable buyers to achieve success factors and priority initiatives. Use value-added features, guarantees, packages, scarcity.
+
+Buyer insights shows what is key to focus on when building capabilities, what to say and how to say it in - in all it brings clarity to the table.
+
+## Design marketing activities to enable your buyer's journey
+
+The buyer insights will help us build marketing elements and activities that enable the buyer's journey. We better know the customers now with their priority initiatives and what kinds of criteria they will evaluate solutions on, what barriers they perceive and what success is to them. It now becomes a matter of *making it as convenient for them to go through that process*. I have to become useful at the moment they are researching and asking questions about solutions i offer. Be useful and know the customers.
+
+> Become useful and make it convenient for the buyers to go through the buyer's journey
+
+Make the content useful to buyers and focus on each interaction and deliver at that.
+
+I know the buyer journey, who they are, what might motivate them and how they do work to understand who is best to deliver on expectations - success factors, perceived barriers, and decision criteria insights. By delivering exactly that you can show value and make a million dollar offer.
+
+**Key insight** the most urgent goal is to be useful to people
+
+## Prioritize assets that align with the buyer's journey
+
+When we become acquainted with the buyer's journey it becomes more clear what to focus on. What are the assets and capabilities we should focus on building.
+
+![](images/the-five-rings-and-strategy.png)
+
+# Start small, with an eye for the future
+
+It's important to start small and focus on one thing at the time. One blog post, one linked-in post, one conference material, one priority initiative. With buyers personas marketing becomes a science and art which is just as valuable as other disciplines in business.
+
+It can help reveal a place where our solution or our company is not meeting buyer's expectations in any area such as sales, service or product functionality. Own the problems and work on them - don't blame buyers.
+
+Look for long-term capital allocation that look at identifying buyers needs years in advance.
+
+* How will AI affect the way business is done?
+* Where will the growth come from in the future
+How can we allocate capital to ensure long-term shareholder value? We can also do some buyer research on this.
+
+Go slow and do things right - let things evolve naturally until you are ready to use them. Establish credibility first with some smaller projects. Focus on one focused, yet difficult goal that is of strategic importance.

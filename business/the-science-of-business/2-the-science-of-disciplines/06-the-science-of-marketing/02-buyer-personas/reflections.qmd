@@ -1,0 +1,35 @@
+---
+title: "Reflections"
+number-sections: false
+---
+
+For example the obstacle to buy consultants if i look from my own perspective is. They are too expensive and without the knowledge needed to contribute enough to make it worth it. They come in and leave again meaning they also leave the company with their knowledge and solutions that no one might know how to support. So i think we have to move away from being consultants to being something else. Could i be a more long-term employee? I am looking for a place where i can grow as a person and with my role i like to solve problems so it could be within data, ai and automation, so processes and so on, but i also like to think strategically and have some larger influence on enterprise and business architecture as i read about this stuff. I also like to read new things like managing data as a product. I write about some of these things on my blog.
+
+**Buyer decisions in data lab**\
+What is that make businesses decide between an hiring an internal versus that of external?
+
+I would think it's money but more importantly the long-term perspective there is in having someone internally who can build over time and become an asset. Many of the tasks within our field are technical and domain knowledge creates a favorable situation for the worker as they can see and build things others might not.
+
+Picking a consultant might be because they have had good experiences previously with it. It might be that consultants actually are better because they sort of need to hone their skills in order to be.
+
+What is that makes businesses choose one consultancy partner over another?\
+Well it's the offering and perceived value of the offer which is a mix of many things like brand value, reputation, marketing and previous experience. Right now i feel like this is an extremely tough market to get in on - there are so many good companies and then also individual BI professionals who all fight for the jobs and so it's a red ocean or at least it seems like so. It's quite easy to built up right you just need a computer and internet connection. What is it really that creates sustainable durable advantages? I really don't know but right now i think we are struggling we don't get any projects it seems. To me this is a huge problem, because either there is no demand or we are just not winning any projects.
+
+What are the fears, concerns, trepidations buyers have about making this investment?\
+That they won't get any value for it or we are just smart consultants who think we know what to do but actually don't do because they don't have experience they are trying to get paid for.
+
+What specific outcomes do buyers expect from making an investment in our solution?\
+Just overall good and stable technical solutions when it comes to data whether its implementing a pipeline, deciding on governance or architectural decisions.
+
+Wat triggers a prospective buyer to start looking for a particular solution that you offer in the first place?\
+They are lacking resources or they have a project that they want to spend some money on but its short term so they wont hire a permanent employee. I feel like that could be but most data work is continuous as i see it which is why i can seem to find it difficult to hire consultants but obviously they can provide value.
+
+What are the key steps in the buyers journey? Who is the involved in the process? What information sources do they use and trust?\
+The key steps are that they are experience demand from the business about getting some new data solutions and in that process they need resources which they might not be able to meet with inhouse workers. That's where consultants can be useful. For example Aarsleff used twoday as their main consultancy workers and i am not sure how we could ever get customers like that.
+
+**Why i bought what i did?**\
+One of the exercises from reading this book is to reflect upon some of the buying decisions i make myself. I just scrolled Wolt for something to eat at the office because i want to keep working here until midnight, but i am not sure i can find anything i actually want. Nothing pops out but i don't want to be cooking as well, so i am struggling. When i sit there and see the prices i always think about how much i could have gotten for those money.
+
+What would make me buy something? if just someone understood me, that's kind of how i feel right, if someone just knew how to market their offer.
+
+What for example would make me feel good tomorrow at my dad's birthday party?

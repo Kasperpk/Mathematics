@@ -15,6 +15,7 @@ project:
     - "mathematics/**/*.ipynb"
     - "philosophy-and-logic/**/*.qmd"
     - "data-science/**/*.qmd"
+    - "business/**/*.qmd"
     - "books/**/*.qmd"
     - "books/**/*.ipynb"
     - "books/**/*.md"
@@ -40,6 +41,8 @@ website:
         href: philosophy-and-logic/index.qmd
       - text: "Data science"
         href: data-science/index.qmd
+      - text: "Business"
+        href: business/index.qmd
       - text: "Books"
         href: books/index.qmd
       - text: "Writing"
@@ -249,6 +252,120 @@ website:
                 - text: "Window functions"
                   href: data-science/sql/3-window-functions/1-window-functions.qmd
 
+    - id: business
+      title: "Business"
+      style: floating
+      collapse-level: 2
+      contents:
+        - text: "Overview"
+          href: business/index.qmd
+        - section: "The science of business"
+          href: business/the-science-of-business/index.qmd
+          contents:
+            - section: "Building blocks of business as a science"
+              contents:
+                - text: "The social science lens"
+                  href: business/the-science-of-business/1-building-blocks-of-business-as-a-science/01-the-social-science-lens.qmd
+            - section: "The science of disciplines"
+              contents:
+                - section: "The science of economics"
+                  contents:
+                    - text: "The science of economics"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/01-the-science-of-economics/01-the-science-of-economics.qmd
+                    - text: "Supply and demand"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/01-the-science-of-economics/02-supply-and-demand.qmd
+                    - text: "Macroeconomics"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/01-the-science-of-economics/03-macroeconomics.qmd
+                - section: "The theory of the firms"
+                  contents:
+                    - text: "The theory of the firm"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/02-the-theory-of-the-firms/01-the-theory-of-the-firm.qmd
+                - section: "The science of entrepreneurship"
+                  contents:
+                    - text: "The science of entrepreneurship"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/03-the-science-of-entrepreneurship/01-the-science-of-entrepreneurship.qmd
+                - section: "The science of accounting and finance"
+                  contents:
+                    - text: "The science of accounting and the science of finance"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/04-the-science-of-accounting-and-finance/01-the-science-of-accounting-and-the-science-of-finance.qmd
+                - section: "The science of management"
+                  contents:
+                    - text: "The science of management"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/05-the-science-of-management/01-the-science-of-management.qmd
+                    - text: "Masterclass in management by Warren Buffet and Charlie Munger"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/05-the-science-of-management/02-masterclass-in-management.qmd
+                - section: "The science of marketing"
+                  contents:
+                    - text: "The science of marketing"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/06-the-science-of-marketing/01-the-science-of-marketing.qmd
+                    - section: "Buyer personas"
+                      contents:
+                        - text: "What i can do to stand out"
+                          href: business/the-science-of-business/2-the-science-of-disciplines/06-the-science-of-marketing/02-buyer-personas/5-what-i-can-do-to-stand-out.qmd
+                        - text: "My content plan"
+                          href: business/the-science-of-business/2-the-science-of-disciplines/06-the-science-of-marketing/02-buyer-personas/6-my-content-plan.qmd
+                        - text: "Reflections"
+                          href: business/the-science-of-business/2-the-science-of-disciplines/06-the-science-of-marketing/02-buyer-personas/reflections.qmd
+                - section: "The science of operations"
+                  contents:
+                    - text: "The science of operations"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/07-the-science-of-operations/the-science-of-operations.qmd
+                    - text: "Applying algorithmic thinking"
+                      href: business/the-science-of-business/2-the-science-of-disciplines/07-the-science-of-operations/02-applying-algorithmic-thinking.qmd
+            - section: "Practicing business science"
+              contents:
+                - text: "Practicing the science of business habitual entrepreneurs"
+                  href: business/the-science-of-business/3-practicing-business-science/practicing-the-science-of-business-habitual-entrepreneurs.qmd
+                - text: "Science of management in practice with Warren Buffet and Charlie Munger at Berkshire Hathaway"
+                  href: business/the-science-of-business/3-practicing-business-science/science-of-management-in-practice-at-berkshire-hathaway.qmd
+            - text: "Sketches"
+              href: business/the-science-of-business/sketches.qmd
+        - section: "Data lab"
+          href: business/data-lab/index.qmd
+          contents:
+            # Customers and Interviews are filled in from the folders themselves: those two folders are in
+            # .gitignore, so their pages are not named here.
+            - section: "The theory of the firm"
+              contents:
+                - text: "The theory of the firm"
+                  href: business/data-lab/01-the-theory-of-the-firm/1-the-theory-of-the-firm.qmd
+            - section: "Management and strategy"
+              contents:
+                - text: "Capital and resource allocation"
+                  href: business/data-lab/02-management-and-strategy/capital-and-resource-allocation.qmd
+                - text: "Motivating workers and work environment"
+                  href: business/data-lab/02-management-and-strategy/motivating-workers-and-work-environment.qmd
+                - text: "Strategy"
+                  href: business/data-lab/02-management-and-strategy/strategy.qmd
+            - section: "Marketing"
+              contents:
+                - section: "Content"
+                  contents:
+                    - text: "Spark versus python"
+                      href: business/data-lab/03-marketing/content/spark-versus-python.qmd
+                - section: "Customers"
+                  href: business/data-lab/03-marketing/customers/index.qmd
+                  contents: "business/data-lab/03-marketing/customers/**"
+                - section: "Marketing"
+                  contents:
+                    - text: "Marketing approach"
+                      href: business/data-lab/03-marketing/marketing/0-marketing-approach.qmd
+                    - text: "Buyer personas"
+                      href: business/data-lab/03-marketing/marketing/1-buyer-personas.qmd
+                    - section: "Interviews"
+                      href: business/data-lab/03-marketing/marketing/interviews/index.qmd
+                      contents: "business/data-lab/03-marketing/marketing/interviews/**"
+            - section: "Entrepreneurship"
+              contents:
+                - text: "Entrepreneurship"
+                  href: business/data-lab/04-entrepreneurship/04-entrepreneurship.qmd
+            - section: "The consulting business"
+              contents:
+                - text: "The consulting business"
+                  href: business/data-lab/05-the-consulting-business/01-the-consulting-business.qmd
+            - text: "Sketches"
+              href: business/data-lab/sketches.qmd
+
     - id: books
       title: "Books"
       style: floating
@@ -423,6 +540,92 @@ website:
               href: books/building-medallion-architectures/06-build-the-silver-layer/notes.qmd
             - text: "7 Streamline the gold layer"
               href: books/building-medallion-architectures/07-streamline-the-gold-layer/notes.qmd
+        - section: "Revella and Kraus, Buyer Personas"
+          href: books/buyer-personas/index.qmd
+          contents:
+            - text: "1 The art and science of buyer personas"
+              href: books/buyer-personas/01-the-art-and-science-of-buyer-personas/notes.qmd
+            - text: "2 Interviewing for buying insights"
+              href: books/buyer-personas/02-interviewing-for-buying-insights/notes.qmd
+            - text: "3 Creating your buyer personas"
+              href: books/buyer-personas/03-creating-your-buyer-personas/notes.qmd
+            - text: "4 Aligning your strategies to win more business"
+              href: books/buyer-personas/04-aligning-your-strategies-to-win-more-business/notes.qmd
+            - text: "Recall questions"
+              href: books/buyer-personas/recall-questions.qmd
+        - section: "Cialdini, Influence"
+          href: books/influence/index.qmd
+          contents:
+            - text: "4 Social proof"
+              href: books/influence/04-social-proof/notes.qmd
+            - text: "5 Authority"
+              href: books/influence/05-authority/notes.qmd
+            - text: "6 Scarcity"
+              href: books/influence/06-scarcity/notes.qmd
+        - section: "Maister, Green and Galford, The Trusted Advisor"
+          href: books/the-trusted-advisor/index.qmd
+          contents:
+            - section: "Perspectives on trust"
+              contents:
+                - text: "What is a trusted advisor"
+                  href: books/the-trusted-advisor/1-perspectives-on-trust/01-what-is-a-trusted-advisor.qmd
+                - text: "Earning trust"
+                  href: books/the-trusted-advisor/1-perspectives-on-trust/02-earning-trust.qmd
+                - text: "How to give advice"
+                  href: books/the-trusted-advisor/1-perspectives-on-trust/03-how-to-give-advice.qmd
+                - text: "The rules of relationship building"
+                  href: books/the-trusted-advisor/1-perspectives-on-trust/04-the-rules-of-relationship-building.qmd
+                - text: "Sincerity or technique"
+                  href: books/the-trusted-advisor/1-perspectives-on-trust/06-sincerity-or-technique.qmd
+            - section: "The structure of building trust"
+              contents:
+                - section: "The trust equation"
+                  contents:
+                    - text: "The structure of trust building"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/01-the-trust-equation/01-the-structure-of-trust-building.qmd
+                    - text: "Credibility"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/01-the-trust-equation/02-credibility.qmd
+                    - text: "Reliability"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/01-the-trust-equation/03-reliability.qmd
+                    - text: "Intimacy"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/01-the-trust-equation/04-intimacy.qmd
+                    - text: "Self-orientation"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/01-the-trust-equation/05-self-orientation.qmd
+                - section: "The development of trust"
+                  contents:
+                    - text: "The development of trust"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/02-the-development-of-trust/01-the-development-of-trust.qmd
+                    - text: "Engagement"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/02-the-development-of-trust/02-engagement.qmd
+                    - text: "Listen"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/02-the-development-of-trust/03-listen.qmd
+                    - text: "Framing the issue"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/02-the-development-of-trust/04-framing-the-issue.qmd
+                    - text: "Envisioning an alternate reality"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/02-the-development-of-trust/05-envisioning-an-alternate-reality.qmd
+                    - text: "Commitment"
+                      href: books/the-trusted-advisor/2-the-structure-of-building-trust/02-the-development-of-trust/06-commitment.qmd
+            - section: "Putting trust to work"
+              contents:
+                - text: "What is so hard about all of this"
+                  href: books/the-trusted-advisor/3-putting-trust-to-work/01-what-is-so-hard-about-all-of-this.qmd
+            - text: "Recall questions"
+              href: books/the-trusted-advisor/recall-questions.qmd
+        - section: "Rumelt, Good Strategy Bad Strategy"
+          href: books/good-strategy-bad-strategy/index.qmd
+          contents:
+            - text: "Notes"
+              href: books/good-strategy-bad-strategy/notes.qmd
+        - section: "Goldratt, The Goal"
+          href: books/the-goal/index.qmd
+          contents:
+            - text: "Notes"
+              href: books/the-goal/notes.qmd
+        - section: "Hormozi, $100M Offers"
+          href: books/100m-offers/index.qmd
+          contents:
+            - text: "Notes"
+              href: books/100m-offers/notes.qmd
 
     - id: writing
       title: "Writing"

@@ -1,0 +1,135 @@
+---
+title: "Interviewing for buying insights"
+subtitle: "Notes on Revella and Kraus, *Buyer Personas*"
+number-sections: false
+review: []
+---
+
+We've discussed a few things so far and the role of the 1-1 interview in our quest for insights. This part of the book delves into this important activity. There may be resistance or objections to conducting buyer interviews as we might think *we know the buyer already*. But perhaps a nice exercise is to conduct a mock interview where you or a colleague role-play a buyer and you ask them the questions.
+
+**Cool idea** role play a buyer who failed to buy your solution. Become aware of the barriers and doubts that might make buyers indecisive or choose alternatives.
+
+*What do you think we would need to do to explain how our solution delivers enough value to justify the premium price?*.
+
+To **design our study** we need to answer some questions.
+
+1) *what buying decisions will be the focus of your buyer persona?*.
+This means getting clearer on the product, service or solution so you can screen on those who have recently been involved in buying decisions around that.
+
+**key** make a description of the product/service/solution you offer that helps buyers understand exactly what you are referring to and eliminate ambiguities. A shorter description is preferred but a longer is also okay as long as it helps the buyers understand.
+
+2) *what are the key characteristics of the prospective buyers you are targeting?*
+How can we characterize the prospective buyers. What kind of company are they working for, what industry, size and what makes them attractive for our solutions?
+
+3) *Which buyers should you interview as a part of your study?*
+The persons who "do the work" have the most insights and we also want to interview those people who are involved in the heavy lifting when it comes to the buying decision. It means they are the ones who look for options to consider, weight alternatives and make recommendations for others. It's typically a whole buying committee surrounding buying decisions particularly when it's high-consideration and in business environments - we just need to make sure all doubts are handled and they have full confidence in us.
+
+**Gaining access and permission to buyer interviews**. One of the challenges might be to then get access to the people or groups of people which we can logically group as follows.
+
+**Group 1**: People who considered you and chose you can help report positive news and ensure ongoing investment in the highest impact activities\
+**Group 2**: People who considered you but chose a competitor yields the most valuable data as they articulate how and why they arrived at the conclusion that your solution was not as valuable as someone else's. We might think these buyers wouldn't want to spend time with us in a interview, but actually many times they used a lot of time and energy if they saw you as a candidate and want to tell you the whole "*often colorful, story*" (p. 80)\
+**Group 3**: People who considered you but decided to keep things as they were (status quo)\
+**Group 4**: People who neve considered you and chose a competitor
+
+How might we contact buyers to request an interview. The first step is to create a preliminary list of contacts and then reaching out. The goal is to find some in the groups above, ideally from all of them but mostly the second group. This is where it's really important to choose the right strategy. The author suggest making a call and leaving a voicemail that sparks interest to open up a mail.
+
+Don't be apologetic, be transparent and practice the opening call or conversation.
+
+My name is Kasper, and I'm in the marketing organization with Data Lab ApS. I'm calling because you recently evaluated our service, and I'm hoping that I can get a few minutes to talk with you about your experience as you went through that evaluation. This isn't a survey; I'm looking for your candid feedback about what worked and what didn't as you went through that process. I'm hoping I can get about a 20-minute time slot in your calendar within the next week. Here's my phone number: + 45 25 53 30 72. I realize that it may be easier for you to respond to me via an e-mail, so I'm going to follow up right now with an e-mail, and definitely look forward to hearing back from you and hope we can talk soon.
+
+Subject: re: ___________ Interview Hi ________, I left a voicemail a few minutes ago but thought it might be more convenient for you to respond to an e-mail.
+
+This absolutely isn't a sales call. I'm interviewing people who have recently evaluated our [category of solution], looking for insights into how we're supporting the market's buying process. We want to hear your candid thoughts about what worked well for you as well as areas for improvement. Please note that no salesperson will be on the call and this isn't a survey. Your thoughts will be used to improve the buying experience for you and others in your role. If you're willing to help me out with a 20- to 30-minute conversation, please suggest a time between Friday, October 16 and Friday, October 30. I'm in the time zone and am available starting at 7:30 a.m. Best regards, _____________ (Phone number)
+
+## Conducting probing buyer interviews
+
+### Before the interview
+
+Before the interview we want to make some research and preparation. Take a look at the persons profile such as LinkedIn and note their name, role and company. Get to know a little bit about their background and their company by surveying their profile and company website. Note their industry, products and so on.
+
+Turn of all distractions because you are going to be listening actively for every detail. Prior to the conversation, return to the five rings of buying insights so you are reminded what to look for. The overall goal or job is to focus the interview on the buyer and their story.
+
+### Starting the interview
+
+**Priority initiatives - what motivates and triggers decision to buy**\
+Our first questions should help us understand **what motivates or causes potential prospects to think about a solution like ours**. This is exactly related to the *Priority Initiatives* insight which defines the triggering moment when the pain of living with the problem (or the positive associated with solving it) finally got this buyer's attention. We want to hear talk about how this situation rose to the top of the to-do list, and what caused them to become willing to invest his time and budget on a solution like ours.
+
+Try to make them elaborate on industry jargon like data is used in towards business goals, manual processes, cutting-edge, flexible, market-leading, industry-standard, scalable, world-class, easy-to-use and so on.
+
+**Decision criteria - what specific qualities and criteria's are you evaluating**\
+Then in that conversation we might also being to hear things that describe what **criteria** that means something for the buyer. If you were comparing alternatives what would you look for? What make you leave out some as opposed to another?
+
+How would you decide who to choose, what would be the decision criteria you would look for? Are you alone with this decision or how many are affected by this or who would be taking charge on the decision?
+
+Ask about certain criteria and if they actually bear any weight for them? In this way we get to ask the buyers about their perspective on our perceived competitive advantage. We are going to figure out what kinds of features are important when buyers consider alternatives.
+
+![](images/evaluation-criteria.png)
+
+**Success factors - why are you willing to buy services and solutions?**\
+What is the dream scenario you hope to get out of working with us? What would be the best way to be contacted in terms of getting help to this? Would it be that you actively search on google, linked in or what would be a nice way to get contacted without feeling pressured.
+
+**Final question - what are your top to or tree priorities this year?**
+
+![](images/conducting-probing-interview-for-buying-insights.png)
+
+## The five rings of buying insight (Kraus & Revella)
+
+From Adele Revella's buyer personas we are heavily inspired and this approach defines five categories which are the five things we are interested in about buyers, something which we look for in our interviews and synthesize every persona.
+
+| Buying insight      | What it reveals                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Priority initiative | Why buyers invest now rather than later. What is the things that trigger and motivate to search for a solution.     |
+| Success factors     | The outcomes buyers dream of achieving. What "good" looks like to them in their own words.                          |
+| Decision criteria   | The specific attributes buyers use to compare options and make a choice.                                            |
+| Perceived barriers  | The fears, doubts, and reasons buyers stay indecisive and prefer the status quo.                                    |
+| Buyers journey      | The steps, sources, and people involved in the decision — how they research, who influences them, when they decide. |
+
+## Interview design principles
+
+**Before the interview**
+
+- Define which buying decision is the focus (e.g., deciding to hire a data consultancy, deciding to invest in a data platform)
+- Identify which group this person belongs to
+- Research the person and company enough to avoid asking questions whose answers should be obvious
+
+**During the interview**
+
+1. Ask permission to record or transcribe — saves time, captures exact language
+2. Start with their world, not our offer — understand their role, their daily reality, their pressures
+3. Ask about a specific past experience, not hypotheticals (*"Tell me about a time when..."* not *"Would you ever..."*)
+4. Probe for specifics when they use jargon or generalizations (*"What do you mean by that?"*, *"Can you give me an example?"*)
+5. Listen for the exact words they use — these are the words to put in our messaging
+6. Never pitch. If they ask what we do, answer briefly and return to their experience.
+
+**After the interview**
+
+- Write up insights within 24 hours while memory is fresh do this by marking up the transcript
+- Log in 02 Buyer interviews and insights under the correct group
+- Identify which of the five rings was revealed
+- Extract 2–3 direct quotes for the phrase bank in 04 Content and messaging
+- Note what follow-up questions would deepen the insight
+
+## From buyer insights to offer design
+
+Interviewing is not the end of the process. The next step is to use the evidence to design better offers.
+
+Follow this sequence:
+
+1. Log raw interview evidence in 02 Buyer interviews and insights
+2. Synthesize recurring patterns in 03 Central themes of buying
+3. Translate the language into phrasing and communication in 04 Content and messaging
+4. Turn the same evidence into strategic plays in 05 Strategy
+5. Turn the same evidence into concrete bundled offers in [Entrepreneurship](../../../business/data-lab/04-entrepreneurship/04-entrepreneurship.qmd)
+
+This is where Alex Hermozi's offer logic becomes useful. We do not invent offers from our own technical interests. We build them from:
+
+- the buyer's dream outcome
+- the perceived barriers stopping them
+- the criteria they use to decide
+- the minimum scope that creates confidence and visible value
+
+The core rule is:
+
+> Every offer should remove a specific buying fear and make the next buying decision easier.
+
+For Data Lab right now, that means the first offer should reduce uncertainty and quantify value before asking for a large implementation commitment.

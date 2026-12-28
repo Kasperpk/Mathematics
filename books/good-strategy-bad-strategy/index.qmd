@@ -1,0 +1,13 @@
+---
+title: "Good Strategy Bad Strategy"
+author: "Richard Rumelt"
+description: "One page of notes, as written in Obsidian."
+number-sections: false
+toc: false
+---
+
+- [Notes](notes.qmd)
+
+The notes were brought over from the Obsidian vault *Science of business* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+This book is drawn on in the subject [The science of business](../../business/the-science-of-business/index.qmd).

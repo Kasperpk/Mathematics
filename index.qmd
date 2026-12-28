@@ -8,13 +8,12 @@ toc: false
 **Start with [Review](review.qmd).** It lists what to restudy next.
 
 | Area | What is in it |
-|---|---|
+|------------------------------------|------------------------------------|
 | [Mathematics](mathematics/index.qmd) | Subjects I am building up, such as probability theory. Each has a summary page and room for my own development of the ideas. |
 | [Philosophy and logic](philosophy-and-logic/index.qmd) | The same, for logic and decision making. |
 | [Data science](data-science/index.qmd) | Data products, the data-driven organization and SQL, with my own reflections. |
+| [Business](business/index.qmd) | The science of business, discipline by discipline, and how I practise it at Data lab. |
 | [Books](books/index.qmd) | Notes and exercises on what I read, chapter by chapter. A book has one home here; subjects link into it. |
 | [Writing](writing/index.qmd) | My own manuscripts and drafts. |
-
-: {tbl-colwidths="[28,72]"}
 
 How the system works, and how to add to it, is in the [guide](guide.qmd).

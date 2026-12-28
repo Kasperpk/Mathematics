@@ -1,0 +1,51 @@
+---
+title: "Strategy"
+number-sections: false
+---
+
+We built our strategy and direction from our the compass of our vision and mission as is described in the [The theory of the firm](../01-the-theory-of-the-firm/1-the-theory-of-the-firm.qmd). Here the foundation for the existence of the company is continuously evaluated. As we go along built our firm from the understanding of the potential buyers deeply. We are not trying to push down anything on our customers, but we try to understand their needs so deeply and design our offer so they feel stupid to say no. [Marketing approach](../03-marketing/marketing/0-marketing-approach.qmd). This is what guides our strategy.
+
+### Routes to market (under consideration)
+
+The options on the table, not mutually exclusive:
+
+- **Dedicated salesperson** — probably not a fit at the current stage. The cost is fixed and the work is not concrete enough to hand over yet.
+- **Brokers** — commission is only paid when a project is actually found, so the downside is limited. Worth trying.
+- **Framework- and content-led** — lead with concrete material that shows how we work (see below). This is the route that also builds capability and credibility, in line with
+
+### The data-platform framework
+
+The main asset to build is a framework for data-platform solutions: a structured walkthrough of every decision involved in standing up a data platform. It covers at least:
+
+1. Capacities
+2. Workspaces
+3. Repositories and branch strategy
+4. Environments
+
+...and the rest of the build process. This should demonstrate that we are capable of helping them get to their goal as best as possible.
+
+It is meant for two moments in the buyer journey:
+
+- **Before a concrete opportunity** — something to show when someone asks what we do, to make the work tangible and inspire the conversation.
+- **Once contact is made** — a tool for presenting the solution and walking the buyer through the decisions their own situation calls for.
+
+Following [Marketing approach](../03-marketing/marketing/0-marketing-approach.qmd) and [Buyer personas](../03-marketing/marketing/1-buyer-personas.qmd), the framework should:
+
+1. Concretise what we actually do.
+2. Show that we understand the material and have done this before (credibility).
+3. Show how the methods solve the specific problems of their situation, not only generic ones.
+4. Position us as a partner and trusted advisor rather than a pair of hands.
+5. Make us useful across the whole buyer journey, which means knowing their obstacles and challenges as well as we can.
+6. Cover both the common issues and the buyer's unique situation.
+
+### Building capabilities
+
+There is always more to dig into. It is worth keeping broad awareness across the data discipline, but real expertise is only possible in a few areas, and it comes from hands-on work, ideally real client projects rather than practice. Capability building should be weighted towards depth in a small number of areas that serve our buyers.
+
+## Next steps
+
+*From Strategy meeting 28-08-2026:*
+
+- Build the framework for data-platform solutions (start with capacities, workspaces, repositories and branch strategy, environments).
+- Each bring two companies that could be good candidates for work and possible contacts.
+- Reach out to broker

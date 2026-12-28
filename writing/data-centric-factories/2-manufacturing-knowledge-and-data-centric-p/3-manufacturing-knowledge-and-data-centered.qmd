@@ -7,19 +7,35 @@ number-sections: false
 
 The foundation for working with data has been laid and so now it's time to get our hands dirty and make some data-centric products ourselves. In this section we will go through some examples of manufacturing knowledge and data-centric products. We are going to see different versions of an ELT process. First we begin with simpler projects that require little or not investments in IT infrastructure. In the current enterprise IT-landscape a few cloud-providers are generally sharing the market however there exists a broad suite of tools that can be fun to play around with but some of them are also very much considered professional tools. As such one can get a lot of handy experience that can be transferred into any environment. In such projects the *data warehouse* might be your personal C-drive or a free-tier database. The ingestion of data might be manually typing in data into a spreadsheet. This can be a very effective, flexible and cost-efficient method of generating and ingesting data. The downsides is that it requires manual labor which is time-consuming and subject to errors that might jeopardize data quality. The more standard way of ingesting data involves extracting data from databases which are the dedicated systems that were introduced in the previous sections. Here data can be stored in large amounts and in efficient ways such as the relational model that Edgar Codd suggested in his famous paper in 1970. To extract data from a database typically requires authorized access. This can be through a database connection string along with a user name and password. It's also possible to access data in databases with application programming interfaces or APIs which establish connection with *HTTP* protocols to request data over the network. The URL will specify the *endpoint* that corresponds to the specific data objects you want and again you will need to authorize yourself. If a valid endpoint is requested it will return an object with the data sometimes as a JSON object, XML or another data structure.
 
-### Requirements gathering
+## Requirements gathering
 
 As with physical manufacturing and digital we should spend some time before building anything in a requirements gathering phase. Here we spend time identifying and understanding a problem for which part of the solution is something that activates the data value mechanisms.
 
 Say you are a private investor who wants to support private investment decisions. One such piece of information might be the development of the yearly dividend yield of different stocks. You hypothesize that the companies that can keep a steady dividend yield are the ones that have a stable cash-flow and therefore will be the best investments. We will first see how we might enter data into a local database that we then later can query.
 
-### Data sources
+## Finding, creating and building data sources
 
-The most common form of data ingestion in any organization involves extracting data from a database. Whether that database lives on-premise or in the cloud, the mechanics follow the same principle: establish a **connection**, send a **query** and receive a result set. The specific technology behind the database Microsoft SQL Server, PostgreSQL, Snowflake changes the connection string and other details for example like the driver you import, but the SQL language and the code remains almost identical. For this first example we will use **SQLite**, which is a fully capable relational database that ships with Python's standard library. This means you need nothing installed beyond Python itself. SQLite creates a light database as a single file on your filesystem, which makes it excellent for learning, prototyping, and small-to-medium analytical workloads. We first create two tables in the database following some of the principles of the relational database design. As we will track some companies and their dividend payouts we create a table with company information including their ticker code. The second table is a dividend table that contains one row for each dividend payout alongside the ticker code. This 2-table data model is a simplification of what the data model might look like in a real relational database.
+### Flat files
 
-#### Setting up the database
+The most basic way of starting working with data is to work with flat-files. For example spreadsheet software that allows flexible and easy ways of organizing data. This is the most simple form and how most organizations begun their journey into the data science discipline. While many data professionals might shun at the idea of running a business of Excel a significant and often underestimated share of organizational data exists in flat files: CSVs emailed between departments, Excel workbooks maintained by individual analysts or extracts downloaded from systems that offer no API. Dismissing this as informal or low quality misses the point. In many organizations flat files carry security mappings, reference data, or enrichment tables that simply do not exist anywhere else. It also turns out to be perhaps the best play to start playing around for someone starting out as a data professional. Now most enterprise data warehouse solutions offer realize the value in flat files and have built-in to their solutions easy ways of porting those flat-files into the rest of the company data.
 
-The code below creates a local SQLite database, defines two tables with a relationship between them, and inserts some sample records. If you are already working with an existing database you would skip this step and go straight to the extraction.
+Now we can imagine an investor who owns a list of stocks. The investor is interested in the dividends paid in the last 5-6 years for the stocks followed and how it has developed over time. The investor begins first with a flat file typing in manually dividends recorded by the company. If the investor is following the companies Johnson & Johnson, Merck & Co and Microsoft Corporation a spreadsheet might end up looking something like this.
+
+![](images/paste-2.png)
+
+One might notice here that the data structured here is not normalized. In a proper database it's likely that there would be a separate company table with a ticker foreign key to link together dividends and the company dividend payments. The spreadsheet solution is completely legitimate and could be the best tool for the job here. However we could imagine this would be quite time consuming and subject to errors of manual insertions. It would also be quite tedious to add another company to the portfolio.
+
+In enterprise data platforms like Microsoft Fabric or Databricks, reading a flat file follows the same logical pattern but targets cloud storage rather than a local path. In Databricks you might read from an ADLS Gen2 path such as *abfss://container\@storageaccount.dfs.core.windows.net/folder/file.csv* using the same *pd.read_csv()* call or Spark's *spark.read.csv()*. In Microsoft Fabric the file would live in a Lakehouse and be accessible directly from a notebook. The principle — locate the file, parse its contents, load into a DataFrame — does not change.
+
+A practical point worth noting: when ingesting files from other people or systems, always validate the shape of the data before processing it. Column names change, delimiters vary between regions, and date formats differ between systems. Building lightweight validation into the ingestion step saves considerable debugging time later.
+
+### Databases
+
+Instead of building a data source as a flat file a possible solution and improvement could be to work with a database. There are many such software solutions but for this first example we will use **SQLite**. SQLite is a fully capable relational database that ships with Python's standard library. This means you need nothing installed beyond Python itself. SQLite creates a light database as a single file on your filesystem, which makes it excellent for learning, prototyping, and small-to-medium analytical workloads. We will use this database as a data warehouse where we are going to ingest data both manually and programmatically. We will create two layers one that will hold raw data and one that keeps transformed and analytics ready data. Instead of creating a separate schema for each we prefix the tables with `raw` or `product` to indicate which stage in the process the data belongs to.
+
+#### Setting up a local data warehouse
+
+The code below creates a local SQLite database which will be used as a data warehouse in the rest of this example. T
 
 code example 2.1: creating a local SQLite database with company and dividend tables
 
@@ -36,51 +52,68 @@ cursor = conn.cursor()
 # Create a companies reference table
 
 cursor.execute('''
-    CREATE TABLE IF NOT EXISTS companies (
-        ticker      TEXT PRIMARY KEY,
-        name        TEXT NOT NULL,
-        sector      TEXT
-    )
+    CREATE TABLE IF NOT EXISTS raw_companies (
+        ticker      TEXT PRIMARY KEY,
+        name        TEXT NOT NULL,
+        sector      TEXT
+    )
 ''')
 
 # Create a dividends fact table with a foreign key to companies
 
 cursor.execute('''
-    CREATE TABLE IF NOT EXISTS dividends (
-        id              INTEGER PRIMARY KEY AUTOINCREMENT,
-        ticker          TEXT NOT NULL,
-        pay_date        TEXT NOT NULL,
-        cash_amount     REAL NOT NULL,
-        currency        TEXT DEFAULT 'USD',
-        FOREIGN KEY (ticker) REFERENCES companies(ticker)
-    )
+     CREATE TABLE IF NOT EXISTS raw_dividends (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     ticker TEXT NOT NULL,
+     record_date TEXT NOT NULL,
+     pay_date TEXT NOT NULL,
+     ex_dividend_date TEXT NOT NULL,
+     frequency INT,
+     cash_amount REAL NOT NULL,
+     currency TEXT DEFAULT 'USD',
+     distribution_type TEXT NOT NULL,
+     historical_adjustment_factor REAL,
+     split_adjusted_cash_amount REAL,
+     FOREIGN KEY (ticker) REFERENCES companies(ticker)
+     )
 ''')
+
+conn.commit()
 
 # Insert sample company records
 companies = [
-    ('MRK', 'Merck & Co., Inc.',       'Healthcare'),
-    ('JNJ', 'Johnson & Johnson',        'Healthcare'),
-    ('MSFT','Microsoft Corporation',    'Technology'),
+    ('MRK', 'Merck & Co., Inc.',       'Healthcare'),
+    ('JNJ', 'Johnson & Johnson',        'Healthcare'),
+    ('MSFT','Microsoft Corporation',    'Technology'),
 ]
 
 cursor.executemany(
-    'INSERT OR IGNORE INTO companies VALUES (?,?,?)', companies
+    'INSERT OR IGNORE INTO raw_companies VALUES (?,?,?)', companies
 )
 
-# Insert sample dividend records
+# Insert sample dividend records, one value per column of raw_dividends:
+# ticker, record_date, pay_date, ex_dividend_date, frequency, cash_amount,
+# currency, distribution_type, historical_adjustment_factor, split_adjusted_cash_amount
+#
+# frequency is the number of payments per year (4 = quarterly).
+# The historical adjustment factor is not something we can read off a dividend
+# announcement, so it is left empty (None becomes NULL in the database).
 
 dividends = [
-    ('MRK', '2025-04-07', 0.81, 'USD'),
-    ('MRK', '2025-01-08', 0.81, 'USD'),
-    ('MRK', '2024-10-07', 0.77, 'USD'),
-    ('JNJ', '2025-03-04', 1.24, 'USD'),
-    ('JNJ', '2024-12-03', 1.24, 'USD'),
-    ('MSFT','2025-03-13', 0.83, 'USD'),
+    ('MRK', '2025-03-17', '2025-04-07', '2025-03-17', 4, 0.81, 'USD', 'recurring', None, 0.81),
+    ('MRK', '2024-12-16', '2025-01-08', '2024-12-16', 4, 0.81, 'USD', 'recurring', None, 0.81),
+    ('MRK', '2024-09-16', '2024-10-07', '2024-09-16', 4, 0.77, 'USD', 'recurring', None, 0.77),
+    ('JNJ', '2025-02-18', '2025-03-04', '2025-02-18', 4, 1.24, 'USD', 'recurring', None, 1.24),
+    ('JNJ', '2024-11-26', '2024-12-03', '2024-11-26', 4, 1.24, 'USD', 'recurring', None, 1.24),
+    ('MSFT','2025-02-20', '2025-03-13', '2025-02-20', 4, 0.83, 'USD', 'recurring', None, 0.83),
 ]
 
 cursor.executemany(
-    'INSERT INTO dividends (ticker, pay_date, cash_amount, currency) VALUES (?,?,?,?)',
-    dividends
+    '''INSERT INTO raw_dividends (
+           ticker, record_date, pay_date, ex_dividend_date, frequency, cash_amount,
+           currency, distribution_type, historical_adjustment_factor, split_adjusted_cash_amount
+       ) VALUES (?,?,?,?,?,?,?,?,?,?)''',
+    dividends
 )
 
 conn.commit()
@@ -88,9 +121,7 @@ conn.close()
 print('Database created successfully.')
 ```
 
-#### Extracting data with a SQL query
-
-With the database in place we can now connect to it and extract data using a SQL query. Notice that we join the two tables to enrich the dividend records with the company name — exactly the kind of transformation that would otherwise happen in a downstream step if the data arrived separately.
+Already now we can get a glimpse of the data we have inserted manually in the data warehouse. This can be done using python as well by simply connecting to it and extract data using a SQL query. Notice that since we created a relational design we are joining the two tables to enrich the dividend records with the company name.
 
 code example 2.2: connecting to the database and extracting data into a pandas DataFrame
 
@@ -137,9 +168,9 @@ The output of the resulting query is the very first look into what we inserted i
 
 ### Ingesting data with a REST API
 
-Instead of inserting data into a self-created database we could instead go and search for a existing provider of this information. In some cases we will find an existing provider while in other cases we have to generate our own data. As discussed earlier, a great deal of data today is made available through APIs. Rather than giving you direct access to a database, the provider exposes one or more **endpoints** — specific URLs you can call to request particular data objects. The response typically comes back as a **JSON** object, which is a structured text format that Python can easily parse. To keep this example fully reproducible we will use Massive, which provides a free API-key that requires no registration and allows one to fetch the dividend pay outs for publicly traded companies in the US. Despite being free it is a well-designed API with a clear endpoint structure and is used in real production applications.
+So far the data extraction and ingestion has been manual and subject to errors. Instead of inserting data into spreadsheet or database using the INSERT command we might build a system that automatically records the data and build a data source this way. It's also possible that there exist a provider of this information. As discussed earlier, a great deal of data today is made available through APIs. Rather than giving you direct access to a database, the provider exposes one or more **endpoints** — specific URLs you can call to request particular data objects. The response typically comes back as a **JSON** object, which is a structured text format. To keep this example fully reproducible we will use Massive, which provides a free API-key that requires no registration and allows one to fetch the dividend pay outs for publicly traded companies in the US. Despite being free it is a well-designed API with a clear endpoint structure and is used in real production applications.
 
-Say we are following the companies Johnson & Johnson, Merck & Co and Microsoft Corporation. Then by knowing the tickers we can make a list of tickers and loop over them as each call the the API needs the ticker code and is otherwise similar. The data is then appended to a dividends list so that each ticker is stored in the same list.
+To extract the data from the API we have to pass in a ticker to the endpoint URL. As we have selected a few stocks to cover we save these in a list of tickers. Now the idea is that as the base URL is the same we can loop over the tickers and pass in the ticker as a variable to the URL as well as the static `api_key` variable. The data is then appended to a dividends list so that each ticker is stored in the same list. After the extract part of the little program here has run we can run the ingestion part.
 
 ```{python}
 import pandas as pd
@@ -150,7 +181,7 @@ tickers = ['MRK', 'JNJ', 'MSFT']
 dividends = []
 
 for ticker in tickers:
-    url = f"https://api.massive.com/stocks/v1/dividends?ticker={ticker}&limit=100&sort=ticker.asc&apiKey={api_key}"
+    url = f"https://api.massive.com/stocks/v1/dividends?ticker={ticker}&apiKey={api_key}"
     response = requests.get(url=url)
     data = response.json()['results']
     dividends.append(data)
@@ -159,43 +190,39 @@ for ticker in tickers:
 for ticker in dividends:
     for row in ticker:
         ticker = row['ticker']
+        record_date = row['record_date']
         pay_date = row['pay_date']
+        ex_dividend_date = row['ex_dividend_date']
+        frequency = row['frequency']
         cash_amount = row['cash_amount']
         currency = row['currency']
+        distribution_type = row['distribution_type']
+        historical_adjustment_factor = row.get('historical_adjustment_factor')
+        split_adjusted_cash_amount = row.get('split_adjusted_cash_amount')
 
         cursor.execute(
-        'INSERT INTO dividends (ticker, pay_date, cash_amount, currency) VALUES (?,?,?,?)',
-        (ticker, pay_date, cash_amount, currency))
+        'INSERT INTO raw_dividends (ticker, record_date, pay_date, ex_dividend_date, frequency, cash_amount, currency, distribution_type, historical_adjustment_factor, split_adjusted_cash_amount) VALUES (?,?,?,?,?,?,?,?,?,?)',
+        (ticker, 
+         record_date, 
+         pay_date, 
+         ex_dividend_date, 
+         frequency, 
+         cash_amount, 
+         currency,
+         distribution_type,
+         historical_adjustment_factor,
+         split_adjusted_cash_amount
+         ))
 
         conn.commit()
 
 conn.close()
+        
 ```
 
-After the extract part of the little program here has run we can run the ingestion part. There are many ways to go from here. A reasonable option is to persist the data in a database or our self-hosted data warehouse that we created earlier. In this example we just insert each dividend record into the dividend table we created. By persisting the data we have access to it again tomorrow or later even after we close the program or the computer. Typically ingestion is not a one-off job but something that happens reoccuringly. New data is generated in the source system as a result of real-world events, the same way that a factory needs new material inputs every minute, hour or day. As developers we have to make some choices at this early stage. Typical choices are whether to ingest data in incremential fashion and at what rate. Typically new data may be ingested once a day in batches and either adds to the existing by using a incremental ingestion pattern or reloading full data amount and often overwriting the existing. This depends on many factors. The data freshness is both a matter of what is technologically and financially possible but also whether the use-cases benefit from having data updated in frequent intervals as opposed to more classic batch loading.
+By inserting and persisting the records into the data warehouse we created already we have already automated a great deal of the extraction and ingestion process. By persisting the data we have access to it again tomorrow or later even after we close the program or the computer.
 
-The difference between the ingestion i am making here and enterprise setups is a few. First most of the time the data that organizations are accessing require authentication. That means there has to be some type of credentials provided which is more than just a free api key. Common authentication types are client credentials or OAuth where a token needs to be generated first. The token is then often added to the header of the *HTTP* request however it typically differs across APIs. In this example we also only extract a few selected tickers and these are defined in a simple python list. In the real world this would probably be a much larger set of data and the definition of how to extract each might be defined in a different structure rather than a simple list.
-
-When working with large volumes of API data, production pipelines have to handle a wide range of APIs which have their own specifics such as ways of paginating authenticating and so on.
-
-### Working with flat files
-
-A significant and often underestimated share of organizational data exists in flat files: CSVs emailed between departments, Excel workbooks maintained by individual analysts, extracts downloaded from systems that offer no API. Dismissing this as informal or low quality misses the point. In many organizations flat files carry security mappings, reference data, or enrichment tables that simply do not exist anywhere else. There are many ways of working with flat files. Traditional data warehouse solutions offer ingestion through importing flat files. The same is true for the newer data platform solutions. Programming languages like Python also easily supports working with flat files. For example there are libraries that can convert dataframes into excel files and libraries that can read excel files as dataframes..
-
-**Code example 2.6: reading an Excel file — the pattern is nearly identical**
-
-``` python
-# pip install openpyxl 
-
-df.to_excel('dividend_extract.xlsx', index=False, sheet_name='Dividends')
-df_excel = pd.read_excel('dividend_extract.xlsx', sheet_name='Dividends')
-print(df_excel.head())
-```
-
-**What changes in production**\
-In enterprise data platforms like Microsoft Fabric or Databricks, reading a flat file follows the same logical pattern but targets cloud storage rather than a local path. In Databricks you might read from an ADLS Gen2 path such as *abfss://container\@storageaccount.dfs.core.windows.net/folder/file.csv* using the same *pd.read_csv()* call or Spark's *spark.read.csv()*. In Microsoft Fabric the file would live in a Lakehouse and be accessible directly from a notebook. The principle — locate the file, parse its contents, load into a DataFrame — does not change.
-
-A practical point worth noting: when ingesting files from other people or systems, always validate the shape of the data before processing it. Column names change, delimiters vary between regions, and date formats differ between systems. Building lightweight validation into the ingestion step saves considerable debugging time later.
+There are a few differences between the First most of the time the data that organizations are accessing require authentication. That means there has to be some type of credentials provided which is more than just a free api key. Common authentication types are client credentials or OAuth where a token needs to be generated first. The token is then often added to the header of the *HTTP* request however it typically differs across APIs. In this example we also only extract a few selected tickers and these are defined in a simple python list. In the real world this would probably be a much larger set of data and the definition of how to extract each might be defined in a different structure rather than a simple list.
 
 ### Comparing the three ingestion methods
 
@@ -211,7 +238,7 @@ Table 16. Summary comparison of the three ingestion methods
 
 #### Data transformation
 
-We have now seen three ways of completing the first implementation phase of building a data product. We ingested data into a self-hosted SQL lite database with manual inserts, programming and API. We also covered a small note on working with flat files which is another option when building a data product. The ingested data is currently in a raw format. Typically we benefit from working and shaping the data in some way. The transformations might happen directly in the source or at the first step where the extraction is done however most often we are applying transformation along the way after the data has been sourced. As developers of data products we have many tools at our disposal. High-level programming languages like Python or Java contain loads of tools that Another classic tool which many people are comfortable using is SQL, a dedicated language to write expressions that transform data. Knowledge factories embed these tools into them for example including interactive developer environment that supports all of the above languages. There also exists many low-code options such as the very accessible options from Microsoft PowerQuery tool in Excel and Power BI. The choice of transformation tool again comes down to picking the most appropriate tool for the job. A low-code solution like PowerQuery generally lacks the ability to version control and productionalize which means it's difficult to maintain and collaborate on. Most enterprises uses a blend of tools. They make the most of their transformations using professional tools that support multi developer environments, version control enabling seamless deployment of code and other artifacts across environments. For some smaller use cases they may use the low-code options for example to ingest local files that closes some gaps in the data that resides in the systems that make up the IT-infrastructure. To make data fit for purpose and puzzling together dimensional models typically require some transformations that implement business logic. I will show a few common operations as i go through some worked examples here.
+We have now seen three ways of completing the first implementation phase of building a data product. We ingested data into a self-hosted SQL lite database with manual inserts, programming and API. We also covered a small note on working with flat files which is another option when building a data product. The ingested data is currently in a raw format. Typically we benefit from working and shaping the data in some way. The transformations might happen directly in the source or at the first step where the extraction is done however most often we are applying transformation along the way after the data has been sourced. As developers of data products we have many tools at our disposal. High-level programming languages like Python or Java contain loads of tools that can transform data. The most classic tool is SQL. SQL is in some sense the language of data. Enterprise solutions embed these tools such as including interactive developer environment that supports all of the above languages. For those users who are not used to or keen on learning how to program there also exists many low-code options. For example the very accessible options from Microsoft PowerQuery tool in Excel and Power BI. The choice of transformation tool again comes down to picking the most appropriate tool for the job. A low-code solution like PowerQuery generally lacks the ability to version control and productionalize which means it's difficult to maintain and collaborate on. Most enterprises uses a blend of tools. They make the most of their transformations using professional tools that support multi developer environments, version control enabling seamless deployment of code and other artifacts across environments. For some smaller use cases they may use the low-code options for example to ingest local files that closes some gaps in the data that resides in the systems that make up the IT-infrastructure. To make data fit for purpose and puzzling together dimensional models typically require some transformations that implement business logic. I will show a few common operations as i go through some worked examples here.
 
 Let's return to the example of the financial data that has been ingested and continue with the raw data coming from the API. When you look at the raw data ingested it may for the trained eye allow you to catch the information, but for the most part it will be much better to have a table structure such as that in table 14. To solve this we need to transform the data. The important information to extract is the pay date and cash amount. To transform the raw data, we may inspect it a little further such as running the type() command on the JSON object. This command reveals that the data structure is a dictionary or json object a complex data structure which often is the output of an API call.\
 code example 1.3: showing the type of the JSON data output
@@ -1005,6 +1032,8 @@ Walking through this platform end to end, we can see the same lifecycle that beg
 | Orchestration | Manual script execution | Pipeline chains with dependency management |
 
 The skills are the same. Python, SQL, Spark, dimensional modeling, data quality validation — these transfer directly from personal projects to enterprise scale. What changes is the wrapper: version control, automated pipelines, shared libraries and cloud infrastructure.
+
+Typically ingestion is not a one-off job but something that happens reoccuringly. New data is generated in the source system as a result of real-world events, the same way that a factory needs new material inputs every minute, hour or day. As developers we have to make some choices at this early stage. Typical choices are whether to ingest data in incremential fashion and at what rate. Typically new data may be ingested once a day in batches and either adds to the existing by using a incremental ingestion pattern or reloading full data amount and often overwriting the existing. This depends on many factors. The data freshness is both a matter of what is technologically and financially possible but also whether the use-cases benefit from having data updated in frequent intervals as opposed to more classic batch loading.
 
 To sum it up we might have the following check list questions whenever we stand in front of a new data project.
 

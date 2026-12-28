@@ -1,0 +1,108 @@
+---
+title: "The art and science of buyer personas"
+subtitle: "Notes on Revella and Kraus, *Buyer Personas*"
+number-sections: false
+review: []
+---
+
+It's been made clear now that firms ultimately exists to meet some demand in the market. To meet that demand requires understanding and emphasizing the real challenges and wants that exists. I picked up the book *Buyer personas* a revised version of it published in 2024. This book dives deeply into this topic because as the author writes that marketers "*need to deeply understand what causes buyers to purchase your solution, a competitor's product or nothing at all*"(p . 2). The first step is to **listen** carefully as people describe their concerns, goals and expectations. How often do organizations really listen to their customers? For example today i got some rich insight interviewing an operations and finance manager at Hummel. She spoke about the manual processes in finance and sales, excel spreadsheets to keep track of information (i could have asked more in-depth what was in them and how they could be replaced), manual or inconsistent ways of populating master data leading to data quality issues and so on. She told me that there is a need to understand the craft of book keeping and how the business operates. I think this was really valuable for me as i now know more about the kinds of challenges that exists, how to formulate good questions and to use that answer productively.
+
+"The art and science of asking probing questions and **carefully listening to your customer's responses lie at the core of the buyer persona concept**. It's the key to discovering their mindsets and the motivation that prompts them to purchase a solution like yours" (p. 3). You stop guessing and start solving actually problems.
+
+The idea of the buyer persona is to understand **deeply the goals of people and customers** and to understand the complete story also at the buying decision. What can you remove to make them buy and what can you offer them to remove obstacles.
+
+ **Key point**: What we are selling has to change because who we are selling to is changing. That's why spending **quality** time with customers and listening to their pain points is the never ending process of continuously improving and refining the offering of the firm which is why it theoretically exists.
+
+**Key insight**: Don't develop too many personas to overcomplicate strategi.
+
+**Key insight**: It's about how business best can meet the needs of the customer
+
+**Key insight**: Connect with buyers in ways that inspire trust and make them confident in their buying decisions. To do this we need to understand them in-depth and emphasize with them.
+
+# The art and science of buyer personas
+
+Now we begin to study the first part of this book which is an art and science. It's a well known concept in marketing to work with personas but this book moves several steps deeper than the traditional way of viewing it. As the author write the traditional *audience-based* buyer persona provides little or no insights into what influences a prospective customer's buying decision. This step deeper seeks to answer questions such as
+
+* What triggers a prospective buyer to start looking for a particular solution that you offer in the first place?
+* What specific outcomes do buyers expect from making an investment in this solution?
+* What fears, concerns, and trepidations do buyers have about making this investment, or making it with you?
+* What questions will buyers ask as they figure out what provides and solutions to consider, winnow down their choices, and make a final decision?
+
+## Understand buying decisions and the people who make them
+
+**Buyer profiles** are good but not that insightful. The buyer profiles does not go into the deep levels of understanding that is really needed to understand buyers in-depth.
+
+![](images/buying-decision-example.svg){fig-alt="Sketch"}
+
+The author uses an example of how he had to plan a trip for his family. Searching three different resorts he had three different experience with them. He ends up going with Lagoon Oasis and for a good reason. They understood
+
+1. It was a high-consideration buying decision. They could understand the hassle, the importance and really put themselves in the shoes of the buyer.
+2. They realized that he didn't want to make a bad choice
+3. Thirdly they understood that this buying decision was influence by multiple people. His own preferences are important but the entire family was going to be influencing it as well.
+4. Finally they understood that he was going the consider other resorts and comparing the options would be difficult so they made it easier for him to do so on the website.
+
+All in all the Lagoon Oasis understood the buying decision much more in-depth and *the organization that does the best job of making a buyer feel CONFIDENT and SECURE in their buying decision usually wins the business* (p. 20).
+
+They did a lot of things right and rereading the story is definitely not a bad idea - they really took care of everything to make a great offer. They reduced the risk and perceived effort in many ways by offering to plan the entire trip for him. Important **key insight** the Lagoon Oasis asked "What is a perfect vacation for you?". Based on that they suggested things to skip and activities that would fit.
+
+"Lagoon Oasis didn't settle, and neither should you. Think about insights that you would need to eliminate all the guesswork in marketing, allowing you to focus on strategies that break through the clutter and have the desired effect on the buying decision."
+
+That is why having a buyer profile with a few information about some hypothetical buyer is unambitious according to the author here - we need insights *into the buying decision* and not a statistical description of someone that might buy.
+
+In sum the Lagoon Oasis asked themselves *what Buying Insights do we need that will enable us to better influence prospective buyers and give them the confidence they need to choose us?*. That is really something they spent adequate time doing and it's an important activity for any business. These helped them design their website and put in the pages about the comparing resorts, show the right pictures to attract awareness, drive consideration once awareness is created and convert to more business as prospective buyers weigh their options and make a choice.
+
+![](images/lagoon-oasis-buyer-insights-process.png)
+
+**Key insight**: Buyer decisions such as high-consideration buying decisions, multiple stages in the journey and types of buying insight needs
+
+From the chapter, the buyer names three outcomes they wanted from the trip:
+
+- **New adventures** — specifically zip-lining, four-wheeling, and snorkeling
+- **A lot of family time** — since this was a trip built around a large family
+- **A chance to relax and recharge** — downtime between the active stuff
+
+What made Lagoon Oasis effective wasn't just knowing these outcomes in the abstract — it was _showing_ how each one would be delivered. The website carried images of families doing exactly those activities. The online reviews backed up that the adventures were both fun and safe. And the Guest Relations Rep didn't just list activities; he sequenced them with enough breathing room between bookings that the "relax and recharge" outcome wasn't squeezed out by the "new adventures" one.
+
+That last bit is the subtle move. A lot of resorts would have pitched _more_ — more excursions, more add-ons — because it looks like value. Lagoon Oasis actually **recommended skipping some activities**, which signaled they understood the outcomes were in tension with each other and were optimizing for the buyer's real goal, not their own revenue. That's what turned the resort from "nameless option" into "the place my family could actually have a great time."
+
+**Exercise** think about a recent buying decision you did or did not do. Why do you choose what you did? What made you confident it would be the best decision? How did the seller use insights about me to make me feel confident that this trade would be good.
+
+## Consumer indecision and five insights about customers that address it
+
+**Key insight**: Many buying situations in fact most involve the customer now being sure or having decided whether to buy or not - and that is the case even if they end up buying or not.
+
+**Exclusive insight**: There is a lot of buying indecision because buyers have a hard time moving away from status quo. It's driven by fear of messing up which hurt the reputation more so than inaction.
+
+Overcoming customer inaction is a serious hurdle because people are often leaning towards being risk-averse. Buyers rather not experience the let down of products not living to expectations or making the wrong decision. The status quo is comfortable and so there can be a lot of pushback to overcome.
+
+So how do sellers deal with this? Unfortunately some sellers think they need to push on and push their product/service down the throat of the customers. Instead it turns out that the best sellers emphasize and understand the customers perfectly. That means they have designed the offer to remove every obstacle that make the buyer unsure or anxious. By crafting such a high-quality offer that the buyer feels stupid not to say yes.
+
+**Key insight**: instead of using the effort in desperation that the customer will buy, spend your time and energy understanding them so you can create an offer so good that they feel stupid if saying no.
+
+Whether we are facing a buyer who is indecisive, choose between alternatives or prefers status quo the case is the same. We need buying insights, like Lagoon Oasis in the first chapter. This chapter represents five insights that enables marketers to "be intentional, proactive, and impactful" (p. 38). Think about the indecision that the author had before calling the Lagoon Oasis and how they with deep insights resonated exactly with the buyer and proactively begun to remove all of those insecurities about choosing the right thing.
+
+Let's list the five buying insights:
+
+![](images/five-buying-insights.png)
+
+1. The buyers are standing in front of a utility function where you compete for their resources against others. We need know the most compelling reason that buyers consider investing exactly the types of products and services we and similar companies provide.
+2. The second buying insight is to know what the expected or desired results buyers want to achieve with the solution we have.
+3. What are the perceived barriers that buyers have? and how can our solution remove them?
+4. The fourth insight is to know what kind of criteria customers use to weight different alternatives, What more than price are we measured against?
+5. The fifth insight is the buyers journey. What kind of steps does buyers take when it comes to making a buying decision. Where do the start their research? is it walking down the street? is it on online forums, networking events or where is it?
+
+## Deciding how you will discover buy persona insights
+
+The study of how people act, behave and choose is not only of interest to marketing professionals but has been studied extensively by many different sciences such as "*neurologists, sociologists and anthropologists"* (p. 43). It's a very important thing to study because every purchase is a **decision**. With so much data now generated many marketing teams try to make it a data science project to understand customers by analyzing our digital and physical behavior. However when it comes down to it the *one-on-one interview* is simple yet effective when we want to understand the buyers in-depth. Anything less than this deep understand "*will result in a missed opportunity to equip buyers with the knowledge and experience they seek in order to have confidence in their buying decision and in you*" (p. 44). I really like this passage as it reiterates and important point.
+
+**key point** good buyer personas help build customers and buyers **confidence** by removing their fears and doubts they might have and make them feel stupid to say no as you understand exactly their pain points and desires.
+
+The **one-to-one interview** is the best way to build our understanding and it's quite an art and a science in listening and questioning. The best interviews is when the conversations is flowing and the interviewer keeps asking probing question until they dig up the full story with open-ended follow-up questions. The one-to-one interview is effective because it allows time for detail which is exactly needed to understand the journey from they have initial thought or need until they make a purchase decision.
+
+**important note** interviewing buyers such as recent buyers help align, stop guessing and creates a single source of truth of the buyer insights. Buyers take the center stage, true clarity emerges and alignment is achieved.
+
+A one-on-one interview can be an enjoyable experience for both. By facilitating an engaging conversation where buyers also get to communicate how they feel and experience which is enjoyable to them as well. As i get more and more high-quality interview underway i will begin "*to get a sixth-sense of what the buyers really need to have confidence buying from you*".  The goal is to *listen* as the person tells about their experience and mindset and how that might reveal search for solution to their problem, how they might have ended up deciding among alternatives and so on.
+
+*Hang on to every word* and *encourage the buyer to reveal what they experience and their deep needs* and what would make them happy. With a recent buyer it could be asking exactly what they did, felt and looked for as they went from the first moment of the day when they first decided to look for a solution. It's important to understand the whole story and the deeply rooted motivations and not just the surface or the later stages where people have begun searching for possible alternatives.
+
+It's also possible to use LinkedIn and social media to find the profiles of potential buyers before interviewing them. It can also be used to find for example job descriptions to understand the skills, experience which they are searching for. We might also find discussion where people might reveal some concerns and opinions which might link to blog posts, product reviews, articles and interviews and so on.

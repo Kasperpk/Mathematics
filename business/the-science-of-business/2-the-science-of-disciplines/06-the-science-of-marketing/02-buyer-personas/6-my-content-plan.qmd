@@ -1,0 +1,144 @@
+---
+title: "My content plan"
+number-sections: false
+---
+
+I would like to write one big book every 2 or 3 years focusing on some specific professional discipline, write 1-2 blog posts alongside that each month and some unique LinkedIn posts. The goal is not to make money on publishing the work but to learn and have fun, engage in deep work and learning to write.
+
+The goal is not to do random learning or random posting. The goal is to become steadily better at the kinds of work buyers actually care about, and then communicate those lessons clearly and consistently.
+
+I want to become known for building trustworthy data foundations, improving messy workflows, and using automation or AI where it creates real operational value without creating dependency.
+
+### Weekly rhythm
+
+Each week should follow this structure:
+
+1. Do real work on projects or practical portfolio work
+2. Capture one strong lesson from that work
+3. Turn that lesson into one LinkedIn post
+4. Add the lesson to a monthly blog post draft
+5. Save any meaningful result as a future case study or proof asset
+
+### Time allocation
+
+My weekly effort should roughly look like this:
+
+- 70% client delivery and project work
+- 15% capability building in practical projects like olist-analytics
+- 10% content capture and writing
+- 5% proof assets such as case study notes, architecture notes, or portfolio updates
+
+### My publishing cadence
+
+- LinkedIn: 1 post per week
+- Blog: 1 larger post per month
+
+The point is not high volume. The point is consistent, useful synthesis from real work.
+
+### What I should actively look for during the week
+
+I should pay attention to moments where:
+
+- something is messy, brittle, manual, or unclear
+- a technical choice has long-term consequences
+- a problem creates risk, wasted time, or loss of trust
+- I find a cleaner, more maintainable, more scalable way to do something
+- I can explain why a technical improvement matters in business terms
+
+These are usually the best topics.
+
+### The emotions I want to create in buyers
+
+The goal of my communication is not hype. It is to make the buyer feel:
+
+- understood
+- relieved
+- clearer about what is wrong
+- safer about what to do next
+- more confident that the work can be done well without creating dependency
+
+If my writing does not create some of these emotions, it is probably too generic.
+
+### My LinkedIn structure
+
+Every post should follow:
+
+- Hook
+- Body
+- Close
+
+This means:
+
+- start with one clear and vivid observation
+- explain why it matters in plain language
+- end with one takeaway, rule, or insight
+
+The format I want to use is:
+
+- observation
+- why it matters
+- principle
+
+### My blog structure
+
+Every larger post should follow:
+
+- Hook
+- Diagnosis
+- Method
+- Close
+
+This means:
+
+- start with a real pattern or recurring problem
+- explain why it happens
+- show how I think it should be handled
+- close with the broader principle
+
+The format I want to use is:
+
+- pattern
+- diagnosis
+- method
+- principle
+
+## My content pillars
+
+To stay focused, I should keep almost all posts inside these four themes:
+
+1. Trustworthy data foundations
+2. Modernization and architecture judgment
+3. Applied AI automation for real workflows
+4. Build-for-handoff delivery, documentation, and buyer confidence
+
+If a topic does not fit one of these, it is probably not a priority right now.
+
+## My weekly capture template
+
+When I notice something during the week, I should capture it in this format:
+
+### Topic
+
+What happened?
+
+### Hook
+
+What is the sharpest observation?
+
+### Buyer relevance
+
+Why would this matter to an operations manager, BI owner, or buyer?
+
+### What I did
+
+What changed technically?
+
+### Principle
+
+What broader lesson does this point to?
+
+### Use
+
+LinkedIn / Blog / Case study
+
+This should make it much easier to notice potential topics during the week and turn them into something useful.

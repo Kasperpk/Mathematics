@@ -1,0 +1,34 @@
+---
+title: "Capital and resource allocation"
+number-sections: false
+---
+
+The number one task of management in any firm is to allocate capital. It's what Warren Buffet has shown a masterclass in with Berkshire Hathaway. He showed that resources within a firm are flexible, meaning they can be allocated freely towards the most productive projects.
+
+At Data Lab we need to allocate our resources such as time and financial resources towards the most productive projects. Currently our business model is centered around the data science discipline in businesses. As long as that is our core business model we should likely focus our efforts on building this part of our business the best way possible with the resource we have.
+
+This leads to the natural question of how we would do that?
+
+In *the invincible company* the authors argue that a business should focus their efforts on 1) performing on the current business model and 2) rethinking and reinventing new business models.
+
+I would say we should focus most on 1) as i think we are still far behind what the competitors are doing which makes it very difficult to keep in business if we don't get up to the level of competitors.
+
+## Human resources
+
+To deliver the services we are supplying to the market we need a package of skills. A lot of it i think is described in [The consulting business](../05-the-consulting-business/01-the-consulting-business.qmd) which is a core description of what we as individuals should be striving for. Delivering as a consultant is more than a technical achievement. It's about building trust which more than anything is about focusing on the client and being *honest* about every aspect. This is something that perhaps is missed by many professionals as they only focus on the technical aspect.
+
+That means as consultants we should focus our resources on building those traits of the trusted advisor and it's studied here [The consulting business](../05-the-consulting-business/01-the-consulting-business.qmd). We focus on the pillars of trust. Credibility, reliability, intimacy and self-orientation.
+
+## Credibility
+
+One pillar of trust is credibility. This is the pillar which is mostly technical but also has an emotional part of being able to tailor that technical solution to the buyer we are sitting in front of. That means for example using their colors, their designs and how they would prefer to get things done. This means again putting ourselves in the shoes of the client and being a trusted advisor for them.
+
+Building capabilities within the data science discipline is something that both changes but there are some clean fundamentals which remain in place. For example being able to model and think about pieces of data and designing the solution is core. Secondly being able to structure the processing of data in a meaningful and robust way is important.
+
+**Organizational structure and market positioning**\
+The third option is for example to build the brand, which means networking, speaking, writing, teaching. It also means building long-term corporative partnerships with good clients that we can become great partners for the long-term. Building trust is an important part of that work.
+
+**Exploring and reinventing the business model**\
+As the author of *the invincible company* says. The company have to think they are day one everyday and rethink their business model to stay in business. This is also something to allocate time to, but obviously not all the time. Could our knowledge be scaled and shared, with internal workshops, guided walkthroughs, example repos and short recorded talks.
+
+Allocate capital to maximize long-term throughput of trusted expertise, not short-term billable hours. Does this increase future throughput per senior hour?

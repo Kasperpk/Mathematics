@@ -1,0 +1,39 @@
+---
+title: "The Trusted Advisor"
+author: "Maister, Green and Galford"
+description: "Perspectives on trust, the structure of building trust and putting trust to work, with recall questions."
+number-sections: false
+toc: false
+---
+
+David H. Maister, Charles H. Green and Robert M. Galford, *The Trusted Advisor*. To restudy, start with the [recall questions](recall-questions.qmd).
+
+- **Perspectives on trust**
+  - [What is a trusted advisor](1-perspectives-on-trust/01-what-is-a-trusted-advisor.qmd)
+  - [Earning trust](1-perspectives-on-trust/02-earning-trust.qmd)
+  - [How to give advice](1-perspectives-on-trust/03-how-to-give-advice.qmd)
+  - [The rules of relationship building](1-perspectives-on-trust/04-the-rules-of-relationship-building.qmd)
+  - [Sincerity or technique](1-perspectives-on-trust/06-sincerity-or-technique.qmd)
+- **The structure of building trust**
+  - **The trust equation**
+    - [The structure of trust building](2-the-structure-of-building-trust/01-the-trust-equation/01-the-structure-of-trust-building.qmd)
+    - [Credibility](2-the-structure-of-building-trust/01-the-trust-equation/02-credibility.qmd)
+    - [Reliability](2-the-structure-of-building-trust/01-the-trust-equation/03-reliability.qmd)
+    - [Intimacy](2-the-structure-of-building-trust/01-the-trust-equation/04-intimacy.qmd)
+    - [Self-orientation](2-the-structure-of-building-trust/01-the-trust-equation/05-self-orientation.qmd)
+  - **The development of trust**
+    - [The development of trust](2-the-structure-of-building-trust/02-the-development-of-trust/01-the-development-of-trust.qmd)
+    - [Engagement](2-the-structure-of-building-trust/02-the-development-of-trust/02-engagement.qmd)
+    - [Listen](2-the-structure-of-building-trust/02-the-development-of-trust/03-listen.qmd)
+    - [Framing the issue](2-the-structure-of-building-trust/02-the-development-of-trust/04-framing-the-issue.qmd)
+    - [Envisioning an alternate reality](2-the-structure-of-building-trust/02-the-development-of-trust/05-envisioning-an-alternate-reality.qmd)
+    - [Commitment](2-the-structure-of-building-trust/02-the-development-of-trust/06-commitment.qmd)
+- **Putting trust to work**
+  - [What is so hard about all of this](3-putting-trust-to-work/01-what-is-so-hard-about-all-of-this.qmd)
+- [Recall questions](recall-questions.qmd)
+
+The vault also had an empty note *The importance of mindsets* under *Perspectives on trust*.
+
+The notes were brought over from the Obsidian vault *Science of business* as they were written. Giving a chapter numbered definitions, results and recall questions is the restudy work for that chapter.
+
+This book is drawn on in the subject [Data lab](../../business/data-lab/index.qmd), where the vault kept these notes under *The consulting business*.

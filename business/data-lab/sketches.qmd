@@ -1,0 +1,28 @@
+---
+title: "Sketches"
+number-sections: false
+---
+
+Drawings and pictures from the Obsidian vault *Science of business* that no note there used. They are kept here so nothing is lost; one that turns out to belong to a note can be moved next to it.
+
+## From *Sketches*
+
+### Analytical maturity
+
+![](images/analytical-maturity.png)
+
+### DDOM
+
+![](images/ddom.png)
+
+### DDOM1
+
+![](images/ddom1.png)
+
+### customer stories
+
+![](images/customer-stories.png)
+
+### 4 Competitor analysis
+
+![](images/4-competitor-analysis.svg){fig-alt="Sketch"}

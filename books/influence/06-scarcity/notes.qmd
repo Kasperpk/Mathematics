@@ -1,0 +1,44 @@
+---
+title: "Scarcity"
+subtitle: "Notes on chapter 6 of Cialdini, *Influence*"
+number-sections: false
+review: []
+---
+
+In a survey among students about how much they love their cafeteria they over nine days had changed their mind from unsatisfactory to satisfactory. What happened in those nine days? Well it turns out that "*they had learned that because of a fire, they had *lost* the opportunity to eat at the cafeteria for the next two weeks*".
+
+What is at play here? Scarcity. They students were influenced by the fact that they may lose something, even thought they didn't like it that much to begin with. As with other influences it is especially under risk and uncertainty that we are under influence and here to avoid *losing* something of value. This phenomenon is extensively studied and the general idea of *loss aversion* is one of Daniel Kahneman's central findings in his famous experiments. It's also been shown that golfers spent more time putting when they are preventing losing a shot to par than those who can gain a shot to par.
+
+There might be evolutionary explanations for this phenom. With enough resources to survive, an increase is helpful but a decrease could be fatal and therefore it would be "*adaptive to be especially sensitive to the possibility of loss*" (p. 245). This is also a influence that Alex Hermozi use to enhance his offer, something i write more about here [Alex Hermozi](../../100m-offers/notes.qmd). It's a strong marketing lever because people's perception of value dramatically rise with how *scarce* or *rare* they perceive items to be. That is why limited editions and limited offers are part of the bundle in Hermozi's million dollar offers as well as limiting the supply. This is a incredible powerful tactic to turn shoppers or potential buyers out of indecision and into buying.
+
+The word *sold out* is another tactic that many marketers use because it's a way to fuel future demand. This may also be one of the reasons many people chase money because they are in scarcity.
+
+*Key insight*: Like other influences our autopilot and automatic decision-making is there for some reason. As a general rule it might be that things that are difficult to get (scarce) are better than things that are easy to get. Therefore we might use a limited availability as a quick shortcut to determine value.
+
+> When something becomes less available, our freedom to have it is limited, and we experience an increased desire for it. We rarely recognize however that psychological reactance has caused us to want the item more
+
+That is a reason why kids when they realize they are separate individuals they begin to test boundaries of their freedom (and consequently the patience of their parents). It's also why teenagers are testing out things because they are turning into adults.
+
+There are things that can make scarcity an even stronger influence. In the book the author tells the story of how when you make something scarce that has recently been available rather than always been scarce it makes the effect stronger. That means removing freedom from someone who have had it recently makes that person want it even more, than if they never had it. That is why parents who are inconsistent in their rules for the kids get particularly rebellious kids. Keep things and information consistent. Secondly what can makes it stronger is the cause of the scarcity. If the scarcity is caused by *demand* then the effects are much stronger. For example if you sell a product you tell it's sold out because demand is so high, then that creates a stronger influence of scarcity. Marketers use this a lot to create competition for a product or service by describing how much they sold out.
+
+**What it means for business**\
+As Hermozi explains scarcity is important for motivating buyers. It means we have to find some features of our product/service which is actually unique and so uncommon that it can't be obtained elsewhere at the same price at all. It has to be containing a unique set of features that can't be matched by competitors.
+
+**Reflection**\
+Maybe it's not always correct to lower value of something that is in abundance. Maybe it's not always right to increase the value perceptually of something which is limited or seem rare and scarce. Try to think more clearly, critically, openly and logically about it.
+
+> Our typical reaction to scarcity hinders our ability to think
+
+In the rush of arousal, it is difficult to be calm and studied. "*You get caught up in the mania of the thing, the acceleration of it. Logic goes right out the window*" (p. 283).
+
+This makes it challenging to protect myself from these influences because the cognitive processes and activities needed are suppressed by the emotional reaction they are causing.
+
+Here are some key insights i want to take with me.
+
+* Be aware of pride and the compulsion to wanting to look special in the eyes of others and my own ego. It can lead me to irrational things like the ranger army no longer appreciating black berets just because they were ordered to be held by the entire army.
+* Think twice and look to see if what your judgement and decision are based on are that of detective work or the quick impulsion of biases and autopiloting.
+* Turn the enemy's strength to our advantage. If we are hit by arousal in a compliance situation - alert myself to the possibility of scarcity tactics and the other influences as well (cognitive biases).
+* When i am then clear minded ask myself if we want something for the social, economic, or psychological, benefits or because it's rare then influences are pressuring us.
+* Remind myself to value something based on my own values and to listen to myself first and foremost not social pressure, scarcity or authority by itself are merits.
+
+As soon as we feel the tide of emotional arousal that flows from scarcity influences, we should use it as a signal to stop short. Panicky, feverish reactions have no place in wise compliance decisions. We need to calm ourselves and regain a rational perspective. Once that is done, we can move to the second stage by asking ourselves why we want the item under consideration.

@@ -1,0 +1,49 @@
+---
+title: "Recall questions: buyer personas"
+number-sections: false
+review: []
+---
+
+From the flashcards in the Obsidian vault. Answer each one before opening it.
+
+## Recall questions {.unnumbered}
+
+::: {.callout-note collapse="true" icon=false title="1. What should you focus on during a buyer persona interview to build trust and gather genuine insights?"}
+You should focus on the buyer and their story. What could motivate or trigger them to look for our solutions and what kind of doubts do they have throughout the whole process.
+:::
+
+::: {.callout-note collapse="true" icon=false title="2. What does it mean to reveal the entire story by journey in a buyer interview, and what screening happens before you start?"}
+Before the interview starts we should do a screening so those we contact are those people who could be in a situation where they consider our solution. That could be a data lead, BI person with responsibilities or a manager of some sort in finance/operations.
+:::
+
+::: {.callout-note collapse="true" icon=false title="3. What are the key triggers and motivations you're trying to uncover in the first part of the interview journey?"}
+The key triggers are what could motivate or trigger the team or buyer to look for solutions like ours. What are the actual daily things that happen that causes it to become a priority.
+:::
+
+::: {.callout-note collapse="true" icon=false title="4. Why is it important to ask follow-up questions when a prospect uses vague terms like manual processes or easy to use?"}
+Because we want to understand more in-depth what is the causes and have a better understanding.
+:::
+
+::: {.callout-note collapse="true" icon=false title="5. What are evaluation criteria, and why do you need to understand them in the context of your solution?"}
+Evaluation criteria are the things that buyers are considering when they look for solutions like ours. These are the things that are important to them such as price, quality and so on.
+:::
+
+::: {.callout-note collapse="true" icon=false title="6. How can you determine whether your competitive advantages actually matter to the customer?"}
+By asking the buyer about their evaluation criteria and see if they mention those things we emphasize on. We can also ask and see if they respond positively.
+:::
+
+::: {.callout-note collapse="true" icon=false title="7. Why might a prospect accept the status quo even though they've identified clear challenges?"}
+Because it's a human tendency to be risk-averse and prefer status quo. People would rather be inactive than having the option to look stupid. People are really afraid of that.
+:::
+
+::: {.callout-note collapse="true" icon=false title="8. What does success look like for the prospect, and why is this important to understand?"}
+It's important to understand what success looks like so that our solution can ensure that it creates that success for the buyer.
+:::
+
+::: {.callout-note collapse="true" icon=false title="9. Who are the key decision makers in the buying process, and how might their priorities differ from the person you interviewed?"}
+There can be multiple different decision makers such as economic buyers, technical buyers and so on which all have to agree on the solution and so we have to take care of all of them.
+:::
+
+::: {.callout-note collapse="true" icon=false title="10. How should you tailor your offer presentation based on the different decision makers involved?"}
+*No answer written yet.*
+:::

@@ -1,0 +1,74 @@
+---
+title: "Good Strategy Bad Strategy"
+subtitle: "Notes on Rumelt, *Good Strategy Bad Strategy*"
+number-sections: false
+review: []
+---
+
+I decided to pick up the book Good Strategy Bad Strategy as part of my business as a science study. One of the main tasks for management and leadership is to allocate resources which also can be thought of as strategy.
+
+Strategy is not to be equated with *ambition* or *vision*. It's *discovering the critical factors in a situation and designing a way of coordinating and focusing actions to deal with those factors*.
+
+It's then the management who identify the most important problems and challenges and devise a coherent approach to overcoming them. A good strategy is more than just an urge forward toward a goal or vision. It acknowledges the challenges being faced and provides and approach to overcoming them. It focuses and coordinates efforts to achieve a powerful punch and problem-solving effect.
+
+A bad strategy tries to accommodate a multitude of conflicting demands and interests. It skip over pesky details such as problems. It's covers up it's failure by embracing the language of broad goals, ambition, vision and values. It's like the quarterback that tells his teammates "Let's win". Strategy is hard work.
+
+Another misunderstood thing about strategy is that it is thought that it's only the "high-level officials" that involved with strategy. It's only the big important decisions such as mergers and acquisitions, investment in new facilities, negotiations with important suppliers and customers and overall organizational design. However it's not that.
+
+Strategy is *a cohesive response to an important challenge*.
+
+This book is about being able to develop good strategy and acknowledge bad. We must demand more than good ambitions and charisma from those who lead. We must demand good strategy.
+
+# 01 Good strategy is unexpected
+
+A good strategy has coherence, coordinating actions, policies and resources so as to accomplish an important end. Most organizations don't have this. They have multiple goals and initiatives that symbolize progress but no coherent approach to accomplishing that progress other than "*spend more and try harder*".
+
+Apple was in a big crises by the mid 1990s and decided to hire back in Steve Jobs in 1997. What he did was *unexpected* but also *obvious*. He scaled and scoped down Apple to it's core. He cut several business areas, development engineers and virtually all manufacturing moving it offshore. It was business 101. Of course he needed to cut back and simplify to the core, up-to-date versions of Office software, Dell's model of Asian supply-chain manufacturing and negative working capital. Of course it makes sense he stopped the development of new operating systems.
+
+What he did was *directly tackling the fundamental problems with a focused and coordinated set of actions*. Not ambitious revenue or profit goals or messianic visions of the future. He just solved the biggest problems very effectively. He listened to the customers who were confused about the number of products they were producing. The scattered focus of the business created a dysfunctional organization showing up in the profit and loss statement at the end of the year.
+
+Many businesses do not have a strategy. They are maybe able to see what the biggest competitors do well but don't have a plan or any focus on what to do themselves.
+
+What Jobs after the turnaround was not to try and magically restore Apple market leadership in personal computers. He instead *focused on the sources of and barriers to success in his industry* recognizing the next window of opportunity, the next set of forces he could harness to his advantage. He was waiting for *the next big thing*. He had patience because it was not sure that this would open up every year or could be forced open.
+
+It's about focusing and concentrating deliberate efforts - not spreading them out. That is why strategy is just as much about what "not" to do as it is about what to do. That's why saying no is one of the most important principles for success.
+
+# 02 discovering power
+
+The story of David and Goliath is used in this introduction. It turned out that David had some power and strength. Sam Walton one of the most inspirational business who founded Wal-Mart, once David not Goliath. Today Walmart is one of the greatest companies in the world build from the ground up discovering power along the way.
+
+Sam Walton broke conventional wisdom. Walmart had computerized warehousing and trucking systems to manage the movement of stock into stores. The way this is accomplished is sketched out in a whiteboard showing the "*path of regional managers as they follow a weekly circuit, flying out from Bentonville, Arkansas, on Monday, visit stores, pick and and distribute information and return to Bentonville on Thursday*".
+
+This passage is like hearing Alex Hermozi present. It's about having those *cohesive responses to important challenges*. Drawing it up and sketching out on whiteboards laying out those incredible strategies. One of the things Wal-Mart did was to develop it's own satellite-based information system. It used this data to manage it's inbound logistic system and traded it with suppliers in return for discounts.
+
+The great companies does not necessarily focus on competition but rather on how they can grow themselves. Walton did not break the conventional wisdom; he broke the old definition of a store. He built large supermarkets in small towns. But it was not just a supermarket or a store. He built a *network* of stores which became the unit of management. Thereby he got more negotiation power and by also creatin centralized product lines they could use the same vendor and benefit from integrated network of data and transport.
+
+That also means leaning velocity could be increased as detailed information was shared. The advantage came in shift in thinking while incumbent firms like Kmart through Wal-Mart didn't pose any competitive threat. What Walton began building was what we today call supply chain management he was incredible good at building efficient network, computing and logistics.
+
+## 03 Bad strategy
+
+The ability to identify a bad strategy is one that will help improve the effectiveness at judging, influencing and creating good strategies. The four hallmarks of bad strategy include
+
+* **Fluff**: Fluff is a form of gibberish masquerading as strategic concepts or arguments. It uses "Sunday" words which are inflated and unnecessarily abstruse creating the illusion of high-level thinking.
+* **Failure to face the challenge**: Bad strategy fails to recognize or define the challenge
+* **Mistaking goals for strategy**: Statements of desired is not strategy. Plans for overcoming obstacles are strategy
+* **Bad strategic objectives**: When strategic objectives fail to address critical issues or when they are impractical
+
+Strategy that is long on goals and short on policy and action has unfortunately be gaining ground. *It puts forward strategic objectives that are incoherent and, sometimes totally impracticable. It uses high-sounding words and phrases to hide these failings.* (p. 36). As an example a major retail bank internal strategy memoranda: "Our fundamental strategy is one of customer-centric intermediation". Here customer-centric intermediation is pure fluff. It might as well just say "Our bank's fundamental strategy is being a bank" (p. 37).
+
+Where this comes from is difficult to say. It might be from the academic world as the author suggest. We see it also in the way we describe things often technical. For example a EU report defines *cloud computing* as *an elastic execution environment of resources involving multiple stakeholders and providing a metered service at multiple granularities for a specified level of quality-of-service*.
+
+We might also explain it more logically and straight forward as *when you do a Google search, or send data over the internet, you do not know or care which physical computer, server and software system is processing the request, but there is a cloud of machines, networks and data centers providing those digital services*. A hallmark of a good strategy is something that is actionable and makes a complex things understandable. We don't want unnecessary complexity.
+
+Then there is also failure to face a problem. A good strategy provides a way through difficulty, an approach to overcoming obstacles, a response to a challenge. If we cannot define the challenge then it's impossible to assess the quality of the strategy. A lot of times consultants might come in with "corporate strategies" on fancy slide shows but typically have the characteristics of a bad strategy. It's fluffy and undefined like *increase the company's market share, cut costs to ramp up profits*. However this does not address a challenge or identifies a problem. It's just vague and mindless. The author mentions Harvester which once was a large company. However the organization was inefficient something that the strategy from the consultants above never addressed.
+
+That's why you have to look for those things and help the companies move with actual defined plans. Become a partner that takes care of their business. For example look at what they do in their operations, how they setup their organization and infrastructure on the IT and data side.
+
+*if you fail to identify and analyze obstacles, you don't have a strategy. Instead, you have either a stretch goal, a budget, or a list of tings you wish would happen* (p. 42). Many managers if you listen to them have a lack of strategic thinking. Instead i might find high-sounding sentiments together with plans to spend more and somehow "get better".
+
+The mistake of viewing a list of wish things and goals for strategy is common among CEOs. Instead the goal should be to identify the very most promising opportunities for me.\
+One thing is to talk to the buyers to understand their priorities, dream outcomes, perceived barriers and decision criteria. Then the most important obstacles can show up as tackling those. It could also be to just identify the most important challenges like Steve Jobs did at Apple.
+
+Open things up. Look at it openly with wishful thinking and the mindset of a problem solver. The end result is to channel energy into what are the most attractive opportunities., where it can lead to major inroads or breakthroughs.
+
+What is see right now in data lab it is to demonstrate success and building our capabilities that solves very important challenges for data science in business.

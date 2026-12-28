@@ -7,6 +7,8 @@ toc: false
 
 Draft manuscript, brought over from the Obsidian vault *Book writing* as written.
 
+The study notes it grew out of are in the subject [The science of business](../../business/the-science-of-business/index.qmd).
+
 - **Business disciplines**
   - [Economics](business-disciplines/economics.qmd)
 - **Introduction**

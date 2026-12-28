@@ -1,0 +1,46 @@
+---
+title: "The science of economics"
+number-sections: false
+---
+
+Economics both *micro-* and *macroeconomic* are fundamental pillars or parts of the business science. This pillar studies how economic *systems* works as a whole. Businesses are of this system and typically they are studied as a group more in-depth in microeconomics which is true as well for the other major groups governments and households. There are many great and brilliant thinkers in this area and we are going to get acquainted with many of them in this part of the book.
+
+## Exchanging goods and services
+
+Since the dawn of time there has been people who exchanged goods and services. In the history books we find evidence for what is called a *bargaining* economy where people would try to exchange one good or service for another. These transactions became simpler when coins and other monetary mediums was introduced to function as the medium of exchange. The way we measure the wealth of a country is summing up all of these transactions reported as the gross domestic product (GDP). But why is it that there always has been this exchange of goods whether it was bargaining or monetary exchanges. The reason for this is that **people always have had needs and desires**. Any business in todays economy is founded to take care of some need or desire in society and in a capitalistic market economy *prices* is the main regulatory form that decides what gets produced in the economy. In the capitalistic economic systems individuals in the market themselves as people decide what to produce based on what other people are willing to pay for to satisfy some need. In more socialistic economies the central government might control entire economies or have some influence by regulating the market. There are arguments made both for and against the extremes which we may called planned and unplanned economies and most countries are positioning themselves somewhere on the spectrum between these two.
+
+Macroeconomics studies these systems and how they function in detail. Economist look at data about what kinds of goods and services are being produced, how, for whom and how they will be distributed. The capitalistic system that exist in many parts of the west can be understood more in-depth by studying the theories and research.
+
+## Wealth of nations and macro/microeconomics
+
+Throughout the years there have been many great thinkers with Adam Smith considered by many the founding father and original voice with his books *The Wealth of Nations* and *The Theory of Moral Sentiments*. Smith was not a trained economist however he viewed upon society and social systems with the same curiosity as Isak Newton did with falling objects. He observed how wealth was created with influx of business and economics into societies with "*increased domestic commerce along with trad with Europe and the Americas*" (p. 45). One can say that Smith realized that economics was a social science which it has been regarded every since and may defined as "*the science which studies human behavior as a relationship between (given) ends and scarce means which have alternative uses*" (Economics, p. 2). That is basically the core behind economics and particularly microeconomic theories that studies how people and economic agents in society acts towards increasing their utility given scarce resources. Macroeconomics are more interested in the aggregates and the wealth of nations you may say, which is the accumulation of the many transactions and behaviors that exists at the micro-level. Macroeconomist are interested in questions like:
+
+- How are prices are determined in the market? That is prices for goods and services, but also for input resources such as labor and capital.
+
+- What creates economic growth? The neoclassical models of economic growth are more static in that they view it as function of capital and labor and some external factor measure technological progress.
+
+- What makes interest rates go the way they do?
+
+- What impact does public policies have on the economic system?
+
+- What makes economic cycles, what are they and can we predict them? Economies often ebbs and flows in regular cycles and this is of interest.
+
+Economist studies what determines these aggregates and tries to investigate what kind of initiatives may help countries build wealth through institutional quality and appropriate policies.
+
+Microeconomics on the other hand as explained above are developing theories of individual households, firms and governments within the systems. The core theory of utility maximization and profit maximization seems to be one the best approximators of how agents in the economic system will behave. Some of these concepts are studied in more detail in industrial and microeconomics where formulas are used to describe how firms, households and governments make those allocations given scarce resources.
+
+One of the insights Smith spoke about was somewhat contrary to how agents seem to behave in economic systems. He recognized that transactions were often made between remote parties with no intimate connection which means those actors act in self-interest solely. However this view has been criticized later as "*viewing business activity solely as this profit maximizing way miss out many subtleties of commercial conduct, including influence of social conventions and mores and the roles of "give and take*"" (p. 46).
+
+> Emphatic qualities and the ability to set one's ego aside for the benefit of others could bring many good things to societies
+
+I think Smith's insight is important and that this system can fail to produce the best outcome for the nation or group as a whole as individuals fight the greater good. It really made me reflect and think about how i can have more emphatic qualities setting aside ego for a while for the benefit of others. I really need to be able to contribute with something, which is why i am working hard on the data project and making contributions. Here are some of my mantras that i live by
+
+![](images/scientific-sentiments.png)
+
+It's also a criticism that this system will have no problem creating adverse side-effects like toxic waste and unhealthy working conditions if this indeed produce profits in the short-term. That's why regulation like worker unions and political initiatives that reward agents that behave according to other goals such as sustainable production and consumption. With that said the capitalistic systems is primarily controlled by supply and demand in alternation.
+
+## Economics evolve
+
+Like in other sciences economics keeps evolving as new theories as tested and knowledge accumulates. The socio-and psychological aspects of economics have become generally accepted and have now their own subdisciplines you may say alongside more classical economic theory. Behavioral and socio-economics are now producing a vast body of work on how psychological aspects shows up in economics and helps us explain economic systems by adding on this perspective. There is a psychological layer beneath all the behaviors we observe in the system. Schumpeter invented the term *economic sociology* to refer to the concept that economic systems have individuals, individuals which are shaped by their environment. People have value systems which are "*beneath the threshold of consciousness*" (p. 50) influenced by culture, history and things we may not even see. These forces and influences have much more importance in economic systems than was initially considered. A lot of research and experiments in psychology confirms some of the ideas the Schumpeter proposed but also how Adam Smith theorized that people are balancing morals and economics in their decisions. The field of behavioral economics has emerged as a subfield to improve our understanding and built on the ideas helping us understand how humans have bounded rationality driven by values and innate values and driven by unknown forces. The dynamics of interacting in social contexts are very much present when it comes to economic markets. Here there is a lot of empiric research that supports these theories with studies individuals and groups of individuals.
+
+The question is, is this the best way to do it? What if people demand something which is not good for the long-term goal of the economy? This systems relies on the system being able to adjust itself towards long-term optimal behaviors.

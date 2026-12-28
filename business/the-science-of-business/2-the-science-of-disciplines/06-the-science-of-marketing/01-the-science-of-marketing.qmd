@@ -1,0 +1,48 @@
+---
+title: "The science of marketing"
+number-sections: false
+---
+
+Marketing is another fundamental discipline in business and if we look in this area Philip Kotler is perhaps one of the most influential thinkers. He wrote for the *Journal of Marketing (JOM)* where he reflected upon how the field of marketing and how it should keep evolving to stay a healthy discipline. He then described how it begun as a applied economics discipline devoted to the study of distribution channels to becoming a management discipline with focus on how to "increase transactions" and "engineering increased sales". The discipline begun to incorporate ideas from behavioral science and how buyers and seller systems function.
+
+Kotler writes about marketing that "it is specifically concerned with how transactions are created, stimulated, facilitated and valued". He then defined some axioms, here reproduced from table 7.1 in the book
+
+![](images/kotlers-marketing-axioms.png)
+
+![](images/kotlers-marketing-axioms-2.png)
+
+Kotler captured the idea that organizations have multiple stakeholders which make up their "public". As he wrote  "all of these publics are targets for organizational marketing activities because of their potential impact on the resource converting efficiency". Kotler viewed organizations as offering a mechanism to which input (employees, suppliers, supporter) could be converted to outputs for consumers and agents. This is a simplistic view but at the same time aligns very well with previous thinking introduced in this book. I like the idea of considering all of the *publics* to use Kotler's words. Satisfying employees, suppliers and supporters is a very important task and marketing studies how to stimulate desired transactions with these stakeholders.
+
+![](images/kotler-s-publics.png)
+
+**Contemporary updates**\
+Kotler is still active in the science of marketing in which in 2012 him at Achrol presented a helicopter view of the "emergent" paradigms in marketing. The new ideas rely even more on interdisciplinary work where "*marketing science seeks to answer why do which buyers purchase what they do, where they do, when they do and how they do?*" (p. 110) Similarly we are guided by the question "Why do sellers produce, price, promote and distribute what they do, where they do, when they do and how they do?". To answer these guiding questions marketing science corporate with neuroscience, behavioral psychology to understand consumers deeply, their sensations and sense-making. Products are services are sensory experiences and co-created and co-produced using design thinking principles.
+
+Yadav and Pavlou have researched these emergent paradigms and what it meant for the marketing discipline that was technology introduced into the consumer-firm interaction.
+
+![](images/yadav-and-pavlou-marketing-computer-mediated-environments.png)
+
+Marketing is a field that has had to adapt and evolve a lot for example with advent of the internet and social media. Then there has been new interactions to understand and master for companies. If you can master digital marketing then you are really setting yourself up for success in this economy.
+
+## The 4 p's of the marketing mix
+
+The four p's is a marketing idea which tries to design the right offer, to the right price, in the right location and with the right communication and promotion.
+
+**Pricing**\
+Alex Hermozi essentially talks about these things in his *\$100M offer* where i start of the first chapter called *pricing the commodity problem*. I've been referencing Alex Hermozi on several occasions because to me he is one of the best marketing and entrepreneurs. He opens up the chapter with the basic statement that business can grow by
+
+1) Getting more customers
+2) Increasing each customer's value which can be done either by increasing profit per purchase or increasing the number of times they buy.
+
+He then shows some examples of different prices, costs and how to calculate the *lifetime value* of customers which is the gross profit over the entire lifetime of a customer. Consider if you have a subscription business which sell some service for \$1000 dollars a month and it costs \$100 dollars to deliver, then the gross profit is \$900 and if we on average have customers in 10 months then the life time value is \$9000. Hermozi is generally concerned with products and services that are commoditized by customers as when they choose the cheapest option because your offer is equal to what else is in the market. Hermozi advocates that instead of racing to the bottom by continuously lowering the price it's more valuable to instead look at the offer and simply improve it so much that people feel stupid not to take it. Instead of selling products and services based on price we sell on **value**.
+
+In marketing research there is also be done work on pricing and there are some well researched pricing strategies like tier-based pricing a form of *price discrimination* but also a strategy that tries to leverage the comparison effect where a price seems cheaper because there is an expensive option. Then there are penetration pricing or skimming price strategies which are all part of the pricing strategy. Pricing is a part of a complete offer which is also about the product or service, which leads to the next marketing mix element.
+
+**Product**
+
+**The science of marketing in the practice of business**\
+The science of marketing is deeply important and somewhat of a revelation. In terms of economics and finance it makes sense to allocate resources towards marketing activities towards all the important *publics* of the company that is employees, suppliers, supporters and of course general public, competitors and consumers. The term *employee branding* is something I've seen emerge which reflects this idea. Spending time emphasizing with these stakeholders helps answer the guiding questions of marketing as to "why do which buyers purchase what they do, where they do, when they do and how they do?". You can say marketing is the sophistication of how firms should interact with their stakeholders to cultivate desired outcomes, be it sales, employee satisfaction, supplier relationships, good support and a well renowned brand in the public.
+
+As a business student and scientist marketing is developed a lot with social media and online presences as that is where a lot of consumers are placed. However now there is perhaps a surge back towards the more traditional communication channels. Again we can use many of the evidence-based frameworks as they are so useful to business scientists.
+
+"Our marketing philosophy puts the customer first, not just allocating our advertising budget" (p. 119).

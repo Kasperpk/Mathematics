@@ -1,0 +1,48 @@
+---
+title: "The goal"
+subtitle: "Notes on Goldratt, *The Goal*"
+number-sections: false
+review: []
+---
+
+What i read today was chapters 2-4 which talks about work and what productivity is. The person of which the book revolves around, the plant manager at UniCo is tired of working hard and seem to never get the plant out of trouble. He was told that hard work is the way but the opening chapters describe how the plant is struggeling financially and with all sorts of issues. That leads to a discussion of what productivity is beginning with the concept that it is actions that put one toward a goal and everything else is non-productive.
+
+The next chapters are about what companies actually exists for which stems out of the discussion about productivity. On page 41 the author writes "I reach for my briefcase, take out a yellow legal pad and take a pen from my coat pocket. Then I make a list of all the items people think of as being goals: cost-effective purchasing, employing good people, high technology, producing products, producing quality products, selling quality products, capturing market share. I even add some others like communications and customer satisfaction."\
+When looking at all these factors the author makes the conclusion that all of them ultimately is about *making money* because if they are present but the company will cease to function. Thus he makes the final linethat "an action that moves us toward making money is productive"
+
+Thus the person end up realizing that "So to save the plant, i have to make it productive; i have to make the plant make money for UniCo" (p. 41). After all the hassle that has been described by the plant manager, the center of the story in the opening chapters.
+
+in many ways this discussion send me to the works of Robert Kiyosaki and how Marks dad thought differently about things. Because with new eyes this plant manager goes into the office the next day instead of just rushing to work like he always do, he actually opens his mind and think for a moment. He goes there later even though he dissapoint some people but instead he is productive.
+
+The plant manager begin to look around and see how even though there is going so much on in the plant and people running around looking busy, the system is so complex with so many variables. He asks himself how he can possibly control what goes on. How is he supposed to know if any action in the plant is productive or not toward making money?
+
+The plant manager calls in the plant controller and asks him about what we need to measure to make sure we are productive? They agree on net profit, return on investment and cash flow. If all those three would increase the business would be productive.
+
+Then he begins to find those logical or causal things about what goes on in the system that influences the stock of those parameters. Basically what are the flows and leverage points that can drastically influence the stock of net profit, cash flows and return on investment.\
+"if i can find some logical relationship between our daily operations and the overall performance of the company then i'll have a basis for knowing if something is productive or non-productive. "
+
+The plant manager "slowly realize that the only tools i have - are my own eyes and ears, my own hands, my own voice, my own mind" (p. 54). The measurements net profit, ROI and cash flow might not be "lending themselves very well to the daily operations of the manufacturing organization" there are many subsystems and processes within the system and those are just feedback on those but if we don't know what to adjust then it's not possible to adjust the inflows and outflows.
+
+The plant manager talks to someone who says that there are other measurements which helps run and manage the operations day to day such as throughput, inventory and operational expense. A measurement like inventory is “is all the money that the system has invested in purchasing things which it intends to sell.” and “Operational expense is all the money the system spends in order to turn inventory into throughput.”
+
+These measurements might be the detailed stocks that we can track that then can go on to have influence on the grand global optimum of the organization.
+
+Then he also goes on to talk about operational rules for running the plant and this is where i think things get interesting. The discussion up till now also connects very well with my systems thinking study and how the measurements are the feedback we can use and try to find leverage points that can adjust things so inflows increase and outflows decrease.
+
+chapter 9\
+The way of thinking that the plant manager arrives at helps him gauge the right way to allocate capital. For example he brings it back to the discussion of the introduction of robots in the plant. There is no a real way to reason about the use of robots. Do they help sell more products (throughoutput go up) ? Did it reduce operating expenses ? did it reduce the inventories?
+
+It turns out when the plant manager looks at it with this lense the robots are not really productive for the plant. The discussion in chapter nice is very good.
+
+chapter 10\
+Chapter 10 continues the discussion for example someone says after some time of discussing "and in order for the corporation to make money, the value of the product - and the price we're charing - has to be greater than the combination of the investmnet in inventory and the total operational expense per unit of sold goods and services".
+
+They also realize that everything can essentially be boiled down to these three measurements so things like buildings, plants and equipment counts as inventory and everything that is spend which is consumed by the company is a operational expense. Knowledge for example from consultants can be used to positively impact the three core measures, throughoutput for example with a new manufacturing process, then that knowledge is an operational expense. If the knowledge is sold such as a patent then it's inventory. One of the guys brings up the chauffeur of one of the employees, but he actually might help because he leviates time so that the employee can think and work and deal with customers.
+
+chapter 11\
+In a conversation with Jonah and the plant manager the discussion of how to run the plant productively turns into an interesting conversation. Jonah described and talks about how "most of the factors critical to running your plant successfully cannot be determined precisely ahead of time". The conversation is quite interesting because they talk about independent events and statistical fluctuation a part of the system that makes it complex to understand. For example as it written on page 96 "Machine A has to finish step one before worker B can proceed with step two. All the parts have to be finished before we can assemble the product. The product has to be assembled before we can ship it." This is essentially a DAG a dependency graph which we could draw and analyze.
+
+**Hiking with his son**\
+The plant manager is going on a trail with his son and realize that some of the same elements statistical fluctuations and dependent events also exists as the group is going on the hike. When some of the boys slow down or speed up there is statistical fluctuations. He compares this to the plant where there is inventory (the length from the first to the last person), throughout put (the number of miles or steps covered) and operational expenses (the energy used to cover the distance). He begins to reflect on how he can use the idea of the balanced where "every resource exactly equal in capacity to demand form the market". Applying it to the hiking model he asks how they can walk two miles every hour, no more, no less. He considers tying the ankles but quickly dismissed that idea. Instead he sets up a game with a dice and some matches that can be moved across stations. He then has five boys roll the dice at each and the number of matches they can move to the next station. He makes the system balanced by requiring to an average through output of 3,5 which is the expected number given 10, 20 rolls and so on. It turns out it's not going the way he expected. The first two boys in the imaginary plant are able to keep up with passing 3,5 or more matches down the line, but at the third person things starts to change and for the final two boys the numbers get worse with time. Inventory is not moved through the system in a manageable flow, but in waves where the system gets further and further behind schedule.
+
+The hike continues and the plant manager keeps reflecting on what might have gone wrong. With no reserve the kids downstream couldn't build up extra capacity to make up for the loss. He thinks about what happens in the plant as work-in-process inventory is built up. Usually they start to run, that is work overtime or crack the whip. Never do they halt the process early in the line and let some workers stand idle. The hike continues and this time for some reason the boys have arranged themselves in the order at which they are walking naturally, meaning the slowest at the back. The gap now widens indefinitely but the through output cannot be faster than the group as a whole and therefore the slowest determine the throughput. With that he turns the line around and reverses the order - while the faster kids begins to get grumpy he says to them if you want them to move faster you have to find a way to make Herbie move faster. They begin to carry some of his stuff and viola, inventory is down while throughput is up and operating expenses are unchanged.
