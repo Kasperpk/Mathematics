@@ -172,9 +172,11 @@ So far the data extraction and ingestion has been manual and subject to errors. 
 
 To extract the data from the API we have to pass in a ticker to the endpoint URL. As we have selected a few stocks to cover we save these in a list of tickers. Now the idea is that as the base URL is the same we can loop over the tickers and pass in the ticker as a variable to the URL as well as the static `api_key` variable. The data is then appended to a dividends list so that each ticker is stored in the same list. After the extract part of the little program here has run we can run the ingestion part.
 
-```{python}
+``` python
 import pandas as pd
 import requests
+
+api_key = 'placeholder'
 
 tickers = ['MRK', 'JNJ', 'MSFT']
 
