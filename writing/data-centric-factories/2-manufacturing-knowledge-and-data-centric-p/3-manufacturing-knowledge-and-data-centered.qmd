@@ -1,4 +1,6 @@
 ---
+
+---
 title: "Manufacturing knowledge and data centered products"
 number-sections: false
 ---
@@ -294,7 +296,7 @@ There could be many other steps of transformations and typically there is. It co
 
 #### Core data transformations
 
-The example above introduced the concept of processing raw data and making some transformations along the way. It was kept very simple for are an almost unimaginable number of ways data can be transformed, but in this section some common operations to manipulate and reshape data are presented.
+The example above introduced the concept of processing raw data and making some transformations along the way. However this example didn't showcased the almost unimaginable number of ways data can be transformed. Therefore i would like to add to this section some common operations to manipulate and reshape data are presented.
 
 **Filtering and creating new columns**\
 To fit analytic or application needs some of the key operations include filtering and mapping new values. Code example 1.8 shows an example of a filtering operation and column transformation.
@@ -312,7 +314,7 @@ df = df.withcolumn(‘full_name’, col(‘first_name’) + ‘ ‘ + col(‘las
 This operation filters on a status field with the line (status == "active") and a mapping (concatenate first/last name). Most processing frameworks (Pandas, Spark, SQL) support these operations. In SQL expression language the WHERE clause can be used to filter a table.
 
 **Combining data with joins**\
-Data in databases are often related in some way and when we create dimensional models we rely on our ability to join and combine data. Typically facts and dimensions are combined into *star schema* and to do that we're going to join the tables using foreign keys. What we need to make sure is that the fact table contains the columns needed, the primary keys that make up a unique row in the dimensions. In code example 1.9 there is examples of two common join types, the inner and the left join. In addtion there exists also, full outer joins, right joins, anti joins and cross joins all serving some particular purpose.
+Data in databases are often related in some way and when we create dimensional models we rely on our ability to join and combine data. Typically facts and dimensions are combined into *star schema* and to do that we're going to join the tables using foreign keys. What we need to make sure is that the fact table contains the columns needed, the primary keys that make up a unique row in the dimensions. In code example 1.9 there is examples of two common join types, the inner and the left join. In addition there exists also, full outer joins, right joins, anti joins and cross joins all serving some particular purpose.
 
 code example 1.9: Common join operations using pandas
 
