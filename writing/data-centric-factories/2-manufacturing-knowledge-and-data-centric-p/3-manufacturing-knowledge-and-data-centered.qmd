@@ -1,5 +1,3 @@
-------------------------------------------------------------------------
-
 ---
 title: "Manufacturing knowledge and data centered products"
 number-sections: false

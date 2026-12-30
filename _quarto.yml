@@ -785,53 +785,6 @@ website:
               href: writing/logical-thinking/outline.qmd
             - text: "Statistics"
               href: writing/logical-thinking/statistics.qmd
-        - section: "Planting seeds"
-          href: writing/planting-seeds/index.qmd
-          contents:
-            - section: "From the impatient to the patient"
-              contents:
-              - text: "The Ancient Roots of Modern Investment"
-                href: writing/planting-seeds/from-the-impatient-to-the-patient/1-the-ancient-roots-of-modern-investment.qmd
-              - text: "Egyptian and Greek Innovations"
-                href: writing/planting-seeds/from-the-impatient-to-the-patient/2-egyptian-and-greek-innovations.qmd
-              - text: "Roman Financial Sophistication"
-                href: writing/planting-seeds/from-the-impatient-to-the-patient/3-roman-financial-sophistication.qmd
-              - text: "Medieval Evolution Islamic Finance and European Innovations"
-                href: writing/planting-seeds/from-the-impatient-to-the-patient/4-medieval-evolution-islamic-finance-and-eur.qmd
-              - text: "The Birth of Modern Investment Markets"
-                href: writing/planting-seeds/from-the-impatient-to-the-patient/5-the-birth-of-modern-investment-markets.qmd
-            - text: "KpInvest"
-              href: writing/planting-seeds/kpinvest.qmd
-            - section: "Planting seeds"
-              contents:
-              - text: "Planting seeds"
-                href: writing/planting-seeds/planting-seeds/planting-seeds.qmd
-              - text: "The seeds in your basket"
-                href: writing/planting-seeds/planting-seeds/the-seeds-in-your-basket.qmd
-            - section: "The rise of modern capitalism and investment markets"
-              contents:
-              - text: "Industrial Revolution and Capital Formation (1700-1850)"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/1-industrial-revolution-and-capital-formatio.qmd
-              - text: "The Corporate Revolution Limited Liability and Mass Investment"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/2-the-corporate-revolution-limited-liability.qmd
-              - text: "The Global Expansion of Capital Markets (1870-1914)"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/3-the-global-expansion-of-capital-markets-18.qmd
-              - text: "Early 20th Century Democratization and Regulation"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/4-early-20th-century-democratization-and-reg.qmd
-              - text: "Post-War Developments Theory and Practice"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/5-post-war-developments-theory-and-practice.qmd
-              - text: "Investment Theory and the Rise of Financial Institutions"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/6-investment-theory-and-the-rise-of-financia.qmd
-              - text: "The Information Revolution and Modern Markets"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/7-the-information-revolution-and-modern-mark.qmd
-              - text: "21st Century Investment Landscape"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/8-21st-century-investment-landscape.qmd
-              - text: "Conclusion Historical Foundations and Modern Practice"
-                href: writing/planting-seeds/the-rise-of-modern-capitalism-and-investment/9-conclusion-historical-foundations-and-mode.qmd
-            - section: "The valuation"
-              contents:
-              - text: "Value"
-                href: writing/planting-seeds/the-valuation/value.qmd
 
 bibliography: references.bib
 

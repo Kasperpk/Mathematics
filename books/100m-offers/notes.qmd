@@ -30,9 +30,9 @@ The next things Hermozi advocates for is to "*Cut, Cut, Cut*" as he says as he i
 
 Let's take an example. Problem: Hiring consultants is too expensive, not clear enough what they will work on and how it creates value.
 
-a. Price is lower than hiring internal employees - i compare with the average salary i the area, divide by a normal work month and i bill myself 10% lower than that.\
-b. We define a specific clear goal or task with definition of done. We use a week on auditing so it's totally clear what i will produce\
-c. We calculate the ROI in terms of hours saved, productivity increased or value from better decisions and learning over time. I have a personal calculator sheet where we can put in our estimates
+a.  Price is lower than hiring internal employees - i compare with the average salary i the area, divide by a normal work month and i bill myself 10% lower than that.\
+b.  We define a specific clear goal or task with definition of done. We use a week on auditing so it's totally clear what i will produce\
+c.  We calculate the ROI in terms of hours saved, productivity increased or value from better decisions and learning over time. I have a personal calculator sheet where we can put in our estimates
 
 This is just a list of solutions for a single problem and it's really about being creative and doing this for all the *perceived* problems there are for prospective *buyers*. Hermozi really emphasize being creative here. Can we do one-on-one, small groups or one-to-many. How much can we make it do it yourself, do it with them or do it for you. Can we make content in audio, video or written? If my customers paid 10x my price, what would i provide?
 
@@ -55,10 +55,10 @@ Here is the method summed up and compared to the buyer's persona. They are simil
 
 The first idea that Hermozi shares is to understand the role of scarcity in creating continuous demand being able to charge a higher price. This is about presenting the offer we have created in a way that stimulates demand by using
 
-1. Scarcity to decrease supply to raise prices and demand through perceived exclusiveness
-2. Use urgency to increase demand by decreasing the action threshold of a prospect
-3. Use bonuses to increase demand and perceived exclusivity
-4. Use names to re-stimulate and expand awareness of my offer to target audience
+1.  Scarcity to decrease supply to raise prices and demand through perceived exclusiveness
+2.  Use urgency to increase demand by decreasing the action threshold of a prospect
+3.  Use bonuses to increase demand and perceived exclusivity
+4.  Use names to re-stimulate and expand awareness of my offer to target audience
 
 **Scarcity**\
 Specialized consultants can be paid millions of dollars to solve problems worth tens of millions to clients. The clients pay for all the experience and expertise that expert has an void the cost of errors (time and money). "*They skip the bad stuff and go straight to the good stuff more quickly and for less money than it would cost to figure it out on their own.*" (p. 103)
@@ -73,17 +73,17 @@ Using bonuses is another way to enhance the offer. The idea that Hermozi is desc
 
 If a buyer rejects it's okay to agree with them and then add a bonus. We can now use all the solutions we have identified and stack them as bonuses at the perfect time by presenting them one at a time. By going through the idea generation earlier we have made sure we understand how the bonus relates to some priority initiative or success factor. We have to speak directly to that, preferably using case studies to back up our claims. Remember to ascribe a price tag to the bonus.
 
-We might combine the offer enhancing ideas so we both create urgency, scarcity, and compelling name. For example *only people who sign up for XZY program will have access to my bonus # 1, 2, 3 that are never for sale or available anywhere else other than through this program*. Or this one *if you buy today, i will add in XYZ bonus that normally cost 1000 for free. And I'll do that because i want to reward action takers.*
+We might combine the offer enhancing ideas so we both create urgency, scarcity, and compelling name. For example *only people who sign up for XZY program will have access to my bonus \# 1, 2, 3 that are never for sale or available anywhere else other than through this program*. Or this one *if you buy today, i will add in XYZ bonus that normally cost 1000 for free. And I'll do that because i want to reward action takers.*
 
 There are many creative ways to build and enhance the offer. Hermozi describes some more advanced level bonuses where you partner up with other businesses and bundle some of their services into ours. This both increases the value of our offer and they get exposure to our clients. That could example be partnering up with cycling, running or things like that.
 
 **Guarantees**\
 The hurdle of customer inaction can be met for example through making guarantees. This is because the risk associated with a purchase is often a perceived barrier. Hermozi spent a whole chapter on this offer enhancing method and describe four types of guarantees.
 
-1. Unconditional
-2. Conditional
-3. Anti-guarantee
-4. Implied guarantee
+1.  Unconditional
+2.  Conditional
+3.  Anti-guarantee
+4.  Implied guarantee
 
 Of course there can be people who take advantage of it but in general the effect is positive on the overall profits and sales. An unconditional guarantee is a promise to pay back if they are not satisfied with the product or service no matter the results. The conditional guarantee is if you can be framed like the following *if you don't obtain x you will get your money back.* These kinds of guarantees can be stacked so for example "*by the first 60 days you'll make 100.000 and by 90 days 200.000 as long as you do the following 1,2,3 things*" this is how to create a guarantee. That could be a full refund, partial refund, pay for another program.
 
@@ -96,36 +96,36 @@ The key is to address the perceived barriers that we have identified and make gu
 **Naming**\
 Finally we can use naming to really get a million dollar offer. For example it could be *data magic* or *business process magic*. The naming can speak directly to them in their language and describe exactly a success factor they want.
 
-* *Organizational intelligence foundation*
-* *Business process improvement*
-* *Manual process overhaul program*
+- *Organizational intelligence foundation*
+- *Business process improvement*
+- *Manual process overhaul program*
 
 Hermozi's formula is to make the MAGIC headline, which is make a magnet reason, announce the avatar, give them a goal, indicate the time interval, complete with a container word. So the first step is to make a magic reason why.
 
-* Data strategy
-* Data maturity lift program
-* AI installation
+- Data strategy
+- Data maturity lift program
+- AI installation
 
 It's important that i believe in the thing i am serving which i do when i can see the value it provides is tangible. Then it's about giving them a goal.
 
-* Become more intelligent
-* Get your processes right
-* Free up time for more important work
-* Get your data flowing
-* AI first
-* Flourishing with AI
-* Make your organization learn faster with data and AI
-* Operational excellence program
+- Become more intelligent
+- Get your processes right
+- Free up time for more important work
+- Get your data flowing
+- AI first
+- Flourishing with AI
+- Make your organization learn faster with data and AI
+- Operational excellence program
 
 Then introduce a time interval sort of as an implied guarantee such as 21 day, 3 month, 90 days. Finally use a container word to complete the offer and that it is a bundle. Examples are challenge, blueprint, bootcamp, intensive, program, experience, masterclass, fast track, sprint, launch, system, meetup, transformation, game plan, deep dive, workshop, solution.
 
-* 90 days automation program
-* Eliminate manual processes 3 month program
-* Data-driven deep-dive
-* Data-driven - 3 month AI augmentation
-* 90 day make your data flow experience
-* Set AI free in 30 days
-* Free summer AI bootcamp
+- 90 days automation program
+- Eliminate manual processes 3 month program
+- Data-driven deep-dive
+- Data-driven - 3 month AI augmentation
+- 90 day make your data flow experience
+- Set AI free in 30 days
+- Free summer AI bootcamp
 
 ## Great ideas and inspiration from Hermozi
 
@@ -139,8 +139,8 @@ One of the things he says are that when we start out with a new business venture
 
 Hermozi also says that getting the **outlier results require outlier action** and so he was told as a kid to have balance, but we got to work so much that we may feel like this is wrong or we get comments from others who's ego we are hurting. So i will keep working so hard.
 
-* Outlier results require outlier actions - do the things and do it in incredible volume
-* Be unreasonable - ask why can't we do this? go against industry standards and mediocrity pull and use design thinking to make up desired futures where everyone wins
-* Focus on the 1/100 or 1/1000 customer who is willing to pay large sums for large value.
+- Outlier results require outlier actions - do the things and do it in incredible volume
+- Be unreasonable - ask why can't we do this? go against industry standards and mediocrity pull and use design thinking to make up desired futures where everyone wins
+- Focus on the 1/100 or 1/1000 customer who is willing to pay large sums for large value.
 
 I keep studying Alex Hermozi as he is one of the greatest mentors i find when it comes to entrepreneurship and business in general. One of the messages he has for example in this video [The #1 Reason Young People Stay Poor](https://www.youtube.com/watch?v=-wnnwCqGeNc) where he explains how the going for the "secure" pay in the beginning is a major mistake. This is exactly also what Robert Kiyosaki speaks about in his books particularly rich dad, poor dad that we are driven by fear and greed which means we stop learning. If we can say no to the pay check and focus on learning we have so much more ahead of us and that is what i am going to try and do. Next week i will be trying to sell myself in as a consultant in a couple of firms here in Aarhus. The thing is i am not really sure what i want to do with my life and that's kind of a bummer. I am not sure if i want to be a techie or data person because i am not even sure they are value able and if so how they really are valuable.
