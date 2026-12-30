@@ -1,4 +1,4 @@
----
+------------------------------------------------------------------------
 
 ---
 title: "Manufacturing knowledge and data centered products"
@@ -296,58 +296,49 @@ There could be many other steps of transformations and typically there is. It co
 
 #### Core data transformations
 
-The example above introduced the concept of processing raw data and making some transformations along the way. However this example didn't showcased the almost unimaginable number of ways data can be transformed. Therefore i would like to add to this section some common operations to manipulate and reshape data are presented.
+The example above introduced the concept of processing raw data and making some transformations along the way. However this example didn't showcased the almost unimaginable number of ways data can be transformed. Therefore i would like to add to this section some common operations to manipulate and reshape data.
 
-**Filtering and creating new columns**\
-To fit analytic or application needs some of the key operations include filtering and mapping new values. Code example 1.8 shows an example of a filtering operation and column transformation.
+**Joining, filtering and creating new columns**\
+Data in databases is often relational in some way. When we model data into dimensional models we rely on our ability to join and combine data. Here two left joins are used to combine invoice line data with the fields and information in the invoice and customers table. In this case there are foreign keys in the form of ID's on the invoice line table which links the records. At the final layer of transformation where star schema typically constructed there will be joins between facts and dimensions. What we need to make sure is that the fact table contains the columns needed, the primary keys that make up a unique row in the dimensions. In addition there exists also, full outer joins, right joins, anti joins and cross joins all serving some particular purpose. An inner join retains only records present in both tables, whereas a left join keeps all rows from the left table, filling with nulls when the right table has no match.
 
-code example 1.8: Common filtering and column transformations
+The example also filters the data using a WHERE condition in SQL. The filter makes it such that invoices before the first of January 2010 are left out. The condition also filters for the invoices where the billing country is Germany.
 
-```         
-df = read_table(‘users’)
-# Filter to only active users
-df = df["status"] == "active"
-# Map: create a full_name column
-df = df.withcolumn(‘full_name’, col(‘first_name’) + ‘ ‘ + col(‘last_name’)
+``` sql
+SELECT 
+	il.UnitPrice,
+	il.Quantity,
+	il.InvoiceId,
+	i.CustomerId,
+	i.BillingCountry,
+	CONCAT(c.FirstName, ' ', c.LastName) AS CustomerFullName
+FROM InvoiceLine il 
+LEFT JOIN Invoice i ON i.InvoiceId = il.InvoiceId
+LEFT JOIN Customer c on c.CustomerId = i.CustomerId
+WHERE i.InvoiceDate > 2010-01-01 AND i.BillingCountry = 'Germany'
 ```
-
-This operation filters on a status field with the line (status == "active") and a mapping (concatenate first/last name). Most processing frameworks (Pandas, Spark, SQL) support these operations. In SQL expression language the WHERE clause can be used to filter a table.
-
-**Combining data with joins**\
-Data in databases are often related in some way and when we create dimensional models we rely on our ability to join and combine data. Typically facts and dimensions are combined into *star schema* and to do that we're going to join the tables using foreign keys. What we need to make sure is that the fact table contains the columns needed, the primary keys that make up a unique row in the dimensions. In code example 1.9 there is examples of two common join types, the inner and the left join. In addition there exists also, full outer joins, right joins, anti joins and cross joins all serving some particular purpose.
-
-code example 1.9: Common join operations using pandas
-
-```         
-orders = read_table(‘orders’)
-users  = read_table(‘users’)
-# Inner join on user_id: keep only orders with matching user
-df_inner = orders.join(users, on="user_id", how="inner")
-# Left join: all orders, fill nulls where no user match
-df_left  = orders.join(users, on="user_id", how="left")
-```
-
-An inner join retains only records present in both tables, whereas a left join keeps all rows from the left table, filling with nulls when the right table has no match. These operations correspond to SQL JOIN clauses. For example, SQL’s  `SELECT * FROM A INNER JOIN B ON A.id=B.id` yields the intersection of A and B, while LEFT JOIN retains all rows from A, and FULL JOIN combines all rows from both sides.
 
 **Summarizing and aggregating data**\
-Aggregating or summarizing data is something that is done typically at the analytical level such as in a dashboard or using SQL tools. It can however be useful to do it in the engineering stage, if there are billions or millions of historical records which no longer need the granularity it originally was recorded in. For that reason it may be grouped by months or a set of columns which reduced the overall size of the dataset. Code example 1.10 shows a common aggregation operation on some sales data.
+Aggregating or summarizing data a very common operation and transformation pattern. Performing a aggregation is often done at the consumption level however it is often also applied in the engineering stage. For example pre-aggregating records can be necessary or useful if there are billions or millions of historical records which no longer need the granularity it originally was recorded in. For that reason it may be grouped by months or a set of columns which reduced the overall size of the dataset. It's also very common to do custom calculations
 
 code example 1.10: Common aggregation operation
 
-```         
-df_sales = read_table(‘sales’)
-sales_by_user = group_by(df_sales, by="user_id").agg(‘amount’)
+``` sql
+SELECT 
+	i.BillingCountry, 
+	SUM(il.UnitPrice) AS TotalUnitPrice,
+	SUM(il.Quantity) AS TotalQuantity
+FROM InvoiceLine il 
+LEFT JOIN Invoice i ON i.InvoiceId = il.InvoiceId
+GROUP BY  i.BillingCountry 
 ```
 
-In SQL:\`SELECT user_id, SUM(amount) FROM sales GROUP BY user_id;.
-
-Python comes with several aggregation functions like sum(), count(), avg(), etc. It's also possible to use window functions or rolling aggregations to compute things like rolling totals over time.
+It's also possible to make rolling aggregations to compute things like rolling totals over time.
 
 **Pivoting data from wide to narrow formats**\
 In some cases it can be really useful to pivot the data. That could for example be when the raw data is very wide in it's format. That's possible when data is not coming from relational databases and so data is not necessarily normalized. An example could be survey data. Survey data may come as flat files and contain one column for each question, thus resulting often in very wide tables. In that case it could make sense to pivot the data such that each question and result of the question becomes a row. The result is that we can transform this single table into perhaps a fact table containing results in rows and then have a dimension that holds each question as a row.
 
 **Handling complex data structures**\
-When the raw data is in a complex data structure like the JSON data I ingested from the API, then the data really needs to be "unpacked" or flattened. This can be done with the method is used, looping over the nested data structure and extracting the information. It could also be done using functions that unpack these complex nested data structures.
+When the raw data is in a complex data structure like the JSON data I ingested from the API, then the data often needs to be "unpacked" or flattened. This can be done by looping over the nested data structure and extracting the information. It could also be done using functions that unpack these complex nested data structures.
 
 **Splitting, casting, removing data**\
 The final set of operations i will highlight here are all operations that related to for example casting data types to ensure consistent types across systems such as (dates, numbers, categories). We also may want to clean data values by using operations to trim whitespace, standardize values, or drop duplicates (`df.drop_duplicates()`).
@@ -401,48 +392,54 @@ In order to increase the information value way have to think of ways to enrich o
 
 ### More data on the menu
 
-The journey to wisdom can take many forms. What follows are additional small examples that can be made without incurring large costs of setting up entire enterprise scale manufacturing infrastructure. To practice developing knowledge products we may start from personal world. We may have our own goals and ambitions, such as eating healthy foods. To our luck we can find raw data on this. As an example i found a downloadable file from official authorities here in Denmark on the nutritional values of different types of food. I ingested it simply by downloading it to my local desktop computer. Yes ingestion can look that simple. The raw data was formattet as a normal spreadsheet structure and contained data about different foods, including the name, food group and the nutritional values. There were multiple sheets and figure 3.3 shows a snapshot of first sheet and the data in that.
+The journey to wisdom can take many forms. What follows are additional small examples that can be made without incurring large costs of setting up entire enterprise scale manufacturing infrastructure. To practice developing knowledge products we may start from personal world. We may have our own goals and ambitions, such as eating healthy foods. To our luck we can find raw data on this. As an example i found a downloadable file from official authorities in Denmark on the nutritional values of different types of food. I ingested it simply by downloading it to my local desktop computer. Yes ingestion can look that simple where you own C: drive is the data warehouse. The raw data was formatted as a normal spreadsheet structure and contained data about different foods, including the name, food group and the nutritional values. There were multiple sheets and figure 3.3 shows a snapshot of first sheet and the data in that.
 
-![](images/raw-nutritional-data-data-sheet.png) Figure 3.3 Screenshot of raw nutritional data extract
+![](images/raw-nutritional-data-data-sheet.png)
 
-To begin with i considered what kind of questions or use-cases that may actually be important or relevant. It could be to ask question such as, what foods contains high amounts of vitamins and minerals? Or which foods have good balance of protein, carbs and fat. Such questions revolves around the central measure of nutritional values, that is the KPI underlying these questions. The questions introduce some dimensional perspectives such as which *foods* and *nutritional parameter*, thus we may begin to see the data model that describe this reality. Figure 3.4 shows a conceptual design of this practical example. It shows how the nutrition values as the center of the model and how it relates to the two entities food and nutrition parameter.
+Figure 3.3 Screenshot of raw nutritional data extract
 
-![](images/nutrition-value-conceptual-model.png) Figure 3.4 Conceptual data model for nutritional solution
+To begin with i considered what kind of questions or use-cases that may actually be important or relevant. It could be to ask question such as, what foods contains high amounts of vitamins and minerals? Or which foods have good balance of protein, carbs and fat. Such questions revolves around the central measure of nutritional values, that is the KPI underlying these questions. The questions introduce some dimensional perspectives such as which *foods* and *nutritional parameter*, thus we may begin to see the data model that describe this reality. Kimball and his idea of the dimensional model seems fitting here, so in this example we build a dimensional model.
 
-Kimball and his idea of the dimensional model seems fitting here. Inspecting the raw data reveals that the data is not readily normalized, like it typically is in relational databases. That means we cannot skip the transformation stage and we need to build the dimensions and fact. The food dimension needs to have one row for each food recorded in the dataset and the nutrition parameter dimension needs to have one row for each parameter such as vitamin A, vitamin K and so on.
+Inspecting the raw data reveals that the data is not readily normalized, like it typically is in relational databases. The food dimension needs to have one row for each food recorded in the dataset and the nutrition parameter dimension needs to have one row for each parameter such as vitamin A, vitamin K and so on. It would then hold the name of the food and a unique ID that function as a primary key. The second dimension was a food group dimension, a much smaller table with only around 200 food groups, again an ID and a name. The third dimension is a nutrition parameter dimension, one row for each nutritional parameter in which there are around 220 different values such as vitamin K, vitamin A and so on. To complete the dimensional model there needs to be some central table we want to view from the constituent dimensions. It makes sense that the actual values of nutrition parameters is held in the central fact table of this dimensional model.
 
-The first thing i noticed was that the data was not very structured, at least not normalized like it would be in a relational database. I considered how i could transform this data such that it would be easier to work with and make some meaningful insights. I decided to follow This dimension would hold the name of the food and a unique ID that funciton as a primary key. The second dimension was a food group dimension, a much smaller table with only around 200 food groups, again an ID and a name. The third dimension is a nutrition parameter dimension, one row for each nutritional parameter in which there are around 220 different values such as vitamin K, vitamin A and so on. To complete the dimensional model there needs to be some central table we want to view from the constituent dimensions. It makes sense that the actual values of nutrition parameters is held in the central fact table of this dimensional model. Figure 3.5 shows how the food dimension ended up looking like. A very slim table given the simplicity of the data here containing the name of the food, the food group and the generated surrogate key.
+Figure 3.5 shows how the food dimension ended up looking like. A very slim table given the simplicity of the data here containing the name of the food, the food group and the generated surrogate key.
 
-![](images/food-dimension.png) Figure 3.5 Food dimension
+![](images/food-dimension.png)
+
+Figure 3.5 Food dimension
 
 The nutrition parameter dimension shown in figure 3.6 is also quite slim containing the parameter name, unit of measure, parameter group name and the surrogate key i generated with a simple index column.
 
-![](images/nutrition-parameter-dimension.png) Figure 3.6 Nutrition parameter dimension
+![](images/nutrition-parameter-dimension.png)
+
+Figure 3.6 Nutrition parameter dimension
 
 These transformations were done with low-code tools again in this case because the transformations are quite trivial and cheap. Low-code options typically work well for scenarios such as smaller personal projects. It's also a very common tool used among business people that want quick results. The actual operations behind creating the star schema in this case were quite simple. It involved referencing the base table a few times, deleting some columns, dropping duplicates, creating index column for the surrogate key and complete the model with relationships between the tables.
 
 Now that the analytical model is finished, what can we use it for? One of the ways is to inspect which types of foods have great amounts of a particular type of vitamin such as K. Leafy greens and herbs top the list according to this data set and i am fairly sure I've heard this before and so it confirms that. Figure 3.7 shows the matrix visualization i built.
 
-![](images/matrix-visual.png) Figure 3.7 Matrix visualization of vitamin K, K1 and K2 content in different foods in descending order
+![](images/matrix-visual.png)
+
+Figure 3.7 Matrix visualization of vitamin K, K1 and K2 content in different foods in descending order
 
 There are many ways to extend our analysis here. We can include custom measures that compare values against recommended daily intakes, standardize values if they are in micro and milligrams and we could look for additional data to enrich the analytical model.
 
 This quick setup served as a good prototype and practical exercise. If valuable it may be transformed into a more production ready solution, something that runs in a knowledge factory. This could look like the following:
 
-1)  Get access to a API use programmatic tools to ingest data into a scalable cloud database or data lake.
+1)  Get access to a API use programmatic tools to ingest data into a scaleable cloud database or data lake.
 2)  Transform using programmatic tools reading and writing from and to different layers of curation
 3)  Design a dimensional model or analytical table for data science
 4)  Import those dimensional model into visualization software or build the first statistical learning model.
 5)  Setup automatic orchestration that ingest, transform and update the final product with new data points at regular intervals.
 
-This version would be more scalable and it does not rely on a single persons computer running. Keeping data in medallion architecture would allow the data to be shareable for different purposes. Use cases could be extended to building meal plan based on getting certain nutritional values in and so on. To be data literate is to try and fail with these projects and imitate those around you that succeed, that is the only way to acquire the language of data. There will be opportunities that come and go but being prepared to take these is what we built these solutions for. It's time to practice and built for a smarter, better and informed tomorrow.
+This version would be more scaleable and it does not rely on a single persons computer running. Keeping data in medallion architecture would allow the data to be shareable for different purposes. Use cases could be extended to building meal plan based on getting certain nutritional values in and so on. To be data literate is to try and fail with these projects and imitate those around you that succeed, that is the only way to acquire the language of data. There will be opportunities that come and go but being prepared to take these is what we built these solutions for. It's time to practice and built for a smarter, better and informed tomorrow.
 
 ### From prototypes and personal projects to enterprise data platforms
 
-Now that we have seen some prototype and personal projects i think it's suitable to show how those differ from larger enterprise sized solutions. There are alot of similarities and the big picture ingest -\> transform -\> serve remains intakt. One of the main differences is that many data systems in current technology have become high-code environments because of the benefits it provide. That also means building these systems entails a considerable amount of software engineering. We might say that data engineers is a type of software engineer that specializes in developing systems that creates these big data pipelines that creates knowledge and data centric products. Therefore many data engineers come with a software engineering background.
+Now that we have seen some prototype and personal projects i think it's suitable to show how those differ from larger enterprise sized solutions. There are a lot of similarities and the big picture ingest -\> transform -\> serve remains intact. One of the main differences is that many data systems in current technology have become high-code environments because of the benefits it provide. That also means building these systems entails a considerable amount of software engineering. We might say that data engineers is a type of software engineer that specializes in developing systems that creates these big data pipelines that creates knowledge and data-centric products. Therefore many data engineers come with a software engineering background.
 
 **Metadata driven pipelines**\
-In large software projects some task or series of tasks have to be executed again and again, but perhaps with some minor modifications depending on the state of the program. Raw materials are moved through the system that ingest data from source system A, B, C and D. That activity looks very similar but need modifications. As an example all of the raw data may be ingested with APIs which means the URL needs to be change as well as other details such as authentication variables and method. It may also be moved using standard database connections, here the connection string, user name and password needes to change. The foldes and schemas which data lands in needs also needs to reflect these changes. To handle this software engineers write modules that execute general tasks and they use *metadata* files to define parameter details that controls specific details of the general task. Large scale production of data struggles without adopting this structure. We have general activities such as load to bronze, load to silver, copy data from database, clean and vacuum folders, ingest API data and so on. These are the templates the generic tasks which have a set of parameters such as database, server, table that is passed to the activity and looked up in metadata repositories. Instead of creating hundreds of ingestion jobs, we define a list of hundred tables which can be done much more compact and loop the general task over this list.\
+In large software projects some task or series of tasks have to be executed again and again, but perhaps with some minor modifications depending on the state of the program. Raw materials are moved through the system that ingest data from source system A, B, C and D. That activity looks very similar but need modifications. As an example all of the raw data may be ingested with APIs which means the URL needs to be change as well as other details such as authentication variables and method. It may also be moved using standard database connections, here the connection string, user name and password needs to change. The folds and schema which data lands in needs also needs to reflect these changes. To handle this software engineers write modules that execute general tasks and they use *metadata* files to define parameter details that controls specific details of the general task. Large scale production of data struggles without adopting this structure. We have general activities such as load to bronze, load to silver, copy data from database, clean and vacuum folders, ingest API data and so on. These are the templates the generic tasks which have a set of parameters such as database, server, table that is passed to the activity and looked up in metadata repositories. Instead of creating hundreds of ingestion jobs, we define a list of hundred tables which can be done much more compact and loop the general task over this list.\
 In code example 3.11 there is an example structure of a data class that could represent a single data source. It's then possible to create instances of this class that includes the details of that specific table.
 
 code example 3.11: Creating a metadata Python class for defining details of a single source
