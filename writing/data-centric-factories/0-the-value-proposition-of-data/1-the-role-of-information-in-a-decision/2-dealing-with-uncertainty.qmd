@@ -31,9 +31,7 @@ Instead of using very unsophisticated and likely unreasonable strategies like th
 $U(\theta, a_1) = 0.45 \times -5 + 0.35 \times -1 + 0.2 \times -2 = -3$\
 $U(\theta, a_1) = 0.45 \times -1 + 0.35 \times -6 + 0.2 \times -2 = 2.95$
 
-From this perspective the strategy of always taking the car $a_2$ seems like the most optimal one. This obviously relies on the estimates and assumptions about the priors of the decision maker. But we don't have to stop here at this point. To improve our estimate we can layer information and this is the key idea behind Bayesian thought as we update the *a prior* to *a posterior* probabilities. I will return to this but let's first understand more in-depth how information is used in decision making.
-
-When scientists work on forming and testing theories or reveal new facts they are essentially trying to explain how the world works and what the true state of nature is. In inductive sciences this means carefully designing experiments such that the data from them can be useful in terms of indicating the true state of nature. Inspired by scientist and their way of designing experiments the scientific way of dealing with uncertainty is to design experiments that generate data and information which can reveal or indicate what the state of nature is. This is the key behind dealing with uncertainty and *the role of the information in decision making*.
+From this perspective the strategy of always taking the car $a_2$ seems like the most optimal one. Now the idea behind the Bayesian approach is that we make the best possible stand from where we are. As we get more information or seek out more information we improve our estimates and creates layers of information as we update the *a prior* to what is called *a posterior* probabilities. We can do this until we no longer find it worth it or possible to get more information. When we think about how information is introduced into the decision problem we can look at scientist and their way of dealing with uncertainty. The work of a scientist is similar to that of a decision maker who works with uncertainty. Scientists are forming and testing theories which are trying to explain how the world works. In other words what the true state of nature is. A decision maker is also in some sense trying to test and form hypothesis and theories about the true state of nature and make decisions on that basis. The more accurate the decision maker can form those beliefs the more utility can be achieved. To test and make theories in the inductive sciences, scientists carefully designing experiments such that the data from them can be useful in terms of indicating the true state of nature. designing experiments the scientific way of dealing with uncertainty is to design experiments that generate data and information which can reveal or indicate what the state of nature is. This is the key behind dealing with uncertainty and *the role of the information in decision making*.
 
 A key difference between practical decision problems and science is that it is always very important that scientific claims are in fact true. It would be very costly for society and for the reputation of the scientist if their claims were proven false. In order to guard against this they are particularly careful in how they design their study and must be very transparent and critical of how they generate, collecting and analyze data.
 
@@ -54,31 +52,33 @@ This table of conditional probabilities tells us how often each observation show
 
 What we can do is create a *strategy* a rule for what action to take. With observations introduced the number of strategies have increased and in general we if we have $m$ actions and $n$ observations there will be $m^n$ strategies. In this case $2^2 = 4$. Just by introducing a single new strategy or observation that number would increase to 8.
 
-Let's choose some strategy we call $s_1$ which chooses $a_1$ if we observe $z_1$ and $a_2$ if we observe $z_2$. For this strategy we can calculate the expected loss in each state of nature. This would yield a loss of -6. So the expected loss is -2.5. We can summarize it for all the possible states of nature as follows. To progress from here on the decision problem we calculate the average loss of this strategy for each state of nature. We weigh the loss of each action by the action probability given the strategy, see equation 1.1.
+Let's choose some strategy we call $s_1$ which chooses $a_1$ if we observe $z_1$ and $a_2$ if we observe $z_2$. For this strategy we can calculate the expected loss in each state of nature. This would yield a loss of -6. So the expected loss is -2.5. To progress from here on the decision problem we calculate the average loss of this strategy for each state of nature. We weigh the loss of each action by the action probability given the strategy, see equation 1.1.
 
-Equation 1.1 Average loss of a strategy $$L(\theta, s) = \sum_k P(z_k \mid \theta) \ l(\theta, s(z_k))$$ $L(\theta_1, s_1) = 0.2 \times -5 + 0.8 \times -1 = -1.8$\
+Equation 1.1 Average loss of a strategy $$L(\theta, s) = \sum_k P(z_k \mid \theta) \ l(\theta, s(z_k))$$
+
+$L(\theta_1, s_1) = 0.2 \times -5 + 0.8 \times -1 = -1.8$\
 $L(\theta_2, s_1) = 0.6 \times -1 + 0.4 \times -6 = -3$\
 $L(\theta_3, s_1) = 0.5 \times -2 + 0.5 \times -2 = -2$
 
 $s_1$ seems like a reasonable strategy which in words can be described as if we observe the traffic is high then the bus seems to be a good strategy and if traffic is low the car seems to be the best choice of transportation. We can also think of other strategies. A contrarian strategy would be $s_2 = (a_2, a_1)$. We can calculate the average loss for each state of nature as follows.
 
 $L(\theta_1, s_2) = 0.2 \times -1 + 0.8 \times -5 = -6.53$\
-$L(\theta_2, s_2) = 0.6 \times -6 + 0.4 \times -1 = 4$\
+$L(\theta_2, s_2) = 0.6 \times -6 + 0.4 \times -1 = -4$\
 $L(\theta_3, s_2) = 0.5 \times -2 + 0.5 \times -2 = -2$
 
 In addition to these two strategies we also have the ones which picks $a_1$ or $a_2$ no matter what. In essence these are the strategies that don't even look at the data.
 
-$L(\theta_3, s_3) = 1 \times -5 + 0 \times -1 = -5$\
+$L(\theta_1, s_3) = 1 \times -5 + 0 \times -1 = -5$\
 $L(\theta_2, s_3) = 1 \times -1 + 0 \times -6 = -1$\
 $L(\theta_3, s_3) = 1 \times -2 + 0 \times -2 = -2$
 
-$L(\theta_3, s_4) = 0 \times -5 + 1 \times -1 = -1$\
+$L(\theta_1, s_4) = 0 \times -5 + 1 \times -1 = -1$\
 $L(\theta_2, s_4) = 0 \times -1 + 1 \times -6 = -6$\
 $L(\theta_3, s_4) = 0 \times -2 + 1 \times -2 = -2$
 
-But how can we solve this problem? How do we choose a strategy? The minimax strategy we considered earlier simply looked at which action leaves the lowest risk which in this case is the greedy action of always taking the bus. This is equivalent to choosing $s_3$. We can also filter out options such as $s_2$ or $s_4$. This is clear because we can see that $s_1$ is better than or equally good in all states of nature when compared to $s_2$. When this is the case we say that $s_1$ *dominates* $s_2$ because no matter what the state of the world is, the average loss of utility is lower. Similarly $s_3$ is better than or equal to $s_4$ in all states of nature.
+But how can we solve this problem the problem from here? Earlier we found a solution by choosing the minimax strategy. This was simply choosing the action with the lowest risk. Before we introduced priors and the conditional probabilities the minimax strategy was to always take the bus, equivalent to choosing $s_3$. Now with the Bayesian approach we have found a strategy $s_1$ which yields a maximum loss of -3 so it could be a good candidate. We can also filter out options such as $s_2$ or $s_4$. This is clear because we can see that $s_1$ is better than or equally good in all states of nature when compared to $s_2$. When this is the case we say that $s_1$ *dominates* $s_2$ because no matter what the state of the world is, the average loss of utility is lower. Similarly $s_3$ is better than or equal to $s_4$ in all states of nature.
 
-By doing this comparison we can or should reduce available strategies to the ones which are *admissible*, that is they are not dominated. The problem we have right now is that we have both $s_3$ and $s_1$ which are both admissible. It might seem that $s_1$ is better because the risk seems to be more evenly spread out. However if don't know or have some idea about the general frequency distribution of the states of nature is is hard to pick. Because say traffic in general is very low
+By doing this comparison we can or should reduce available strategies to the ones which are *admissible*, that is they are not dominated. The problem we have right now is that we have both $s_3$ and $s_1$ which are both admissible. It might seem that $s_1$ is better because the risk seems to be more evenly spread out.
 
 The conservative (minimize loss) or optimistic (maximize gain) are not really by themselves reasonable. Instead we would like some more sophisticated way of evaluating strategies. In turns out that we can use Bayesian thinking which asks us to make assumptions about our *priors* in regards to the states of nature. We have a hard time choosing because we don't know if traffic in general is low, medium or high. We just have observed that it in general depends on the day of the week. Deciding on a *prior* is an important decision in of itself and should be based on the best available information. The reason this can help us is that it allows us to calculate the average loss of utility for the strategies and more directly compare two admissible strategies. Let's work with the hypothesis that traffic in general is high, medium and low with equal probability so that the the prior $w$ is $w = \frac 1 3$.
 

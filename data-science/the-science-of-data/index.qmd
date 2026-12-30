@@ -28,7 +28,7 @@ Not summarised yet. Summarising the books below on this page, each result linked
 
 ## Connections
 
-The manuscript [Building knowledge and data-centric factories](../../writing/data-centric-factories/index.qmd) develops the same ideas at length. The query language itself is under [SQL](../sql/index.qmd).
+The manuscript [Building knowledge and data-centric factories](../../writing/data-centric-factories/index.qmd) develops the same ideas at length. The query language itself is under [SQL](<../databases and the language to speak with them sql/index.qmd>).
 
 ## Open questions
 

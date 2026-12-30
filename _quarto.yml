@@ -181,15 +181,13 @@ website:
             - text: "Outline"
               href: philosophy-and-logic/decision-making/outline.qmd
             - text: "Decisions"
-              href: philosophy-and-logic/decision-making/01-decisions.qmd
+              href: philosophy-and-logic/decision-making/1-decisions.qmd
             - text: "Utility theory"
-              href: philosophy-and-logic/decision-making/02-utility-theory.qmd
-            - text: "Bayesian solutions"
-              href: philosophy-and-logic/decision-making/03-bayesian-solutions.qmd
-            - text: "Designing experiments"
-              href: philosophy-and-logic/decision-making/03-designing-experiments.qmd
+              href: philosophy-and-logic/decision-making/2-utility.qmd
+            - text: "Solving a decision problem"
+              href: philosophy-and-logic/decision-making/3-solving-a-decision-problem.qmd
             - text: "Game theory"
-              href: philosophy-and-logic/decision-making/04-game-theory.qmd
+              href: philosophy-and-logic/decision-making/4-game-theory.qmd
         - section: "Applying logic"
           href: philosophy-and-logic/applying-logic/index.qmd
           contents:
@@ -223,34 +221,36 @@ website:
             - text: "Sketches"
               href: data-science/the-science-of-data/sketches.qmd
         - section: "SQL"
-          href: data-science/sql/index.qmd
+          href: "data-science/databases and the language to speak with them sql/index.qmd"
           contents:
             - section: "Foundations"
               contents:
                 - text: "SQL The language of data"
-                  href: data-science/sql/0-foundations/1-sql-the-language-of-data.qmd
+                  href: "data-science/databases and the language to speak with them sql/0-foundations/1-sql-the-language-of-data.qmd"
+                - text: "Understanding databases"
+                  href: "data-science/databases and the language to speak with them sql/0-foundations/2-understanding-databases.qmd"
             - section: "Transforming data"
               contents:
                 - text: "Joins"
-                  href: data-science/sql/1-transforming-data/1-joins.qmd
+                  href: "data-science/databases and the language to speak with them sql/1-transforming-data/1-joins.qmd"
                 - text: "Creating new columns"
-                  href: data-science/sql/1-transforming-data/2-creating-new-columns.qmd
+                  href: "data-science/databases and the language to speak with them sql/1-transforming-data/2-creating-new-columns.qmd"
             - section: "Advanced SQL"
               contents:
                 - text: "Subqueries"
-                  href: data-science/sql/2-advanced-sql/1-subqueries.qmd
+                  href: "data-science/databases and the language to speak with them sql/2-advanced-sql/1-subqueries.qmd"
                 - text: "Nested subqueries"
-                  href: data-science/sql/2-advanced-sql/2-nested-subqueries.qmd
+                  href: "data-science/databases and the language to speak with them sql/2-advanced-sql/2-nested-subqueries.qmd"
                 - text: "Correlated subqueries"
-                  href: data-science/sql/2-advanced-sql/3-correlated-subqueries.qmd
+                  href: "data-science/databases and the language to speak with them sql/2-advanced-sql/3-correlated-subqueries.qmd"
                 - text: "Common table expressions"
-                  href: data-science/sql/2-advanced-sql/4-common-table-expressions.qmd
+                  href: "data-science/databases and the language to speak with them sql/2-advanced-sql/4-common-table-expressions.qmd"
                 - text: "When to use what"
-                  href: data-science/sql/2-advanced-sql/5-when-to-use-what.qmd
+                  href: "data-science/databases and the language to speak with them sql/2-advanced-sql/5-when-to-use-what.qmd"
             - section: "Window functions"
               contents:
                 - text: "Window functions"
-                  href: data-science/sql/3-window-functions/1-window-functions.qmd
+                  href: "data-science/databases and the language to speak with them sql/3-window-functions/1-window-functions.qmd"
 
     - id: business
       title: "Business"
